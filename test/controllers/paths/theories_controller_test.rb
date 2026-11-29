@@ -30,6 +30,8 @@ class Paths::TheoriesControllerTest < ActionDispatch::IntegrationTest
 
   test "the maturity chip rides in the header on every tab" do
     get path_theory_path(paths(:electrician))
-    assert_select ".hub .maturity__line"
+    assert_select ".hub .maturity__line", text: /#{I18n.t("paths.maturity.chip.s#{paths(:electrician).maturity_stage}")}/
+    assert_select ".hub .hub__go[href=?]", lesson_path(paths(:electrician).lessons.publicly_visible.ordered.first)
+    assert_select ".course-card a", count: css_select(".course-card__title-link").size
   end
 end

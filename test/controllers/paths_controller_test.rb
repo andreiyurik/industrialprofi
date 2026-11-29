@@ -277,8 +277,9 @@ class PathsControllerTest < ActionDispatch::IntegrationTest
   test "the overview counts what is inside and opens a door to every tab" do
     path = paths(:electrician)
     get path_path(path)
-    assert_select ".hub-stats__item", text: /#{path.inventory.lessons}/
-    assert_select ".hub-tabs__link[href=?] .hub-tabs__count", path_theory_path(path), text: path.inventory.lessons.to_s
+    assert_select ".hub-stats", false
+    assert_select ".hub-tabs__link", text: /\d/, count: 0
+    assert_select ".door__count", text: /#{path.inventory.lessons}/
     [ path_theory_path(path), path_practice_path(path), path_library_path(path), path_glossary_path(path) ].each do |door|
       assert_select "a.door[href=?]", door
     end

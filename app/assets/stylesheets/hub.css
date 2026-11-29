@@ -11,11 +11,43 @@
   gap: 0.5rem;
 
   .topic-hero-icon {
-    margin-block-end: 0.75rem;
+    margin-block-end: 0.5rem;
+  }
+
+  .topic-hero-icon:not(.topic-hero-icon--ring) {
+    block-size: 4rem;
+    border-width: 1px;
+    inline-size: 4rem;
+
+    .topic-badge > :is(.icon, img) {
+      block-size: 1.9rem;
+      inline-size: 1.9rem;
+    }
   }
 
   .path__title {
     margin-block: 0;
+  }
+
+  .maturity {
+    margin-block-end: 0;
+  }
+}
+
+/* A quiet line, not a pill: the caret alone says it opens. */
+.hub .maturity__line {
+  border: 0;
+  border-radius: 0.3rem;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.4rem;
+
+  @media (any-hover: hover) {
+    &:hover {
+      background: none;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
   }
 }
 
@@ -26,50 +58,43 @@
   line-height: 1.5;
   margin: 0 auto;
   hyphens: none;
-  max-inline-size: 44ch;
+  margin-block-start: 0.35rem;
+  max-inline-size: 58ch;
   text-wrap: balance;
 }
 
 .hub .path__start {
-  margin-block: 1.5rem 0;
-}
-
-.hub-stats {
-  display: flex;
-  gap: clamp(1.25rem, 6vw, 2.5rem);
-  justify-content: center;
-  list-style: none;
-  margin: 1.75rem 0 0;
-  padding: 0;
-}
-
-.hub-stats__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.hub-stats__number {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.hub-stats__label {
-  color: var(--color-subtle-dark);
-  font-size: 0.85rem;
+  margin-block: 2rem 0;
 }
 
 /* Tab pages: one title row, so the tab's own content starts on the first screen. */
+.hub--compact {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  text-align: start;
+}
+
+.hub__go {
+  margin-inline-start: auto;
+
+  .icon {
+    block-size: 0.9rem;
+    inline-size: 0.9rem;
+  }
+}
+
 .hub--compact .hub__identity {
   flex-direction: row;
-  gap: 0.75rem;
-  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
 
-  .topic-hero-icon {
+  .maturity {
+    order: 1;
+  }
+
+  .topic-hero-icon:not(.topic-hero-icon--ring) {
     block-size: 2.5rem;
     border-width: 1px;
     flex-shrink: 0;
@@ -371,11 +396,14 @@
   color: var(--color-ink);
 }
 
-.hub-tabs__count {
-  color: var(--color-subtle-dark);
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
+/* Tab pages hang everything on the content's left edge. */
+.hub--compact + .hub-tabs {
+  justify-content: flex-start;
+  margin-block-start: var(--block-space);
+
+  .hub-tabs__link:first-child {
+    padding-inline-start: 0;
+  }
 }
 
 /* After the base rule on purpose — same specificity, source order decides. */
@@ -388,7 +416,7 @@
     font-size: 0.8rem;
     padding-inline: 0.4rem;
 
-    :is(.icon, .hub-tabs__count) {
+    .icon {
       display: none;
     }
   }

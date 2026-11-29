@@ -15,12 +15,11 @@
   <div class="container container--reading">
     <%= render "paths/hub_header", path: @path, progress: @progress, tab: :theory %>
 
-    <%= render "shared/continue_cta", continue_lesson: @progress.next_lesson, completed_ids: @progress.completed_ids %>
-
     <div class="course-cards">
-      <% @courses.each do |course| %>
+      <% @courses.each.with_index(1) do |course, number| %>
         <%= render "paths/course_card",
               course: course,
+              number: number,
               completed: @progress.done_by_course[course.id] || 0,
               total: course.lessons_count,
               lessons_n: @kind_counts[[course.id, "lesson"]].to_i,

@@ -1,7 +1,6 @@
 <%# locals: (path:, progress:, tab:) -%>
 <%# The overview carries the full pitch; the other tabs keep one title row so their content starts on the first screen. %>
 <% overview = tab == :overview %>
-<% inventory = path.inventory %>
 <header class="hub<%= " hub--compact" unless overview %>">
   <%# view-transition-name pairs with the catalog card in paths/_path_card. %>
   <div class="hub__identity" style="view-transition-name: path-<%= path.slug %>">
@@ -15,22 +14,21 @@
         <%= render "shared/topic_badge", token: path.emblem %>
       <% end %>
     </div>
+    <%# On every tab: trust before the reader commits, and the way in to improving the map. %>
+    <%= render "paths/maturity", path: path, curators: path.curators.to_a %>
     <h1 class="path__title"><%= link_to_unless overview, path.title, path_path(path), class: "hub__home" %></h1>
     <% if overview %>
       <p class="hub__description"><%= path.description %></p>
     <% end %>
   </div>
 
-  <%# On every tab: trust before the reader commits, and the way in to improving the map. %>
-  <%= render "paths/maturity", path: path, curators: path.curators.to_a %>
-
   <% if overview %>
     <%= render "shared/continue_cta", continue_lesson: progress.next_lesson, completed_ids: progress.completed_ids %>
-    <ul class="hub-stats" role="list">
-      <%= hub_stat t("common.course", count: inventory.chapters) %>
-      <%= hub_stat t("courses.lessons_count", count: inventory.lessons) %>
-      <%= hub_stat t("projects.tasks", count: inventory.tasks) if inventory.tasks.positive? %>
-    </ul>
+  <% elsif progress.next_lesson %>
+    <%= link_to progress.next_lesson, class: "btn btn--reversed btn--small hub__go", title: t("paths.next_up", title: progress.next_lesson.title) do %>
+      <%= t(signed_in? && progress.completed_ids.any? ? "paths.continue_learning" : "paths.start_learning") %>
+      <%= icon_tag "arrow-right" %>
+    <% end %>
   <% end %>
 
   <%= render "paths/unlisted_notice", path: path %>
@@ -38,10 +36,10 @@
 
 <nav class="hub-tabs" aria-label="<%= t("paths.hub.tabs_label") %>">
   <%= hub_tab t("paths.overview"), path_path(path), icon: "info", current: overview %>
-  <%= hub_tab t("paths.hub.theory"), path_theory_path(path), icon: "graduation-cap", current: tab == :theory, count: inventory.lessons %>
-  <%= hub_tab t("paths.hub.practice"), path_practice_path(path), icon: "wrench", current: tab == :practice, count: inventory.tasks %>
-  <%= hub_tab t("paths.hub.library"), path_library_path(path), icon: "book-open", current: tab == :library, count: inventory.documents + inventory.calculators %>
+  <%= hub_tab t("paths.hub.theory"), path_theory_path(path), icon: "graduation-cap", current: tab == :theory %>
+  <%= hub_tab t("paths.hub.practice"), path_practice_path(path), icon: "wrench", current: tab == :practice %>
+  <%= hub_tab t("paths.hub.library"), path_library_path(path), icon: "book-open", current: tab == :library %>
   <% if path.has_glossary? %>
-    <%= hub_tab t("paths.hub.glossary"), path_glossary_path(path), icon: "text-aa", current: tab == :glossary, count: inventory.terms %>
+    <%= hub_tab t("paths.hub.glossary"), path_glossary_path(path), icon: "text-aa", current: tab == :glossary %>
   <% end %>
 </nav>

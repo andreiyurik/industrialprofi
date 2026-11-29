@@ -4,14 +4,9 @@ module PathsHelper
   end
 
   # «43 статьи» → the number and its noun apart, so the plural rules stay in one key.
-  def hub_stat(text)
-    number, label = text.split(" ", 2)
-    tag.li(class: "hub-stats__item") { tag.strong(number, class: "hub-stats__number") + tag.span(label, class: "hub-stats__label") }
-  end
-
-  def hub_tab(name, url, icon:, current:, count: nil)
+  def hub_tab(name, url, icon:, current:)
     link_to url, class: "hub-tabs__link", aria: { current: ("page" if current) } do
-      safe_join([ icon_tag(icon), tag.span(name), (tag.span(count, class: "hub-tabs__count") if count.to_i.positive?) ])
+      safe_join([ icon_tag(icon), tag.span(name) ])
     end
   end
 

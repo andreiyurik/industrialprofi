@@ -22,18 +22,24 @@ paths:
 
 ```mermaid
 flowchart TB
-  Header["Header: emblem · title · sticky tabs with counts"]
-  Header --> Overview["Обзор /paths/:slug<br>pitch, CTA, stats → scene → tiles → doors → route → credits"]
+  Header["Header: emblem · maturity · title · sticky tabs"]
+  Header --> Overview["Обзор /paths/:slug<br>pitch, CTA → scene → tiles → doors → route → credits"]
   Header --> Theory["Теория /theory<br>chapter cards, continue CTA"]
   Header --> Practice["Практика /practice<br>tasks on the difficulty ladder"]
   Header --> Glossary["Словарь /glossary<br>only where lessons define terms"]
   Header --> Library["Библиотека /library<br>documents + calculators"]
 ```
 
-- **Header** (`paths/_hub_header`): the overview carries the pitch — description, the start
-  button, three stats; every other tab gets one compact title row so its content starts on
-  the first screen. The tab row is sticky and shows counts from `Path::Inventory`, the one
-  place that counts chapters, lessons, tasks, documents, calculators and terms.
+- **Header** (`paths/_hub_header`): the overview carries the pitch — emblem, the maturity
+  line (the stage in words, not «1/4»; it opens the gauge), title, description, the start
+  button. Every other tab gets one left-aligned row — emblem, title, maturity, and the
+  start/continue button on the right — so its content starts on the first screen. The tab
+  row is sticky and carries no numbers: each count lives once, in the overview's doors and
+  on the chapter cards, both fed by `Path::Inventory`, the one place that counts chapters,
+  lessons, tasks, documents, calculators and terms.
+- **Chapter cards** (`paths/_course_card`, the theory tab): the whole card is the link (the
+  title's box is stretched over it), numbered in the drawing's face; a progress ring
+  replaces the plain disc only once the reader has started the chapter.
 - **Overview order** (`paths/_landing`): scene → first paragraph of «О профессии» (the rest
   behind «Читать дальше») → highlights as tiles (`**Навык:** пояснение` splits into title and
   small print) → doors into the tabs → the chapter route → pros/cons → FAQ → history → the

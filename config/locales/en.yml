@@ -1356,7 +1356,11 @@ en:
         s3: "Has a curator"
         s4: "Expert-verified"
       popover_title: "Roadmap maturity: %{stage} of %{total}"
-      short: "Maturity %{stage}/%{total}"
+      chip:
+        s1: "An early version of the map"
+        s2: "The community is improving this map"
+        s3: "This map has a curator"
+        s4: "This map is expert-verified"
       crit_draft:
         one: "Material collected — %{count} article"
         other: "Material collected — %{count} articles"
@@ -1489,7 +1493,6 @@ en:
   courses:
     coming_soon: "In development"
     stage_progress: "%{done} of %{total}"
-    open: "Go to chapter"
     completed: "Completed"
     lessons_count:
       one: "%{count} article"

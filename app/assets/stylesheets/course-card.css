@@ -8,9 +8,31 @@
   background-color: var(--color-subtle-light);
   border: 1px solid var(--color-subtle);
   border-radius: 0.75em;
+  column-gap: 1.1rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   overflow: hidden;
-  padding: 1.5rem;
+  padding: 1.25rem;
   position: relative;
+  transition: border-color 150ms ease;
+
+  @media (min-width: 48em) {
+    align-items: center;
+    column-gap: 1.5rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: 1.5rem;
+  }
+
+  @media (any-hover: hover) {
+    &:has(.course-card__title-link):hover {
+      border-color: var(--color-subtle-dark);
+
+      .course-card__arrow {
+        color: var(--color-ink);
+        translate: 0.25rem 0;
+      }
+    }
+  }
 }
 
 .course-card--soon {
@@ -42,98 +64,119 @@
   padding-block-start: 3.25rem;
 }
 
-.course-card__header {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  text-align: center;
-}
-
-/* The big circle: progress ring (signed-in) or a plain bordered disc. */
+/* A progress ring once the reader has started the chapter; a plain disc before that. */
 .course-card__badge {
   --progress-ring-body-bg: var(--color-subtle-light);
 
-  block-size: 6rem;
+  block-size: 3rem;
   color: var(--color-ink);
   flex-shrink: 0;
-  inline-size: 6rem;
+  inline-size: 3rem;
 
   .topic-badge > .icon {
-    block-size: 2.25rem;
-    inline-size: 2.25rem;
+    block-size: 1.35rem;
+    inline-size: 1.35rem;
+  }
+
+  @media (min-width: 48em) {
+    block-size: 4rem;
+    inline-size: 4rem;
+
+    .topic-badge > .icon {
+      block-size: 1.75rem;
+      inline-size: 1.75rem;
+    }
   }
 }
 
 .course-card__badge--plain {
-  border: 2px solid var(--color-subtle);
+  align-items: center;
+  border: 1px solid var(--color-subtle);
   border-radius: 50%;
-  display: inline-block;
+  display: inline-flex;
+  justify-content: center;
 }
 
-.course-card__heading {
-  align-items: center;
+.course-card__body {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: var(--block-space-half);
+  gap: 0.3rem;
   min-inline-size: 0;
 }
 
+.course-card__number {
+  color: var(--color-subtle-dark);
+  font-family: var(--font-technical);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  margin: 0;
+}
+
 .course-card__title {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
+  line-height: 1.25;
   margin-block: 0;
 }
 
+/* The whole card is the link: the title's box is stretched over it. */
 .course-card__title-link {
   color: var(--color-ink);
   text-decoration: none;
 
-  @media (any-hover: hover) {
-    &:hover {
-      text-decoration: underline;
-    }
+  &::after {
+    content: "";
+    inset: 0;
+    position: absolute;
   }
+}
+
+.course-card__desc {
+  color: var(--color-subtle-dark);
+  line-height: 1.5;
+  margin: 0;
 }
 
 .course-card__meta {
   color: var(--color-subtle-dark);
   display: flex;
   flex-wrap: wrap;
-  font-size: 0.9rem;
-  gap: 0.4rem 1.25rem;
-  justify-content: center;
+  font-size: 0.85rem;
+  gap: 0 0.5rem;
+  margin: 0.25rem 0 0;
+
+  span + span::before {
+    content: "·";
+    margin-inline-end: 0.5rem;
+  }
 }
 
-.course-card__meta-item {
-  align-items: center;
-  display: inline-flex;
-  gap: 0.4rem;
+.course-card__arrow {
+  color: var(--color-subtle-dark);
+  display: none;
+  transition: translate 200ms ease-out, color 150ms ease;
 
   .icon {
     block-size: 1.1rem;
     inline-size: 1.1rem;
   }
+
+  @media (min-width: 48em) {
+    display: inline-flex;
+  }
 }
 
-.course-card__desc {
-  border-block-start: 1px solid var(--color-subtle);
-  color: var(--color-subtle-dark);
-  margin-block: 1.25rem 0;
-  padding-block-start: 1.25rem;
+.course-card .badge--draft {
+  grid-column: 2;
+  justify-self: start;
+  margin-block-start: 0.6rem;
+
+  @media (min-width: 48em) {
+    grid-column: auto;
+    margin-block-start: 0;
+  }
 }
 
-@media (min-width: 48em) {
-  .course-card__header {
-    flex-direction: row;
-    text-align: start;
-  }
-
-  .course-card__heading {
-    align-items: flex-start;
-  }
-
-  .course-card__meta {
-    justify-content: flex-start;
-  }
+.course-card__completed {
+  grid-column: 1 / -1;
 }
