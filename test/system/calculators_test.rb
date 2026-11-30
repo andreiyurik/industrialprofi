@@ -18,20 +18,39 @@ class CalculatorsTest < ApplicationSystemTestCase
     assert_selector "[data-figure='section-2']", text: "16"
   end
 
-  test "the Ohm wheel separates what you entered from what it worked out" do
+  test "the Ohm circuit separates what you entered from what it worked out" do
     visit calculator_path("ohms-law")
 
     # Defaults are U = 12 В and R = 4 Ом, so I and P are the derived pair.
-    assert_selector "[data-sector='u'][data-state='given']"
-    assert_selector "[data-sector='r'][data-state='given']"
-    assert_selector "[data-sector='i'][data-state='derived']"
-    assert_selector "[data-sector='p'][data-state='derived']"
+    assert_selector "[data-quantity='u'][data-state='given']"
+    assert_selector "[data-quantity='r'][data-state='given']"
+    assert_selector "[data-quantity='i'][data-state='derived']"
+    assert_selector "[data-quantity='p'][data-state='derived']"
+    assert_selector ".ohm-viz[data-state='flow'] [data-say]", text: "3 А"
     assert_equal "3", find("[data-output='i']").text
     assert_equal "36", find("[data-output='p']").text
 
-    # Clearing a given value hands its sector back to the empty state.
     find("[data-field='r']").set("")
-    assert_selector "[data-sector='i'][data-state='empty']"
+    assert_selector "[data-quantity='i'][data-state='empty']"
+    assert_selector ".ohm-viz[data-state='empty']"
+
+    find("[data-field='r']").set("0")
+    assert_selector ".ohm-viz[data-state='short']"
+  end
+
+  test "an Ohm preset and a slider each leave exactly two given values" do
+    visit calculator_path("ohms-law")
+
+    click_on "Чайник"
+    assert_selector "[data-quantity='u'][data-state='given']"
+    assert_selector "[data-quantity='p'][data-state='given']"
+    assert_selector "[data-quantity='r'][data-state='derived']"
+
+    execute_script("const range = document.querySelector('[data-slide=\"r\"]'); range.value = '2'; range.dispatchEvent(new Event('input', { bubbles: true }))")
+    assert_equal "100", find("[data-field='r']").value
+    assert_equal "230", find("[data-field='u']").value
+    assert_equal "", find("[data-field='p']").value
+    assert_selector "[data-quantity='p'][data-state='derived']"
   end
 
   test "the voltage drop figure turns red when the line stops meeting the norm" do

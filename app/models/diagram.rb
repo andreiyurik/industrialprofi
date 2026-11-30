@@ -12,6 +12,7 @@ class Diagram
     fault-loop
     packet-route
     osi-layers
+    ohms-law
   ].freeze
   STATIC = %w[cabinet-signal rs485-modbus].freeze
   SRC = /\Adiagram:(?<slug>[a-z0-9-]+)\z/

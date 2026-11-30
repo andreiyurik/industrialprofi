@@ -1,22 +1,63 @@
-<%# Each sector's state (given / derived / empty) is set by the controller via data-state. %>
-<figure class="calc-figure">
-  <svg class="ohm-wheel" viewBox="0 0 240 240" role="img" aria-labelledby="ohm-wheel-title">
-    <title id="ohm-wheel-title"><%= t("calculators.ohms-law.diagram_title") %></title>
+<%# locals: (calculator:) -%>
+<% key = "calculators.ohms-law.viz" %>
+<% controller = calculator.stimulus_data[:controller] %>
+<%= tag.figure class: "calc-figure ohm-viz scene--art", data: { diagram: true, state: "empty",
+      phrases: %i[ empty flow still short ].index_with { |name| t("#{key}.say.#{name}") }.to_json } do %>
+  <svg class="ohm-viz__art" viewBox="0 0 440 216" role="img" aria-labelledby="ohm-viz-title">
+    <title id="ohm-viz-title"><%= t("calculators.ohms-law.diagram_title") %></title>
 
-    <% {
-         "u" => { path: "M120,120 L20,120 A100,100 0 0 1 120,20 Z",  x: 78,  y: 78,  symbol: "U", unit: "В" },
-         "i" => { path: "M120,120 L120,20 A100,100 0 0 1 220,120 Z", x: 162, y: 78,  symbol: "I", unit: "А" },
-         "r" => { path: "M120,120 L220,120 A100,100 0 0 1 120,220 Z", x: 162, y: 162, symbol: "R", unit: "Ом" },
-         "p" => { path: "M120,120 L120,220 A100,100 0 0 1 20,120 Z", x: 78,  y: 162, symbol: "P", unit: "Вт" }
-       }.each do |key, sector| %>
-      <g class="ohm-wheel__sector" data-sector="<%= key %>" data-state="empty">
-        <path class="ohm-wheel__wedge" d="<%= sector[:path] %>" />
-        <text class="ohm-wheel__symbol" x="<%= sector[:x] %>" y="<%= sector[:y] - 6 %>"><%= sector[:symbol] %></text>
-        <text class="ohm-wheel__value" x="<%= sector[:x] %>" y="<%= sector[:y] + 14 %>" data-sector-value>—</text>
-        <text class="ohm-wheel__unit" x="<%= sector[:x] %>" y="<%= sector[:y] + 28 %>"><%= sector[:unit] %></text>
+    <path class="art-wire" d="M104 114V62H304V186H104V134" />
+    <rect class="ohm-viz__glow" x="284" y="96" width="40" height="56" rx="3" />
+    <rect class="ohm-viz__device" x="284" y="96" width="40" height="56" rx="3" />
+    <path class="art-dots ohm-viz__dots" d="M104 114V62H304V186H104V134" data-dots />
+    <path class="ohm-viz__push" d="M125 110V84H119L128 70L137 84H131V110Z" />
+    <text class="art-tag" x="164" y="88"><%= t("#{key}.push") %></text>
+    <path class="art-ink" d="M250 56l7 6l-7 6M158 192l-7 -6l7 -6" />
+
+    <path class="ohm-viz__plate" d="M84 114H124" />
+    <path class="ohm-viz__plate ohm-viz__plate--minus" d="M94 134H114" />
+    <text class="ohm-viz__sign" x="138" y="120">+</text>
+    <text class="ohm-viz__sign" x="138" y="140">−</text>
+
+    <circle class="ohm-viz__device" cx="204" cy="62" r="17" />
+    <text class="ohm-viz__letter" x="204" y="67">A</text>
+
+    <rect class="ohm-viz__jaw" x="284" y="96" width="18" height="56" rx="3" />
+    <rect class="ohm-viz__jaw ohm-viz__jaw--far" x="306" y="96" width="18" height="56" rx="3" />
+    <g class="ohm-viz__heat">
+      <path d="M260 146q-4 -6 0 -12t0 -12t0 -12" />
+      <path d="M268 146q-4 -6 0 -12t0 -12t0 -12" />
+      <path d="M276 146q-4 -6 0 -12t0 -12t0 -12" />
+    </g>
+
+    <% { "u" => [ 46, 104, :source ], "i" => [ 204, 15, nil ], "r" => [ 336, 104, :load ], "p" => [ 200, 114, :heat ] }.each do |name, (x, y, caption)| %>
+      <g class="ohm-viz__chip ohm-viz__chip--<%= name %>" data-quantity="<%= name %>" data-state="empty">
+        <text class="ohm-viz__symbol" x="<%= x %>" y="<%= y %>"><%= name.upcase %></text>
+        <text class="ohm-viz__value" x="<%= x %>" y="<%= y + (caption ? 25 : 21) %>"><tspan data-figure="<%= name %>">—</tspan> <%= t("#{key}.units.#{name}") %></text>
+        <% if caption %><text class="art-tag" x="<%= x %>" y="<%= y + 46 %>"><%= t("#{key}.#{caption}") %></text><% end %>
       </g>
     <% end %>
-
-    <circle class="ohm-wheel__hub" cx="120" cy="120" r="34" />
   </svg>
-</figure>
+
+  <div class="ohm-viz__sliders">
+    <% { "u" => 3, "r" => 4 }.each do |name, top| %>
+      <label class="ohm-viz__slider">
+        <span><%= t("#{key}.slide.#{name}") %></span>
+        <%# The range holds a decimal exponent: one sweep covers millivolts to kilovolts. %>
+        <input type="range" autocomplete="off" min="-1" max="<%= top %>" step="0.01" value="1"
+               data-slide="<%= name %>" data-unit="<%= t("#{key}.units.#{name}") %>" data-action="input-><%= controller %>#slide change-><%= controller %>#settle">
+        <output class="ohm-viz__reading"></output>
+      </label>
+    <% end %>
+  </div>
+
+  <p class="ohm-viz__say" data-say aria-live="polite"></p>
+
+  <div class="ohm-viz__presets" role="group" aria-label="<%= t("#{key}.presets_label") %>">
+    <% { car_lamp: { u: 12, p: 21 }, kettle: { u: 230, p: 2000 }, shunt: { i: 0.02, r: 250 }, body: { u: 230, r: 1000 } }.each do |name, given| %>
+      <%= tag.button type: "button", class: "ohm-viz__preset", data: { action: "#{controller}#preset", **given } do %>
+        <strong><%= t("#{key}.presets.#{name}.title") %></strong> <%= t("#{key}.presets.#{name}.detail") %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

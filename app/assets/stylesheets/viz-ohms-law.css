@@ -1,0 +1,209 @@
+/* The ohms-law calculator's picture: one loop where current runs faster and the load glows hotter. */
+.ohm-viz {
+  --ohm-heat: 0;
+  --ohm-push: 0.2;
+  --ohm-squeeze: 0.6;
+  --ohm-flow: var(--color-link);
+  margin-inline: auto;
+  max-inline-size: 30rem;
+
+  &[data-state="short"] { --ohm-flow: var(--color-negative); }
+
+  .ohm-viz__art {
+    overflow: visible;
+
+    text { text-anchor: middle; }
+    .ohm-viz__chip--r text { text-anchor: start; }
+  }
+
+  .ohm-viz__dots {
+    stroke: var(--ohm-flow);
+    transition: opacity 200ms ease-out, stroke 200ms ease-out, stroke-width 200ms ease-out;
+  }
+
+  &:is([data-state="empty"], [data-state="still"]) .ohm-viz__dots { opacity: 0; }
+
+  .ohm-viz__plate {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-linecap: round;
+    stroke-width: 2.5;
+  }
+
+  .ohm-viz__plate--minus { stroke-width: 6; }
+
+  .ohm-viz__device,
+  .ohm-viz__jaw {
+    fill: var(--color-bg);
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+  }
+
+  /* The load's passage: the jaws close in as the resistance grows. */
+  .ohm-viz__jaw {
+    fill: color-mix(in oklab, var(--color-signal) calc(var(--ohm-heat) * 70%), var(--color-subtle));
+    transform: scaleX(var(--ohm-squeeze));
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    transition: fill 250ms ease-out, transform 250ms ease-out;
+  }
+
+  .ohm-viz__jaw--far { transform-origin: 100% 50%; }
+
+  .ohm-viz__push {
+    fill: var(--ohm-flow);
+    transform: scaleY(var(--ohm-push));
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: fill 200ms ease-out, transform 250ms ease-out;
+  }
+
+  &[data-state="empty"] .ohm-viz__push { opacity: 0.35; }
+
+  .ohm-viz__glow {
+    fill: var(--color-signal);
+    filter: blur(9px);
+    opacity: calc(var(--ohm-heat) * 0.9);
+    transition: opacity 250ms ease-out;
+    will-change: opacity;
+  }
+
+  .ohm-viz__heat {
+    opacity: var(--ohm-heat);
+    transition: opacity 250ms ease-out;
+
+    path {
+      animation: ohm-viz-rise 2.4s ease-out infinite;
+      fill: none;
+      stroke: var(--color-signal);
+      stroke-linecap: round;
+      stroke-width: 2;
+    }
+
+    path:nth-child(2) { animation-delay: -0.8s; }
+    path:nth-child(3) { animation-delay: -1.6s; }
+  }
+
+  .ohm-viz__letter,
+  .ohm-viz__symbol,
+  .ohm-viz__value {
+    fill: var(--color-ink);
+    font-weight: 700;
+  }
+
+  .ohm-viz__letter { font-size: 15px; }
+
+  .ohm-viz__sign {
+    fill: var(--color-ink);
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .art-tag {
+    fill: var(--color-ink);
+    font-family: inherit;
+    font-size: 15px;
+    opacity: 0.8;
+  }
+
+  .ohm-viz__symbol {
+    fill: var(--color-subtle-dark);
+    font-size: 16px;
+  }
+
+  .ohm-viz__value {
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    transition: fill 150ms ease-out;
+  }
+
+  .ohm-viz__chip[data-long] .ohm-viz__value { font-size: 15px; }
+
+  .ohm-viz__chip[data-state="derived"] .ohm-viz__value { fill: var(--color-link); }
+  .ohm-viz__chip[data-state="empty"] .ohm-viz__value { fill: var(--color-subtle-dark); }
+
+  .ohm-viz__say {
+    font-weight: 600;
+    line-height: 1.35;
+    margin-block: var(--block-space) 0;
+    min-block-size: 4.05em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .ohm-viz__sliders {
+    display: grid;
+    gap: 0.6rem;
+    margin-block-start: var(--block-space);
+  }
+
+  .ohm-viz__slider {
+    align-items: center;
+    column-gap: 0.75rem;
+    display: grid;
+    font-size: 0.85rem;
+    grid-template-columns: 9.5em minmax(0, 1fr) 5.5em;
+
+    input {
+      accent-color: var(--color-link);
+      block-size: 1.75rem;
+      cursor: grab;
+      inline-size: 100%;
+      margin: 0;
+      touch-action: pan-y;
+
+      &:active { cursor: grabbing; }
+    }
+  }
+
+  .ohm-viz__reading {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  /* Under the hand the picture follows at once: an easing would trail behind the thumb. */
+  &[data-sliding] :is(.ohm-viz__dots, .ohm-viz__jaw, .ohm-viz__push, .ohm-viz__glow, .ohm-viz__heat, .ohm-viz__value) {
+    transition: none;
+  }
+
+  .ohm-viz__presets {
+    display: grid;
+    gap: 0.35rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block-start: var(--block-space);
+  }
+
+  .ohm-viz__preset {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-interactive);
+    border-radius: 0.5rem;
+    color: var(--color-subtle-dark);
+    cursor: pointer;
+    display: grid;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    padding: 0.4rem 0.5rem;
+    text-align: start;
+
+    strong { color: var(--color-ink); font-size: 0.9rem; }
+  }
+
+  @media (any-hover: hover) {
+    .ohm-viz__preset:hover { border-color: var(--color-ink); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ohm-viz__dots,
+    .ohm-viz__heat path {
+      animation: none;
+    }
+  }
+}
+
+@keyframes ohm-viz-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  30% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-10px); }
+}

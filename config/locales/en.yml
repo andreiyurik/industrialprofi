@@ -380,8 +380,40 @@ en:
       intro: "Ohm's law links voltage, current, and resistance, and the power formula adds a fourth quantity. Fill in any two fields — the calculator computes the remaining two."
       norm: "Formulas: U = I·R and P = U·I (Ohm's law and the DC power definition)."
       fields_hint: "Fill in any two fields — the rest are calculated automatically."
-      diagram_title: "The Ohm's law wheel: which values you set, and which were calculated"
-      diagram_legend: "Bright highlights what you entered; blue is what the formulas calculated."
+      diagram_title: "A loop of a source, an ammeter and a load: the source pushes charges, the load holds them back and heats up"
+      diagram_legend: "Move the sliders: more U makes the push arrow longer and the dots faster; more R narrows the passage in the load and weakens the current. The current is the same all around the loop. Blue is what was calculated; scales are schematic."
+      viz:
+        source: "source"
+        push: "push"
+        load: "load"
+        heat: "heat"
+        units:
+          u: "V"
+          i: "A"
+          r: "Ω"
+          p: "W"
+        slide:
+          u: "Voltage U"
+          r: "Resistance R"
+        presets_label: "Everyday examples"
+        presets:
+          car_lamp:
+            title: "Car bulb"
+            detail: "12 V, 21 W"
+          kettle:
+            title: "Kettle"
+            detail: "230 V, 2 kW"
+          shunt:
+            title: "250 Ω resistor"
+            detail: "in a loop at 20 mA"
+          body:
+            title: "Human body"
+            detail: "230 V, 1 kΩ: a lethal current"
+        say:
+          empty: "Set any two quantities and current will start to flow."
+          flow: "A push of %{u} V against %{r} Ω: %{i} A flows. %{p} W turns into heat."
+          still: "No voltage, nothing to move the charges: the current is zero."
+          short: "0 Ω is a short circuit: nothing holds the charges back, only the source and the wires limit the current."
       method:
         steps:
           - "Ohm's law links three quantities: U = I · R. Knowing any two, you get the third by rearranging the formula."
@@ -1882,7 +1914,7 @@ en:
         title: "Already working"
         items:
           - t: "Live pictures in calculators"
-            d: "4–20 mA, Modbus polling, PoE and cable section show the calculation in motion."
+            d: "Ohm's law, 4–20 mA, Modbus polling, PoE and cable section show the calculation in motion."
           - t: "Animated schemes in lessons"
             d: "Current loop, switches, RCD, the PLC scan and other processes shown in motion; some you can switch yourself."
           - t: "Profession catalog and roadmaps"
