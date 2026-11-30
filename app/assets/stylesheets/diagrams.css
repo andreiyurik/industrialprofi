@@ -19,7 +19,8 @@
 
   .diagram__frame {
     aspect-ratio: 3 / 2;
-    border: 0;
+    border: 1px solid var(--color-subtle);
+    border-radius: 0.75rem;
     display: block;
     inline-size: 100%;
   }

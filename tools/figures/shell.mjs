@@ -12,7 +12,7 @@ export const locale = process.argv[2] === "en" ? "en" : "ru";
 export const decimal = (text) => (locale === "ru" ? text.replace(/(\d)\.(\d)/g, "$1,$2") : text);
 
 const NOTICE = "<!-- Drawn with Anatomy, MIT License, Copyright (c) 2026 Ryan: github.com/wheresryan22/anatomy. Source: tools/figures. -->";
-const CSS = "html,body{background:transparent}.iso-page{width:100%;margin:0;padding:1px}.iso-figure{margin:0}";
+const CSS = "html,body{background:transparent}.iso-page{width:100%;margin:0}.iso-figure{margin:0}.iso-plate{box-shadow:none}";
 const EMBED = `
 const host = window.frameElement;
 if (host) {
@@ -24,7 +24,7 @@ if (host) {
   };
   sync();
   new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  new ResizeObserver(() => { host.style.blockSize = document.body.offsetHeight + "px"; }).observe(document.body);
+  new ResizeObserver(() => { host.style.blockSize = document.body.offsetHeight + host.offsetHeight - host.clientHeight + "px"; }).observe(document.body);
 }
 `;
 
