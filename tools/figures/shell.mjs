@@ -28,9 +28,12 @@ if (host) {
 }
 `;
 
+// Middleware that injects before </body> (rack-mini-profiler) must not find one inside the script.
+const inert = (script) => script.replace(/<\/(body|head|html)/gi, "<\\/$1");
+
 export function publish(slug, { title, body, script, css = "" }) {
   const page = k
-    .pageHtml({ title, body: `<style>${css}${CSS}</style>${body}`, script: kitScript() + script + EMBED })
+    .pageHtml({ title, body: `<style>${css}${CSS}</style>${body}`, script: inert(kitScript() + script + EMBED) })
     .replace('<html lang="en">', `${NOTICE}<html lang="${locale}">`);
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, `${slug}.${locale}.html`), page);
