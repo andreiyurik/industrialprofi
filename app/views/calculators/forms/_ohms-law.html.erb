@@ -10,7 +10,7 @@
 
   <div class="calc__results">
     <h2 class="calc__heading"><%= t("calculators.results_heading") %></h2>
-    <%= render "calculators/diagrams/ohms-law" %>
+    <%= render "calculators/diagrams/ohms-law", calculator: calculator %>
     <p class="calc-figure__legend"><%= t("calculators.ohms-law.diagram_legend") %></p>
     <%= render "calculators/result", output: "u", label: t("calculators.fields.voltage"), unit: "В" %>
     <%= render "calculators/result", output: "i", label: t("calculators.fields.current"), unit: "А" %>

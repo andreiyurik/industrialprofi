@@ -1,0 +1,53 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.ohms_law" %>
+<% cases = { "base" => { u: "12", i: "3", r: "4", p: "36" }, "more-u" => { u: "24", i: "6", r: "4", p: "144" }, "more-r" => { u: "12", i: "1,5", r: "8", p: "18" } } %>
+<%= render layout: "diagrams/figure", locals: { slug: "ohms-law", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 428 216" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-wire" d="M104 114V62H304V186H104V134" />
+      <rect class="ol-glow" x="284" y="96" width="40" height="56" rx="3" />
+      <rect class="ol-device" x="284" y="96" width="40" height="56" rx="3" />
+      <path class="art-dots ol-dots" d="M104 114V62H304V186H104V134" />
+      <path class="ol-push" d="M125 110V84H119L128 70L137 84H131V110Z" />
+      <text class="art-tag" x="164" y="88"><%= t("push", scope: scope) %></text>
+      <path class="art-ink" d="M250 56l7 6l-7 6M158 192l-7 -6l7 -6" />
+
+      <path class="ol-plate" d="M84 114H124" />
+      <path class="ol-plate ol-plate--minus" d="M94 134H114" />
+      <text class="ol-sign" x="138" y="120">+</text>
+      <text class="ol-sign" x="138" y="140">−</text>
+
+      <circle class="ol-device" cx="204" cy="62" r="17" />
+      <text class="ol-letter" x="204" y="67">A</text>
+
+      <rect class="ol-jaw" x="284" y="96" width="18" height="56" rx="3" />
+      <rect class="ol-jaw ol-jaw--far" x="306" y="96" width="18" height="56" rx="3" />
+      <g class="ol-heat">
+        <path d="M260 146q-4 -6 0 -12t0 -12t0 -12" />
+        <path d="M268 146q-4 -6 0 -12t0 -12t0 -12" />
+        <path d="M276 146q-4 -6 0 -12t0 -12t0 -12" />
+      </g>
+
+      <% { u: [ 46, 104, :source ], i: [ 204, 15, nil ], r: [ 374, 104, :load ], p: [ 200, 114, :heat ] }.each do |name, (x, y, tag)| %>
+        <text class="ol-symbol" x="<%= x %>" y="<%= y %>"><%= name.to_s.upcase %></text>
+        <% cases.each do |mode, values| %>
+          <text class="ol-value ol-value--<%= name %> ol-on ol-on--<%= mode %>" x="<%= x %>" y="<%= y + (tag ? 25 : 21) %>"><%= values[name] %> <%= t("units.#{name}", scope: scope) %></text>
+        <% end %>
+        <% if tag %><text class="art-tag" x="<%= x %>" y="<%= y + 46 %>"><%= t(tag, scope: scope) %></text><% end %>
+      <% end %>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% cases.each_key do |mode| %>
+      <span class="ol-on ol-on--<%= mode %>"><%= t("phases.#{mode.underscore}", scope: scope) %></span>
+    <% end %>
+  </p>
+  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("choose", scope: scope) %>">
+    <% cases.each_key do |mode| %>
+      <label class="diagram__option">
+        <input type="radio" class="ol-pick ol-pick--<%= mode %>" id="ohms-law-<%= mode %>-<%= uid %>" name="ohms-law-mode-<%= uid %>" <% if mode == "base" %>checked<% end %>>
+        <%= t("modes.#{mode.underscore}", scope: scope) %>
+      </label>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,115 @@
+/* No lap: three stills of one loop, and the reader switches between them. */
+.diagram.diagram-ohms-law {
+  --ol-push: 0.6;
+  --ol-squeeze: 0.55;
+  --ol-heat: 0.45;
+  --ol-pace: 0.7s;
+
+  &:has(.ol-pick--more-u:checked) {
+    --ol-push: 1;
+    --ol-heat: 1;
+    --ol-pace: 0.35s;
+  }
+
+  &:has(.ol-pick--more-r:checked) {
+    --ol-squeeze: 0.85;
+    --ol-heat: 0.3;
+    --ol-pace: 1.4s;
+  }
+
+  .diagram__art text { text-anchor: middle; }
+
+  .art-tag {
+    fill: var(--color-ink);
+    font-family: inherit;
+    font-size: 15px;
+    opacity: 0.8;
+  }
+
+  .art-dots.ol-dots {
+    animation-duration: var(--ol-pace);
+    stroke-width: 4.5;
+  }
+
+  .ol-push {
+    fill: var(--color-link);
+    transform: scaleY(var(--ol-push));
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 250ms ease-out;
+  }
+
+  .ol-plate {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-linecap: round;
+    stroke-width: 2.5;
+  }
+
+  .ol-plate--minus { stroke-width: 6; }
+
+  .ol-device,
+  .ol-jaw {
+    fill: var(--color-bg);
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+  }
+
+  .ol-jaw {
+    fill: color-mix(in oklab, var(--color-signal) calc(var(--ol-heat) * 70%), var(--color-subtle));
+    transform: scaleX(var(--ol-squeeze));
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    transition: fill 250ms ease-out, transform 250ms ease-out;
+  }
+
+  .ol-jaw--far { transform-origin: 100% 50%; }
+
+  .ol-glow {
+    fill: var(--color-signal);
+    filter: blur(9px);
+    opacity: calc(var(--ol-heat) * 0.9);
+    transition: opacity 250ms ease-out;
+  }
+
+  .ol-heat {
+    opacity: var(--ol-heat);
+    transition: opacity 250ms ease-out;
+
+    path {
+      animation: ol-rise 2.4s ease-out infinite;
+      fill: none;
+      stroke: var(--color-signal);
+      stroke-linecap: round;
+      stroke-width: 2;
+    }
+
+    path:nth-child(2) { --delay: -0.8s; animation-delay: var(--delay); }
+    path:nth-child(3) { --delay: -1.6s; animation-delay: var(--delay); }
+  }
+
+  :is(.ol-letter, .ol-sign, .ol-symbol, .ol-value) {
+    fill: var(--color-ink);
+    font-weight: 700;
+  }
+
+  .ol-letter { font-size: 15px; }
+  .ol-sign { font-size: 17px; }
+  .ol-symbol { fill: var(--color-subtle-dark); font-size: 16px; }
+  .ol-value { font-size: 20px; font-variant-numeric: tabular-nums; }
+  :is(.ol-value--i, .ol-value--p) { fill: var(--color-link); }
+
+  .ol-on { visibility: hidden; }
+
+  &:has(.ol-pick--base:checked) .ol-on--base,
+  &:has(.ol-pick--more-u:checked) .ol-on--more-u,
+  &:has(.ol-pick--more-r:checked) .ol-on--more-r {
+    visibility: visible;
+  }
+}
+
+@keyframes ol-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  30% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-10px); }
+}

@@ -1,0 +1,22 @@
+en:
+  diagrams:
+    ohms_law:
+      alt: "A loop of a source, an ammeter and a load. The arrow at the source shows the push, voltage; the load is drawn as a narrow passage, resistance; dots run along the wire, current; the load heats up. At 12 V and 4 Ω, 3 A flows; at 24 V, 6 A; at 8 Ω, 1.5 A."
+      push: "push"
+      source: "source"
+      load: "load"
+      heat: "heat"
+      units:
+        u: "V"
+        i: "A"
+        r: "Ω"
+        p: "W"
+      choose: "What to change"
+      modes:
+        base: "12 V and 4 Ω"
+        more_u: "Twice the voltage"
+        more_r: "Twice the resistance"
+      phases:
+        base: "The source pushes with 12 V, the load holds back with 4 Ω. Current: 12 / 4 = 3 A."
+        more_u: "Twice the push, twice the current: 24 / 4 = 6 A. And four times the heat: 144 W."
+        more_r: "A passage half as wide, half the current: 12 / 8 = 1.5 A. Half the heat too: 18 W."
