@@ -111,8 +111,7 @@
 
   <article id="<%= SeoHelper::LESSON_ARTICLE_ID %>" data-controller="lightbox">
     <% if @lesson.has_description? %>
-      <section id="why" class="lesson__intro">
-        <p class="lesson__intro-label"><%= t("lessons.why_section") %></p>
+      <section class="lesson__intro">
         <div class="prose"><%= lesson_content(@lesson, :description) %></div>
         <%= render "lessons/edit_link", lesson: @lesson, section: "description" %>
       </section>

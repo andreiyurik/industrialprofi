@@ -1569,7 +1569,6 @@ ru:
       many: "%{count} отметок «нравится»"
 
   lessons:
-    why_section: "Зачем"
     study_section: "Что изучить"
     resources_section: "Углубить понимание"
     required_label: "Обязательно"
