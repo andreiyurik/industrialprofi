@@ -48,4 +48,7 @@ flowchart LR
 
 `![alt](diagram:<slug>)` renders a curated inline SVG from `views/diagrams`, registered in
 `Diagram`; the helper swaps it in after sanitizing, for Markdown and rich bodies alike
-([decision](../decisions/2026-11-28-lesson-diagrams-are-code.md)).
+([decision](../decisions/2026-11-28-lesson-diagrams-are-code.md)). Slugs in `Diagram::FRAMED`
+are interactive figures: prebuilt pages from `public/figures` in an iframe that follows the
+theme and sizes itself
+([decision](../decisions/2026-11-30-interactive-figures-are-prebuilt-pages.md)).

@@ -17,6 +17,13 @@
 
   &.scene--art .art-body { fill: var(--color-bg); }
 
+  .diagram__frame {
+    aspect-ratio: 3 / 2;
+    border: 0;
+    display: block;
+    inline-size: 100%;
+  }
+
   .diagram__phases {
     display: grid;
     font-weight: 600;

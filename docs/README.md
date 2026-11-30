@@ -63,6 +63,7 @@ Settled — don't re-propose without the listed trigger.
 - [2026-11-24 Light and dark themes](decisions/2026-11-24-light-and-dark-themes.md) — warm paper and graphite from one token set; OS default, footer switch.
 - [2026-11-28 The hero names the contributor door](decisions/2026-11-28-hero-names-the-contributor-door.md) — the first screen says the maps are open and correctable; work queues stay below.
 - [2026-11-28 Lesson diagrams are code](decisions/2026-11-28-lesson-diagrams-are-code.md) — animated schemes ship by pull request.
+- [2026-11-30 Interactive figures are prebuilt pages](decisions/2026-11-30-interactive-figures-are-prebuilt-pages.md) — isometric device figures are static pages in a frame, used sparingly.
 
 ## Operations
 

@@ -1916,7 +1916,7 @@ en:
           - t: "Live pictures in calculators"
             d: "Ohm's law, 4–20 mA, Modbus polling, PoE and cable section show the calculation in motion."
           - t: "Animated schemes in lessons"
-            d: "Current loop, switches, RCD, the PLC scan and other processes shown in motion; some you can switch yourself."
+            d: "Current loop, switches, RCD, the PLC scan and other processes shown in motion; some you can switch yourself. Devices — a dial indicator, a push button — can be moved and pressed right in the lesson."
           - t: "Profession catalog and roadmaps"
             d: "A structured path through each profession — from the basics to a confident specialist."
           - t: "The home page invites you to correct the maps"
