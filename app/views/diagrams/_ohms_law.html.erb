@@ -1,6 +1,9 @@
 <%# locals: (caption: nil, uid: "d") -%>
 <% scope = "diagrams.ohms_law" %>
-<% cases = { "base" => { u: "12", i: "3", r: "4", p: "36" }, "more-u" => { u: "24", i: "6", r: "4", p: "144" }, "more-r" => { u: "12", i: "1,5", r: "8", p: "18" } } %>
+<% compare = { "base" => { u: "12", i: "3", r: "4", p: "36" }, "more-u" => { u: "24", i: "6", r: "4", p: "144" }, "more-r" => { u: "12", i: "1,5", r: "8", p: "18" } } %>
+<% life = { "lamp" => { u: "220", i: "0,27", r: "807", p: "60" }, "kettle" => { u: "220", i: "9,1", r: "24,2", p: "2000" },
+            "car-lamp" => { u: "12", i: "1,75", r: "6,9", p: "21" }, "body" => { u: "220", i: "0,22", r: "1000", p: "48,4" } } %>
+<% cases = compare.merge(life) %>
 <%= render layout: "diagrams/figure", locals: { slug: "ohms-law", caption: caption } do %>
   <div class="diagram__stage">
     <svg class="diagram__art" viewBox="0 0 428 216" role="img" aria-label="<%= t("alt", scope: scope) %>">
@@ -42,12 +45,14 @@
       <span class="ol-on ol-on--<%= mode %>"><%= t("phases.#{mode.underscore}", scope: scope) %></span>
     <% end %>
   </p>
-  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("choose", scope: scope) %>">
-    <% cases.each_key do |mode| %>
-      <label class="diagram__option">
-        <input type="radio" class="ol-pick ol-pick--<%= mode %>" id="ohms-law-<%= mode %>-<%= uid %>" name="ohms-law-mode-<%= uid %>" <% if mode == "base" %>checked<% end %>>
-        <%= t("modes.#{mode.underscore}", scope: scope) %>
-      </label>
-    <% end %>
-  </div>
+  <% { choose: compare, examples: life }.each do |group, modes| %>
+    <div class="diagram__controls" role="radiogroup" aria-label="<%= t(group, scope: scope) %>">
+      <% modes.each_key do |mode| %>
+        <label class="diagram__option">
+          <input type="radio" class="ol-pick ol-pick--<%= mode %>" id="ohms-law-<%= mode %>-<%= uid %>" name="ohms-law-mode-<%= uid %>" <% if mode == "base" %>checked<% end %>>
+          <%= t("modes.#{mode.underscore}", scope: scope) %>
+        </label>
+      <% end %>
+    </div>
+  <% end %>
 <% end %>
