@@ -1519,7 +1519,6 @@ en:
       other: "%{count} likes"
 
   lessons:
-    why_section: "Why"
     study_section: "What to study"
     resources_section: "Documents and resources"
     required_label: "Required"
