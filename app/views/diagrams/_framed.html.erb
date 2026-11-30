@@ -1,0 +1,7 @@
+<%# locals: (slug:, caption: nil) -%>
+<figure class="diagram diagram-<%= slug %>">
+  <%= tag.iframe class: "diagram__frame", src: Diagram.frame_path(slug), title: t("alt", scope: [ :diagrams, slug.underscore ]), loading: "lazy" %>
+  <% if caption.present? %>
+    <figcaption class="prose-figure__caption"><%= caption %></figcaption>
+  <% end %>
+</figure>

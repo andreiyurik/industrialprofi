@@ -1,4 +1,4 @@
-# Animated lesson schemes: curated ERB + CSS in the repo, placed as `![alt](diagram:<slug>)`.
+# Lesson schemes and interactive figures: curated code in the repo, placed as `![alt](diagram:<slug>)`.
 class Diagram
   SLUGS = %w[
     current-loop
@@ -13,8 +13,11 @@ class Diagram
     packet-route
     osi-layers
     ohms-law
+    dial-indicator
+    push-button
   ].freeze
   STATIC = %w[cabinet-signal rs485-modbus].freeze
+  FRAMED = %w[dial-indicator push-button].freeze
   SRC = /\Adiagram:(?<slug>[a-z0-9-]+)\z/
   SLOT = "diagram-slot"
 
@@ -40,8 +43,10 @@ class Diagram
   def self.version
     @version = nil if Rails.env.development?
     @version ||= Digest::MD5.hexdigest(
-      Dir[Rails.root.join("{app/views/diagrams/*,config/locales/diagrams/*}")].sort.map { File.read(it) }.join)
+      Dir[Rails.root.join("{app/views/diagrams/*,config/locales/diagrams/*,public/figures/*}")].sort.map { File.read(it) }.join)
   end
+
+  def self.frame_path(slug) = "/figures/#{slug}.#{I18n.locale}.html?v=#{version.first(8)}"
 
   def self.lift(image)
     # A figure can't live inside a paragraph or an attachment.

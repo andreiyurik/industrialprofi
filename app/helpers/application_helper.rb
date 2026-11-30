@@ -122,8 +122,12 @@ module ApplicationHelper
 
   def render_diagrams(html)
     Diagram.embed(html) do |slug, caption|
-      locals = Diagram::STATIC.include?(slug) ? {} : { uid: SecureRandom.hex(3) }
-      render("diagrams/#{slug.underscore}", caption: caption, **locals)
+      if Diagram::FRAMED.include?(slug)
+        render("diagrams/framed", slug: slug, caption: caption)
+      else
+        locals = Diagram::STATIC.include?(slug) ? {} : { uid: SecureRandom.hex(3) }
+        render("diagrams/#{slug.underscore}", caption: caption, **locals)
+      end
     end
   end
 

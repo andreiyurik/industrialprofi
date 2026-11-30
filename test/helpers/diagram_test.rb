@@ -63,6 +63,19 @@ class DiagramRenderingTest < ActionView::TestCase
     assert_equal ids.uniq, ids
   end
 
+  test "an interactive figure is framed from its built page in the reader's language" do
+    figure = Nokogiri::HTML5.fragment(markdown("![Кнопка](diagram:push-button)\n*Подпись*")).at_css("figure.diagram-push-button")
+
+    assert_match %r{\A/figures/push-button\.ru\.html\?v=\h{8}\z}, figure.at_css("iframe")["src"]
+    assert_equal "Подпись", figure.at_css("figcaption").text.strip
+  end
+
+  test "every framed figure is built for every language" do
+    Diagram::FRAMED.product(I18n.available_locales).each do |slug, locale|
+      assert Rails.public_path.join("figures/#{slug}.#{locale}.html").exist?, "#{slug}.#{locale} is not built"
+    end
+  end
+
   test "an unknown diagram is dropped without a pending box" do
     html = markdown("![Нет](diagram:nope)\n\nТекст")
 

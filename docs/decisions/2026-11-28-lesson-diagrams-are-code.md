@@ -16,4 +16,7 @@ not, and review by pull request keeps the XSS ban of
 [editor-gated images](2026-06-27-lesson-images-editor-gated.md). Photos and software
 screenshots still come through the illustration queue.
 
+Amended by [interactive figures are prebuilt pages](2026-11-30-interactive-figures-are-prebuilt-pages.md):
+script is allowed inside a framed figure, nowhere else.
+
 Related: [authoring prompt](../../tools/LESSON_DIAGRAM.md).
