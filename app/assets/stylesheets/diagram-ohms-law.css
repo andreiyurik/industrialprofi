@@ -1,21 +1,17 @@
 /* No lap: three stills of one loop, and the reader switches between them. */
 .diagram.diagram-ohms-law {
-  --ol-push: 0.6;
-  --ol-squeeze: 0.55;
-  --ol-heat: 0.45;
-  --ol-pace: 0.7s;
+  --ol-push: 0.5;
+  --ol-squeeze: 0.45;
+  --ol-heat: 0.4;
+  --ol-pace: 0.8s;
+  --ol-flow: var(--color-link);
 
-  &:has(.ol-pick--more-u:checked) {
-    --ol-push: 1;
-    --ol-heat: 1;
-    --ol-pace: 0.35s;
-  }
-
-  &:has(.ol-pick--more-r:checked) {
-    --ol-squeeze: 0.85;
-    --ol-heat: 0.3;
-    --ol-pace: 1.4s;
-  }
+  &:has(.ol-pick--more-u:checked) { --ol-push: 0.7; --ol-heat: 0.65; --ol-pace: 0.5s; }
+  &:has(.ol-pick--more-r:checked) { --ol-squeeze: 0.6; --ol-heat: 0.25; --ol-pace: 1.3s; }
+  &:has(.ol-pick--lamp:checked) { --ol-push: 1; --ol-squeeze: 0.93; --ol-heat: 0.5; --ol-pace: 2s; }
+  &:has(.ol-pick--kettle:checked) { --ol-push: 1; --ol-squeeze: 0.7; --ol-heat: 1; --ol-pace: 0.35s; }
+  &:has(.ol-pick--car-lamp:checked) { --ol-squeeze: 0.5; --ol-heat: 0.28; --ol-pace: 1.2s; }
+  &:has(.ol-pick--body:checked) { --ol-push: 1; --ol-squeeze: 0.95; --ol-heat: 0.45; --ol-pace: 2.2s; --ol-flow: var(--color-negative); }
 
   .diagram__art text { text-anchor: middle; }
 
@@ -28,11 +24,12 @@
 
   .art-dots.ol-dots {
     animation-duration: var(--ol-pace);
+    stroke: var(--ol-flow);
     stroke-width: 4.5;
   }
 
   .ol-push {
-    fill: var(--color-link);
+    fill: var(--ol-flow);
     transform: scaleY(var(--ol-push));
     transform-box: fill-box;
     transform-origin: 50% 100%;
@@ -97,13 +94,23 @@
   .ol-sign { font-size: 17px; }
   .ol-symbol { fill: var(--color-subtle-dark); font-size: 16px; }
   .ol-value { font-size: 20px; font-variant-numeric: tabular-nums; }
-  :is(.ol-value--i, .ol-value--p) { fill: var(--color-link); }
+  :is(.ol-value--i, .ol-value--p) { fill: var(--ol-flow); }
+
+  .diagram__controls + .diagram__controls {
+    border-block-start: 1px solid var(--color-subtle);
+    margin-block-start: 0.75rem;
+    padding-block-start: 0.75rem;
+  }
 
   .ol-on { visibility: hidden; }
 
   &:has(.ol-pick--base:checked) .ol-on--base,
   &:has(.ol-pick--more-u:checked) .ol-on--more-u,
-  &:has(.ol-pick--more-r:checked) .ol-on--more-r {
+  &:has(.ol-pick--more-r:checked) .ol-on--more-r,
+  &:has(.ol-pick--lamp:checked) .ol-on--lamp,
+  &:has(.ol-pick--kettle:checked) .ol-on--kettle,
+  &:has(.ol-pick--car-lamp:checked) .ol-on--car-lamp,
+  &:has(.ol-pick--body:checked) .ol-on--body {
     visibility: visible;
   }
 }
