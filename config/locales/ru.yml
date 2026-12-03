@@ -1423,7 +1423,7 @@ ru:
         s3: "Есть куратор"
         s4: "Проверено экспертом"
       popover_title: "Зрелость карты: %{stage} из %{total}"
-      short: "Зрелость %{stage}/%{total}"
+      short: "Зрелость %{stage} из %{total}"
       crit_draft:
         one: "Материал собран — %{count} статья"
         few: "Материал собран — %{count} статьи"
@@ -1523,6 +1523,7 @@ ru:
     lessons_in_section: "в разделе"
     # The profession hub: the header shared by /paths/:slug and its tabs.
     hub:
+      eyebrow: "Профессия"
       tabs_label: "Разделы профессии"
       theory: "Теория"
       practice: "Практика"

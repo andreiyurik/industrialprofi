@@ -1388,7 +1388,7 @@ en:
         s3: "Has a curator"
         s4: "Expert-verified"
       popover_title: "Roadmap maturity: %{stage} of %{total}"
-      short: "Maturity %{stage}/%{total}"
+      short: "Maturity %{stage} of %{total}"
       crit_draft:
         one: "Material collected — %{count} article"
         other: "Material collected — %{count} articles"
@@ -1481,6 +1481,7 @@ en:
     lessons_in_section: "in this section"
     # The profession hub: the header shared by /paths/:slug and its tabs.
     hub:
+      eyebrow: "Profession"
       tabs_label: "Profession sections"
       theory: "Theory"
       practice: "Practice"

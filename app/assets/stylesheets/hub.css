@@ -1,89 +1,154 @@
-/* Mobile-first: identity stacks and centers, tab row scrolls sideways; from 48em the identity becomes a row. */
 .hub {
   position: relative;
-  text-align: center;
 }
 
 .hub__identity {
-  align-items: center;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-
-  .topic-hero-icon {
-    margin-block-end: 0.75rem;
-  }
+  gap: var(--block-space-half);
 
   .path__title {
-    margin-block: 0;
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
+    margin-block: var(--block-space-half) 0;
+  }
+}
+
+.hub__eyebrow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  .maturity {
+    margin-block-end: 0;
+  }
+}
+
+.hub__kind {
+  color: var(--color-subtle-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hub .topic-hero-icon {
+  background-color: var(--color-subtle-light);
+  block-size: 2.5rem;
+  border: 0;
+  border-radius: 0.6rem;
+  flex-shrink: 0;
+  inline-size: 2.5rem;
+  margin-block-end: 0;
+
+  .topic-badge > :is(.icon, img) {
+    block-size: 1.4rem;
+    inline-size: 1.4rem;
+  }
+}
+
+.hub .topic-hero-icon--ring {
+  background: none;
+  block-size: 2.75rem;
+  border-radius: 50%;
+  inline-size: 2.75rem;
+
+  .progress-ring__body .topic-badge > :is(.icon, img) {
+    block-size: 1.3rem;
+    inline-size: 1.3rem;
+  }
+
+  .progress-ring__percent {
+    font-size: 0.7rem;
   }
 }
 
 /* Ink, not grey — this is the map's own voice, not meta text. */
 .hub__description {
   color: var(--color-ink);
-  font-size: 1.05rem;
-  line-height: 1.5;
-  margin: 0 auto;
+  font-size: 1.125rem;
   hyphens: none;
-  max-inline-size: 44ch;
-  text-wrap: balance;
+  line-height: 1.55;
+  margin: 0;
+  max-inline-size: 48ch;
+  text-wrap: pretty;
 }
 
-.hub .path__start {
-  margin-block: 1.5rem 0;
+.hub__actions {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--block-space) 1.5rem;
+  margin-block-start: var(--block-space-double);
+
+  .path__start {
+    margin-block: 0;
+
+    .btn {
+      align-self: start;
+    }
+  }
+
+  .path__continue-hint {
+    text-align: start;
+  }
 }
 
 .hub-stats {
+  color: var(--color-subtle-dark);
   display: flex;
-  gap: clamp(1.25rem, 6vw, 2.5rem);
-  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
   list-style: none;
-  margin: 1.75rem 0 0;
+  margin: 0;
   padding: 0;
 }
 
-.hub-stats__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+.hub-stats__item + .hub-stats__item::before {
+  content: "·";
+  padding-inline: 0.5em;
 }
 
 .hub-stats__number {
-  font-family: var(--font-display);
-  font-size: 2rem;
+  color: var(--color-ink);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1;
+  font-weight: 600;
 }
 
-.hub-stats__label {
-  color: var(--color-subtle-dark);
-  font-size: 0.85rem;
-}
+.hub--compact {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--block-space-half) var(--inline-space);
+  justify-content: space-between;
 
-/* Tab pages: one title row, so the tab's own content starts on the first screen. */
-.hub--compact .hub__identity {
-  flex-direction: row;
-  gap: 0.75rem;
-  justify-content: center;
+  .hub__identity {
+    align-items: center;
+    flex-direction: row;
+    gap: 0.75rem;
+  }
 
   .topic-hero-icon {
-    block-size: 2.5rem;
-    border-width: 1px;
-    flex-shrink: 0;
-    inline-size: 2.5rem;
-    margin-block-end: 0;
+    block-size: 2.25rem;
+    inline-size: 2.25rem;
 
     .topic-badge > :is(.icon, img) {
-      block-size: 1.3rem;
-      inline-size: 1.3rem;
+      block-size: 1.25rem;
+      inline-size: 1.25rem;
     }
   }
 
   .path__title {
-    font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-block: 0;
+  }
+
+  .maturity {
+    margin-block-end: 0;
+  }
+
+  .callout {
+    flex-basis: 100%;
   }
 }
 
@@ -101,7 +166,7 @@
 }
 
 .hub-credits {
-  align-items: center;
+  align-items: start;
   border-block-start: 1px solid var(--color-subtle);
   display: flex;
   flex-direction: column;
@@ -109,26 +174,8 @@
   margin-block-start: 3rem;
   padding-block-start: 2rem;
 
-  .hub-people {
-    margin-block-start: 0;
-  }
-
   .map-version {
     flex-wrap: wrap;
-    justify-content: center;
-  }
-}
-
-/* The overview's foot stays on the hero's centre axis; on the tabs the same block follows left-aligned content. */
-.hub-credits + .hub-improve {
-  text-align: center;
-
-  .hub-improve__text {
-    margin-inline: auto;
-  }
-
-  .hub-improve__links {
-    justify-content: center;
   }
 }
 
@@ -136,26 +183,11 @@
   padding-block-start: 2rem;
 }
 
-/* Centred under the identity at every width — nothing hangs in a corner to collide with the emblem on narrow screens. */
 .hub-people {
-  align-items: center;
+  align-items: start;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  margin-block-start: 1.25rem;
-
-  /* The maturity partial brings its own pill — here it's one more word in the meta line. */
-  .maturity {
-    display: inline-flex;
-    margin-block-end: 0;
-  }
-
-  .maturity__line {
-    border: 0;
-    color: var(--color-subtle-dark);
-    font-size: 0.85rem;
-    padding: 0;
-  }
 }
 
 .hub-people__faces {
@@ -165,7 +197,7 @@
 }
 
 .hub-people__text {
-  align-items: center;
+  align-items: start;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -176,7 +208,6 @@
   font-size: 0.85rem;
   line-height: 1.4;
   margin: 0;
-  text-align: center;
 
   a {
     color: inherit;
@@ -195,13 +226,11 @@
   font-weight: 600;
 }
 
-/* «3 участника · Зрелость 3/4» — one meta line, both halves open a popover. */
 .hub-people__meta {
   align-items: center;
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  justify-content: center;
 }
 
 .hub-people__button {
@@ -316,13 +345,12 @@
   margin-block: 0 0.75rem;
 }
 
-/* Weight never changes on the active tab (avoids jitter between pages); left-aligned on phones since
-   a centred overflow row clips its own start. Icons drop below 30em so all five words fit 390px. */
+/* Weight never changes on the active tab, so switching pages doesn't jitter. */
 .hub-tabs {
   background-color: var(--color-bg);
   border-block-end: 1px solid var(--color-subtle);
   display: flex;
-  gap: 0.25rem;
+  gap: 1.75rem;
   inset-block-start: 0;
   margin-block: var(--block-space-double) var(--block-space-double);
   overflow-x: auto;
@@ -333,10 +361,6 @@
 
   &::-webkit-scrollbar {
     display: none;
-  }
-
-  @media (min-width: 48em) {
-    justify-content: center;
   }
 }
 
@@ -350,14 +374,10 @@
   font-weight: 600;
   gap: 0.45em;
   margin-block-end: -1px;
-  padding: 0.65rem 0.9rem;
+  padding-block: 0.75rem;
   text-decoration: none;
   transition: color 150ms ease, border-color 150ms ease;
   white-space: nowrap;
-
-  .icon {
-    --icon-size: 1.1em;
-  }
 
   @media (any-hover: hover) {
     &:hover {
@@ -381,16 +401,21 @@
 /* After the base rule on purpose — same specificity, source order decides. */
 @media (max-width: 30em) {
   .hub-tabs {
-    gap: 0;
+    gap: 1.25rem;
   }
 
   .hub-tabs__link {
-    font-size: 0.8rem;
-    padding-inline: 0.4rem;
+    font-size: 0.85rem;
+  }
+}
 
-    :is(.icon, .hub-tabs__count) {
-      display: none;
-    }
+.hub-tabs ~ .path__start {
+  .btn {
+    align-self: start;
+  }
+
+  .path__continue-hint {
+    text-align: start;
   }
 }
 
