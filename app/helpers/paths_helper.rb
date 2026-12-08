@@ -9,10 +9,8 @@ module PathsHelper
     tag.li(class: "hub-stats__item") { tag.strong(number, class: "hub-stats__number") + tag.span(label, class: "hub-stats__label") }
   end
 
-  def hub_tab(name, url, current:, count: nil)
-    link_to url, class: "hub-tabs__link", aria: { current: ("page" if current) } do
-      safe_join([ tag.span(name), (tag.span(count, class: "hub-tabs__count") if count.to_i.positive?) ])
-    end
+  def hub_tab(name, url, current:)
+    link_to name, url, class: "hub-tabs__link", aria: { current: ("page" if current) }
   end
 
   # A highlight written as «**Навык:** пояснение» splits into a tile's title and its small print.

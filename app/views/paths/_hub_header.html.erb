@@ -38,10 +38,10 @@
 
 <nav class="hub-tabs" aria-label="<%= t("paths.hub.tabs_label") %>">
   <%= hub_tab t("paths.overview"), path_path(path), current: overview %>
-  <%= hub_tab t("paths.hub.theory"), path_theory_path(path), current: tab == :theory, count: inventory.lessons %>
-  <%= hub_tab t("paths.hub.practice"), path_practice_path(path), current: tab == :practice, count: inventory.tasks %>
-  <%= hub_tab t("paths.hub.library"), path_library_path(path), current: tab == :library, count: inventory.documents + inventory.calculators %>
+  <%= hub_tab t("paths.hub.theory"), path_theory_path(path), current: tab == :theory %>
+  <%= hub_tab t("paths.hub.practice"), path_practice_path(path), current: tab == :practice %>
+  <%= hub_tab t("paths.hub.library"), path_library_path(path), current: tab == :library %>
   <% if path.has_glossary? %>
-    <%= hub_tab t("paths.hub.glossary"), path_glossary_path(path), current: tab == :glossary, count: inventory.terms %>
+    <%= hub_tab t("paths.hub.glossary"), path_glossary_path(path), current: tab == :glossary %>
   <% end %>
 </nav>
