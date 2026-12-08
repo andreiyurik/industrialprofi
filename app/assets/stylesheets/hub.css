@@ -351,7 +351,6 @@
 }
 
 .hub-tabs__link {
-  align-items: baseline;
   border-block-end: 2px solid transparent;
   color: var(--color-subtle-dark);
   display: inline-flex;
@@ -377,13 +376,6 @@
   color: var(--color-ink);
 }
 
-.hub-tabs__count {
-  color: var(--color-subtle-dark);
-  font-size: 0.85em;
-  font-variant-numeric: tabular-nums;
-  font-weight: 400;
-}
-
 /* After the base rule on purpose — same specificity, source order decides. */
 @media (max-width: 30em) {
   .hub-tabs {
@@ -393,10 +385,6 @@
   .hub-tabs__link {
     font-size: 0.8rem;
     padding-inline: 0.4rem;
-
-    .hub-tabs__count {
-      display: none;
-    }
   }
 }
 

@@ -278,7 +278,7 @@ class PathsControllerTest < ActionDispatch::IntegrationTest
     path = paths(:electrician)
     get path_path(path)
     assert_select ".hub-stats__item", text: /#{path.inventory.lessons}/
-    assert_select ".hub-tabs__link[href=?] .hub-tabs__count", path_theory_path(path), text: path.inventory.lessons.to_s
+    assert_select ".hub-tabs__link[href=?]", path_theory_path(path)
     [ path_theory_path(path), path_practice_path(path), path_library_path(path), path_glossary_path(path) ].each do |door|
       assert_select "a.door[href=?]", door
     end
