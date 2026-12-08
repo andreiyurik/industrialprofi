@@ -9,9 +9,9 @@ module PathsHelper
     tag.li(class: "hub-stats__item") { tag.strong(number, class: "hub-stats__number") + tag.span(label, class: "hub-stats__label") }
   end
 
-  def hub_tab(name, url, icon:, current:, count: nil)
+  def hub_tab(name, url, current:, count: nil)
     link_to url, class: "hub-tabs__link", aria: { current: ("page" if current) } do
-      safe_join([ icon_tag(icon), tag.span(name), (tag.span(count, class: "hub-tabs__count") if count.to_i.positive?) ])
+      safe_join([ tag.span(name), (tag.span(count, class: "hub-tabs__count") if count.to_i.positive?) ])
     end
   end
 
