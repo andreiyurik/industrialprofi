@@ -326,8 +326,6 @@
   margin-block: 0 0.75rem;
 }
 
-/* Weight never changes on the active tab (avoids jitter between pages); left-aligned on phones since
-   a centred overflow row clips its own start. */
 .hub-tabs {
   background-color: var(--color-bg);
   border-block-end: 1px solid var(--color-subtle);
