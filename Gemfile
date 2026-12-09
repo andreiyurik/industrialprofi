@@ -43,7 +43,7 @@ gem "thruster", require: false
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # ruby-vips is the :vips processor backend (FFI to the libvips system lib, which
 # the Dockerfile installs) — it resizes/re-encodes lesson images to WebP.
-gem "image_processing", "~> 2.0"
+gem "image_processing", "~> 2.3"
 # require: false — ruby-vips dlopens libvips the moment it's loaded, so let
 # ActiveStorage's vips transformer require it lazily (only when a variant is
 # generated). Keeps boot/tests working on machines without the libvips lib.
@@ -51,7 +51,7 @@ gem "ruby-vips", "~> 2.2", require: false
 
 # Reading uploaded profession packs (.zip of the exported YAML/Markdown tree).
 # Pure Ruby, no native extensions — zip is the transport, the tree is the format.
-gem "rubyzip", "~> 3.4", require: "zip"
+gem "rubyzip", "~> 3.7", require: "zip"
 
 # Markdown rendering (GFM)
 gem "kramdown"
