@@ -14,6 +14,8 @@
 
 ## Каркас
 
+Схема с переключателями (radio) объявляет `uid` и строит на нём `name`/`id`. Схема без переключателей пишет `locals: (caption: nil)` и добавляет slug в `Diagram::STATIC` — иначе страница урока падает или линтер ругается на неиспользуемый `uid`.
+
 ```erb
 <%# locals: (caption: nil, uid: "d") -%>
 <%= render layout: "diagrams/figure", locals: { slug: "<slug>", caption: caption } do %>

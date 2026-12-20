@@ -25,7 +25,6 @@
   .frs-anim { animation: var(--lap) linear infinite; }
   .frs-pole--scene { animation-name: frs-pole; }
   .frs-scan { animation-name: frs-scan; }
-  .frs-flash { animation-name: frs-flash; }
   .frs-ref { animation-name: frs-ref; }
   .frs-rec--rolling { animation-name: frs-rec-rolling; }
   .frs-rec--global { animation-name: frs-rec-global; }
@@ -36,6 +35,7 @@
   .frs-say--global-snap { animation-name: frs-say-snap; }
 
   &:has(#foto-rolling-shutter-global:checked) {
+    .frs-flash { animation-name: frs-flash; }
     .frs-pole--scene { translate: 36px 0; }
     .frs-scan, .frs-ref, .frs-rec--rolling, .frs-say--rolling-start, .frs-say--rolling-move, .frs-say--rolling-done { display: none; }
     .frs-rec--global, .frs-say--global-start, .frs-say--global-wait, .frs-say--global-snap { display: initial; }
