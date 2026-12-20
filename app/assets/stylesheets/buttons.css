@@ -87,9 +87,9 @@ form[aria-busy="true"] :is(button[type="submit"], button:not([type]), input[type
 }
 
 .btn--reversed {
-  --btn-background: var(--color-ink);
-  --btn-color: var(--color-bg);
-  --outline-color: var(--color-ink);
+  --btn-background: var(--color-action);
+  --btn-color: var(--color-action-ink);
+  --outline-color: var(--color-action);
 }
 
 .btn--negative {
