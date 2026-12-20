@@ -223,7 +223,6 @@ ins {
   color: var(--color-positive);
 }
 
-/* The single source for the "secondary text link" voice — colour + hover only; structural props stay on the component class. */
 :is(mark, .marker) {
   background-color: var(--color-highlight);
   box-decoration-break: clone;
@@ -233,6 +232,7 @@ ins {
   padding: 0.05em 0.2em;
 }
 
+/* The single source for the "secondary text link" voice — colour + hover only; structural props stay on the component class. */
 .link-quiet {
   color: var(--color-subtle-dark);
   text-decoration: none;

@@ -74,6 +74,7 @@
 
 .search-result__snippet mark {
   background: transparent;
+  padding: 0;
   color: var(--color-link);
   font-weight: 600;
 }

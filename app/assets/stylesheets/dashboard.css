@@ -94,9 +94,8 @@
   margin-block: 0.9rem 0;
 }
 
-/* Brighter border than anything else on the page — attention goes here. */
 .dashboard-hero {
-  border-color: var(--color-subtle-dark);
+  --panel-border-color: var(--color-subtle-dark);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;

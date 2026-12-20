@@ -636,9 +636,8 @@
   font-weight: 600;
 }
 
-/* Low disk or failed jobs — red signals "needs attention" among the monochrome cards. */
 .admin-stat--warn {
-  border-color: oklch(var(--lch-red) / 0.55);
+  --panel-border-color: oklch(var(--lch-red) / 0.55);
 
   .admin-stat__value {
     color: var(--color-negative);
@@ -716,7 +715,7 @@
 }
 
 .admin-goal--achieved {
-  border-color: oklch(var(--lch-green) / 0.55);
+  --panel-border-color: oklch(var(--lch-green) / 0.55);
 
   .admin-goal__fill {
     background-color: var(--color-positive);
