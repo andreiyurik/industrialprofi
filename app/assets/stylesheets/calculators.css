@@ -930,10 +930,16 @@
   margin-block: var(--block-space-double);
 }
 
-.calc-method__title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin-block: 0 var(--block-space);
+.calc-method__body {
+  max-inline-size: none;
+
+  .calc-method__example {
+    margin-block: 1.25rem 0;
+  }
+
+  .calc-norm {
+    margin-block: 1.25rem 0;
+  }
 }
 
 .calc-method__steps {
@@ -1028,8 +1034,9 @@
   }
 }
 
-.calc-disclaimer {
-  margin-block: 1.5rem;
+.calc-disclaimer strong {
+  color: var(--color-ink);
+  font-weight: 600;
 }
 
 .calc-lesson-link {

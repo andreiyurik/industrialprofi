@@ -1,24 +1,40 @@
-<%# Числа примеров сверены с реальным выводом калькуляторов, не придуманы. %>
+<%# locals: (calculator:, norm:) -%>
 <% steps = t("calculators.#{calculator.slug}.method.steps", default: []) %>
 <% if steps.any? %>
-  <section class="calc-method">
-    <h2 class="calc-method__title"><%= t("calculators.method_heading") %></h2>
+  <details class="faq-item calc-method">
+    <summary class="faq-item__question">
+      <span><%= t("calculators.method_heading") %></span>
+      <span class="faq-item__toggle" aria-hidden="true"><%= icon_tag "plus" %></span>
+    </summary>
+    <div class="faq-item__answer calc-method__body">
+      <ol class="calc-method__steps">
+        <% steps.each do |step| %>
+          <li><%= step %></li>
+        <% end %>
+      </ol>
 
-    <ol class="calc-method__steps">
-      <% steps.each do |step| %>
-        <li><%= step %></li>
+      <% example = t("calculators.#{calculator.slug}.method.example", default: nil) %>
+      <% if example.present? %>
+        <p class="calc-method__example">
+          <span class="calc-method__example-label"><%= t("calculators.method_example") %></span>
+          <%= example %>
+        </p>
       <% end %>
-    </ol>
 
-    <% example = t("calculators.#{calculator.slug}.method.example", default: nil) %>
-    <% if example.present? %>
-      <p class="calc-method__example">
-        <span class="calc-method__example-label"><%= t("calculators.method_example") %></span>
-        <%= example %>
-      </p>
-    <% end %>
+      <% table = "calculators/tables/#{calculator.slug}" %>
+      <%= render table, calculator: calculator if lookup_context.template_exists?(table, [], true) %>
 
-    <% table = "calculators/tables/#{calculator.slug}" %>
-    <%= render table, calculator: calculator if lookup_context.template_exists?(table, [], true) %>
-  </section>
+      <% if norm.present? %>
+        <p class="calc-norm">
+          <%= icon_tag "file-text" %>
+          <span><%= norm %></span>
+        </p>
+      <% end %>
+    </div>
+  </details>
+<% elsif norm.present? %>
+  <p class="calc-norm">
+    <%= icon_tag "file-text" %>
+    <span><%= norm %></span>
+  </p>
 <% end %>
