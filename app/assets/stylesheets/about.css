@@ -1,6 +1,11 @@
 .about-letter {
   margin-inline: auto;
-  max-inline-size: 40rem;
+  max-inline-size: 46rem;
+}
+
+.about-letter__head {
+  margin-block-end: 2.5rem;
+  text-align: center;
 }
 
 .about-letter__eyebrow {
@@ -14,51 +19,79 @@
 
 .about-letter__title {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 5vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.1;
-  margin-block: 0.75rem 2.5rem;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  font-weight: 700;
+  hyphens: none;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-block: 0.6rem 0;
+  text-wrap: balance;
+}
+
+.about-letter__sheet {
+  background-color: var(--color-surface);
+  border-radius: 0.25rem;
+  box-shadow: var(--shadow-surface);
+  isolation: isolate;
+  padding: clamp(1.5rem, 7vw, 4.5rem) clamp(1.1rem, 6vw, 5rem);
+  position: relative;
+
+  &::before,
+  &::after {
+    background-color: var(--color-surface);
+    border-radius: inherit;
+    box-shadow: var(--shadow-surface-hover);
+    content: "";
+    inset: 0;
+    position: absolute;
+    z-index: -1;
+  }
+
+  &::before {
+    transform: translate(-0.45rem, 0.55rem) rotate(-0.06deg);
+  }
+
+  &::after {
+    transform: translate(0.4rem, 0.3rem) rotate(0.05deg);
+  }
 }
 
 .about-letter__body {
   color: var(--color-ink);
   font-size: 1.075rem;
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
 .about-letter__body p {
   margin-block: 0 1.35rem;
 }
 
+.about-letter__body a:not([class]) {
+  font-weight: 600;
+  text-decoration-thickness: max(1px, 0.07em);
+  text-underline-offset: 0.15em;
+}
+
 .about-letter__greeting {
-  font-size: 1.2rem;
   font-weight: 600;
 }
 
-/* Section subheads inside the letter — uppercase display type carries the
-   emphasis, so the text itself never has to shout. */
 .about-letter__heading {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  margin-block: 2.75rem 1.1rem;
-  text-transform: uppercase;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-block: 2.5rem 0.9rem;
 }
 
 .about-letter__highlight {
-  border-inline-start: 3px solid var(--color-ink);
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.5;
-  margin-block: 1.9rem;
-  padding-inline-start: 1.1rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-block: 1.75rem;
 }
 
-/* Skimmable promise — the letter below unfolds these goals, never repeats them. */
 .about-letter__goals {
-  border-block: 1px solid var(--color-subtle);
+  border-block: 1px solid var(--color-ring);
   margin-block: 2.25rem;
   padding-block: 1.4rem 1.6rem;
 }
@@ -93,34 +126,36 @@
   color: var(--color-subtle-dark);
   content: counter(goal);
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 800;
-  line-height: 1.15;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .about-letter__signature {
-  margin-block-start: 2.5rem;
+  margin-block-start: 3.5rem;
 }
 
 .about-letter__sign-name {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
   margin-block: 0;
 }
 
 .about-letter__sign-role {
   color: var(--color-subtle-dark);
-  font-size: 0.9rem;
-  margin-block: 0.2rem 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  margin-block: 0.15rem 0;
 }
 
 .about-letter__contact {
-  border-block-start: 1px solid var(--color-subtle);
   color: var(--color-subtle-dark);
+  font-size: 0.95rem;
   line-height: 1.6;
-  margin-block: 2.5rem 0;
-  padding-block-start: 1.5rem;
+  margin-block: 1rem 0;
+
+  a {
+    font-weight: 600;
+  }
 }
 
 /* Categories only, never competitors' names — stays fair and doesn't go stale. Full width, unlike the 40rem letter above. */
