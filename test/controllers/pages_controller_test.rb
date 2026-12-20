@@ -40,11 +40,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1.about-letter__title", text: I18n.t("about.title")
     assert_select ".about-letter__sign-name", text: I18n.t("about.signature_name")
-    assert_includes @response.body, I18n.t("about.intro1")
-    # the letter's structure: section subheads + pulled-out key thoughts
-    assert_select "h2.about-letter__heading", count: 4
-    assert_select "p.about-letter__highlight", count: 3
-    assert_includes @response.body, "экспертом мирового уровня"
+    assert_select ".about-letter__body p", count: I18n.t("about.letter_html").size + 1
+    assert_select ".about-letter__body mark", count: 3
   end
 
   test "about page links to professions and support" do
@@ -53,9 +50,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".about-cta a[href=?]", support_us_path
   end
 
-  test "about page states the three goals and the honest comparison" do
+  test "about page states the honest comparison" do
     get about_path
-    assert_select ".about-letter__goals-list li", count: 3
     assert_select ".about-compare table tbody tr", count: 6
     # the honesty row: we don't hand out certificates and say so
     assert_includes @response.body, "готовит прийти на аттестацию"

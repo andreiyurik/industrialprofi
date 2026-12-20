@@ -1,5 +1,5 @@
 <% meta_title(t("about.title")) %>
-<% meta_description(t("about.intro1").truncate(160)) %>
+<% meta_description(t("about.description")) %>
 <% canonical_url(about_url) %>
 
 <section class="section">
@@ -13,41 +13,9 @@
       <div class="about-letter__sheet">
       <div class="about-letter__body">
         <p class="about-letter__greeting"><%= t("about.greeting") %></p>
-        <p><%= t("about.intro1") %></p>
-        <p><%= t("about.intro2") %></p>
-
-        <div class="about-letter__goals">
-          <p class="about-letter__goals-title"><%= t("about.goals_title") %></p>
-          <ol class="about-letter__goals-list">
-            <% t("about.goals").each do |goal| %>
-              <li><%= goal %></li>
-            <% end %>
-          </ol>
-        </div>
-
-        <h2 class="about-letter__heading"><%= t("about.problem_title") %></h2>
-        <p><%= t("about.problem1") %></p>
-        <p><%= t("about.problem2_html") %></p>
-        <p class="about-letter__highlight"><mark><%= t("about.highlight_deficit") %></mark></p>
-
-        <h2 class="about-letter__heading"><%= t("about.chance_title") %></h2>
-        <p><%= t("about.chance1") %></p>
-        <p class="about-letter__highlight"><mark><%= t("about.highlight_chance") %></mark></p>
-        <p><%= t("about.chance2_html") %></p>
-
-        <h2 class="about-letter__heading"><%= t("about.how_title") %></h2>
-        <p><%= t("about.how1") %></p>
-        <p><%= t("about.how_practice") %></p>
-        <p><%= t("about.how_docs") %></p>
-        <p><%= t("about.how2") %></p>
-
-        <h2 class="about-letter__heading"><%= t("about.vision_title") %></h2>
-        <p><%= t("about.vision1_html", github_url: site_config.github_url) %></p>
-        <p><%= t("about.vision2") %></p>
-        <p class="about-letter__highlight"><mark><%= t("about.highlight_world") %></mark></p>
-        <p><%= t("about.invite") %></p>
-        <p><%= t("about.closing") %></p>
-        <p><%= t("about.closing2") %></p>
+        <% t("about.letter_html", github_url: site_config.github_url).each do |paragraph| %>
+          <p><%= paragraph %></p>
+        <% end %>
       </div>
 
       <footer class="about-letter__signature">
