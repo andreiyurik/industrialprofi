@@ -930,8 +930,13 @@
   margin-block: var(--block-space-double);
 }
 
-.calc-method__body {
+.calc-method .calc-method__body {
   max-inline-size: none;
+
+  .calc-method__steps,
+  .calc-method__example {
+    max-inline-size: 70ch;
+  }
 
   .calc-method__example {
     margin-block: 1.25rem 0;
