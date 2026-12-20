@@ -48,11 +48,11 @@
   }
 
   &::before {
-    transform: translate(-0.45rem, 0.55rem) rotate(-0.06deg);
+    transform: translate(-0.45rem, 0.55rem) rotate(-0.7deg);
   }
 
   &::after {
-    transform: translate(0.4rem, 0.3rem) rotate(0.05deg);
+    transform: translate(0.4rem, 0.3rem) rotate(0.5deg);
   }
 }
 
