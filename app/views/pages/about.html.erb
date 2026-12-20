@@ -5,9 +5,12 @@
 <section class="section">
   <div class="container container--reading">
     <article class="about-letter">
-      <p class="about-letter__eyebrow"><%= t("about.eyebrow") %></p>
-      <h1 class="about-letter__title"><%= t("about.title") %></h1>
+      <header class="about-letter__head">
+        <p class="about-letter__eyebrow"><%= t("about.eyebrow") %></p>
+        <h1 class="about-letter__title"><%= t("about.title") %></h1>
+      </header>
 
+      <div class="about-letter__sheet">
       <div class="about-letter__body">
         <p class="about-letter__greeting"><%= t("about.greeting") %></p>
         <p><%= t("about.intro1") %></p>
@@ -25,11 +28,11 @@
         <h2 class="about-letter__heading"><%= t("about.problem_title") %></h2>
         <p><%= t("about.problem1") %></p>
         <p><%= t("about.problem2_html") %></p>
-        <p class="about-letter__highlight"><%= t("about.highlight_deficit") %></p>
+        <p class="about-letter__highlight"><mark><%= t("about.highlight_deficit") %></mark></p>
 
         <h2 class="about-letter__heading"><%= t("about.chance_title") %></h2>
         <p><%= t("about.chance1") %></p>
-        <p class="about-letter__highlight"><%= t("about.highlight_chance") %></p>
+        <p class="about-letter__highlight"><mark><%= t("about.highlight_chance") %></mark></p>
         <p><%= t("about.chance2_html") %></p>
 
         <h2 class="about-letter__heading"><%= t("about.how_title") %></h2>
@@ -41,20 +44,20 @@
         <h2 class="about-letter__heading"><%= t("about.vision_title") %></h2>
         <p><%= t("about.vision1_html", github_url: site_config.github_url) %></p>
         <p><%= t("about.vision2") %></p>
-        <p class="about-letter__highlight"><%= t("about.highlight_world") %></p>
+        <p class="about-letter__highlight"><mark><%= t("about.highlight_world") %></mark></p>
         <p><%= t("about.invite") %></p>
         <p><%= t("about.closing") %></p>
         <p><%= t("about.closing2") %></p>
       </div>
 
-      <div class="about-letter__signature">
+      <footer class="about-letter__signature">
         <p class="about-letter__sign-name"><%= t("about.signature_name") %></p>
         <p class="about-letter__sign-role"><%= t("about.signature_role") %></p>
+        <p class="about-letter__contact">
+          <%= t("about.contact_html", telegram_url: site_config.telegram_url) %>
+        </p>
+      </footer>
       </div>
-
-      <p class="about-letter__contact">
-        <%= t("about.contact_html", telegram_url: site_config.telegram_url) %>
-      </p>
     </article>
 
     <div class="about-compare">
