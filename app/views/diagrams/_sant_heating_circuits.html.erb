@@ -1,0 +1,52 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.sant_heating_circuits" %>
+<% centers = [ 140, 260, 380 ] %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-heating-circuits", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 290" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="shc-one">
+        <path class="shc-pipe shc-pipe--hot" d="M70 140H105" />
+        <path class="shc-pipe shc-pipe--warm" d="M175 140H225M90 140V196H190V140" />
+        <path class="shc-pipe shc-pipe--mild" d="M295 140H345M210 140V196H310V140" />
+        <path class="shc-pipe shc-pipe--cold" d="M415 140H440V250H42V170M330 140V196H440" />
+        <path class="art-dots shc-dots shc-dots--hot" d="M70 140H105M90 140V196H190V140" />
+        <path class="art-dots shc-dots shc-dots--warm" d="M175 140H225M210 140V196H310V140" />
+        <path class="art-dots shc-dots shc-dots--mild" d="M295 140H345M330 140V196H440" />
+        <path class="art-dots shc-dots shc-dots--cold" d="M415 140H440V250H42V170" />
+        <text class="shc-label" x="140" y="222" text-anchor="middle"><%= t("bypass", scope: scope) %></text>
+      </g>
+
+      <g class="shc-two">
+        <path class="shc-pipe shc-pipe--hot" d="M42 110V60H360M120 60V110M240 60V110M360 60V110" />
+        <path class="shc-pipe shc-pipe--cold" d="M400 250H42V170M160 170V250M280 170V250M400 170V250" />
+        <path class="art-dots shc-dots shc-dots--hot" d="M42 110V60H360M120 60V110M240 60V110M360 60V110" />
+        <path class="art-dots shc-dots shc-dots--cold" d="M160 170V250M280 170V250M400 170V250M400 250H42V170" />
+        <text class="shc-label" x="250" y="44" text-anchor="middle"><%= t("supply", scope: scope) %></text>
+        <text class="shc-label" x="250" y="276" text-anchor="middle"><%= t("return", scope: scope) %></text>
+      </g>
+
+      <rect class="art-ink art-body" x="14" y="110" width="56" height="60" rx="6" />
+      <text class="shc-label" x="42" y="145" text-anchor="middle"><%= t("boiler", scope: scope) %></text>
+
+      <% centers.each_with_index do |x, i| %>
+        <rect class="art-ink art-body" x="<%= x - 35 %>" y="110" width="70" height="60" rx="6" />
+        <rect class="shc-heat shc-heat--one-<%= i + 1 %>" x="<%= x - 35 %>" y="110" width="70" height="60" rx="6" />
+        <rect class="shc-heat shc-heat--two" x="<%= x - 35 %>" y="110" width="70" height="60" rx="6" />
+        <text class="shc-label" x="<%= x %>" y="146" text-anchor="middle"><%= t("radiator", scope: scope, n: i + 1) %></text>
+      <% end %>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[one1 one2 one3 two1 two2].each do |phase| %>
+      <span class="shc-phase shc-phase--<%= phase %>"><%= t("phases.#{phase}", scope: scope) %></span>
+    <% end %>
+  </p>
+  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("choose", scope: scope) %>">
+    <% %w[one two].each do |mode| %>
+      <label class="diagram__option">
+        <input type="radio" id="sant-heating-circuits-<%= mode %>" name="sant-heating-circuits-mode-<%= uid %>" <% if mode == "one" %>checked<% end %>>
+        <%= t("modes.#{mode}", scope: scope) %>
+      </label>
+    <% end %>
+  </div>
+<% end %>

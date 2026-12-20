@@ -1,0 +1,46 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.cnc_lathe_zero" %>
+<% steps = %w[ home approach plunge cut retract_x retract_z end ] %>
+<%= render layout: "diagrams/figure", locals: { slug: "cnc-lathe-zero", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="art-ink art-body" x="24" y="135" width="70" height="140" rx="4" />
+      <rect class="art-ink art-body" x="94" y="154.6" width="64" height="100.8" />
+      <rect class="art-ink art-body" x="158" y="163" width="112" height="84" />
+      <rect class="clz-chip clz-anim" x="158" y="154.6" width="112" height="8.4" />
+      <rect class="clz-chip clz-anim" x="158" y="247" width="112" height="8.4" />
+
+      <path class="art-far" d="M24 205H462" />
+      <path class="art-quiet" d="M400 262H446M440 257 447 262 440 267M400 262V224M395 230 400 223 405 230" />
+      <text class="clz-small" x="454" y="267">Z+</text>
+      <text class="clz-small" x="408" y="236">X+</text>
+
+      <path class="clz-offset" d="M454 34H270V205" />
+      <text class="clz-small" x="278" y="26">G54</text>
+      <circle class="clz-zero clz-zero--m" cx="454" cy="34" r="6" />
+      <circle class="clz-zero clz-zero--w" cx="270" cy="205" r="6" />
+      <text class="clz-name" x="440" y="58" text-anchor="end">M</text>
+      <text class="clz-name" x="256" y="228" text-anchor="end">W</text>
+
+      <g class="clz-tool clz-anim">
+        <path class="art-ink art-body" d="M0 0 16 -16V-44H56V-16L16 -16Z" />
+      </g>
+
+      <% steps.each do |step| %>
+        <g class="clz-code clz-code--<%= step %> clz-anim">
+          <text class="clz-command" x="16" y="48"><%= t("#{step}.command", scope: scope) %></text>
+          <text class="clz-comment" x="16" y="70"><%= t("#{step}.comment", scope: scope) %></text>
+        </g>
+      <% end %>
+
+      <text class="clz-legend" x="240" y="292" text-anchor="middle"><%= t("legend", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% steps.each do |step| %>
+      <%= tag.span t("#{step}.phase", scope: scope), class: [ "clz-say", "clz-say--#{step}", "clz-anim" ] %>
+    <% end %>
+    <%= tag.span t("idle", scope: scope), class: "clz-say clz-say--idle clz-anim" %>
+  </p>
+<% end %>

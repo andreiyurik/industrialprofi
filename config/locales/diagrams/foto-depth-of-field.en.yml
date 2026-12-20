@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    foto_depth_of_field:
+      alt: "Aperture and depth of field: rays from a point outside the focus plane converge in front of the sensor and spread into a circle of confusion. The larger the f-number, the narrower the beam and the smaller the circle: at f/2 and f/4 it is larger than the threshold c, at f/8 it is smaller and the point looks sharp"
+      point: "out of focus"
+      lens: "lens"
+      sensor: "sensor"
+      view: "point in the frame"
+      threshold: "threshold c"
+      blurred: "blurred"
+      sharp: "sharp"
+      mode: "Aperture"
+      auto: "Demo"
+      phases:
+        f2: "f/2: the opening is wide, the beam is thick — the circle of confusion is larger than the threshold c"
+        f4: "f/4: the aperture is stopped down — the circle is half the size but still above the threshold c"
+        f8: "f/8: the beam is narrow, the circle is below the threshold c — the eye reads the point as sharp"

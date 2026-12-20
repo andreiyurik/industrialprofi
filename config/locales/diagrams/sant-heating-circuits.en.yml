@@ -1,0 +1,19 @@
+en:
+  diagrams:
+    sant_heating_circuits:
+      alt: "Two heating layouts with a boiler and three radiators. In the one-pipe layout the coolant passes through the radiators in series and reaches each next one cooler; the radiators have bypasses. In the two-pipe layout the supply and return run in parallel: hot coolant from the supply enters every radiator and the cooled coolant leaves into the return."
+      boiler: "Boiler"
+      radiator: "R%{n}"
+      bypass: "bypass"
+      supply: "supply"
+      return: "return"
+      choose: "Layout"
+      modes:
+        one: "One-pipe"
+        two: "Two-pipe"
+      phases:
+        one1: "The coolant flows in series: from the boiler first into the first radiator."
+        one2: "Having given up heat, it reaches the second one already cooler."
+        one3: "The third gets the most cooled coolant and is weaker. In a loop of 5–6 radiators the last can be 10–15 °C colder than the first."
+        two1: "Supply and return run in parallel, each radiator has its own pair of pipes."
+        two2: "Hot coolant from the supply enters all radiators at once and the cooled coolant leaves into the return: all have the same temperature."

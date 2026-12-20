@@ -1,0 +1,94 @@
+.diagram.diagram-svar-transfer {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .svt-head { font-size: 15px; font-weight: 700; }
+  .svt-big { fill: var(--color-link); font-size: 24px; font-weight: 700; }
+  .svt-small { fill: var(--color-subtle-dark); font-size: 14px; }
+  .svt-warn { fill: var(--color-negative); font-weight: 700; }
+
+  .svt-pool { fill: var(--color-highlight); }
+  .svt-arc { fill: var(--color-highlight); }
+  .svt-wire { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 5; }
+  .svt-wire--tip { fill: var(--color-ink); stroke-width: 1; }
+  .svt-drop { fill: var(--color-subtle-dark); stroke: var(--color-ink); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; }
+  .svt-spatter { fill: none; stroke: var(--color-negative); stroke-linecap: round; stroke-width: 3; }
+  .svt-stream { stroke: var(--color-ink); stroke-width: 5; stroke-dasharray: 0.1 12; }
+
+  .svt-mode:not(.svt-mode--kz), .svt-info:not(.svt-info--kz), .svt-say:not(.svt-say--kz) { visibility: hidden; }
+
+  .svt-anim { animation: var(--lap) linear infinite; }
+  .svt-mode--kz, .svt-info--kz, .svt-say--kz { animation-name: svt-show-kz; }
+  .svt-mode--gl, .svt-info--gl, .svt-say--gl { animation-name: svt-show-gl; }
+  .svt-mode--sp, .svt-info--sp, .svt-say--sp { animation-name: svt-show-sp; }
+  .svt-kz-wire { animation: 1.2s ease-in-out infinite svt-kz-wire; transform-box: fill-box; transform-origin: 50% 0; }
+  .svt-kz-move { animation: 1.2s ease-in-out infinite svt-kz-move; }
+  .svt-kz-drop { animation: 1.2s ease-in infinite svt-kz-drop; }
+  .svt-kz-arc { animation: 1.2s linear infinite svt-kz-arc; }
+  .svt-gl-arc { animation: 0.45s steps(2) infinite svt-flicker; }
+  .svt-gl-drop--a { animation: 2.1s ease-in infinite svt-gl-fall; }
+  .svt-gl-drop--b { animation: 3.3s ease-in infinite svt-gl-fall; animation-delay: -1.2s; }
+  .svt-mode--gl .svt-spatter { animation: 2.1s linear infinite svt-spatter; }
+}
+
+@keyframes svt-show-kz {
+  0%, 35.99% { visibility: visible; }
+  36%, 100% { visibility: hidden; }
+}
+
+@keyframes svt-show-gl {
+  36%, 65.99% { visibility: visible; }
+  0%, 35.99%, 66%, 100% { visibility: hidden; }
+}
+
+@keyframes svt-show-sp {
+  66%, 100% { visibility: visible; }
+  0%, 65.99% { visibility: hidden; }
+}
+
+@keyframes svt-kz-move {
+  0%, 40% { translate: 0 0; }
+  58%, 68% { translate: 0 40px; }
+  88%, 100% { translate: 0 0; }
+}
+
+@keyframes svt-kz-drop {
+  0% { scale: 0.55; }
+  40% { scale: 1; opacity: 1; }
+  58% { scale: 1; opacity: 1; }
+  62%, 78% { scale: 1; opacity: 0; }
+  79% { scale: 0.55; opacity: 1; }
+  100% { scale: 0.55; opacity: 1; }
+}
+
+@keyframes svt-kz-arc {
+  0%, 48% { opacity: 1; }
+  52%, 84% { opacity: 0; }
+  88%, 100% { opacity: 1; }
+}
+
+@keyframes svt-flicker {
+  0% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+@keyframes svt-gl-fall {
+  0% { scale: 0.4; translate: 0 0; opacity: 1; }
+  60% { scale: 1; translate: 0 0; opacity: 1; }
+  88% { scale: 1; translate: 0 62px; opacity: 1; }
+  89%, 100% { scale: 1; translate: 0 62px; opacity: 0; }
+}
+
+@keyframes svt-spatter {
+  0%, 85% { opacity: 0; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes svt-kz-wire {
+  0%, 40% { scale: 1 1; }
+  58%, 68% { scale: 1 1.253; }
+  88%, 100% { scale: 1 1; }
+}

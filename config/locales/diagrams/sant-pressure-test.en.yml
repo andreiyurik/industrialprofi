@@ -1,0 +1,25 @@
+en:
+  diagrams:
+    sant_pressure_test:
+      alt: "Hydraulic pressure test: a pump raises the pressure to the test pressure, for example 6 bar, the pump valve is closed and the gauge is watched for 30 minutes. If the pressure drops by no more than 0.2 bar the system passes; if it drops more, there is a leak. The hold time is sped up and the drop values are examples."
+      unit: "bar"
+      min: "min"
+      pump: "pump running"
+      shut: "pump valve closed"
+      limit: "6 − 0.2 = 5.8 bar"
+      start: "P₁ = 6 bar"
+      dp_ok: "ΔP = 0.1 bar"
+      dp_bad: "ΔP = 0.5 bar"
+      sped_up: "hold time is sped up"
+      choose: "Result"
+      modes:
+        ok: "System is tight"
+        leak: "There is a leak"
+      phases:
+        pump: "Pumping: the pump raises the pressure to the test pressure, for example 6 bar."
+        close: "The pump valve is closed, so the system is isolated. Record P₁ and the start time."
+        hold_ok: "30-minute hold: the needle barely moves."
+        verdict_ok: "ΔP = 0.1 bar, no more than 0.02 MPa (0.2 bar). The system passed the test."
+        hold_leak: "Hold: the needle slowly falls, so look for a leak."
+        over: "The drop is already more than 0.2 bar: the limit is exceeded."
+        verdict_bad: "ΔP = 0.5 bar is more than 0.2 bar: the test is failed. Find the leak, fix it, test again."

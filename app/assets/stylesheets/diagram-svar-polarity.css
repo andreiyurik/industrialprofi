@@ -1,0 +1,59 @@
+.diagram.diagram-svar-polarity {
+  --lap: 10s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .svp-title { font-size: 17px; font-weight: 700; }
+  .svp-pole { font-size: 17px; font-weight: 700; }
+  .svp-note { font-size: 15px; font-weight: 700; }
+  .svp-note--dim { fill: var(--color-subtle-dark); font-size: 14px; font-weight: 400; }
+
+  .svp-flow { stroke-width: 3.5; }
+
+  .svp-heat { fill: var(--color-highlight); transform-box: fill-box; transform-origin: center; }
+  .svp-heat--big { opacity: 1; }
+  .svp-heat--small { opacity: 0.5; }
+
+  .svp-say:not(.svp-say--both) { visibility: hidden; }
+
+  .svp-anim { animation: var(--lap) linear infinite; }
+  .svp-panel--a { animation-name: svp-panel-a; }
+  .svp-panel--b { animation-name: svp-panel-b; }
+  .svp-heat-anim { animation: 1.6s ease-in-out infinite svp-pulse; }
+  .svp-say--both { animation-name: svp-never; }
+  .svp-say--direct { animation-name: svp-say-direct; }
+  .svp-say--reverse { animation-name: svp-say-reverse; }
+}
+
+@keyframes svp-panel-a {
+  0%, 46% { opacity: 1; }
+  50%, 96% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+
+@keyframes svp-panel-b {
+  0%, 46% { opacity: 0.35; }
+  50%, 96% { opacity: 1; }
+  100% { opacity: 0.35; }
+}
+
+@keyframes svp-pulse {
+  0%, 100% { scale: 0.85; }
+  50% { scale: 1.15; }
+}
+
+@keyframes svp-say-direct {
+  0%, 48% { visibility: visible; }
+  49%, 100% { visibility: hidden; }
+}
+
+@keyframes svp-say-reverse {
+  0%, 49% { visibility: hidden; }
+  50%, 98% { visibility: visible; }
+  99%, 100% { visibility: hidden; }
+}
+
+@keyframes svp-never {
+  0%, 100% { visibility: hidden; }
+}

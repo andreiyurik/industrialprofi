@@ -1,0 +1,53 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.svar_tig_cycle" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-tig-cycle", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="svf-gas art-dots svf-anim svf-on-gas" d="M136 82 114 166M164 82 186 166" />
+      <path class="art-ink art-body" d="M126 14H174L168 78H132Z" />
+      <path class="svf-electrode" d="M150 78V118" />
+      <path class="art-ink art-body" d="M56 170H260V192H56Z" />
+      <ellipse class="svf-pool svf-anim" cx="150" cy="170" rx="26" ry="7" />
+      <path class="svf-arc svf-anim" d="M150 118 136 170H164Z" />
+      <path class="svf-spark svf-anim" d="M150 118 145 130 155 136 146 146 156 152 150 168" />
+      <path class="svf-rod svf-anim" d="M250 114 158 164" />
+      <g class="svf-gap svf-anim">
+        <path class="art-quiet" d="M200 118V170M194 118H206M194 170H206" />
+        <text class="svf-small" x="212" y="150"><%= t("gap", scope: scope) %></text>
+      </g>
+      <text class="svf-small svf-ar" x="90" y="120" text-anchor="middle">Ar</text>
+      <text class="svf-small svf-ar" x="212" y="64">Ar</text>
+
+      <g class="svf-info">
+        <text class="svf-label" x="300" y="50"><%= t("lamp_gas", scope: scope) %></text>
+        <circle class="svf-lamp svf-lamp--gas" cx="448" cy="45" r="9" />
+        <text class="svf-label" x="300" y="90"><%= t("lamp_arc", scope: scope) %></text>
+        <circle class="svf-lamp svf-lamp--arc svf-anim" cx="448" cy="85" r="9" />
+        <% %w[ pre ign weld down post ].each do |phase| %>
+          <text class="svf-name svf-name--<%= phase %> svf-anim" x="300" y="140"><%= t("names.#{phase}", scope: scope) %></text>
+        <% end %>
+      </g>
+
+      <rect class="svf-gasband" x="40" y="206" width="420" height="10" />
+      <text class="svf-small" x="36" y="216" text-anchor="end"><%= t("axis_gas", scope: scope) %></text>
+      <path class="svf-current" d="M40 270H124V236H292L355 270H460" />
+      <path class="art-ink" d="M40 226V272H460" />
+      <text class="svf-small" x="36" y="246" text-anchor="end"><%= t("axis_current", scope: scope) %></text>
+      <path class="art-far" d="M124 224V272M145 224V272M292 224V272M355 224V272" />
+      <text class="svf-small" x="82" y="292" text-anchor="middle"><%= t("seg.pre", scope: scope) %></text>
+      <text class="svf-small" x="218" y="292" text-anchor="middle"><%= t("seg.weld", scope: scope) %></text>
+      <text class="svf-small" x="323" y="292" text-anchor="middle"><%= t("seg.down", scope: scope) %></text>
+      <text class="svf-small" x="407" y="292" text-anchor="middle"><%= t("seg.post", scope: scope) %></text>
+      <g class="svf-head svf-anim">
+        <path d="M40 222V272" />
+        <path class="svf-head__cap" d="M34 218H46L40 228Z" />
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ pre ign weld down post ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "svf-say", "svf-say--#{phase}", "svf-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

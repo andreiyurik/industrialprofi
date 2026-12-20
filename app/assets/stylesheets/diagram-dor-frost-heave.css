@@ -1,0 +1,132 @@
+.diagram.diagram-dor-frost-heave {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .dor-fh-side { font-size: 15px; font-weight: 700; }
+  .dor-fh-note { fill: var(--color-subtle-dark); font-size: 14px; }
+
+  .dor-fh-soil { fill: var(--color-subtle); fill-opacity: 0.55; }
+  .dor-fh-water { fill: var(--color-link); opacity: 0.25; }
+  .dor-fh-table { fill: none; stroke: var(--color-link); stroke-width: 2.5; }
+
+  .dor-fh-slab {
+    fill: var(--color-link);
+    opacity: 0.3;
+    transform-box: fill-box;
+    transform-origin: center top;
+  }
+
+  .dor-fh-lens {
+    fill: var(--color-always-white);
+    fill-opacity: 0.85;
+    stroke: var(--color-link);
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+
+  .dor-fh-road { fill: var(--color-subtle-dark); stroke: var(--color-ink); stroke-width: 1.5; }
+  .dor-fh-half--left { translate: 0 -6px; }
+  .dor-fh-half--right { translate: 0 -16px; }
+
+  .dor-fh-line {
+    fill: none;
+    stroke: var(--color-link);
+    stroke-dasharray: 9 6;
+    stroke-linecap: round;
+    stroke-width: 3;
+  }
+
+  .dor-fh-front { translate: 0 40px; }
+  .dor-fh-crack {
+    fill: none;
+    opacity: 0;
+    stroke: var(--color-negative);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+  }
+
+  .dor-fh-say:not(.dor-fh-say--lift) { visibility: hidden; }
+
+  .dor-fh-anim { animation: var(--lap) linear infinite; }
+  .dor-fh-front { animation-name: dor-fh-front; }
+  .dor-fh-slab { animation-name: dor-fh-slab; }
+  .dor-fh-rise { animation-name: dor-fh-rise; }
+  .dor-fh-lens--left { animation-name: dor-fh-lens; }
+  .dor-fh-lens--right { animation-name: dor-fh-lens; }
+  .dor-fh-half--left { animation-name: dor-fh-half-left; }
+  .dor-fh-half--right { animation-name: dor-fh-half-right; }
+  .dor-fh-crack { animation-name: dor-fh-crack; }
+  .dor-fh-say--freeze { animation-name: dor-fh-say-freeze; }
+  .dor-fh-say--draw { animation-name: dor-fh-say-draw; }
+  .dor-fh-say--lift { animation-name: dor-fh-say-lift; }
+  .dor-fh-say--thaw { animation-name: dor-fh-say-thaw; }
+}
+
+@keyframes dor-fh-front {
+  0% { opacity: 1; translate: 0 0; }
+  25%, 77.99% { opacity: 1; translate: 0 40px; }
+  78%, 100% { opacity: 0; translate: 0 40px; }
+}
+
+@keyframes dor-fh-slab {
+  0% { opacity: 0.3; scale: 1 0.33; }
+  25%, 77.99% { opacity: 0.3; scale: 1 1; }
+  78%, 86% { opacity: 0.3; scale: 1 1; }
+  87%, 99.99% { opacity: 0; scale: 1 1; }
+  100% { opacity: 0.3; scale: 1 0.33; }
+}
+
+@keyframes dor-fh-rise {
+  0%, 25%, 70%, 100% { opacity: 0; }
+  27%, 68% { opacity: 1; }
+}
+
+@keyframes dor-fh-lens {
+  0%, 30% { opacity: 1; scale: 1 0; }
+  62%, 77.99% { opacity: 1; scale: 1 1; }
+  78% { opacity: 1; scale: 1 1; }
+  86%, 100% { opacity: 0; scale: 1 0; }
+}
+
+@keyframes dor-fh-half-left {
+  0%, 30% { translate: 0 0; }
+  62%, 78% { translate: 0 -6px; }
+  86%, 100% { translate: 0 0; }
+}
+
+@keyframes dor-fh-half-right {
+  0%, 30% { translate: 0 0; }
+  62%, 78% { translate: 0 -16px; }
+  86%, 96% { translate: 0 4px; }
+  100% { translate: 0 0; }
+}
+
+@keyframes dor-fh-crack {
+  0%, 86% { opacity: 0; }
+  90%, 95% { opacity: 1; }
+  99%, 100% { opacity: 0; }
+}
+
+@keyframes dor-fh-say-freeze {
+  0%, 24.99% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}
+
+@keyframes dor-fh-say-draw {
+  25%, 61.99% { visibility: visible; }
+  0%, 24.99%, 62%, 100% { visibility: hidden; }
+}
+
+@keyframes dor-fh-say-lift {
+  62%, 77.99% { visibility: visible; }
+  0%, 61.99%, 78%, 100% { visibility: hidden; }
+}
+
+@keyframes dor-fh-say-thaw {
+  78%, 100% { visibility: visible; }
+  0%, 77.99% { visibility: hidden; }
+}

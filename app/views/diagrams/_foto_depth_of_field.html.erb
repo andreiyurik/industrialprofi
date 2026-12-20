@@ -1,0 +1,51 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.foto_depth_of_field" %>
+<% stops = %w[ 2 4 8 ] %>
+<%= render layout: "diagrams/figure", locals: { slug: "foto-depth-of-field", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 270" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-far" d="M20 135H330" />
+
+      <rect class="fdf-blade fdf-blade--top fdf-anim" x="134" y="50" width="12" height="45" />
+      <rect class="fdf-blade fdf-blade--bottom fdf-anim" x="134" y="175" width="12" height="45" />
+      <path class="art-ink" d="M140 72Q162 135 140 198Q118 135 140 72Z" />
+      <rect class="art-ink art-body" x="326" y="75" width="8" height="120" rx="2" />
+      <g class="fdf-rays fdf-anim">
+        <path class="fdf-beam" d="M20 95H140L270 135 330 153.46V116.54L270 135 140 175H20Z" />
+        <path class="fdf-ray" d="M20 95H140L270 135 330 153.46M20 175H140L270 135 330 116.54" />
+        <path class="fdf-blur" d="M330 116.54V153.46" />
+      </g>
+      <path class="fdf-limit" d="M338 128H348M338 142H348" />
+      <text class="fdf-tag" x="354" y="140">c</text>
+
+      <% stops.each do |stop| %>
+        <text class="fdf-f fdf-f--<%= stop %> fdf-anim" x="140" y="34" text-anchor="middle">f/<%= stop %></text>
+      <% end %>
+      <text class="fdf-tag" x="20" y="80"><%= t("point", scope: scope) %></text>
+      <text class="fdf-tag" x="330" y="252" text-anchor="middle"><%= t("sensor", scope: scope) %></text>
+      <text class="fdf-tag" x="140" y="252" text-anchor="middle"><%= t("lens", scope: scope) %></text>
+
+      <text class="fdf-tag" x="418" y="64" text-anchor="middle"><%= t("view", scope: scope) %></text>
+      <circle class="fdf-disc fdf-anim" cx="418" cy="135" r="36.9" />
+      <circle class="fdf-threshold" cx="418" cy="135" r="14" />
+      <text class="fdf-tag" x="418" y="206" text-anchor="middle"><%= t("threshold", scope: scope) %></text>
+      <text class="fdf-status fdf-status--blur fdf-anim" x="418" y="234" text-anchor="middle"><%= t("blurred", scope: scope) %></text>
+      <text class="fdf-status fdf-status--sharp fdf-anim" x="418" y="234" text-anchor="middle"><%= t("sharp", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% stops.each do |stop| %>
+      <%= tag.span t("phases.f#{stop}", scope: scope), class: [ "fdf-say", "fdf-say--#{stop}", "fdf-anim" ] %>
+    <% end %>
+  </p>
+
+  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("mode", scope: scope) %>">
+    <% %w[ auto 2 4 8 ].each do |mode| %>
+      <label class="diagram__option">
+        <input type="radio" name="foto-depth-of-field-mode-<%= uid %>" id="foto-depth-of-field-<%= mode %>" <%= tag.attributes(checked: mode == "auto") %>>
+        <%= mode == "auto" ? t("auto", scope: scope) : "f/#{mode}" %>
+      </label>
+    <% end %>
+  </div>
+<% end %>

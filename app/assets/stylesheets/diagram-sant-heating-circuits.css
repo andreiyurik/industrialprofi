@@ -1,0 +1,58 @@
+.diagram.diagram-sant-heating-circuits {
+  --lap: 12s;
+
+  .shc-label {
+    fill: var(--color-ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .shc-pipe { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: 0.4; stroke-width: 7; }
+  .shc-pipe--hot { stroke: var(--color-negative); stroke-opacity: 0.5; }
+  .shc-pipe--warm { stroke: var(--color-negative); stroke-opacity: 0.38; }
+  .shc-pipe--mild { stroke: var(--color-negative); stroke-opacity: 0.26; }
+  .shc-pipe--cold { stroke: var(--color-link); stroke-opacity: 0.4; }
+
+  .art-dots.shc-dots { stroke-width: 5; }
+  .art-dots.shc-dots--hot { stroke: var(--color-negative); }
+  .art-dots.shc-dots--warm { opacity: 0.8; stroke: var(--color-negative); }
+  .art-dots.shc-dots--mild { opacity: 0.55; stroke: var(--color-negative); }
+  .art-dots.shc-dots--cold { stroke: var(--color-link); }
+
+  .shc-heat { fill: var(--color-negative); fill-opacity: 0.06; }
+  .shc-two, .shc-heat--two, .shc-phase--two1, .shc-phase--two2 { display: none; }
+  .shc-phase { opacity: 0; }
+
+  .shc-heat--one-1 { animation: shc-heat-1 var(--lap) linear infinite; }
+  .shc-heat--one-2 { animation: shc-heat-2 var(--lap) linear infinite; }
+  .shc-heat--one-3 { animation: shc-heat-3 var(--lap) linear infinite; }
+  .shc-heat--two { animation: shc-heat-two var(--lap) linear infinite; }
+  .shc-phase--one1 { animation: shc-p-1 var(--lap) linear infinite; }
+  .shc-phase--one2 { animation: shc-p-2 var(--lap) linear infinite; }
+  .shc-phase--one3 { animation: shc-p-3 var(--lap) linear infinite; }
+  .shc-phase--two1 { animation: shc-p-t1 var(--lap) linear infinite; }
+  .shc-phase--two2 { animation: shc-p-t2 var(--lap) linear infinite; }
+
+  &:has(#sant-heating-circuits-two:checked) {
+    .shc-one, .shc-heat--one-1, .shc-heat--one-2, .shc-heat--one-3, .shc-phase--one1, .shc-phase--one2, .shc-phase--one3 { display: none; }
+    .shc-two, .shc-heat--two { display: inline; }
+    .shc-phase--two1, .shc-phase--two2 { display: inline; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shc-phase--one3, &:has(#sant-heating-circuits-two:checked) .shc-phase--two2 { opacity: 1; }
+    .shc-heat--one-1, .shc-heat--two { fill-opacity: 0.55; }
+    .shc-heat--one-2 { fill-opacity: 0.38; }
+    .shc-heat--one-3 { fill-opacity: 0.2; }
+  }
+}
+
+@keyframes shc-heat-1 { 0%, 18% { fill-opacity: 0.06; } 26%, 90% { fill-opacity: 0.55; } 98%, 100% { fill-opacity: 0.06; } }
+@keyframes shc-heat-2 { 0%, 40% { fill-opacity: 0.06; } 48%, 90% { fill-opacity: 0.38; } 98%, 100% { fill-opacity: 0.06; } }
+@keyframes shc-heat-3 { 0%, 60% { fill-opacity: 0.06; } 68%, 90% { fill-opacity: 0.2; } 98%, 100% { fill-opacity: 0.06; } }
+@keyframes shc-heat-two { 0%, 25% { fill-opacity: 0.06; } 33%, 90% { fill-opacity: 0.55; } 98%, 100% { fill-opacity: 0.06; } }
+@keyframes shc-p-1 { 0%, 21% { opacity: 1; } 22%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes shc-p-2 { 0%, 21.5% { opacity: 0; } 22.5%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes shc-p-3 { 0%, 49.5% { opacity: 0; } 50.5%, 98% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes shc-p-t1 { 0%, 24% { opacity: 1; } 25%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes shc-p-t2 { 0%, 24.5% { opacity: 0; } 25.5%, 98% { opacity: 1; } 99%, 100% { opacity: 0; } }

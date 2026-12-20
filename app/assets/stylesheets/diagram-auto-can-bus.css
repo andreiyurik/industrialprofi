@@ -1,0 +1,280 @@
+.diagram.diagram-auto-can-bus {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 42rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .acn-label { fill: var(--color-subtle-dark); font-size: 14px; }
+  .acn-name { font-size: 14px; font-weight: 700; }
+  text.acn-lost__text { fill: var(--color-negative); font-size: 14px; font-weight: 700; }
+  .acn-dot { fill: var(--color-ink); }
+
+  .acn-state { fill-opacity: 0.22; stroke-width: 2.5; }
+  .acn-state--ok { fill: var(--color-positive); stroke: var(--color-positive); }
+  .acn-state--wait { fill: var(--color-signal); stroke: var(--color-signal); }
+  .acn-state--down { fill: var(--color-negative); stroke: var(--color-negative); }
+  .acn-state--tx { fill: var(--color-link); stroke: var(--color-link); }
+  .acn-state--wait, .acn-state--down { visibility: hidden; }
+  .acn-state--tx:not(.acn-tx-engine) { visibility: hidden; }
+  .acn-state--ok.acn-ok-engine { visibility: hidden; }
+
+  .acn-swatch { fill-opacity: 0.35; stroke-width: 2; }
+  .acn-swatch--tx { fill: var(--color-link); stroke: var(--color-link); }
+  .acn-swatch--ok { fill: var(--color-positive); stroke: var(--color-positive); }
+  .acn-swatch--wait { fill: var(--color-signal); stroke: var(--color-signal); }
+  .acn-swatch--down { fill: var(--color-negative); stroke: var(--color-negative); }
+
+  .acn-pulse { fill: var(--color-link); }
+  .acn-wave, .acn-lost, .acn-break { visibility: hidden; }
+  .acn-gap { fill: var(--color-subtle-light); }
+  .acn-break__ends { fill: none; stroke: var(--color-negative); stroke-linecap: round; stroke-width: 3; }
+
+  .acn-say:not(.acn-say--rest) { visibility: hidden; }
+
+  .acn-anim { animation: var(--lap) linear infinite; }
+  .acn-break { animation-name: acn-break; }
+  .acn-lost { animation-name: acn-lost; }
+  .acn-wave--a_r { animation-name: acn-wave-a_r; }
+  .acn-wave--a_l { animation-name: acn-wave-a_l; }
+  .acn-wave--b1_r { animation-name: acn-wave-b1_r; }
+  .acn-wave--b1_l { animation-name: acn-wave-b1_l; }
+  .acn-wave--b2_r { animation-name: acn-wave-b2_r; }
+  .acn-wave--b2_l { animation-name: acn-wave-b2_l; }
+  .acn-wave--c_r { animation-name: acn-wave-c_r; }
+  .acn-wave--c_l { animation-name: acn-wave-c_l; }
+  .acn-ok-engine { animation-name: acn-ok-engine; }
+  .acn-wait-engine { animation-name: acn-wait-engine; }
+  .acn-down-engine { animation-name: acn-down-engine; }
+  .acn-tx-engine { animation-name: acn-tx-engine; }
+  .acn-ok-abs { animation-name: acn-ok-abs; }
+  .acn-wait-abs { animation-name: acn-wait-abs; }
+  .acn-down-abs { animation-name: acn-down-abs; }
+  .acn-tx-abs { animation-name: acn-tx-abs; }
+  .acn-ok-airbag { animation-name: acn-ok-airbag; }
+  .acn-wait-airbag { animation-name: acn-wait-airbag; }
+  .acn-down-airbag { animation-name: acn-down-airbag; }
+  .acn-tx-airbag { animation-name: acn-tx-airbag; }
+  .acn-ok-cluster { animation-name: acn-ok-cluster; }
+  .acn-wait-cluster { animation-name: acn-wait-cluster; }
+  .acn-down-cluster { animation-name: acn-down-cluster; }
+  .acn-tx-cluster { animation-name: acn-tx-cluster; }
+  .acn-ok-climate { animation-name: acn-ok-climate; }
+  .acn-wait-climate { animation-name: acn-wait-climate; }
+  .acn-down-climate { animation-name: acn-down-climate; }
+  .acn-tx-climate { animation-name: acn-tx-climate; }
+  .acn-say--broadcast { animation-name: acn-say-broadcast; }
+  .acn-say--priority { animation-name: acn-say-priority; }
+  .acn-say--lost { animation-name: acn-say-lost; }
+  .acn-say--rest { animation-name: acn-say-rest; }
+}
+
+@keyframes acn-ok-engine {
+  0%, 45.887% { visibility: hidden; }
+  45.897%, 54.221% { visibility: visible; }
+  54.231%, 63.452% { visibility: hidden; }
+  63.462%, 71.785% { visibility: visible; }
+  71.795%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-wait-engine {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-down-engine {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-tx-engine {
+  0%, 2.49% { visibility: hidden; }
+  2.5%, 12.49% { visibility: visible; }
+  12.5%, 69.157% { visibility: hidden; }
+  69.167%, 79.157% { visibility: visible; }
+  79.167%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-ok-abs {
+  0%, 5.439% { visibility: hidden; }
+  5.449%, 13.772% { visibility: visible; }
+  13.782%, 42.939% { visibility: hidden; }
+  42.949%, 51.272% { visibility: visible; }
+  51.282%, 60.503% { visibility: hidden; }
+  60.513%, 68.836% { visibility: visible; }
+  68.846%, 72.105% { visibility: hidden; }
+  72.115%, 80.439% { visibility: visible; }
+  80.449%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-wait-abs {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-down-abs {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-tx-abs {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-ok-airbag {
+  0%, 8.387% { visibility: hidden; }
+  8.397%, 16.721% { visibility: visible; }
+  16.731%, 57.554% { visibility: hidden; }
+  57.564%, 65.887% { visibility: visible; }
+  65.897%, 75.054% { visibility: hidden; }
+  75.064%, 83.387% { visibility: visible; }
+  83.397%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-wait-airbag {
+  0%, 33.323% { visibility: hidden; }
+  33.333%, 39.99% { visibility: visible; }
+  40%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-down-airbag {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-tx-airbag {
+  0%, 39.99% { visibility: hidden; }
+  40%, 49.99% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-ok-cluster {
+  0%, 11.336% { visibility: hidden; }
+  11.346%, 19.669% { visibility: visible; }
+  19.679%, 42.939% { visibility: hidden; }
+  42.949%, 51.272% { visibility: visible; }
+  51.282%, 54.605% { visibility: hidden; }
+  54.615%, 62.939% { visibility: visible; }
+  62.949%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-wait-cluster {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-down-cluster {
+  0%, 69.157% { visibility: hidden; }
+  69.167%, 99.573% { visibility: visible; }
+  99.583%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-tx-cluster {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-ok-climate {
+  0%, 14.285% { visibility: hidden; }
+  14.295%, 22.618% { visibility: visible; }
+  22.628%, 45.887% { visibility: hidden; }
+  45.897%, 51.657% { visibility: visible; }
+  51.667%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-wait-climate {
+  0%, 33.323% { visibility: hidden; }
+  33.333%, 51.657% { visibility: visible; }
+  51.667%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-down-climate {
+  0%, 69.157% { visibility: hidden; }
+  69.167%, 99.573% { visibility: visible; }
+  99.583%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-tx-climate {
+  0%, 51.657% { visibility: hidden; }
+  51.667%, 61.657% { visibility: visible; }
+  61.667%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-wave-a_r {
+  0%, 2.490% { translate: 79px; visibility: hidden; }
+  2.500% { translate: 79px; visibility: visible; }
+  16.250% { translate: 508px; visibility: visible; }
+  16.260%, 100% { translate: 508px; visibility: hidden; }
+}
+
+@keyframes acn-wave-a_l {
+  0%, 2.490% { translate: 79px; visibility: hidden; }
+  2.500% { translate: 79px; visibility: visible; }
+  4.647% { translate: 12px; visibility: visible; }
+  4.657%, 100% { translate: 12px; visibility: hidden; }
+}
+
+@keyframes acn-wave-b1_r {
+  0%, 39.990% { translate: 263px; visibility: hidden; }
+  40.000% { translate: 263px; visibility: visible; }
+  47.853% { translate: 508px; visibility: visible; }
+  47.863%, 100% { translate: 508px; visibility: hidden; }
+}
+
+@keyframes acn-wave-b1_l {
+  0%, 39.990% { translate: 263px; visibility: hidden; }
+  40.000% { translate: 263px; visibility: visible; }
+  48.045% { translate: 12px; visibility: visible; }
+  48.055%, 100% { translate: 12px; visibility: hidden; }
+}
+
+@keyframes acn-wave-b2_r {
+  0%, 51.657% { translate: 447px; visibility: hidden; }
+  51.667% { translate: 447px; visibility: visible; }
+  53.622% { translate: 508px; visibility: visible; }
+  53.632%, 100% { translate: 508px; visibility: hidden; }
+}
+
+@keyframes acn-wave-b2_l {
+  0%, 51.657% { translate: 447px; visibility: hidden; }
+  51.667% { translate: 447px; visibility: visible; }
+  65.609% { translate: 12px; visibility: visible; }
+  65.619%, 100% { translate: 12px; visibility: hidden; }
+}
+
+@keyframes acn-wave-c_r {
+  0%, 69.157% { translate: 79px; visibility: hidden; }
+  69.167% { translate: 79px; visibility: visible; }
+  76.538% { translate: 309px; visibility: visible; }
+  76.548%, 100% { translate: 309px; visibility: hidden; }
+}
+
+@keyframes acn-wave-c_l {
+  0%, 69.157% { translate: 79px; visibility: hidden; }
+  69.167% { translate: 79px; visibility: visible; }
+  71.314% { translate: 12px; visibility: visible; }
+  71.324%, 100% { translate: 12px; visibility: hidden; }
+}
+
+@keyframes acn-break {
+  0%, 66.657% { visibility: hidden; }
+  66.667%, 100% { visibility: visible; }
+}
+
+@keyframes acn-say-broadcast {
+  0%, 33.323% { visibility: visible; }
+  33.333%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-say-priority {
+  0%, 33.323% { visibility: hidden; }
+  33.333%, 66.657% { visibility: visible; }
+  66.667%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-say-lost {
+  0%, 66.657% { visibility: hidden; }
+  66.667%, 100% { visibility: visible; }
+}
+
+@keyframes acn-say-rest {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes acn-lost {
+  0%, 69.157% { visibility: hidden; }
+  69.167%, 99.573% { visibility: visible; }
+  99.583%, 100% { visibility: hidden; }
+}

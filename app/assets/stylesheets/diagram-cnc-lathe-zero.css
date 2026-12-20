@@ -1,0 +1,109 @@
+.diagram.diagram-cnc-lathe-zero {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .clz-small { fill: var(--color-subtle-dark); font-size: 13px; font-weight: 700; }
+  .clz-name { font-size: 18px; font-weight: 700; }
+  .clz-legend { fill: var(--color-subtle-dark); font-size: 14px; }
+  .clz-command { fill: var(--color-link); font-size: 18px; font-weight: 700; }
+  .clz-comment { fill: var(--color-subtle-dark); font-size: 14px; }
+
+  .clz-chip {
+    fill: var(--color-signal);
+    fill-opacity: 0.3;
+    stroke: var(--color-signal);
+    stroke-width: 1.25;
+    transform-box: fill-box;
+    transform-origin: left center;
+  }
+
+  .clz-offset {
+    fill: none;
+    stroke: var(--color-subtle-dark);
+    stroke-dasharray: 5 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+  }
+
+  .clz-zero--m { fill: var(--color-subtle-dark); }
+  .clz-zero--w { fill: var(--color-positive); }
+
+  .clz-tool {
+    translate: 275.6px 154.6px;
+
+    path { fill: var(--color-link); fill-opacity: 0.35; stroke: var(--color-link); stroke-width: 2; }
+  }
+
+  .clz-code, .clz-say:not(.clz-say--idle) { visibility: hidden; }
+
+  .clz-anim { animation: var(--lap) linear infinite; }
+  .clz-chip { animation-name: clz-chip; }
+  .clz-tool { animation-name: clz-tool; }
+  .clz-say--idle { animation-name: clz-never; }
+  .clz-code--home, .clz-say--home { animation-name: clz-home; }
+  .clz-code--approach, .clz-say--approach { animation-name: clz-approach; }
+  .clz-code--plunge, .clz-say--plunge { animation-name: clz-plunge; }
+  .clz-code--cut, .clz-say--cut { animation-name: clz-cut; }
+  .clz-code--retract_x, .clz-say--retract_x { animation-name: clz-retract-x; }
+  .clz-code--retract_z, .clz-say--retract_z { animation-name: clz-retract-z; }
+  .clz-code--end, .clz-say--end { animation-name: clz-end; }
+}
+
+@keyframes clz-tool {
+  0%, 12% { translate: 350px 100px; visibility: visible; }
+  28%, 32% { translate: 275.6px 154.6px; }
+  40%, 44% { translate: 275.6px 163px; }
+  68%, 72% { translate: 158px 163px; }
+  78%, 82% { translate: 158px 154.6px; }
+  94%, 96.99% { translate: 410px 154.6px; visibility: visible; }
+  97%, 100% { translate: 410px 154.6px; visibility: hidden; }
+}
+
+@keyframes clz-chip {
+  0%, 45.1% { opacity: 1; scale: 1 1; }
+  68%, 97.99% { opacity: 1; scale: 0 1; }
+  98% { opacity: 0; scale: 1 1; }
+  100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes clz-home {
+  0%, 11.99% { visibility: visible; }
+  12%, 100% { visibility: hidden; }
+}
+
+@keyframes clz-approach {
+  12%, 31.99% { visibility: visible; }
+  0%, 11.99%, 32%, 100% { visibility: hidden; }
+}
+
+@keyframes clz-plunge {
+  32%, 43.99% { visibility: visible; }
+  0%, 31.99%, 44%, 100% { visibility: hidden; }
+}
+
+@keyframes clz-cut {
+  44%, 69.99% { visibility: visible; }
+  0%, 43.99%, 70%, 100% { visibility: hidden; }
+}
+
+@keyframes clz-retract-x {
+  70%, 79.99% { visibility: visible; }
+  0%, 69.99%, 80%, 100% { visibility: hidden; }
+}
+
+@keyframes clz-retract-z {
+  80%, 96.99% { visibility: visible; }
+  0%, 79.99%, 97%, 100% { visibility: hidden; }
+}
+
+@keyframes clz-end {
+  97%, 99.99% { visibility: visible; }
+  0%, 96.99%, 100% { visibility: hidden; }
+}
+
+@keyframes clz-never {
+  0%, 100% { visibility: hidden; }
+}

@@ -1,0 +1,18 @@
+en:
+  diagrams:
+    foto_shutter_angle:
+      alt: "Shutter angle at 25 frames per second: a disc with a cutout turns once per frame; while the cutout passes the gate, light reaches the frame and a moving ball leaves a streak. At 18° (1/500 s) the streak is short, at 180° (1/50 s) it covers half the ball's path, at 360° (1/25 s) the whole path"
+      disc: "Shutter disc"
+      frame: "One frame"
+      light: "light"
+      shutter: "exposure 1/%{value} s"
+      period: "a frame lasts 1/25 s"
+      mode: "Shutter angle"
+      modes:
+        a18: "18°"
+        a180: "180° · the rule"
+        a360: "360°"
+      phases:
+        a18: "18° is 1/500 s: the shutter is open only briefly, almost no blur, motion looks choppy"
+        a180: "180° is the rule: the shutter is open half the frame, 1/50 s, and the blur looks natural"
+        a360: "360° is 1/25 s: the shutter never closes, the ball smears along its whole path, motion looks sticky"

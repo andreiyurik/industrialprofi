@@ -1,0 +1,26 @@
+en:
+  diagrams:
+    sant_water_seal:
+      alt: "A sink trap: the bend holds a 50–75 mm water seal that keeps sewer gas out of the room. Without venting, water draining in the stack creates a vacuum and sucks the water out of the trap, opening a path for gas. If the stack is vented through a vent pipe, air enters from the top, there is no vacuum and the seal stays in place."
+      room: "room"
+      capped: "top capped"
+      vent: "vent pipe"
+      air: "air"
+      seal: "water seal"
+      seal_height: "50–75 mm"
+      gas: "sewer gas"
+      vacuum: "vacuum"
+      flush: "draining water"
+      smell: "odour"
+      choose: "Stack"
+      modes:
+        novent: "No venting"
+        vent: "With vent pipe"
+      phases:
+        normal: "Normal: the bend holds water, a 50–75 mm column. Sewer gas stops at the seal."
+        flush: "Draining in the stack: falling water drags air along, so the stack is under vacuum."
+        strip: "Trap siphoning: the vacuum sucks the water out of the seal into the stack."
+        open: "The seal is empty, so gas has a path into the room. Odour."
+        refill: "Water is back in the trap: the seal blocks gas again."
+        vflush: "Draining in the stack: air enters freely through the open top of the vent pipe, so there is no vacuum."
+        vhold: "The seal stays full: sewer gas does not reach the room."

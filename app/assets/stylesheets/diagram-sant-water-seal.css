@@ -1,0 +1,88 @@
+.diagram.diagram-sant-water-seal {
+  --lap: 12s;
+
+  .sws-label {
+    fill: var(--color-ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .sws-negative { fill: var(--color-negative); }
+
+  :is(.sws-wall, .sws-bore, .sws-water, .sws-cap) {
+    fill: none;
+    stroke-linejoin: round;
+  }
+
+  .sws-wall { stroke: var(--color-ink); stroke-width: 24; }
+  .sws-bore { stroke: var(--color-subtle-light); stroke-width: 21; }
+  .sws-water { stroke: var(--color-link); stroke-dasharray: 181.7 400; stroke-opacity: 0.6; stroke-width: 21; }
+  .sws-cap { stroke: var(--color-ink); stroke-linecap: round; stroke-width: 4; }
+
+  .art-dots.sws-gas { stroke: var(--color-signal); stroke-width: 5; }
+  .art-dots.sws-drop { stroke: var(--color-link); stroke-width: 5; }
+  .sws-gas-label { fill: var(--color-signal); }
+  .sws-air path { fill: var(--color-link); }
+
+  :is(.sws-open, .sws-flush, .sws-flush-label, .sws-vacuum, .sws-smell, .sws-air) { opacity: 0; }
+  .sws-vent-only { display: none; }
+  .sws-phase { opacity: 0; }
+  .sws-phase--normal { opacity: 1; }
+
+  .sws-water { animation: sws-water var(--lap) linear infinite; }
+  .sws-blocked { animation: sws-blocked var(--lap) linear infinite; }
+  .sws-open { animation: sws-open var(--lap) linear infinite; }
+  .sws-flush, .sws-flush-label { animation: sws-flush var(--lap) linear infinite; }
+  .sws-vacuum { animation: sws-flush var(--lap) linear infinite; }
+  .sws-smell { animation: sws-open var(--lap) linear infinite; }
+  .sws-phase--normal { animation: sws-p-normal var(--lap) linear infinite; }
+  .sws-phase--flush { animation: sws-p-flush var(--lap) linear infinite; }
+  .sws-phase--strip { animation: sws-p-strip var(--lap) linear infinite; }
+  .sws-phase--open { animation: sws-p-open var(--lap) linear infinite; }
+  .sws-phase--refill { animation: sws-p-refill var(--lap) linear infinite; }
+
+  &:has(#sant-water-seal-vent:checked) {
+    .sws-vent-only { display: inline; }
+    .sws-novent-only { display: none; }
+    .sws-phase.sws-vent-only { display: inline; }
+    :is(.sws-water, .sws-blocked, .sws-open, .sws-smell, .sws-vacuum) { animation: none; }
+    :is(.sws-open, .sws-smell) { opacity: 0; }
+    .sws-water, .sws-blocked { opacity: 1; stroke-dashoffset: 0; }
+    .sws-flush, .sws-flush-label { animation: sws-vflush var(--lap) linear infinite; }
+    .sws-air { animation: sws-vflush var(--lap) linear infinite; }
+    .sws-phase--normal-v { animation: sws-p-normal var(--lap) linear infinite; opacity: 1; }
+    .sws-phase--vflush { animation: sws-p-vflush var(--lap) linear infinite; }
+    .sws-phase--vhold { animation: sws-p-vhold var(--lap) linear infinite; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sws-phase--normal { opacity: 0; }
+    &:has(#sant-water-seal-novent:checked) {
+      .sws-water, .sws-blocked, .sws-phase--normal { opacity: 0; }
+      .sws-open, .sws-smell, .sws-phase--open { opacity: 1; }
+    }
+    &:has(#sant-water-seal-vent:checked) {
+      .sws-phase--normal-v { opacity: 0; }
+      .sws-flush, .sws-flush-label, .sws-air, .sws-phase--vflush { opacity: 1; }
+    }
+  }
+}
+
+@keyframes sws-water {
+  0%, 45% { opacity: 1; stroke-dashoffset: 0; }
+  62% { opacity: 1; stroke-dashoffset: -200; }
+  63%, 89% { opacity: 0; stroke-dashoffset: -200; }
+  90% { opacity: 0; stroke-dashoffset: 0; }
+  96%, 100% { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes sws-blocked { 0%, 62% { opacity: 1; } 64%, 89% { opacity: 0; } 92%, 100% { opacity: 1; } }
+@keyframes sws-open { 0%, 62% { opacity: 0; } 64%, 89% { opacity: 1; } 91%, 100% { opacity: 0; } }
+@keyframes sws-flush { 0%, 24% { opacity: 0; } 26%, 60% { opacity: 1; } 63%, 100% { opacity: 0; } }
+@keyframes sws-vflush { 0%, 24% { opacity: 0; } 26%, 68% { opacity: 1; } 71%, 100% { opacity: 0; } }
+@keyframes sws-p-normal { 0%, 24% { opacity: 1; } 25%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes sws-p-flush { 0%, 24.5% { opacity: 0; } 25.5%, 44% { opacity: 1; } 45%, 100% { opacity: 0; } }
+@keyframes sws-p-strip { 0%, 44.5% { opacity: 0; } 45.5%, 62% { opacity: 1; } 63%, 100% { opacity: 0; } }
+@keyframes sws-p-open { 0%, 62.5% { opacity: 0; } 63.5%, 89% { opacity: 1; } 90%, 100% { opacity: 0; } }
+@keyframes sws-p-refill { 0%, 89.5% { opacity: 0; } 90.5%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sws-p-vflush { 0%, 24.5% { opacity: 0; } 25.5%, 69% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes sws-p-vhold { 0%, 69.5% { opacity: 0; } 70.5%, 99% { opacity: 1; } 100% { opacity: 0; } }

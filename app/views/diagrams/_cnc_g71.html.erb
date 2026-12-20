@@ -1,0 +1,49 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.cnc_g71" %>
+<% steps = %w[ start rough contour change finish done ] %>
+<% bands = [
+  [ 1, 85, 8.8, 40 ], [ 2, 93.8, 8.8, 40 ], [ 3, 102.6, 8.8, 216 ], [ 4, 111.4, 8.8, 216 ],
+  [ 5, 120.2, 7.9, 216 ], [ 6, 128.1, 8.8, 348 ], [ 7, 136.9, 8.8, 348 ], [ 8, 145.7, 4.4, 348 ], [ "l1", 102.6, 3.5, 40 ]
+] %>
+<%= render layout: "diagrams/figure", locals: { slug: "cnc-g71", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="art-ink art-body" x="2" y="70" width="22" height="125" rx="3" />
+      <rect class="art-ink art-body" x="24" y="85" width="412" height="110" />
+      <% bands.each do |name, y, height, left| %>
+        <% right = name == "l1" ? 216 : 436 %>
+        <rect class="cg7-chip cg7-chip--<%= name %> cg7-anim" x="<%= left %>" y="<%= y %>" width="<%= right - left %>" height="<%= height %>" />
+      <% end %>
+      <path class="art-far" d="M2 195H470" />
+      <path class="art-ink cg7-contour" d="M436 195V151H348V129H216V107H40V80.6" />
+      <path class="cg7-finish cg7-anim" pathLength="1" d="M444.8 80.6V195H436V151H348V129H216V107H40V80.6" />
+
+      <path class="art-quiet" d="M348 228V236M436 228V236M348 232H436M216 228V236M216 232H348M40 228V236M40 232H216" />
+      <text class="cg7-dim" x="392" y="254" text-anchor="middle">Ø20×20</text>
+      <text class="cg7-dim" x="282" y="254" text-anchor="middle">Ø30×30</text>
+      <text class="cg7-dim" x="128" y="254" text-anchor="middle">Ø40×40</text>
+      <text class="cg7-legend" x="240" y="288" text-anchor="middle"><%= t("legend", scope: scope) %></text>
+
+      <circle class="cg7-start" cx="444.8" cy="80.6" r="4" />
+      <text class="cg7-small" x="432" y="70" text-anchor="end">X52 Z2</text>
+
+      <g class="cg7-tool cg7-anim">
+        <path d="M0 0 9 -9V-30H31V-9L9 -9Z" />
+      </g>
+
+      <% steps.each do |step| %>
+        <g class="cg7-code cg7-code--<%= step %> cg7-anim">
+          <text class="cg7-command" x="16" y="30"><%= t("#{step}.command", scope: scope) %></text>
+          <text class="cg7-comment" x="16" y="52"><%= t("#{step}.comment", scope: scope) %></text>
+        </g>
+      <% end %>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% steps.each do |step| %>
+      <%= tag.span t("#{step}.phase", scope: scope), class: [ "cg7-say", "cg7-say--#{step}", "cg7-anim" ] %>
+    <% end %>
+    <%= tag.span t("idle", scope: scope), class: "cg7-say cg7-say--idle cg7-anim" %>
+  </p>
+<% end %>

@@ -59,6 +59,12 @@ resources:
 9. **Проверь уровень щупом** через 5 минут (когда масло стечёт в картер), долей до метки MAX при необходимости.
 10. **Осмотри места слива и фильтр на подтёки** — под машиной, на пробке, вокруг фильтра. Прогони машину 5–10 минут и проверь ещё раз на горячую.
 
+![Масляный фильтр в разрезе: внутри цилиндрического корпуса складчатый бумажный фильтрующий элемент](/lesson-images/auto-oil-filter-cutaway.webp)
+*Масляный фильтр, разрезанный вдоль: под жестяным корпусом виден складчатый бумажный фильтрующий элемент. Фото: Harrikkamies, [общественное достояние](https://creativecommons.org/publicdomain/mark/1.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Engine_oil_filter_cutaway.JPG). *
+
+![Масляный фильтр на двигателе, снятый снизу автомобиля](/lesson-images/auto-oil-filter-under-car.webp)
+*Масляный фильтр на двигателе, если смотреть снизу: цилиндрический корпус в нижней части двигателя — именно его открутят съёмником и осмотрят на подтёки. Фото: Ballista (en.wikipedia), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oil_filter_beneath_engine.JPG). *
+
 ---
 
 **Что сдать**

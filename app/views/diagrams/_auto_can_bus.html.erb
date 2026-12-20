@@ -1,0 +1,66 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.auto_can_bus" %>
+<% nodes = %w[ engine abs airbag cluster climate ] %>
+<% centers = nodes.each_index.map { 79 + it * 92 } %>
+<%= render layout: "diagrams/figure", locals: { slug: "auto-can-bus", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 520 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="acn-label" x="38" y="38"><%= t("wire_h", scope: scope) %></text>
+      <text class="acn-label" x="38" y="236"><%= t("wire_l", scope: scope) %></text>
+      <path class="art-wire" d="M14 50H506M14 210H506" />
+      <path class="art-ink" d="M14 50V100M14 160V210M506 50V100M506 160V210" />
+      <rect class="art-ink art-body" x="8" y="100" width="12" height="60" rx="2" />
+      <rect class="art-ink art-body" x="500" y="100" width="12" height="60" rx="2" />
+
+      <% centers.each do |x| %>
+        <path class="art-wire" d="M<%= x - 32 %> 50V95M<%= x + 32 %> 165V210" />
+        <circle class="acn-dot" cx="<%= x - 32 %>" cy="50" r="3.5" />
+        <circle class="acn-dot" cx="<%= x + 32 %>" cy="210" r="3.5" />
+      <% end %>
+
+      <% nodes.each_with_index do |node, index| %>
+        <% x = centers[index] %>
+        <rect class="art-ink art-body" x="<%= x - 43 %>" y="95" width="86" height="70" rx="8" />
+        <% %w[ ok wait down tx ].each do |state| %>
+          <rect class="acn-state acn-state--<%= state %> acn-<%= state %>-<%= node %> acn-anim" x="<%= x - 43 %>" y="95" width="86" height="70" rx="8" />
+        <% end %>
+        <% if node == "engine" %>
+          <text class="acn-name" x="<%= x %>" y="127" text-anchor="middle"><%= t("nodes.engine_1", scope: scope) %></text>
+          <text class="acn-name" x="<%= x %>" y="145" text-anchor="middle"><%= t("nodes.engine_2", scope: scope) %></text>
+        <% else %>
+          <text class="acn-name" x="<%= x %>" y="135" text-anchor="middle"><%= t("nodes.#{node}", scope: scope) %></text>
+        <% end %>
+        <% if %w[ cluster climate ].include?(node) %>
+          <g class="acn-lost acn-anim"><text class="acn-lost__text" x="<%= x %>" y="157" text-anchor="middle"><%= t("lost", scope: scope) %></text></g>
+        <% end %>
+      <% end %>
+
+      <g class="acn-break acn-anim">
+        <rect class="acn-gap" x="303" y="44" width="12" height="12" />
+        <rect class="acn-gap" x="303" y="204" width="12" height="12" />
+        <path class="acn-break__ends" d="M303 50 299 44M315 50 319 56M303 210 299 204M315 210 319 216" />
+        <text class="acn-lost__text" x="309" y="28" text-anchor="middle"><%= t("break", scope: scope) %></text>
+      </g>
+
+      <% %w[ a_r a_l b1_r b1_l b2_r b2_l c_r c_l ].each do |wave| %>
+        <g class="acn-wave acn-wave--<%= wave %> acn-anim">
+          <rect class="acn-pulse" x="-9" y="46" width="18" height="8" rx="4" />
+          <rect class="acn-pulse" x="-9" y="206" width="18" height="8" rx="4" />
+        </g>
+      <% end %>
+
+      <g class="acn-legend">
+        <% %w[ tx ok wait down ].each_with_index do |state, index| %>
+          <rect class="acn-swatch acn-swatch--<%= state %>" x="<%= [ 40, 160, 270, 370 ][index] %>" y="266" width="16" height="16" rx="4" />
+          <text class="acn-label" x="<%= [ 40, 160, 270, 370 ][index] + 24 %>" y="279"><%= t("legend.#{state}", scope: scope) %></text>
+        <% end %>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ broadcast priority lost rest ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "acn-say", "acn-say--#{phase}", "acn-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

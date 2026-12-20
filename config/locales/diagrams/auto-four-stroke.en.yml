@@ -1,0 +1,34 @@
+en:
+  diagrams:
+    auto_four_stroke:
+      alt: "The four strokes of one cylinder: intake, compression, power, exhaust. The piston, connecting rod and crankshaft move together and the intake and exhaust valves open stroke by stroke; one working cycle takes two crankshaft revolutions, 720°"
+      intake_port: "intake"
+      exhaust_port: "exhaust"
+      crankshaft: "crankshaft"
+      cylinder: "cylinder"
+      valve_in: "Intake valve"
+      valve_out: "Exhaust valve"
+      piston: "Piston"
+      open: "open"
+      closed: "closed"
+      down: "down"
+      up: "up"
+      strokes:
+        intake:
+          name: "Intake"
+          range: "0–180°"
+        compression:
+          name: "Compression"
+          range: "180–360°"
+        power:
+          name: "Power"
+          range: "360–540°"
+        exhaust:
+          name: "Exhaust"
+          range: "540–720°"
+      phases:
+        intake: "Intake: the piston moves down and the intake valve is open — the mixture (air in a diesel) enters the cylinder"
+        compression: "Compression: both valves closed, the piston moves up. At the end of the stroke — a spark (petrol) or fuel injection (diesel)"
+        power: "Power stroke: the mixture ignites and the pressure pushes the piston down — the only stroke that delivers energy"
+        exhaust: "Exhaust: the piston moves up and the exhaust valve is open — the burnt gases are pushed out of the cylinder"
+        rest: "One working cycle is four piston strokes and two crankshaft revolutions (720°)"

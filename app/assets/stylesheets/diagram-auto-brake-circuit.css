@@ -1,0 +1,98 @@
+.diagram.diagram-auto-brake-circuit {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .abc-label { fill: var(--color-subtle-dark); font-size: 14px; }
+  .abc-inside { fill: var(--color-ink); }
+  .abc-note { fill: var(--color-subtle-dark); font-size: 13px; }
+  .abc-terminal { fill: var(--color-ink); }
+
+  .abc-glow {
+    fill: none;
+    opacity: 0.3;
+    stroke: var(--color-link);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 10;
+  }
+
+  .abc-press { fill: var(--color-link); stroke: var(--color-ink); stroke-width: 1.5; }
+
+  .abc-leak { visibility: hidden; }
+  .abc-leak__burst { fill: none; stroke: var(--color-negative); stroke-linecap: round; stroke-width: 3; }
+  text.abc-leak__text { fill: var(--color-negative); font-size: 15px; font-weight: 700; }
+
+  .abc-push { translate: 0 6px; }
+  .abc-say:not(.abc-say--all) { visibility: hidden; }
+
+  .abc-anim { animation: var(--lap) linear infinite; }
+  .abc-push { animation-name: abc-push; }
+  .abc-glow--1, .abc-flow--1, .abc-press--1 { animation-name: abc-on1; }
+  .abc-glow--2, .abc-flow--2, .abc-press--2 { animation-name: abc-on2; }
+  .abc-leak { animation-name: abc-leak; }
+  .abc-say--press { animation-name: abc-say-press; }
+  .abc-say--all { animation-name: abc-say-all; }
+  .abc-say--release { animation-name: abc-say-release; }
+  .abc-say--burst { animation-name: abc-say-burst; }
+  .abc-say--diagonal { animation-name: abc-say-diagonal; }
+}
+
+@keyframes abc-on1 {
+  0%, 2.99% { visibility: hidden; }
+  3%, 39.99% { visibility: visible; }
+  40%, 54.99% { visibility: hidden; }
+  55%, 89.99% { visibility: visible; }
+  90%, 100% { visibility: hidden; }
+}
+
+@keyframes abc-on2 {
+  0%, 2.99% { visibility: hidden; }
+  3%, 39.99% { visibility: visible; }
+  40%, 100% { visibility: hidden; }
+}
+
+@keyframes abc-leak {
+  0%, 45.99% { visibility: hidden; }
+  46%, 89.99% { visibility: visible; }
+  90%, 100% { visibility: hidden; }
+}
+
+@keyframes abc-say-press {
+  0%, 7.99% { visibility: visible; }
+  8%, 100% { visibility: hidden; }
+}
+
+@keyframes abc-say-all {
+  0%, 7.99% { visibility: hidden; }
+  8%, 37.99% { visibility: visible; }
+  38%, 100% { visibility: hidden; }
+}
+
+@keyframes abc-say-release {
+  0%, 37.99% { visibility: hidden; }
+  38%, 45.99% { visibility: visible; }
+  46%, 87.99% { visibility: hidden; }
+  88%, 100% { visibility: visible; }
+}
+
+@keyframes abc-say-burst {
+  0%, 45.99% { visibility: hidden; }
+  46%, 57.99% { visibility: visible; }
+  58%, 100% { visibility: hidden; }
+}
+
+@keyframes abc-say-diagonal {
+  0%, 57.99% { visibility: hidden; }
+  58%, 87.99% { visibility: visible; }
+  88%, 100% { visibility: hidden; }
+}
+
+@keyframes abc-push {
+  0% { translate: 0 0; }
+  8%, 38% { translate: 0 6px; }
+  44%, 52% { translate: 0 0; }
+  58%, 88% { translate: 0 6px; }
+  94%, 100% { translate: 0 0; }
+}

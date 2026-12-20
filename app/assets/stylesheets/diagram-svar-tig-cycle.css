@@ -1,0 +1,102 @@
+.diagram.diagram-svar-tig-cycle {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .svf-small { fill: var(--color-subtle-dark); font-size: 14px; }
+  .svf-label { font-size: 16px; }
+  .svf-name { font-size: 22px; font-weight: 700; }
+
+  .svf-electrode { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 4; }
+  .svf-rod { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 3; }
+  .svf-pool { fill: var(--color-highlight); }
+  .svf-arc { fill: var(--color-highlight); }
+  .svf-spark { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .svf-gasband { fill: var(--color-link); opacity: 0.4; }
+  .svf-current { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-width: 3.5; }
+  .svf-lamp { stroke: var(--color-ink); stroke-width: 1.5; }
+  .svf-lamp--gas { fill: var(--color-link); }
+  .svf-lamp--arc { fill: var(--color-signal); }
+  .svf-head { stroke: var(--color-ink); stroke-width: 2; translate: 176px 0; }
+  .svf-head__cap { fill: var(--color-ink); }
+
+  .svf-gas { stroke-width: 3.5; }
+
+  .svf-name:not(.svf-name--weld), .svf-say:not(.svf-say--weld) { visibility: hidden; }
+  .svf-spark, .svf-gap { visibility: hidden; }
+
+  .svf-anim { animation: var(--lap) linear infinite; }
+  .svf-pool { animation-name: svf-pool; transform-box: fill-box; transform-origin: center; }
+  .svf-arc { animation-name: svf-arc; }
+  .svf-spark { animation-name: svf-spark; }
+  .svf-gap { animation-name: svf-ign; }
+  .svf-rod { animation-name: svf-rod; }
+  .svf-lamp--arc { animation-name: svf-lamp; }
+  .svf-head { animation-name: svf-head; }
+  .svf-name--pre, .svf-say--pre { animation-name: svf-pre; }
+  .svf-name--ign, .svf-say--ign { animation-name: svf-ign; }
+  .svf-name--weld, .svf-say--weld { animation-name: svf-weld; }
+  .svf-name--down, .svf-say--down { animation-name: svf-down; }
+  .svf-name--post, .svf-say--post { animation-name: svf-post; }
+}
+
+@keyframes svf-pre {
+  0%, 19.99% { visibility: visible; }
+  20%, 100% { visibility: hidden; }
+}
+
+@keyframes svf-ign {
+  20%, 24.99% { visibility: visible; }
+  0%, 19.99%, 25%, 100% { visibility: hidden; }
+}
+
+@keyframes svf-weld {
+  25%, 59.99% { visibility: visible; }
+  0%, 24.99%, 60%, 100% { visibility: hidden; }
+}
+
+@keyframes svf-down {
+  60%, 74.99% { visibility: visible; }
+  0%, 59.99%, 75%, 100% { visibility: hidden; }
+}
+
+@keyframes svf-post {
+  75%, 100% { visibility: visible; }
+  0%, 74.99% { visibility: hidden; }
+}
+
+@keyframes svf-spark {
+  20%, 24.99% { visibility: visible; }
+  0%, 19.99%, 25%, 100% { visibility: hidden; }
+}
+
+@keyframes svf-arc {
+  0%, 24.99%, 75%, 100% { visibility: hidden; opacity: 1; }
+  25%, 60% { visibility: visible; opacity: 1; }
+  74.99% { visibility: visible; opacity: 0.3; }
+}
+
+@keyframes svf-rod {
+  0%, 29.99%, 70%, 100% { visibility: hidden; }
+  30%, 69.99% { visibility: visible; }
+}
+
+@keyframes svf-lamp {
+  0%, 24.99%, 75%, 100% { fill: var(--color-bg); }
+  25%, 74.99% { fill: var(--color-signal); }
+}
+
+@keyframes svf-pool {
+  0%, 24.99% { opacity: 0; scale: 0.3 1; }
+  25% { opacity: 1; scale: 0.4 1; }
+  58% { opacity: 1; scale: 1 1; }
+  74.99% { opacity: 0.9; scale: 0.8 1; }
+  98% { opacity: 0.1; scale: 0.8 1; }
+  100% { opacity: 0; scale: 0.3 1; }
+}
+
+@keyframes svf-head {
+  0% { translate: 0 0; }
+  100% { translate: 420px 0; }
+}

@@ -1,0 +1,93 @@
+.diagram.diagram-dor-roller-passes {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .dor-rp-note { fill: var(--color-subtle-dark); font-size: 14px; }
+
+  .dor-rp-lane { fill: var(--color-subtle); fill-opacity: 0.5; }
+  .dor-rp-done { fill: var(--color-subtle-dark); fill-opacity: 0.45; }
+  .dor-rp-strip { fill: var(--color-positive); opacity: 0.35; transform-box: fill-box; }
+  .dor-rp-strip--one, .dor-rp-strip--three { transform-origin: left center; }
+  .dor-rp-strip--two { transform-origin: right center; }
+  .dor-rp-band { fill: var(--color-highlight); }
+  .dor-rp-drum { fill: var(--color-subtle-dark); stroke: var(--color-ink); stroke-width: 1.5; }
+
+  .dor-rp-roller { translate: 310px -100px; }
+
+  .dor-rp-say:not(.dor-rp-say--gaps) { visibility: hidden; }
+
+  .dor-rp-anim { animation: var(--lap) linear infinite; }
+  .dor-rp-roller { animation-name: dor-rp-roller; }
+  .dor-rp-strip--one { animation-name: dor-rp-one; }
+  .dor-rp-strip--two { animation-name: dor-rp-two; }
+  .dor-rp-strip--three { animation-name: dor-rp-three; }
+  .dor-rp-overlap--one { animation-name: dor-rp-overlap-one; }
+  .dor-rp-overlap--two { animation-name: dor-rp-overlap-two; }
+  .dor-rp-say--joint { animation-name: dor-rp-say-joint; }
+  .dor-rp-say--shift { animation-name: dor-rp-say-shift; }
+  .dor-rp-say--fill { animation-name: dor-rp-say-fill; }
+  .dor-rp-say--gaps { animation-name: dor-rp-say-gaps; }
+}
+
+@keyframes dor-rp-roller {
+  0%, 4% { opacity: 1; translate: 0 0; }
+  28% { opacity: 1; translate: 310px 0; }
+  32% { opacity: 1; translate: 310px -50px; }
+  56% { opacity: 1; translate: 0 -50px; }
+  60% { opacity: 1; translate: 0 -100px; }
+  84%, 92% { opacity: 1; translate: 310px -100px; }
+  96% { opacity: 0; translate: 310px -100px; }
+  100% { opacity: 0; translate: 0 0; }
+}
+
+@keyframes dor-rp-one {
+  0%, 4% { opacity: 0.35; scale: 0 1; }
+  28%, 96% { opacity: 0.35; scale: 1 1; }
+  100% { opacity: 0; scale: 1 1; }
+}
+
+@keyframes dor-rp-two {
+  0%, 32% { opacity: 0.35; scale: 0 1; }
+  56%, 96% { opacity: 0.35; scale: 1 1; }
+  100% { opacity: 0; scale: 1 1; }
+}
+
+@keyframes dor-rp-three {
+  0%, 60% { opacity: 0.35; scale: 0 1; }
+  84%, 96% { opacity: 0.35; scale: 1 1; }
+  100% { opacity: 0; scale: 1 1; }
+}
+
+@keyframes dor-rp-overlap-one {
+  0%, 56% { opacity: 0; }
+  60%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes dor-rp-overlap-two {
+  0%, 84% { opacity: 0; }
+  88%, 96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes dor-rp-say-joint {
+  0%, 29.99% { visibility: visible; }
+  30%, 100% { visibility: hidden; }
+}
+
+@keyframes dor-rp-say-shift {
+  30%, 57.99% { visibility: visible; }
+  0%, 29.99%, 58%, 100% { visibility: hidden; }
+}
+
+@keyframes dor-rp-say-fill {
+  58%, 83.99% { visibility: visible; }
+  0%, 57.99%, 84%, 100% { visibility: hidden; }
+}
+
+@keyframes dor-rp-say-gaps {
+  84%, 100% { visibility: visible; }
+  0%, 83.99% { visibility: hidden; }
+}

@@ -1,0 +1,118 @@
+.diagram.diagram-foto-rolling-shutter {
+  --lap: 10s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .frs-label { font-size: 16px; font-weight: 700; }
+  .frs-tag { fill: var(--color-subtle-dark); font-size: 14px; }
+
+  .frs-pole { fill: var(--color-ink); stroke: none; }
+  .frs-pole--scene { translate: 72px 0; }
+
+  .frs-scan { opacity: 0; }
+  .frs-scan__line { fill: none; stroke: var(--color-link); stroke-width: 3; }
+  .frs-scan__glow { fill: none; opacity: 0.3; stroke: var(--color-link); stroke-width: 10; }
+  .frs-scan text { fill: var(--color-link); font-weight: 700; }
+
+  .frs-flash { fill: var(--color-link); opacity: 0; }
+  .frs-ref { fill: none; opacity: 0; stroke: var(--color-negative); stroke-dasharray: 6 5; stroke-width: 2; }
+
+  .frs-rec--global, .frs-say--global-start, .frs-say--global-wait, .frs-say--global-snap { display: none; }
+  .frs-say { visibility: hidden; }
+  .frs-say--rolling-done { visibility: visible; }
+
+  .frs-anim { animation: var(--lap) linear infinite; }
+  .frs-pole--scene { animation-name: frs-pole; }
+  .frs-scan { animation-name: frs-scan; }
+  .frs-flash { animation-name: frs-flash; }
+  .frs-ref { animation-name: frs-ref; }
+  .frs-rec--rolling { animation-name: frs-rec-rolling; }
+  .frs-rec--global { animation-name: frs-rec-global; }
+  .frs-say--rolling-start, .frs-say--global-start { animation-name: frs-say-start; }
+  .frs-say--rolling-move { animation-name: frs-say-move; }
+  .frs-say--rolling-done { animation-name: frs-say-done; }
+  .frs-say--global-wait { animation-name: frs-say-wait; }
+  .frs-say--global-snap { animation-name: frs-say-snap; }
+
+  &:has(#foto-rolling-shutter-global:checked) {
+    .frs-pole--scene { translate: 36px 0; }
+    .frs-scan, .frs-ref, .frs-rec--rolling, .frs-say--rolling-start, .frs-say--rolling-move, .frs-say--rolling-done { display: none; }
+    .frs-rec--global, .frs-say--global-start, .frs-say--global-wait, .frs-say--global-snap { display: initial; }
+    .frs-say--global-snap { visibility: visible; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram.diagram-foto-rolling-shutter .frs-ref { opacity: 1; }
+}
+
+@keyframes frs-pole {
+  0%, 12% { opacity: 1; translate: 0 0; }
+  62%, 93% { opacity: 1; translate: 72px 0; }
+  96% { opacity: 0; translate: 72px 0; }
+  96.01%, 98% { opacity: 0; translate: 0 0; }
+  100% { opacity: 1; translate: 0 0; }
+}
+
+@keyframes frs-scan {
+  0%, 12% { opacity: 1; translate: 0 0; }
+  62% { opacity: 1; translate: 0 180px; }
+  64%, 99.9% { opacity: 0; translate: 0 180px; }
+  99.91%, 100% { opacity: 1; translate: 0 0; }
+}
+
+@keyframes frs-flash {
+  0%, 35% { opacity: 0; }
+  37% { opacity: 0.35; }
+  40%, 100% { opacity: 0; }
+}
+
+@keyframes frs-ref {
+  0%, 62% { opacity: 0; }
+  66%, 93% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes frs-rec-rolling {
+  0%, 12% { clip-path: inset(0 0 100% 0); opacity: 1; }
+  62%, 93% { clip-path: inset(0 0 0% 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0% 0); opacity: 0; }
+  96.01%, 98% { clip-path: inset(0 0 100% 0); opacity: 0; }
+  100% { clip-path: inset(0 0 100% 0); opacity: 1; }
+}
+
+@keyframes frs-rec-global {
+  0%, 36.99% { opacity: 0; }
+  37%, 93% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes frs-say-start {
+  0%, 11.99%, 96%, 100% { visibility: visible; }
+  12%, 95.99% { visibility: hidden; }
+}
+
+@keyframes frs-say-move {
+  12%, 61.99% { visibility: visible; }
+  0%, 11.99%, 62%, 100% { visibility: hidden; }
+}
+
+@keyframes frs-say-done {
+  62%, 95.99% { visibility: visible; }
+  0%, 61.99%, 96%, 100% { visibility: hidden; }
+}
+
+@keyframes frs-say-wait {
+  12%, 36.99% { visibility: visible; }
+  0%, 11.99%, 37%, 100% { visibility: hidden; }
+}
+
+@keyframes frs-say-snap {
+  37%, 95.99% { visibility: visible; }
+  0%, 36.99%, 96%, 100% { visibility: hidden; }
+}
+
+@keyframes frs-never {
+  0%, 100% { visibility: hidden; }
+}

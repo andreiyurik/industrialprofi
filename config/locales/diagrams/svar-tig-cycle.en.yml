@@ -1,0 +1,26 @@
+en:
+  diagrams:
+    svar_tig_cycle:
+      alt: "The TIG welding cycle in time: gas starts before the arc (pre-flow 2–3 s), HF ignition jumps a 2–3 mm gap, the arc burns and filler is added, the current slopes down and the crater is filled, and after the arc stops the gas runs on for 5–10 s (post-flow)"
+      gap: "2–3 mm"
+      lamp_gas: "gas"
+      lamp_arc: "arc"
+      axis_gas: "gas"
+      axis_current: "amps"
+      names:
+        pre: "pre-flow"
+        ign: "ignition"
+        weld: "welding"
+        down: "downslope"
+        post: "post-flow"
+      seg:
+        pre: "pre-flow"
+        weld: "welding"
+        down: "slope"
+        post: "post-flow"
+      phases:
+        pre: "Pre-flow, 2–3 s: gas displaces air from the hoses and the weld zone, no arc yet"
+        ign: "Ignition: an HF pulse jumps the 2–3 mm gap without touching the electrode"
+        weld: "Welding: the arc burns in argon, the pool grows, filler is fed into the pool"
+        down: "Downslope: the current falls, filler fills the crater"
+        post: "Post-flow, 5–10 s: no arc, gas still flows — the electrode and pool cool under shielding"

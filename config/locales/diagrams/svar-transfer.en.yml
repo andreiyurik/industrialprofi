@@ -1,0 +1,27 @@
+en:
+  diagrams:
+    svar_transfer:
+      alt: "Three metal transfer modes in MIG/MAG. Short circuit: 14–22 V, 60–160 A, a droplet touches the pool, the arc goes out and re-ignites. Globular transfer: 22–26 V, 160–200 A, large droplets detach unevenly. Spray transfer: 26–35 V, 200–400 A, fine droplets in a continuous stream"
+      workpiece: "workpiece and weld pool"
+      kz:
+        name: "Short circuit"
+        volts: "14–22 V"
+        amps: "60–160 A"
+        rate: "50–200 times/s"
+        use: "thin metal"
+      gl:
+        name: "Globular transfer"
+        volts: "22–26 V"
+        amps: "160–200 A"
+        note1: "much spatter"
+        note2: "best avoided"
+      sp:
+        name: "Spray transfer"
+        volts: "26–35 V"
+        amps: "200–400 A"
+        note1: "little spatter"
+        note2: "flat position"
+      phases:
+        kz: "Short circuit: the droplet touches the pool, the arc goes out, the wire breaks off at the droplet and the arc strikes again"
+        gl: "Globular transfer: droplets larger than the wire detach unevenly, much spatter — this mode is best avoided"
+        sp: "Spray transfer: very fine droplets in a continuous stream, a stable arc, almost no spatter"

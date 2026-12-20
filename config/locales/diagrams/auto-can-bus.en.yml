@@ -1,0 +1,25 @@
+en:
+  diagrams:
+    auto_can_bus:
+      alt: "CAN bus: two shared lines CAN-H and CAN-L with resistors at the ends, with the engine, ABS, airbag, instrument cluster and climate units connected in parallel. A message from one unit is heard by all, the higher-priority message wins when two send at once, and a break in the bus cuts off several units at once"
+      wire_h: "CAN-H"
+      wire_l: "CAN-L"
+      nodes:
+        engine_1: "Engine"
+        engine_2: "ECU"
+        abs: "ABS"
+        airbag: "Airbags"
+        cluster: "Cluster"
+        climate: "Climate"
+      lost: "no link"
+      break: "break"
+      legend:
+        tx: "sending"
+        ok: "received"
+        wait: "waiting"
+        down: "no link"
+      phases:
+        broadcast: "The engine unit sends a message onto the bus — every unit hears it and takes what it needs"
+        priority: "Two units start at once: the airbag message has priority, the climate unit waits and retries later"
+        lost: "A break in the bus: the cluster and climate lose contact at once although the units themselves are fine"
+        rest: "One shared pair of wires, CAN-H and CAN-L, with all units connected in parallel"

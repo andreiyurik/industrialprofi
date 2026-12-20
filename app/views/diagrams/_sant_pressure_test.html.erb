@@ -1,0 +1,62 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.sant_pressure_test" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-pressure-test", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <circle class="art-ink art-body" cx="110" cy="120" r="76" />
+      <% (0..10).each do |v| %>
+        <% a = Math::PI * (-135 + 27 * v) / 180 %>
+        <path class="<%= v.even? ? "art-ink" : "art-quiet" %>" d="M<%= (110 + 62 * Math.sin(a)).round(1) %> <%= (120 - 62 * Math.cos(a)).round(1) %>L<%= (110 + 72 * Math.sin(a)).round(1) %> <%= (120 - 72 * Math.cos(a)).round(1) %>" />
+        <% if v.even? %>
+          <text class="art-tag spt-num" x="<%= (110 + 50 * Math.sin(a)).round(1) %>" y="<%= (120 - 50 * Math.cos(a) + 5).round(1) %>" text-anchor="middle"><%= v %></text>
+        <% end %>
+      <% end %>
+      <text class="art-tag" x="110" y="150" text-anchor="middle"><%= t("unit", scope: scope) %></text>
+      <g class="spt-needle">
+        <path class="spt-needle__arm" d="M110 132V76" />
+        <circle class="spt-needle__hub" cx="110" cy="120" r="6" />
+      </g>
+      <text class="spt-label spt-pump-tag" x="110" y="214" text-anchor="middle"><%= t("pump", scope: scope) %></text>
+      <text class="spt-label spt-shut-tag" x="110" y="214" text-anchor="middle"><%= t("shut", scope: scope) %></text>
+
+      <rect class="spt-band" x="220" y="80" width="240" height="50" />
+      <path class="spt-limit" d="M220 130H460" />
+      <path class="art-quiet" d="M220 30V230H460" />
+      <path class="art-quiet" d="M340 230v6M460 230v6M220 230v6" />
+      <text class="art-tag" x="214" y="85" text-anchor="end">6</text>
+      <text class="art-tag" x="214" y="135" text-anchor="end">5,8</text>
+      <text class="art-tag" x="220" y="24">P, <%= t("unit", scope: scope) %></text>
+      <text class="art-tag" x="220" y="254" text-anchor="middle">0</text>
+      <text class="art-tag" x="340" y="254" text-anchor="middle">15</text>
+      <text class="art-tag" x="468" y="254" text-anchor="end">30 <%= t("min", scope: scope) %></text>
+      <text class="spt-label spt-limit-label" x="224" y="150"><%= t("limit", scope: scope) %></text>
+      <text class="spt-label" x="224" y="68"><%= t("start", scope: scope) %></text>
+
+      <g class="spt-ok">
+        <path class="spt-line" pathLength="1" d="M220 80L460 105" />
+        <circle class="spt-head" r="6" />
+        <text class="spt-label spt-dp spt-dp--ok" x="300" y="215"><%= t("dp_ok", scope: scope) %></text>
+      </g>
+      <g class="spt-leak">
+        <path class="spt-line" pathLength="1" d="M220 80L460 205" />
+        <path class="spt-line spt-line--over" pathLength="1" d="M316 130L460 205" />
+        <circle class="spt-head" r="6" />
+        <text class="spt-label spt-dp spt-dp--bad" x="300" y="215"><%= t("dp_bad", scope: scope) %></text>
+      </g>
+      <text class="art-tag" x="340" y="284" text-anchor="middle"><%= t("sped_up", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[pump close hold_ok verdict_ok hold_leak over verdict_bad].each do |phase| %>
+      <span class="spt-phase spt-phase--<%= phase.tr("_", "-") %>"><%= t("phases.#{phase}", scope: scope) %></span>
+    <% end %>
+  </p>
+  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("choose", scope: scope) %>">
+    <% %w[ok leak].each do |mode| %>
+      <label class="diagram__option">
+        <input type="radio" id="sant-pressure-test-<%= mode %>" name="sant-pressure-test-mode-<%= uid %>" <% if mode == "ok" %>checked<% end %>>
+        <%= t("modes.#{mode}", scope: scope) %>
+      </label>
+    <% end %>
+  </div>
+<% end %>

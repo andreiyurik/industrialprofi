@@ -1,0 +1,30 @@
+en:
+  diagrams:
+    cnc_g71:
+      alt: "Cycles G71 and G70 on a lathe, side view of half a shaft: blank Ø50, contour Ø20×20, Ø30×30, Ø40×40. The tool starts at X52 Z2, removes stock in roughing passes of 2 mm, leaves a finishing allowance, then one G70 finishing pass follows the contour"
+      legend: "blank Ø50 · zero — right face"
+      idle: "G71 splits the stock removal into roughing passes and leaves an allowance, G70 follows the contour in one pass"
+      start:
+        command: "G00 X52.0 Z2.0"
+        comment: "approach to the blank"
+        phase: "Approach to the blank at X52.0 Z2.0. The contour is described in blocks N100–N200 — the control calculates the passes itself"
+      rough:
+        command: "G71 U2.0 R0.5"
+        comment: "2 mm per pass, 0.5 mm retract"
+        phase: "G71 U2.0 R0.5: roughing passes along Z, 2 mm per pass; between passes the tool retracts 0.5 mm"
+      contour:
+        command: "G71 P100 Q200 U0.4 W0.1 F0.25"
+        comment: "contour N100–N200, allowance X0.4 Z0.1"
+        phase: "The roughing cycle comes up to the contour and leaves a finishing allowance: U0.4 on diameter, W0.1 in Z"
+      change:
+        command: "T0202  G00 X52.0 Z2.0"
+        comment: "finishing tool, approach"
+        phase: "Finishing tool T0202 comes to the same point X52.0 Z2.0"
+      finish:
+        command: "G70 P100 Q200"
+        comment: "finishing pass along the contour"
+        phase: "G70 P100 Q200: one finishing pass along the contour N100–N200 removes the allowance that was left"
+      done:
+        command: "G70 P100 Q200"
+        comment: "contour finished"
+        phase: "The contour is finished: three steps Ø20, Ø30 and Ø40"
