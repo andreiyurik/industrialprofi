@@ -35,7 +35,22 @@ class Diagram
     svar-tig-cycle
     svar-transfer
   ].freeze
-  STATIC = %w[cabinet-signal rs485-modbus].freeze
+  STATIC = %w[
+    auto-brake-circuit
+    auto-can-bus
+    auto-four-stroke
+    cabinet-signal
+    cnc-g-moves
+    cnc-g71
+    cnc-lathe-zero
+    dor-frost-heave
+    dor-pavement-layers
+    dor-roller-passes
+    rs485-modbus
+    svar-polarity
+    svar-tig-cycle
+    svar-transfer
+  ].freeze
   FRAMED = %w[dial-indicator push-button].freeze
   SRC = /\Adiagram:(?<slug>[a-z0-9-]+)\z/
   SLOT = "diagram-slot"
