@@ -9,7 +9,7 @@
       var theme = stored === "light" || stored === "dark" ? stored : (light.matches ? "light" : "dark");
       root.dataset.theme = theme;
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = theme === "light" ? "#faf6ee" : "#111417";
+      if (meta) meta.content = theme === "light" ? "#faf6ee" : "#0e1519";
     }
     window.addEventListener("theme:change", apply);
     window.addEventListener("storage", function (event) { if (event.key === "theme") apply(); });

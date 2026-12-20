@@ -26,12 +26,12 @@
 }
 
 .faq-item {
-  background-color: var(--color-subtle-light);
-  border: 1px solid var(--color-subtle);
+  background-color: var(--color-surface);
   border-radius: 0.75em;
+  box-shadow: var(--shadow-surface);
   interpolate-size: allow-keywords;
   padding-inline: 1.5rem;
-  transition: border-color 150ms ease;
+  transition: box-shadow 150ms ease-out;
 
   @media (max-width: 40rem) {
     padding-inline: 1.1rem;
@@ -39,12 +39,12 @@
 
   @media (any-hover: hover) {
     &:hover {
-      border-color: var(--color-subtle-dark);
+      box-shadow: var(--shadow-surface-hover);
     }
   }
 
   &[open] {
-    border-color: var(--color-subtle-dark);
+    box-shadow: var(--shadow-surface-hover);
   }
 
   &::details-content {

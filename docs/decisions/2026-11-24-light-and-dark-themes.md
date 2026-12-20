@@ -13,7 +13,7 @@ revisit_when: Metrika shows almost nobody uses one of the two themes
 # Light and dark themes
 
 The single dark theme is replaced by two. Light is warm paper (`oklch(97.5% 0.012 85)`)
-with graphite ink, ~15:1; dark is graphite (`oklch(19% 0.008 250)`) with warm off-white
+with graphite ink, ~15:1; dark is graphite (`oklch(19% 0.014 240)`) with warm off-white
 ink, ~13.7:1. `:root[data-theme="light"]` overrides primitives only, so components stay
 theme-agnostic. The head script always sets `data-theme`, resolving «auto» from the OS;
 the footer switch (auto / light / dark) stores the choice in `localStorage`, not a cookie,

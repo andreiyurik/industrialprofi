@@ -58,9 +58,9 @@
 /* The mark keeps the first column; title and small print stack in the second. */
 .landing__highlight {
   align-content: start;
-  background-color: var(--color-subtle-light);
-  border: 1px solid var(--color-subtle);
+  background-color: var(--color-surface);
   border-radius: 0.75rem;
+  box-shadow: var(--shadow-surface);
   column-gap: 0.75rem;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -135,9 +135,9 @@
 }
 
 .door {
-  background-color: var(--color-subtle-light);
-  border: 1px solid var(--color-subtle);
+  background-color: var(--color-surface);
   border-radius: 0.75rem;
+  box-shadow: var(--shadow-surface);
   block-size: 100%;
   color: var(--color-ink);
   display: grid;
@@ -145,11 +145,11 @@
   gap: 0.35rem;
   padding: 1.1rem 1.2rem 1.2rem;
   text-decoration: none;
-  transition: border-color 150ms ease-out;
+  transition: box-shadow 150ms ease-out;
 
   @media (any-hover: hover) {
     &:hover {
-      border-color: var(--color-subtle-dark);
+      box-shadow: var(--shadow-surface-hover);
 
       .door__title .icon {
         transform: translateX(0.2em);
@@ -229,12 +229,12 @@
   }
 }
 
-/* Blue, not green, on purpose — green is the "done" state elsewhere; green checks here would read as progress already made. */
+/* Blue, not green — green is the "done" state elsewhere. */
 .landing__mark {
-  background-color: var(--color-link);
+  background-color: var(--color-action);
   block-size: 1.45rem;
   border-radius: 50%;
-  color: var(--color-ink);
+  color: var(--color-action-ink);
   display: grid;
   flex-shrink: 0;
   inline-size: 1.45rem;
@@ -339,11 +339,15 @@
 
 a.outline__title {
   color: var(--color-ink);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--color-ring);
+  text-decoration-thickness: max(1px, 0.07em);
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 150ms ease-out;
 
   @media (any-hover: hover) {
     &:hover {
-      text-decoration: underline;
+      text-decoration-color: var(--color-ink);
     }
   }
 }

@@ -37,6 +37,13 @@ domain files. Reference: `tmp/references/writebook/app/assets/stylesheets/`.
 - A component never assumes dark: glows use `--color-glow`, «важно» uses
   `--color-signal` (and the home sheet's «start here» marker and caret, the one other
   use); `--lch-always-*` only for shadows and scrims.
+- Surfaces separate by fill and ring, not a drawn border: a lifted card is
+  `--color-surface` + `--shadow-surface` (`--shadow-surface-hover` on hover); a receding
+  block is `--color-subtle-light` with no edge. `--color-ring` is the hairline inside them.
+- `--color-action` (+ `--color-action-ink`) is the one filled-button blue; keep it to one
+  filled button per view. `mark` / `.marker` is the hard-edged highlight — spend it on
+  people's names and words, not on headings.
+- Links are underlined at rest; hover changes the underline colour, never adds it.
 - Monochrome + blue `--color-link` is the default. Colour is allowed where it helps
   scan or signal state (resource-type badges: norm=red, book=teal, video=purple,
   article=yellow, tool=green in `badges.css`) — reuse `.badge--*`, never a one-off hue.
@@ -55,7 +62,7 @@ domain files. Reference: `tmp/references/writebook/app/assets/stylesheets/`.
 - Hyphenated-flat (`.btn`, `.panel`), `--modifier` variants, `__element` only for a
   nested DOM piece.
 - Component-local variables with defaults (`--btn-background`), overridden by modifiers.
-- `.panel` (card), `.btn` (outlined; `--reversed` filled primary, `--negative`/
+- `.panel` (card), `.btn` (outlined; `--reversed` filled blue primary, `--negative`/
   `--positive`, `--small`/`--large`), `.input` (`--mono`/`--textarea`), `.badge`.
   Hover/focus is centralized in `base.css`.
 - Containers: `.container` (72rem), `.container--reading` (56rem); `.section` /
