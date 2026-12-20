@@ -511,12 +511,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Mimics the grey button so the colour transition has somewhere to travel from. Only fires on fresh insertion — a morph would skip it. */
   @starting-style {
     .lesson-complete__toggle.btn--positive {
-      background-color: var(--color-ink);
-      border-color: var(--color-ink);
-      color: var(--color-bg);
+      background-color: var(--color-action);
+      border-color: var(--color-action);
+      color: var(--color-action-ink);
     }
   }
 }

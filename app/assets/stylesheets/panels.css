@@ -36,3 +36,10 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
+
+@media (forced-colors: active) {
+  :is(.panel, .course-card, .faq-item, .door, .landing__highlight, .hub-popover) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

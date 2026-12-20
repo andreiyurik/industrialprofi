@@ -143,6 +143,7 @@
   --panel-padding: 1.75rem;
   --panel-background: var(--color-bg);
   --panel-border-radius: 0.25rem;
+  --panel-border-color: var(--color-subtle);
   display: flex;
   flex-direction: column;
   gap: var(--block-space);
@@ -179,10 +180,9 @@
 
 @media (any-hover: hover) {
   .path-card:hover {
-    /* Stay black on hover — panel--hover's grey fill would break the poster look. */
     --panel-background: var(--color-bg);
     --panel-border-color: var(--color-subtle-dark);
-    box-shadow: 0 0 0 1px var(--color-subtle-dark);
+    --panel-border-size: 2px;
   }
 
   .path-card:hover::before,
