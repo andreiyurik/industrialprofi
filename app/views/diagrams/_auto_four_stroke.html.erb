@@ -1,0 +1,79 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.auto_four_stroke" %>
+<% strokes = %w[ intake compression power exhaust ] %>
+<%= render layout: "diagrams/figure", locals: { slug: "auto-four-stroke", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 356" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="afs-label" x="40" y="36"><%= t("intake_port", scope: scope) %></text>
+      <text class="afs-label" x="300" y="36" text-anchor="end"><%= t("exhaust_port", scope: scope) %></text>
+      <path class="art-quiet" d="M40 45H110M230 45H300" />
+
+      <rect class="afs-gas afs-anim" x="121" y="60" width="98" height="90" />
+
+      <path class="art-body" d="M110 30H230V60H110Z" stroke="none" />
+      <path class="art-ink" d="M110 60V30H230V60H207M183 60H157M133 60H110" />
+      <path class="art-ink" d="M120 60V205M220 60V205" />
+
+      <g class="afs-flow afs-flow--in afs-anim">
+        <path class="art-dots" d="M40 45H145V84" />
+      </g>
+      <g class="afs-flow afs-flow--out afs-anim">
+        <path class="art-dots" d="M195 84V45H300" />
+      </g>
+
+      <rect class="art-ink art-body" x="166" y="14" width="8" height="46" rx="2" />
+
+      <g class="afs-valve afs-valve--in afs-anim">
+        <path class="art-quiet" d="M145 12V58" />
+        <path class="art-ink art-body" d="M132 58H158L154 63H136Z" />
+      </g>
+      <g class="afs-valve afs-valve--out afs-anim">
+        <path class="art-quiet" d="M195 12V58" />
+        <path class="art-ink art-body" d="M182 58H208L204 63H186Z" />
+      </g>
+
+      <circle class="art-far" cx="170" cy="234" r="40" />
+      <g class="afs-crank afs-anim">
+        <rect class="art-ink art-body" x="163" y="188" width="14" height="52" rx="7" />
+        <circle class="art-ink art-body" cx="170" cy="262" r="15" />
+      </g>
+      <g class="afs-rod afs-anim">
+        <rect class="art-ink art-body" x="166" y="94" width="8" height="100" rx="3" />
+        <circle class="art-ink art-body" cx="170" cy="194" r="8" />
+      </g>
+      <circle class="art-ink art-body" cx="170" cy="234" r="6" />
+      <text class="afs-label" x="170" y="296" text-anchor="middle"><%= t("crankshaft", scope: scope) %></text>
+
+      <g class="afs-piston afs-anim">
+        <rect class="art-ink art-body" x="121" y="70" width="98" height="40" rx="3" />
+        <path class="art-quiet" d="M121 77H219M121 83H219" />
+        <circle class="art-ink art-body" cx="170" cy="94" r="5" />
+      </g>
+
+      <path class="afs-spark afs-anim" d="M170 61 165 64 175 66 170 69" />
+      <text class="afs-label" x="40" y="236" text-anchor="start"><%= t("cylinder", scope: scope) %></text>
+
+      <text class="afs-label" x="290" y="88"><%= t("valve_in", scope: scope) %></text>
+      <text class="afs-label" x="290" y="144"><%= t("valve_out", scope: scope) %></text>
+      <text class="afs-label" x="290" y="200"><%= t("piston", scope: scope) %></text>
+      <g class="afs-state afs-state--in-open afs-anim"><text class="afs-open" x="290" y="110"><%= t("open", scope: scope) %></text></g>
+      <g class="afs-state afs-state--in-closed afs-anim"><text class="afs-shut" x="290" y="110"><%= t("closed", scope: scope) %></text></g>
+      <g class="afs-state afs-state--out-open afs-anim"><text class="afs-open" x="290" y="166"><%= t("open", scope: scope) %></text></g>
+      <g class="afs-state afs-state--out-closed afs-anim"><text class="afs-shut" x="290" y="166"><%= t("closed", scope: scope) %></text></g>
+      <g class="afs-state afs-state--down afs-anim"><text class="afs-move" x="290" y="222"><%= t("down", scope: scope) %></text></g>
+      <g class="afs-state afs-state--up afs-anim"><text class="afs-move" x="290" y="222"><%= t("up", scope: scope) %></text></g>
+
+      <% strokes.each_with_index do |stroke, index| %>
+        <rect class="afs-cell afs-cell--<%= stroke %> afs-anim" x="<%= 8 + index * 118 %>" y="304" width="110" height="46" rx="8" />
+        <text class="afs-cell-name" x="<%= 63 + index * 118 %>" y="323" text-anchor="middle"><%= t("strokes.#{stroke}.name", scope: scope) %></text>
+        <text class="afs-cell-range" x="<%= 63 + index * 118 %>" y="341" text-anchor="middle"><%= t("strokes.#{stroke}.range", scope: scope) %></text>
+      <% end %>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% (strokes + %w[ rest ]).each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "afs-say", "afs-say--#{phase}", "afs-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

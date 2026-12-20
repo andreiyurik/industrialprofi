@@ -1,0 +1,107 @@
+.diagram.diagram-sant-pressure-test {
+  --lap: 12s;
+
+  .spt-label {
+    fill: var(--color-ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .spt-num { font-size: 13px; }
+  .art-tag { font-size: 13px; }
+
+  .spt-needle { transform-box: view-box; transform-origin: 110px 120px; rotate: -135deg; }
+  .spt-needle__arm { fill: none; stroke: var(--color-negative); stroke-linecap: round; stroke-width: 3; }
+  .spt-needle__hub { fill: var(--color-ink); }
+
+  .spt-band { fill: var(--color-positive); fill-opacity: 0.16; }
+  .spt-limit { fill: none; stroke: var(--color-signal); stroke-dasharray: 6 4; stroke-width: 2.5; }
+  .spt-limit-label { fill: var(--color-signal); }
+
+  .spt-line { fill: none; stroke: var(--color-link); stroke-dasharray: 1 2; stroke-dashoffset: 1; stroke-width: 4; }
+  .spt-line--over { stroke: var(--color-negative); }
+  .spt-head { fill: var(--color-ink); offset-rotate: 0deg; opacity: 0; }
+  .spt-ok .spt-head { offset-path: path("M220 80L460 105"); }
+  .spt-leak .spt-head { offset-path: path("M220 80L460 205"); }
+  .spt-dp { opacity: 0; }
+  .spt-dp--ok { fill: var(--color-positive); }
+  .spt-dp--bad { fill: var(--color-negative); }
+  .spt-leak { display: none; }
+  .spt-shut-tag { opacity: 0; }
+  .spt-phase { opacity: 0; }
+
+  .spt-needle { animation: spt-needle-ok var(--lap) linear infinite; }
+  .spt-pump-tag { animation: spt-pump var(--lap) linear infinite; }
+  .spt-shut-tag { animation: spt-shut var(--lap) linear infinite; }
+  .spt-ok .spt-line { animation: spt-draw var(--lap) linear infinite; }
+  .spt-ok .spt-head { animation: spt-run var(--lap) linear infinite; }
+  .spt-ok .spt-dp { animation: spt-verdict var(--lap) linear infinite; }
+  .spt-phase--pump { animation: spt-p-pump var(--lap) linear infinite; }
+  .spt-phase--close { animation: spt-p-close var(--lap) linear infinite; }
+  .spt-phase--hold-ok { animation: spt-p-hold var(--lap) linear infinite; }
+  .spt-phase--verdict-ok { animation: spt-p-verdict var(--lap) linear infinite; }
+  .spt-phase--hold-leak { animation: spt-p-hold-leak var(--lap) linear infinite; }
+  .spt-phase--over { animation: spt-p-over var(--lap) linear infinite; }
+  .spt-phase--verdict-bad { animation: spt-p-verdict var(--lap) linear infinite; }
+
+  .spt-phase--hold-leak, .spt-phase--over, .spt-phase--verdict-bad { display: none; }
+
+  &:has(#sant-pressure-test-leak:checked) {
+    .spt-ok, .spt-phase--hold-ok, .spt-phase--verdict-ok { display: none; }
+    .spt-leak, .spt-phase--hold-leak, .spt-phase--over, .spt-phase--verdict-bad { display: inline; }
+    .spt-needle { animation-name: spt-needle-leak; }
+    .spt-leak .spt-line { animation: spt-draw var(--lap) linear infinite; }
+    .spt-leak .spt-line--over { animation: spt-draw-over var(--lap) linear infinite; }
+    .spt-leak .spt-head { animation: spt-run var(--lap) linear infinite; }
+    .spt-leak .spt-dp { animation: spt-verdict var(--lap) linear infinite; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spt-needle { rotate: 24.3deg; }
+    .spt-line { stroke-dashoffset: 0; }
+    .spt-head { offset-distance: 100%; opacity: 1; }
+    .spt-dp, .spt-phase--verdict-ok { opacity: 1; }
+    &:has(#sant-pressure-test-leak:checked) {
+      .spt-needle { rotate: 13.5deg; }
+      .spt-phase--verdict-bad { opacity: 1; }
+    }
+  }
+}
+
+@keyframes spt-needle-ok {
+  0% { rotate: -135deg; }
+  20%, 27% { rotate: 27deg; }
+  86%, 97% { rotate: 24.3deg; }
+  100% { rotate: -135deg; }
+}
+@keyframes spt-needle-leak {
+  0% { rotate: -135deg; }
+  20%, 27% { rotate: 27deg; }
+  86%, 97% { rotate: 13.5deg; }
+  100% { rotate: -135deg; }
+}
+@keyframes spt-pump { 0%, 19% { opacity: 1; } 21%, 100% { opacity: 0; } }
+@keyframes spt-shut { 0%, 20% { opacity: 0; } 22%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes spt-draw {
+  0%, 27% { opacity: 1; stroke-dashoffset: 1; }
+  86%, 97% { opacity: 1; stroke-dashoffset: 0; }
+  99%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes spt-draw-over {
+  0%, 50.6% { opacity: 1; stroke-dashoffset: 1; }
+  86%, 97% { opacity: 1; stroke-dashoffset: 0; }
+  99%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+@keyframes spt-run {
+  0%, 26% { offset-distance: 0%; opacity: 0; }
+  27% { offset-distance: 0%; opacity: 1; }
+  86%, 97% { offset-distance: 100%; opacity: 1; }
+  99%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes spt-verdict { 0%, 87% { opacity: 0; } 89%, 97% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes spt-p-pump { 0%, 19% { opacity: 1; } 20%, 99% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes spt-p-close { 0%, 19.5% { opacity: 0; } 20.5%, 26% { opacity: 1; } 27%, 100% { opacity: 0; } }
+@keyframes spt-p-hold { 0%, 26.5% { opacity: 0; } 27.5%, 87% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@keyframes spt-p-hold-leak { 0%, 26.5% { opacity: 0; } 27.5%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+@keyframes spt-p-over { 0%, 50.5% { opacity: 0; } 51.5%, 87% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@keyframes spt-p-verdict { 0%, 87.5% { opacity: 0; } 88.5%, 98% { opacity: 1; } 99%, 100% { opacity: 0; } }

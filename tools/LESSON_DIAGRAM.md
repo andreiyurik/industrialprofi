@@ -15,7 +15,7 @@
 ## Каркас
 
 ```erb
-<%# locals: (caption: nil) -%>
+<%# locals: (caption: nil, uid: "d") -%>
 <%= render layout: "diagrams/figure", locals: { slug: "<slug>", caption: caption } do %>
   <div class="diagram__stage">
     <svg class="diagram__art" viewBox="0 0 480 300" role="img" aria-label="…">…</svg>

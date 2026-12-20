@@ -1,0 +1,225 @@
+.diagram.diagram-cnc-g71 {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .cg7-small { fill: var(--color-subtle-dark); font-size: 13px; font-weight: 700; }
+  .cg7-dim { fill: var(--color-subtle-dark); font-size: 14px; font-weight: 700; }
+  .cg7-legend { fill: var(--color-subtle-dark); font-size: 14px; }
+  .cg7-command { fill: var(--color-link); font-size: 17px; font-weight: 700; }
+  .cg7-comment { fill: var(--color-subtle-dark); font-size: 14px; }
+
+  .cg7-contour { stroke-width: 2.5; }
+
+  .cg7-chip {
+    fill: var(--color-signal);
+    fill-opacity: 0.3;
+    transform-box: fill-box;
+    transform-origin: left center;
+  }
+
+  .cg7-finish {
+    fill: none;
+    opacity: 0;
+    stroke: var(--color-positive);
+    stroke-dasharray: 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3.5;
+  }
+
+  .cg7-start { fill: var(--color-subtle-dark); }
+
+  .cg7-tool {
+    translate: 444.8px 80.6px;
+
+    path { fill: var(--color-link); fill-opacity: 0.35; stroke: var(--color-link); stroke-width: 2; }
+  }
+
+  .cg7-code, .cg7-say:not(.cg7-say--idle) { visibility: hidden; }
+
+  .cg7-anim { animation: var(--lap) linear infinite; }
+  .cg7-tool { animation-name: cg7-tool; }
+  .cg7-finish { animation-name: cg7-finish; }
+  .cg7-chip--1 { animation-name: cg7-chip-1; }
+  .cg7-chip--2 { animation-name: cg7-chip-2; }
+  .cg7-chip--3 { animation-name: cg7-chip-3; }
+  .cg7-chip--4 { animation-name: cg7-chip-4; }
+  .cg7-chip--5 { animation-name: cg7-chip-5; }
+  .cg7-chip--6 { animation-name: cg7-chip-6; }
+  .cg7-chip--7 { animation-name: cg7-chip-7; }
+  .cg7-chip--8 { animation-name: cg7-chip-8; }
+  .cg7-chip--l1 { animation-name: cg7-chip-l1; }
+  .cg7-say--idle { animation-name: cg7-never; }
+  .cg7-code--start, .cg7-say--start { animation-name: cg7-start; }
+  .cg7-code--rough, .cg7-say--rough { animation-name: cg7-rough; }
+  .cg7-code--contour, .cg7-say--contour { animation-name: cg7-contour; }
+  .cg7-code--change, .cg7-say--change { animation-name: cg7-change; }
+  .cg7-code--finish, .cg7-say--finish { animation-name: cg7-finish-say; }
+  .cg7-code--done, .cg7-say--done { animation-name: cg7-done; }
+}
+
+@keyframes cg7-tool {
+  0% { translate: 444.8px 80.6px; }
+  6.4% { translate: 444.8px 80.6px; }
+  7% { translate: 444.8px 93.8px; }
+  9.2% { translate: 40px 93.8px; }
+  9.6% { translate: 42.2px 91.6px; }
+  10.4% { translate: 444.8px 91.6px; }
+  11.25% { translate: 444.8px 102.6px; }
+  11.25% { translate: 444.8px 102.6px; }
+  13.45% { translate: 40px 102.6px; }
+  13.85% { translate: 42.2px 100.4px; }
+  14.65% { translate: 444.8px 100.4px; }
+  15.5% { translate: 444.8px 111.4px; }
+  15.5% { translate: 444.8px 111.4px; }
+  17.7% { translate: 216px 111.4px; }
+  18.1% { translate: 218.2px 109.2px; }
+  18.9% { translate: 444.8px 109.2px; }
+  19.75% { translate: 444.8px 120.2px; }
+  19.75% { translate: 444.8px 120.2px; }
+  21.95% { translate: 216px 120.2px; }
+  22.35% { translate: 218.2px 118px; }
+  23.15% { translate: 444.8px 118px; }
+  24% { translate: 444.8px 128.1px; }
+  24% { translate: 444.8px 128.1px; }
+  26.2% { translate: 216px 128.1px; }
+  26.6% { translate: 218.2px 125.9px; }
+  27.4% { translate: 444.8px 125.9px; }
+  28.25% { translate: 444.8px 136.9px; }
+  28.25% { translate: 444.8px 136.9px; }
+  30.45% { translate: 348px 136.9px; }
+  30.85% { translate: 350.2px 134.7px; }
+  31.65% { translate: 444.8px 134.7px; }
+  32.5% { translate: 444.8px 145.7px; }
+  32.5% { translate: 444.8px 145.7px; }
+  34.7% { translate: 348px 145.7px; }
+  35.1% { translate: 350.2px 143.5px; }
+  35.9% { translate: 444.8px 143.5px; }
+  36.75% { translate: 444.8px 150.1px; }
+  36.75% { translate: 444.8px 150.1px; }
+  38.79% { translate: 348px 150.1px; }
+  39.25% { translate: 348px 128.1px; }
+  42.04% { translate: 216px 128.1px; }
+  42.5% { translate: 216px 106.1px; }
+  46.21% { translate: 40px 106.1px; }
+  46.75% { translate: 40px 80.6px; }
+  48.75% { translate: 444.8px 80.6px; }
+  55% { translate: 444.8px 80.6px; }
+  57.35% { translate: 444.8px 195px; }
+  57.53% { translate: 436px 195px; }
+  58.43% { translate: 436px 151px; }
+  60.24% { translate: 348px 151px; }
+  60.69% { translate: 348px 129px; }
+  63.4% { translate: 216px 129px; }
+  63.85% { translate: 216px 107px; }
+  67.46% { translate: 40px 107px; }
+  68% { translate: 40px 80.6px; }
+  72% { translate: 444.8px 80.6px; }
+  100% { translate: 444.8px 80.6px; }
+}
+
+@keyframes cg7-chip-1 {
+  0%, 7.05% { opacity: 1; scale: 1 1; }
+  9.2%, 97.99% { opacity: 1; scale: 0 1; }
+  98% { opacity: 0; scale: 1 1; }
+  100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes cg7-chip-2 {
+  0%, 11.3% { opacity: 1; scale: 1 1; }
+  13.45%, 97.99% { opacity: 1; scale: 0 1; }
+  98% { opacity: 0; scale: 1 1; }
+  100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes cg7-chip-3 {
+  0%, 15.58% { opacity: 1; scale: 1 1; }
+  17.7%, 97.99% { opacity: 1; scale: 0 1; }
+  98% { opacity: 0; scale: 1 1; }
+  100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes cg7-chip-4 {
+  0%, 19.83% { opacity: 1; scale: 1 1; }
+  21.95%, 97.99% { opacity: 1; scale: 0 1; }
+  98% { opacity: 0; scale: 1 1; }
+  100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes cg7-chip-5 {
+  0%, 24.08% { opacity: 1; scale: 1 1; }
+  26.2%, 97.99% { opacity: 1; scale: 0 1; }
+  98% { opacity: 0; scale: 1 1; }
+  100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes cg7-chip-6 {
+  0%, 28.45% { opacity: 1; scale: 1 1; }
+  30.45%, 97.99% { opacity: 1; scale: 0 1; }
+  98% { opacity: 0; scale: 1 1; }
+  100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes cg7-chip-7 {
+  0%, 32.7% { opacity: 1; scale: 1 1; }
+  34.7%, 97.99% { opacity: 1; scale: 0 1; }
+  98% { opacity: 0; scale: 1 1; }
+  100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes cg7-chip-8 {
+  0%, 36.94% { opacity: 1; scale: 1 1; }
+  38.79%, 97.99% { opacity: 1; scale: 0 1; }
+  98% { opacity: 0; scale: 1 1; }
+  100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes cg7-chip-l1 {
+  0%, 42.5% { opacity: 1; scale: 1 1; }
+  46.21%, 97.99% { opacity: 1; scale: 0 1; }
+  98% { opacity: 0; scale: 1 1; }
+  100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes cg7-finish {
+  0%, 55% { stroke-dashoffset: 1; opacity: 1; }
+  68%, 97% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes cg7-start {
+  0%, 6.99% { visibility: visible; }
+  7%, 100% { visibility: hidden; }
+}
+
+@keyframes cg7-rough {
+  7%, 36.74% { visibility: visible; }
+  0%, 6.99%, 36.75%, 100% { visibility: hidden; }
+}
+
+@keyframes cg7-contour {
+  36.75%, 48.74% { visibility: visible; }
+  0%, 36.74%, 48.75%, 100% { visibility: hidden; }
+}
+
+@keyframes cg7-change {
+  48.75%, 54.99% { visibility: visible; }
+  0%, 48.74%, 55%, 100% { visibility: hidden; }
+}
+
+@keyframes cg7-finish-say {
+  55%, 71.99% { visibility: visible; }
+  0%, 54.99%, 72%, 100% { visibility: hidden; }
+}
+
+@keyframes cg7-done {
+  72%, 99.99% { visibility: visible; }
+  0%, 71.99%, 100% { visibility: hidden; }
+}
+
+@keyframes cg7-never {
+  0%, 100% { visibility: hidden; }
+}
+

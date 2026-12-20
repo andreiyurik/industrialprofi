@@ -1,0 +1,398 @@
+.diagram.diagram-auto-four-stroke {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .afs-label { fill: var(--color-subtle-dark); font-size: 14px; }
+  .afs-open, .afs-shut, .afs-move { font-size: 16px; font-weight: 700; }
+  .afs-open { fill: var(--color-positive); }
+  .afs-shut { fill: var(--color-subtle-dark); }
+  .afs-cell { fill: var(--color-bg); stroke: var(--color-subtle); stroke-width: 1.5; }
+  .afs-cell--intake { fill: var(--color-selected); }
+  .afs-cell-name { font-size: 14px; font-weight: 700; }
+  .afs-cell-range { fill: var(--color-subtle-dark); font-size: 13px; }
+
+  .afs-gas {
+    fill: var(--color-link);
+    opacity: 0.28;
+    scale: 1 0.648;
+    transform-box: fill-box;
+    transform-origin: center top;
+  }
+
+  .afs-piston { translate: 0 48.35px; }
+
+  .afs-rod {
+    rotate: -23.58deg;
+    transform-origin: 170px 94px;
+    translate: 0 48.35px;
+  }
+
+  .afs-crank {
+    rotate: 90deg;
+    transform-origin: 170px 234px;
+  }
+
+  .afs-valve--in { translate: 0 5px; }
+
+  .afs-spark {
+    fill: none;
+    stroke: var(--color-signal);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.5;
+    visibility: hidden;
+  }
+
+  .afs-flow--out { visibility: hidden; }
+  .afs-state--in-closed, .afs-state--out-open, .afs-state--up { visibility: hidden; }
+  .afs-say:not(.afs-say--rest) { visibility: hidden; }
+
+  .afs-anim { animation: var(--lap) linear infinite; }
+  .afs-gas { animation-name: afs-gas; }
+  .afs-piston { animation-name: afs-piston; }
+  .afs-rod { animation-name: afs-rod; }
+  .afs-crank { animation-name: afs-crank; }
+  .afs-valve--in { animation-name: afs-valve-in; }
+  .afs-valve--out { animation-name: afs-valve-out; }
+  .afs-spark { animation-name: afs-spark; }
+  .afs-flow--in { animation-name: afs-flow-in; }
+  .afs-flow--out { animation-name: afs-flow-out; }
+  .afs-state--in-open { animation-name: afs-in-open; }
+  .afs-state--in-closed { animation-name: afs-in-closed; }
+  .afs-state--out-open { animation-name: afs-out-open; }
+  .afs-state--out-closed { animation-name: afs-out-closed; }
+  .afs-state--down { animation-name: afs-down; }
+  .afs-state--up { animation-name: afs-up; }
+  .afs-cell--intake { animation-name: afs-cell-intake; }
+  .afs-cell--compression { animation-name: afs-cell-compression; }
+  .afs-cell--power { animation-name: afs-cell-power; }
+  .afs-cell--exhaust { animation-name: afs-cell-exhaust; }
+  .afs-say--intake { animation-name: afs-say-intake; }
+  .afs-say--compression { animation-name: afs-say-compression; }
+  .afs-say--power { animation-name: afs-say-power; }
+  .afs-say--exhaust { animation-name: afs-say-exhaust; }
+  .afs-say--rest { animation-name: afs-say-rest; }
+}
+
+@keyframes afs-piston {
+  0% { translate: 0 0px; }
+  2.08% { translate: 0 1.9px; }
+  4.17% { translate: 0 7.38px; }
+  6.25% { translate: 0 15.8px; }
+  8.33% { translate: 0 26.19px; }
+  10.42% { translate: 0 37.41px; }
+  12.5% { translate: 0 48.35px; }
+  14.58% { translate: 0 58.12px; }
+  16.67% { translate: 0 66.19px; }
+  18.75% { translate: 0 72.37px; }
+  20.83% { translate: 0 76.66px; }
+  22.92% { translate: 0 79.17px; }
+  25% { translate: 0 80px; }
+  27.08% { translate: 0 79.17px; }
+  29.17% { translate: 0 76.66px; }
+  31.25% { translate: 0 72.37px; }
+  33.33% { translate: 0 66.19px; }
+  35.42% { translate: 0 58.12px; }
+  37.5% { translate: 0 48.35px; }
+  39.58% { translate: 0 37.41px; }
+  41.67% { translate: 0 26.19px; }
+  43.75% { translate: 0 15.8px; }
+  45.83% { translate: 0 7.38px; }
+  47.92% { translate: 0 1.9px; }
+  50% { translate: 0 0px; }
+  52.08% { translate: 0 1.9px; }
+  54.17% { translate: 0 7.38px; }
+  56.25% { translate: 0 15.8px; }
+  58.33% { translate: 0 26.19px; }
+  60.42% { translate: 0 37.41px; }
+  62.5% { translate: 0 48.35px; }
+  64.58% { translate: 0 58.12px; }
+  66.67% { translate: 0 66.19px; }
+  68.75% { translate: 0 72.37px; }
+  70.83% { translate: 0 76.66px; }
+  72.92% { translate: 0 79.17px; }
+  75% { translate: 0 80px; }
+  77.08% { translate: 0 79.17px; }
+  79.17% { translate: 0 76.66px; }
+  81.25% { translate: 0 72.37px; }
+  83.33% { translate: 0 66.19px; }
+  85.42% { translate: 0 58.12px; }
+  87.5% { translate: 0 48.35px; }
+  89.58% { translate: 0 37.41px; }
+  91.67% { translate: 0 26.19px; }
+  93.75% { translate: 0 15.8px; }
+  95.83% { translate: 0 7.38px; }
+  97.92% { translate: 0 1.9px; }
+  100% { translate: 0 0px; }
+}
+
+@keyframes afs-rod {
+  0% { translate: 0 0px; rotate: 0deg; }
+  2.08% { translate: 0 1.9px; rotate: -5.94deg; }
+  4.17% { translate: 0 7.38px; rotate: -11.54deg; }
+  6.25% { translate: 0 15.8px; rotate: -16.43deg; }
+  8.33% { translate: 0 26.19px; rotate: -20.27deg; }
+  10.42% { translate: 0 37.41px; rotate: -22.73deg; }
+  12.5% { translate: 0 48.35px; rotate: -23.58deg; }
+  14.58% { translate: 0 58.12px; rotate: -22.73deg; }
+  16.67% { translate: 0 66.19px; rotate: -20.27deg; }
+  18.75% { translate: 0 72.37px; rotate: -16.43deg; }
+  20.83% { translate: 0 76.66px; rotate: -11.54deg; }
+  22.92% { translate: 0 79.17px; rotate: -5.94deg; }
+  25% { translate: 0 80px; rotate: 0deg; }
+  27.08% { translate: 0 79.17px; rotate: 5.94deg; }
+  29.17% { translate: 0 76.66px; rotate: 11.54deg; }
+  31.25% { translate: 0 72.37px; rotate: 16.43deg; }
+  33.33% { translate: 0 66.19px; rotate: 20.27deg; }
+  35.42% { translate: 0 58.12px; rotate: 22.73deg; }
+  37.5% { translate: 0 48.35px; rotate: 23.58deg; }
+  39.58% { translate: 0 37.41px; rotate: 22.73deg; }
+  41.67% { translate: 0 26.19px; rotate: 20.27deg; }
+  43.75% { translate: 0 15.8px; rotate: 16.43deg; }
+  45.83% { translate: 0 7.38px; rotate: 11.54deg; }
+  47.92% { translate: 0 1.9px; rotate: 5.94deg; }
+  50% { translate: 0 0px; rotate: 0deg; }
+  52.08% { translate: 0 1.9px; rotate: -5.94deg; }
+  54.17% { translate: 0 7.38px; rotate: -11.54deg; }
+  56.25% { translate: 0 15.8px; rotate: -16.43deg; }
+  58.33% { translate: 0 26.19px; rotate: -20.27deg; }
+  60.42% { translate: 0 37.41px; rotate: -22.73deg; }
+  62.5% { translate: 0 48.35px; rotate: -23.58deg; }
+  64.58% { translate: 0 58.12px; rotate: -22.73deg; }
+  66.67% { translate: 0 66.19px; rotate: -20.27deg; }
+  68.75% { translate: 0 72.37px; rotate: -16.43deg; }
+  70.83% { translate: 0 76.66px; rotate: -11.54deg; }
+  72.92% { translate: 0 79.17px; rotate: -5.94deg; }
+  75% { translate: 0 80px; rotate: 0deg; }
+  77.08% { translate: 0 79.17px; rotate: 5.94deg; }
+  79.17% { translate: 0 76.66px; rotate: 11.54deg; }
+  81.25% { translate: 0 72.37px; rotate: 16.43deg; }
+  83.33% { translate: 0 66.19px; rotate: 20.27deg; }
+  85.42% { translate: 0 58.12px; rotate: 22.73deg; }
+  87.5% { translate: 0 48.35px; rotate: 23.58deg; }
+  89.58% { translate: 0 37.41px; rotate: 22.73deg; }
+  91.67% { translate: 0 26.19px; rotate: 20.27deg; }
+  93.75% { translate: 0 15.8px; rotate: 16.43deg; }
+  95.83% { translate: 0 7.38px; rotate: 11.54deg; }
+  97.92% { translate: 0 1.9px; rotate: 5.94deg; }
+  100% { translate: 0 0px; rotate: 0deg; }
+}
+
+@keyframes afs-crank {
+  0% { rotate: 0deg; }
+  2.08% { rotate: 15deg; }
+  4.17% { rotate: 30deg; }
+  6.25% { rotate: 45deg; }
+  8.33% { rotate: 60deg; }
+  10.42% { rotate: 75deg; }
+  12.5% { rotate: 90deg; }
+  14.58% { rotate: 105deg; }
+  16.67% { rotate: 120deg; }
+  18.75% { rotate: 135deg; }
+  20.83% { rotate: 150deg; }
+  22.92% { rotate: 165deg; }
+  25% { rotate: 180deg; }
+  27.08% { rotate: 195deg; }
+  29.17% { rotate: 210deg; }
+  31.25% { rotate: 225deg; }
+  33.33% { rotate: 240deg; }
+  35.42% { rotate: 255deg; }
+  37.5% { rotate: 270deg; }
+  39.58% { rotate: 285deg; }
+  41.67% { rotate: 300deg; }
+  43.75% { rotate: 315deg; }
+  45.83% { rotate: 330deg; }
+  47.92% { rotate: 345deg; }
+  50% { rotate: 360deg; }
+  52.08% { rotate: 375deg; }
+  54.17% { rotate: 390deg; }
+  56.25% { rotate: 405deg; }
+  58.33% { rotate: 420deg; }
+  60.42% { rotate: 435deg; }
+  62.5% { rotate: 450deg; }
+  64.58% { rotate: 465deg; }
+  66.67% { rotate: 480deg; }
+  68.75% { rotate: 495deg; }
+  70.83% { rotate: 510deg; }
+  72.92% { rotate: 525deg; }
+  75% { rotate: 540deg; }
+  77.08% { rotate: 555deg; }
+  79.17% { rotate: 570deg; }
+  81.25% { rotate: 585deg; }
+  83.33% { rotate: 600deg; }
+  85.42% { rotate: 615deg; }
+  87.5% { rotate: 630deg; }
+  89.58% { rotate: 645deg; }
+  91.67% { rotate: 660deg; }
+  93.75% { rotate: 675deg; }
+  95.83% { rotate: 690deg; }
+  97.92% { rotate: 705deg; }
+  100% { rotate: 720deg; }
+}
+
+@keyframes afs-in-open {
+  0%, 24.99% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}
+
+@keyframes afs-in-closed {
+  0%, 24.99% { visibility: hidden; }
+  25%, 100% { visibility: visible; }
+}
+
+@keyframes afs-out-open {
+  0%, 74.99% { visibility: hidden; }
+  75%, 100% { visibility: visible; }
+}
+
+@keyframes afs-out-closed {
+  0%, 74.99% { visibility: visible; }
+  75%, 100% { visibility: hidden; }
+}
+
+@keyframes afs-down {
+  0%, 24.99% { visibility: visible; }
+  25%, 49.99% { visibility: hidden; }
+  50%, 74.99% { visibility: visible; }
+  75%, 100% { visibility: hidden; }
+}
+
+@keyframes afs-up {
+  0%, 24.99% { visibility: hidden; }
+  25%, 49.99% { visibility: visible; }
+  50%, 74.99% { visibility: hidden; }
+  75%, 100% { visibility: visible; }
+}
+
+@keyframes afs-flow-in {
+  0%, 24.99% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}
+
+@keyframes afs-flow-out {
+  0%, 74.99% { visibility: hidden; }
+  75%, 100% { visibility: visible; }
+}
+
+@keyframes afs-spark {
+  0%, 47.89% { visibility: hidden; }
+  47.9%, 52.09% { visibility: visible; }
+  52.1%, 100% { visibility: hidden; }
+}
+
+@keyframes afs-say-intake {
+  0%, 24.99% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}
+
+@keyframes afs-say-compression {
+  0%, 24.99% { visibility: hidden; }
+  25%, 49.99% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes afs-say-power {
+  0%, 49.99% { visibility: hidden; }
+  50%, 74.99% { visibility: visible; }
+  75%, 100% { visibility: hidden; }
+}
+
+@keyframes afs-say-exhaust {
+  0%, 74.99% { visibility: hidden; }
+  75%, 100% { visibility: visible; }
+}
+
+@keyframes afs-say-rest {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes afs-gas {
+  0% { scale: 1 0.111; fill: var(--color-link); opacity: 0.28; }
+  2.08% { scale: 1 0.132; fill: var(--color-link); opacity: 0.28; }
+  4.17% { scale: 1 0.193; fill: var(--color-link); opacity: 0.28; }
+  6.25% { scale: 1 0.287; fill: var(--color-link); opacity: 0.28; }
+  8.33% { scale: 1 0.402; fill: var(--color-link); opacity: 0.28; }
+  10.42% { scale: 1 0.527; fill: var(--color-link); opacity: 0.28; }
+  12.5% { scale: 1 0.648; fill: var(--color-link); opacity: 0.28; }
+  14.58% { scale: 1 0.757; fill: var(--color-link); opacity: 0.28; }
+  16.67% { scale: 1 0.847; fill: var(--color-link); opacity: 0.28; }
+  18.75% { scale: 1 0.915; fill: var(--color-link); opacity: 0.28; }
+  20.83% { scale: 1 0.963; fill: var(--color-link); opacity: 0.28; }
+  22.92% { scale: 1 0.991; fill: var(--color-link); opacity: 0.28; }
+  24.99% { scale: 1 1.000; fill: var(--color-link); opacity: 0.28; }
+  25% { scale: 1 1.000; fill: var(--color-link); opacity: 0.28; }
+  27.08% { scale: 1 0.991; fill: var(--color-link); opacity: 0.31; }
+  29.17% { scale: 1 0.963; fill: var(--color-link); opacity: 0.34; }
+  31.25% { scale: 1 0.915; fill: var(--color-link); opacity: 0.37; }
+  33.33% { scale: 1 0.847; fill: var(--color-link); opacity: 0.39; }
+  35.42% { scale: 1 0.757; fill: var(--color-link); opacity: 0.42; }
+  37.5% { scale: 1 0.648; fill: var(--color-link); opacity: 0.45; }
+  39.58% { scale: 1 0.527; fill: var(--color-link); opacity: 0.48; }
+  41.67% { scale: 1 0.402; fill: var(--color-link); opacity: 0.51; }
+  43.75% { scale: 1 0.287; fill: var(--color-link); opacity: 0.54; }
+  45.83% { scale: 1 0.193; fill: var(--color-link); opacity: 0.56; }
+  47.92% { scale: 1 0.132; fill: var(--color-link); opacity: 0.59; }
+  49.99% { scale: 1 0.111; fill: var(--color-link); opacity: 0.62; }
+  50% { scale: 1 0.111; fill: var(--color-signal); opacity: 0.85; }
+  52.08% { scale: 1 0.132; fill: var(--color-signal); opacity: 0.81; }
+  54.17% { scale: 1 0.193; fill: var(--color-signal); opacity: 0.77; }
+  56.25% { scale: 1 0.287; fill: var(--color-signal); opacity: 0.72; }
+  58.33% { scale: 1 0.402; fill: var(--color-signal); opacity: 0.68; }
+  60.42% { scale: 1 0.527; fill: var(--color-signal); opacity: 0.64; }
+  62.5% { scale: 1 0.648; fill: var(--color-signal); opacity: 0.60; }
+  64.58% { scale: 1 0.757; fill: var(--color-signal); opacity: 0.56; }
+  66.67% { scale: 1 0.847; fill: var(--color-signal); opacity: 0.52; }
+  68.75% { scale: 1 0.915; fill: var(--color-signal); opacity: 0.47; }
+  70.83% { scale: 1 0.963; fill: var(--color-signal); opacity: 0.43; }
+  72.92% { scale: 1 0.991; fill: var(--color-signal); opacity: 0.39; }
+  74.99% { scale: 1 1.000; fill: var(--color-signal); opacity: 0.35; }
+  75% { scale: 1 1.000; fill: var(--color-subtle-dark); opacity: 0.35; }
+  77.08% { scale: 1 0.991; fill: var(--color-subtle-dark); opacity: 0.35; }
+  79.17% { scale: 1 0.963; fill: var(--color-subtle-dark); opacity: 0.35; }
+  81.25% { scale: 1 0.915; fill: var(--color-subtle-dark); opacity: 0.35; }
+  83.33% { scale: 1 0.847; fill: var(--color-subtle-dark); opacity: 0.35; }
+  85.42% { scale: 1 0.757; fill: var(--color-subtle-dark); opacity: 0.35; }
+  87.5% { scale: 1 0.648; fill: var(--color-subtle-dark); opacity: 0.35; }
+  89.58% { scale: 1 0.527; fill: var(--color-subtle-dark); opacity: 0.35; }
+  91.67% { scale: 1 0.402; fill: var(--color-subtle-dark); opacity: 0.35; }
+  93.75% { scale: 1 0.287; fill: var(--color-subtle-dark); opacity: 0.35; }
+  95.83% { scale: 1 0.193; fill: var(--color-subtle-dark); opacity: 0.35; }
+  97.92% { scale: 1 0.132; fill: var(--color-subtle-dark); opacity: 0.35; }
+  100% { scale: 1 0.111; fill: var(--color-subtle-dark); opacity: 0.35; }
+}
+
+@keyframes afs-valve-in {
+  0% { translate: 0 0; }
+  1.5%, 23.5% { translate: 0 5px; }
+  25%, 100% { translate: 0 0; }
+}
+
+@keyframes afs-valve-out {
+  0%, 75% { translate: 0 0; }
+  76.5%, 98.5% { translate: 0 5px; }
+  100% { translate: 0 0; }
+}
+
+@keyframes afs-cell-intake {
+  0%, 24.99% { fill: var(--color-selected); }
+  25%, 100% { fill: var(--color-bg); }
+}
+
+@keyframes afs-cell-compression {
+  0%, 24.99% { fill: var(--color-bg); }
+  25%, 49.99% { fill: var(--color-selected); }
+  50%, 100% { fill: var(--color-bg); }
+}
+
+@keyframes afs-cell-power {
+  0%, 49.99% { fill: var(--color-bg); }
+  50%, 74.99% { fill: var(--color-selected); }
+  75%, 100% { fill: var(--color-bg); }
+}
+
+@keyframes afs-cell-exhaust {
+  0%, 74.99% { fill: var(--color-bg); }
+  75%, 100% { fill: var(--color-selected); }
+}

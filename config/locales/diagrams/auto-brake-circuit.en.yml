@@ -1,0 +1,23 @@
+en:
+  diagrams:
+    auto_brake_circuit:
+      alt: "Top view of a brake system: the pedal, vacuum booster and master cylinder split the pressure into two diagonal circuits — right front with left rear, and left front with right rear. When a hose in one circuit bursts, the other circuit keeps braking diagonally"
+      pedal: "pedal"
+      booster: "booster"
+      master: "master cylinder"
+      leak: "leak"
+      circuit: "circuit %{number}"
+      wheels:
+        lf: "left front"
+        rf: "right front"
+        lr: "left rear"
+        rr: "right rear"
+      brake:
+        disc: "disc"
+        drum: "drum"
+      phases:
+        press: "Pedal pressed: the booster amplifies the force and the master cylinder builds fluid pressure"
+        all: "Fluid is incompressible: pressure reaches all four wheels and the pads are pressed on"
+        release: "Pedal released — the pressure in the circuits is gone"
+        burst: "Failure: a hose at the left front wheel bursts — circuit 2 loses fluid"
+        diagonal: "Circuit 1 is intact: the right front and left rear wheels brake — diagonally, so the car brakes steadily"

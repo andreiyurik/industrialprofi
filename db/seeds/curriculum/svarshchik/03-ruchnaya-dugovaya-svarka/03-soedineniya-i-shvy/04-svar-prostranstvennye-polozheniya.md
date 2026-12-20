@@ -59,6 +59,9 @@ kind: lesson
 
 Электрод снизу, ванна удерживается только поверхностным натяжением. Малейшая длинная дуга — брызги падают в лицо, а ванна «капает».
 
+![Сварщик в маске и крагах варит над головой, вокруг сноп искр](/lesson-images/welding-mig-overhead-position.webp)
+*Сварка над головой: сварщик снизу, вокруг видны искры. Фото: Prowelder87, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mig_Welding_Overhead.jpg).*
+
 **Техника:**
 - Ток снижают на 15–25% по сравнению с нижним.
 - **Дуга максимально короткая** — почти касание.

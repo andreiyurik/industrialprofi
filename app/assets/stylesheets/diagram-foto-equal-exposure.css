@@ -1,0 +1,69 @@
+.diagram.diagram-foto-equal-exposure {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .fee-head { font-size: 16px; font-weight: 700; }
+  .fee-tag { fill: var(--color-subtle-dark); font-size: 14px; }
+  .fee-value { font-size: 20px; font-weight: 700; }
+  .fee-sign { fill: var(--color-subtle-dark); font-size: 26px; font-weight: 700; }
+
+  .fee-hole { fill: var(--color-link); opacity: 0.55; scale: 0.175; transform-box: fill-box; transform-origin: center; }
+  .fee-time { fill: var(--color-link); opacity: 0.7; scale: 1 1; transform-box: fill-box; transform-origin: left center; }
+  .fee-level { fill: var(--color-link); opacity: 0.4; }
+
+  .fee-v:not(.fee-v--c) { visibility: hidden; }
+
+  .fee-anim { animation: var(--lap) linear infinite; }
+  .fee-hole { animation-name: fee-hole; }
+  .fee-time { animation-name: fee-time; }
+  .fee-v--a { animation-name: fee-a; }
+  .fee-v--b { animation-name: fee-b; }
+  .fee-v--c { animation-name: fee-c; }
+
+  &:has(#foto-equal-exposure-a:checked, #foto-equal-exposure-b:checked, #foto-equal-exposure-c:checked) .fee-anim { animation: none; }
+
+  &:has(#foto-equal-exposure-a:checked) {
+    .fee-hole { scale: 1; }
+    .fee-time { scale: 0.03 1; }
+    .fee-v--a { visibility: visible; }
+    .fee-v--c { visibility: hidden; }
+  }
+
+  &:has(#foto-equal-exposure-b:checked) {
+    .fee-hole { scale: 0.5; }
+    .fee-time { scale: 0.12 1; }
+    .fee-v--b { visibility: visible; }
+    .fee-v--c { visibility: hidden; }
+  }
+}
+
+@keyframes fee-hole {
+  0%, 30% { scale: 1; }
+  36%, 63% { scale: 0.5; }
+  69%, 93% { scale: 0.175; }
+  100% { scale: 1; }
+}
+
+@keyframes fee-time {
+  0%, 30% { scale: 0.03 1; }
+  36%, 63% { scale: 0.12 1; }
+  69%, 93% { scale: 1 1; }
+  100% { scale: 0.03 1; }
+}
+
+@keyframes fee-a {
+  0%, 33%, 96.5%, 100% { visibility: visible; }
+  33.01%, 96.49% { visibility: hidden; }
+}
+
+@keyframes fee-b {
+  33.01%, 65.99% { visibility: visible; }
+  0%, 33%, 66%, 100% { visibility: hidden; }
+}
+
+@keyframes fee-c {
+  66%, 96.49% { visibility: visible; }
+  0%, 65.99%, 96.5%, 100% { visibility: hidden; }
+}

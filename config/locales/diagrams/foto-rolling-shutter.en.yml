@@ -1,0 +1,19 @@
+en:
+  diagrams:
+    foto_rolling_shutter:
+      alt: "Rolling shutter: the sensor is read row by row from top to bottom while a pole moves to the right, so the pole is recorded leaning. With a global shutter all rows are captured at once and the pole stays straight"
+      scene: "Scene"
+      frame: "Frame"
+      scan: "readout"
+      motion: "pole moves"
+      mode: "Shutter type"
+      modes:
+        rolling: "Rolling"
+        global: "Global"
+      phases:
+        rolling_start: "The frame begins: the sensor is read row by row, top to bottom"
+        rolling_move: "The readout crawls down while the pole moves right: the lower rows see it already further along"
+        rolling_done: "The frame is done: the vertical leans — the top was captured earlier, the bottom later"
+        global_start: "The frame begins: a global shutter captures all rows at once"
+        global_wait: "The pole moves right; the shutter has not fired yet"
+        global_snap: "All rows recorded at the same instant: the pole stays straight"

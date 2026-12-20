@@ -1,0 +1,94 @@
+.diagram.diagram-foto-shutter-angle {
+  --lap: 10s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .fsa-label { font-size: 16px; font-weight: 700; }
+  .fsa-tag { fill: var(--color-subtle-dark); font-size: 14px; }
+  .fsa-strong { font-size: 16px; font-weight: 700; }
+  .fsa-hub { font-size: 17px; font-weight: 700; }
+
+  .fsa-closed { fill: var(--color-subtle-dark); opacity: 0.55; stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 1.5; }
+  .fsa-disc { transform-origin: 110px 148px; }
+  .fsa-gate { fill: none; stroke: var(--color-link); stroke-width: 2; }
+  .fsa-light { fill: var(--color-link); opacity: 0; }
+
+  .fsa-ball { fill: var(--color-ink); translate: 180px 0; }
+  .fsa-streak { fill: var(--color-link); opacity: 0.45; transform-box: fill-box; transform-origin: left center; }
+
+  .fsa-v, .fsa-disc:not(.fsa-disc--180) { display: none; }
+  .fsa-v--180, .fsa-disc--180 { display: initial; }
+
+  .fsa-anim { animation: var(--lap) linear infinite; }
+  .fsa-disc { animation-name: fsa-turn; }
+  .fsa-ball { animation-name: fsa-ball; }
+  .fsa-streak--18 { animation-name: fsa-streak-18; }
+  .fsa-streak--180 { animation-name: fsa-streak-180; }
+  .fsa-streak--360 { animation-name: fsa-streak-360; }
+  .fsa-light { animation-name: fsa-light-180; }
+
+  &:has(#foto-shutter-angle-18:checked) {
+    .fsa-v, .fsa-disc { display: none; }
+    .fsa-v--18, .fsa-disc--18 { display: initial; }
+    .fsa-light { animation-name: fsa-light-18; }
+  }
+
+  &:has(#foto-shutter-angle-360:checked) {
+    .fsa-v, .fsa-disc { display: none; }
+    .fsa-v--360 { display: initial; }
+    .fsa-light { animation-name: fsa-light-360; }
+  }
+}
+
+@keyframes fsa-turn {
+  0% { rotate: 0deg; }
+  100% { rotate: 720deg; }
+}
+
+@keyframes fsa-ball {
+  0% { translate: 0 0; }
+  49.99% { translate: 180px 0; }
+  50% { translate: 0 0; }
+  99.99% { translate: 180px 0; }
+  100% { translate: 0 0; }
+}
+
+@keyframes fsa-streak-18 {
+  0% { scale: 0 1; }
+  2.5%, 49.99% { scale: 1 1; }
+  50% { scale: 0 1; }
+  52.5%, 100% { scale: 1 1; }
+}
+
+@keyframes fsa-streak-180 {
+  0% { scale: 0 1; }
+  25%, 49.99% { scale: 1 1; }
+  50% { scale: 0 1; }
+  75%, 100% { scale: 1 1; }
+}
+
+@keyframes fsa-streak-360 {
+  0% { scale: 0 1; }
+  49.99% { scale: 1 1; }
+  50% { scale: 0 1; }
+  100% { scale: 1 1; }
+}
+
+@keyframes fsa-light-18 {
+  0%, 2.5% { opacity: 0.6; }
+  2.51%, 49.99% { opacity: 0; }
+  50%, 52.5% { opacity: 0.6; }
+  52.51%, 100% { opacity: 0; }
+}
+
+@keyframes fsa-light-180 {
+  0%, 25% { opacity: 0.6; }
+  25.01%, 49.99% { opacity: 0; }
+  50%, 75% { opacity: 0.6; }
+  75.01%, 100% { opacity: 0; }
+}
+
+@keyframes fsa-light-360 {
+  0%, 100% { opacity: 0.6; }
+}

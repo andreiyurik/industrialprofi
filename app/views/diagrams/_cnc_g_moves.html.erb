@@ -1,0 +1,68 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.cnc_g_moves" %>
+<% paths = {
+  g00: "M90 240 L260 155 L260 70",
+  g01: "M90 240 L260 70",
+  g02: "M90 240 A170 170 0 0 1 260 70",
+  g03: "M90 240 A170 170 0 0 0 260 70"
+} %>
+<%= render layout: "diagrams/figure", locals: { slug: "cnc-g-moves", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-quiet" d="M60 240H300M90 270V32" />
+      <path class="art-quiet" d="M294 234 302 240 294 246M84 40 90 32 96 40" />
+      <text class="cgm-axis" x="308" y="245">X</text>
+      <text class="cgm-axis" x="98" y="40">Y</text>
+      <path class="art-far" d="M260 70V240M90 70H260" />
+      <text class="cgm-tick" x="260" y="262" text-anchor="middle">10</text>
+      <text class="cgm-tick" x="82" y="76" text-anchor="end">10</text>
+
+      <% paths.each do |name, d| %>
+        <path class="cgm-trail cgm-trail--<%= name %> cgm-anim" pathLength="1" d="<%= d %>" />
+      <% end %>
+
+      <g class="cgm-center cgm-center--g02 cgm-anim">
+        <path class="art-far" d="M260 240 90 240M260 240V70" />
+        <path class="art-quiet" d="M254 240H266M260 234V246" />
+        <text class="cgm-note" x="268" y="226"><%= t("center", scope: scope) %></text>
+      </g>
+      <g class="cgm-center cgm-center--g03 cgm-anim">
+        <path class="art-far" d="M90 70V240M90 70H260" />
+        <path class="art-quiet" d="M84 70H96M90 64V76" />
+        <text class="cgm-note" x="102" y="60"><%= t("center", scope: scope) %></text>
+      </g>
+
+      <% paths.each do |name, d| %>
+        <g class="cgm-tool cgm-tool--<%= name %> cgm-anim" style="offset-path: path('<%= d %>')">
+          <circle r="7" />
+        </g>
+      <% end %>
+
+      <circle class="cgm-point" cx="90" cy="240" r="5" />
+      <circle class="cgm-point" cx="260" cy="70" r="5" />
+      <text class="cgm-name" x="76" y="262" text-anchor="end">A</text>
+      <text class="cgm-name" x="272" y="66">B</text>
+
+      <text class="cgm-label" x="270" y="132">G00</text>
+      <text class="cgm-label" x="190" y="136">G01</text>
+      <text class="cgm-label" x="112" y="104">G02</text>
+      <text class="cgm-label" x="214" y="214">G03</text>
+
+      <rect class="art-ink art-body cgm-panel cgm-anim" x="316" y="78" width="156" height="108" rx="6" />
+      <% %w[ g00 g01 g02 g03 ].each do |name| %>
+        <g class="cgm-code cgm-code--<%= name %> cgm-anim">
+          <text class="cgm-command" x="326" y="108"><%= t("#{name}.command", scope: scope) %></text>
+          <text class="cgm-alt" x="326" y="132"><%= t("#{name}.alt", scope: scope) %></text>
+          <text class="cgm-tag" x="326" y="170"><%= t("#{name}.tag", scope: scope) %></text>
+        </g>
+      <% end %>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ g00 g01 g02 g03 ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "cgm-say", "cgm-say--#{phase}", "cgm-anim" ] %>
+    <% end %>
+    <%= tag.span t("phases.all", scope: scope), class: "cgm-say cgm-say--all cgm-anim" %>
+  </p>
+<% end %>

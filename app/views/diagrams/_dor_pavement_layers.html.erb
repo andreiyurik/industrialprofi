@@ -1,0 +1,31 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.dor_pavement_layers" %>
+<% layers = [ [ "earth", 220, 60 ], [ "sand", 184, 36 ], [ "base", 136, 48 ], [ "lower", 100, 36 ], [ "upper", 72, 28 ] ] %>
+<% bands = [ [ 72, 100, 30, 56 ], [ 100, 136, 56, 96 ], [ 136, 184, 96, 150 ], [ 184, 220, 150, 190 ], [ 220, 280, 190, 240 ] ] %>
+<%= render layout: "diagrams/figure", locals: { slug: "dor-pavement-layers", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 520 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <% layers.each do |key, y, height| %>
+        <g class="dor-pl-layer dor-pl-layer--<%= key %> dor-pl-anim">
+          <rect class="dor-pl-fill dor-pl-fill--<%= key %>" x="30" y="<%= y %>" width="270" height="<%= height %>" />
+          <path class="art-quiet" d="M300 <%= y + height / 2 %>H312" />
+          <text class="dor-pl-label" x="318" y="<%= y + height / 2 + 5 %>"><%= t("layers.#{key}", scope: scope) %></text>
+        </g>
+      <% end %>
+      <% bands.each_with_index do |(top, bottom, narrow, wide), index| %>
+        <path class="dor-pl-band dor-pl-band--<%= index %> dor-pl-anim" d="M<%= 165 - narrow / 2 %> <%= top %>H<%= 165 + narrow / 2 %>L<%= 165 + wide / 2 %> <%= bottom %>H<%= 165 - wide / 2 %>Z" />
+      <% end %>
+      <g class="dor-pl-wheel dor-pl-anim">
+        <path class="dor-pl-arrow" d="M165 8V20M157 14 165 22 173 14" />
+        <circle class="art-ink art-body" cx="165" cy="48" r="22" />
+        <circle class="art-quiet" cx="165" cy="48" r="8" />
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ build press spread ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "dor-pl-say", "dor-pl-say--#{phase}", "dor-pl-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

@@ -1,0 +1,121 @@
+.diagram.diagram-dor-pavement-layers {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .dor-pl-label { font-size: 15px; font-weight: 700; }
+
+  .dor-pl-fill { stroke: var(--color-ink); stroke-width: 1.5; }
+  .dor-pl-fill--earth { fill: var(--color-subtle); }
+  .dor-pl-fill--sand { fill: var(--color-highlight); }
+  .dor-pl-fill--base { fill: var(--color-disabled); }
+  .dor-pl-fill--lower { fill: var(--color-subtle-dark); fill-opacity: 0.6; }
+  .dor-pl-fill--upper { fill: var(--color-subtle-dark); }
+
+  .dor-pl-band { fill: var(--color-link); opacity: 0.4; }
+  .dor-pl-band--1 { opacity: 0.34; }
+  .dor-pl-band--2 { opacity: 0.28; }
+  .dor-pl-band--3 { opacity: 0.22; }
+  .dor-pl-band--4 { opacity: 0.16; }
+
+  .dor-pl-arrow {
+    fill: none;
+    stroke: var(--color-link);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+  }
+
+  .dor-pl-say:not(.dor-pl-say--spread) { visibility: hidden; }
+
+  .dor-pl-anim { animation: var(--lap) linear infinite; }
+  .dor-pl-layer--sand { animation-name: dor-pl-sand; }
+  .dor-pl-layer--base { animation-name: dor-pl-base; }
+  .dor-pl-layer--lower { animation-name: dor-pl-lower; }
+  .dor-pl-layer--upper { animation-name: dor-pl-upper; }
+  .dor-pl-wheel { animation-name: dor-pl-wheel; }
+  .dor-pl-band--0 { animation-name: dor-pl-band-0; }
+  .dor-pl-band--1 { animation-name: dor-pl-band-1; }
+  .dor-pl-band--2 { animation-name: dor-pl-band-2; }
+  .dor-pl-band--3 { animation-name: dor-pl-band-3; }
+  .dor-pl-band--4 { animation-name: dor-pl-band-4; }
+  .dor-pl-say--build { animation-name: dor-pl-say-build; }
+  .dor-pl-say--press { animation-name: dor-pl-say-press; }
+  .dor-pl-say--spread { animation-name: dor-pl-say-spread; }
+}
+
+@keyframes dor-pl-sand {
+  0%, 6% { opacity: 0; translate: 0 -14px; }
+  12%, 96% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -14px; }
+}
+
+@keyframes dor-pl-base {
+  0%, 14% { opacity: 0; translate: 0 -14px; }
+  20%, 96% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -14px; }
+}
+
+@keyframes dor-pl-lower {
+  0%, 22% { opacity: 0; translate: 0 -14px; }
+  28%, 96% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -14px; }
+}
+
+@keyframes dor-pl-upper {
+  0%, 30% { opacity: 0; translate: 0 -14px; }
+  36%, 96% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -14px; }
+}
+
+@keyframes dor-pl-wheel {
+  0%, 38% { opacity: 0; translate: 0 -12px; }
+  44%, 96% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -12px; }
+}
+
+@keyframes dor-pl-band-0 {
+  0%, 44% { opacity: 0; }
+  48%, 96% { opacity: 0.4; }
+  100% { opacity: 0; }
+}
+
+@keyframes dor-pl-band-1 {
+  0%, 68% { opacity: 0; }
+  72%, 96% { opacity: 0.34; }
+  100% { opacity: 0; }
+}
+
+@keyframes dor-pl-band-2 {
+  0%, 72% { opacity: 0; }
+  76%, 96% { opacity: 0.28; }
+  100% { opacity: 0; }
+}
+
+@keyframes dor-pl-band-3 {
+  0%, 76% { opacity: 0; }
+  80%, 96% { opacity: 0.22; }
+  100% { opacity: 0; }
+}
+
+@keyframes dor-pl-band-4 {
+  0%, 80% { opacity: 0; }
+  84%, 96% { opacity: 0.16; }
+  100% { opacity: 0; }
+}
+
+@keyframes dor-pl-say-build {
+  0%, 37.99%, 96%, 100% { visibility: visible; }
+  38%, 95.99% { visibility: hidden; }
+}
+
+@keyframes dor-pl-say-press {
+  38%, 65.99% { visibility: visible; }
+  0%, 37.99%, 66%, 100% { visibility: hidden; }
+}
+
+@keyframes dor-pl-say-spread {
+  66%, 95.99% { visibility: visible; }
+  0%, 65.99%, 96%, 100% { visibility: hidden; }
+}

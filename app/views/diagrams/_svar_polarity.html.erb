@@ -1,0 +1,32 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.svar_polarity" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-polarity", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 290" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <% [ [ "a", 0, "direct", "M84 58V91H120V190H156V58", "M84 58V91H108M156 58V190", 190, 158 ], [ "b", 240, "reverse", "M84 58V190H120V91H156V58", "M84 58V190M156 58V91H132", 158, 190 ] ].each do |id, x, key, flow, wires, big, small| %>
+        <g class="svp-panel svp-panel--<%= id %> svp-anim" transform="translate(<%= x %> 0)">
+          <text class="svp-title" x="120" y="22" text-anchor="middle"><%= t("#{key}.title", scope: scope) %></text>
+          <path class="art-wire" d="<%= wires %>" />
+          <path class="svp-flow art-dots" d="<%= flow %>" />
+          <rect class="art-ink art-body" x="60" y="34" width="120" height="24" rx="5" />
+          <text class="svp-pole" x="84" y="51" text-anchor="middle">−</text>
+          <text class="svp-pole" x="156" y="51" text-anchor="middle">+</text>
+          <rect class="art-ink art-body" x="108" y="80" width="24" height="24" rx="4" />
+          <path class="art-ink" d="M120 104V158" />
+          <path class="art-ink art-body" d="M24 190H216V214H24Z" />
+          <circle class="svp-heat svp-heat--big svp-heat-anim" cx="120" cy="<%= big %>" r="19" />
+          <circle class="svp-heat svp-heat--small" cx="120" cy="<%= small %>" r="8" />
+          <text class="svp-note" x="120" y="248" text-anchor="middle"><%= t("#{key}.more_heat", scope: scope) %></text>
+          <text class="svp-note svp-note--dim" x="120" y="272" text-anchor="middle"><%= t("#{key}.connection", scope: scope) %></text>
+        </g>
+      <% end %>
+      <path class="art-far" d="M240 14V282" />
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ direct reverse both ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "svp-say", "svp-say--#{phase}", "svp-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

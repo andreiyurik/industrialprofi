@@ -1,0 +1,34 @@
+en:
+  diagrams:
+    cnc_lathe_zero:
+      alt: "A lathe seen from the side: Z to the right, X up. Machine zero M is in the top right corner, work zero W is on the right face of the workpiece on the axis of rotation; the offset from M to W is stored in G54. The tool approaches a Ø36 blank, turns it down to Ø30 over 40 mm and retracts"
+      legend: "M — machine zero · W — work zero (right face)"
+      idle: "Work zero W is the right face on the axis; the offset from machine zero M to W is stored in register G54"
+      home:
+        command: "G28 U0. W0.  T0101"
+        comment: "return to the reference point"
+        phase: "The machine returns to the reference point and takes tool 1 with offset 1 — every coordinate from here on is counted from W"
+      approach:
+        command: "G00 X36.0 Z2.0"
+        comment: "rapid move to the blank"
+        phase: "Rapid move to the blank: diameter 36 in X and 2 mm in front of the face in Z — the tool does not touch the part yet"
+      plunge:
+        command: "G01 X30.0 F0.15"
+        comment: "feed to diameter 30 mm"
+        phase: "Feed to diameter 30 mm — X values are diameters"
+      cut:
+        command: "G01 Z-40.0 F0.2"
+        comment: "turn along Z for 40 mm"
+        phase: "Turning along Z: Z is negative because the tool moves from the face W into the part, for 40 mm"
+      retract_x:
+        command: "G00 X36.0"
+        comment: "retract in X"
+        phase: "Retract in X — away from the part first"
+      retract_z:
+        command: "G00 Z50.0"
+        comment: "retract in Z"
+        phase: "Retract in Z — only after retracting in X"
+      end:
+        command: "M05  M30"
+        comment: "spindle stop, end of program"
+        phase: "The spindle is stopped, the program is finished"

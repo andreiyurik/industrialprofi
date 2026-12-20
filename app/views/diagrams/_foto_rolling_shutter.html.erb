@@ -1,0 +1,49 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.foto_rolling_shutter" %>
+<%= render layout: "diagrams/figure", locals: { slug: "foto-rolling-shutter", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 262" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="frs-label" x="20" y="28"><%= t("scene", scope: scope) %></text>
+      <text class="frs-label" x="260" y="28"><%= t("frame", scope: scope) %></text>
+
+      <rect class="art-ink art-body" x="20" y="40" width="200" height="180" rx="6" />
+      <rect class="art-ink art-body" x="260" y="40" width="200" height="180" rx="6" />
+      <path class="art-far" d="M20 70H220M20 100H220M20 130H220M20 160H220M20 190H220M260 70H460M260 100H460M260 130H460M260 160H460M260 190H460" />
+
+      <rect class="frs-pole frs-pole--scene frs-anim" x="30" y="40" width="16" height="180" />
+      <rect class="frs-flash frs-anim" x="20" y="40" width="200" height="180" rx="6" />
+
+      <g class="frs-scan frs-anim">
+        <path class="frs-scan__glow" d="M20 40H220" />
+        <path class="frs-scan__line" d="M20 40H220" />
+        <text class="frs-tag" x="212" y="34" text-anchor="end"><%= t("scan", scope: scope) %></text>
+      </g>
+
+      <path class="frs-ref frs-anim" d="M278 40V220" />
+      <g class="frs-rec frs-rec--rolling frs-anim">
+        <path class="frs-pole" d="M270 40H286L358 220H342Z" />
+      </g>
+      <g class="frs-rec frs-rec--global frs-anim">
+        <path class="frs-pole" d="M306 40H322V220H306Z" />
+      </g>
+
+      <path class="art-quiet" d="M24 242H70M62 236 70 242 62 248" />
+      <text class="frs-tag" x="82" y="247"><%= t("motion", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ rolling_start rolling_move rolling_done global_start global_wait global_snap ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "frs-say", "frs-say--#{phase.dasherize}", "frs-anim" ] %>
+    <% end %>
+  </p>
+
+  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("mode", scope: scope) %>">
+    <% %w[ rolling global ].each do |mode| %>
+      <label class="diagram__option">
+        <input type="radio" name="foto-rolling-shutter-mode-<%= uid %>" id="foto-rolling-shutter-<%= mode %>" <%= tag.attributes(checked: mode == "rolling") %>>
+        <%= t("modes.#{mode}", scope: scope) %>
+      </label>
+    <% end %>
+  </div>
+<% end %>

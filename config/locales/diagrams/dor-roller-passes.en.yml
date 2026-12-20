@@ -1,0 +1,13 @@
+en:
+  diagrams:
+    dor_roller_passes:
+      alt: "Roller passes over a new asphalt lane, seen from above: the roller makes parallel passes starting at the joint with the finished neighbouring lane, and each next pass shifts over and overlaps the previous one by 10–20 cm"
+      neighbour: "finished neighbouring lane"
+      joint: "joint"
+      overlap_top: "overlap"
+      overlap_bottom: "10–20 cm"
+      phases:
+        joint: "The first pass runs along the joint with the finished lane: passes go from the edge toward the centre"
+        shift: "The next pass shifts over and overlaps the previous one by 10–20 cm"
+        fill: "Pass by pass, the whole lane is compacted"
+        gaps: "Without overlap, narrow uncompacted strips would remain between passes, invisible to the eye"

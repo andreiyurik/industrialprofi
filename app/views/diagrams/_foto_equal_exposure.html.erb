@@ -1,0 +1,46 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.foto_equal_exposure" %>
+<% variants = { "a" => [ "2.8", "500" ], "b" => [ "5.6", "125" ], "c" => [ "16", "15" ] } %>
+<%= render layout: "diagrams/figure", locals: { slug: "foto-equal-exposure", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 250" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="fee-head" x="80" y="32" text-anchor="middle"><%= t("aperture", scope: scope) %></text>
+      <text class="fee-head" x="225" y="32" text-anchor="middle"><%= t("shutter", scope: scope) %></text>
+      <text class="fee-head" x="390" y="32" text-anchor="middle"><%= t("light", scope: scope) %></text>
+
+      <circle class="art-ink art-body" cx="80" cy="110" r="46" />
+      <circle class="fee-hole fee-anim" cx="80" cy="110" r="36" />
+      <text class="fee-sign" x="139" y="118" text-anchor="middle">×</text>
+
+      <rect class="art-ink art-body" x="150" y="102" width="150" height="16" rx="4" />
+      <rect class="fee-time fee-anim" x="150" y="102" width="150" height="16" rx="4" />
+      <text class="fee-sign" x="323" y="118" text-anchor="middle">=</text>
+
+      <rect class="art-ink art-body" x="350" y="50" width="80" height="120" rx="6" />
+      <rect class="fee-level" x="352" y="98" width="76" height="70" rx="4" />
+      <text class="fee-tag" x="390" y="196" text-anchor="middle"><%= t("same", scope: scope) %></text>
+
+      <% variants.each do |key, (stop, time)| %>
+        <text class="fee-value fee-v fee-v--<%= key %> fee-anim" x="80" y="196" text-anchor="middle">f/<%= stop %></text>
+        <text class="fee-value fee-v fee-v--<%= key %> fee-anim" x="225" y="146" text-anchor="middle"><%= t("seconds", scope: scope, value: time) %></text>
+      <% end %>
+      <text class="fee-tag" x="225" y="172" text-anchor="middle"><%= t("width", scope: scope) %></text>
+      <text class="fee-tag" x="80" y="224" text-anchor="middle"><%= t("iso", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% variants.each_key do |key| %>
+      <%= tag.span t("phases.#{key}", scope: scope), class: [ "fee-say", "fee-v", "fee-v--#{key}", "fee-anim" ] %>
+    <% end %>
+  </p>
+
+  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("mode", scope: scope) %>">
+    <% %w[ auto a b c ].each do |mode| %>
+      <label class="diagram__option">
+        <input type="radio" name="foto-equal-exposure-mode-<%= uid %>" id="foto-equal-exposure-<%= mode %>" <%= tag.attributes(checked: mode == "auto") %>>
+        <%= mode == "auto" ? t("auto", scope: scope) : t("modes.#{mode}", scope: scope) %>
+      </label>
+    <% end %>
+  </div>
+<% end %>

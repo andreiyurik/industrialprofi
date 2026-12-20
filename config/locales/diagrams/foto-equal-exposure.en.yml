@@ -1,0 +1,21 @@
+en:
+  diagrams:
+    foto_equal_exposure:
+      alt: "Equal exposure: aperture and shutter speed change in pairs. A wide f/2.8 with a short 1/500 s, f/5.6 with 1/125 s and a narrow f/16 with 1/15 s all put the same amount of light on the sensor"
+      aperture: "Aperture"
+      shutter: "Shutter speed"
+      light: "Light on the sensor"
+      same: "always the same"
+      seconds: "1/%{value} s"
+      width: "width is time"
+      iso: "ISO unchanged"
+      mode: "Value pair"
+      auto: "Demo"
+      modes:
+        a: "f/2.8 · 1/500"
+        b: "f/5.6 · 1/125"
+        c: "f/16 · 1/15"
+      phases:
+        a: "f/2.8 and 1/500 s: a wide opening for a short time — motion is frozen, depth of field is shallow"
+        b: "f/5.6 and 1/125 s: the aperture is stopped down two stops, the shutter is two stops longer — the same amount of light"
+        c: "f/16 and 1/15 s: a narrow opening for a long time — the same light, but motion is blurred and depth of field is deep"

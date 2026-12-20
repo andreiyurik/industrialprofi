@@ -1,0 +1,63 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.svar_transfer" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-transfer", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 290" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="art-ink art-body" x="152" y="10" width="36" height="28" rx="4" />
+      <path class="art-ink art-body" d="M30 244H310V268H30Z" />
+      <ellipse class="svt-pool" cx="170" cy="244" rx="46" ry="9" />
+
+      <g class="svt-mode svt-mode--kz svt-anim">
+        <path class="svt-arc svt-kz-arc" d="M170 205 150 244H190Z" />
+        <path class="svt-wire svt-kz-wire" d="M170 38V196" />
+        <g class="svt-kz-move">
+          <circle class="svt-drop svt-kz-drop" cx="170" cy="205" r="10" />
+        </g>
+      </g>
+
+      <g class="svt-mode svt-mode--gl svt-anim">
+        <path class="svt-arc svt-gl-arc" d="M170 150 140 244H200Z" />
+        <path class="svt-wire" d="M170 38V150" />
+        <circle class="svt-drop svt-gl-drop svt-gl-drop--a" cx="170" cy="166" r="16" />
+        <circle class="svt-drop svt-gl-drop svt-gl-drop--b" cx="170" cy="166" r="16" />
+        <path class="svt-spatter" d="M120 232 112 214M222 234 232 216M132 238 122 230" />
+      </g>
+
+      <g class="svt-mode svt-mode--sp svt-anim">
+        <path class="svt-arc" d="M170 140 124 244H216Z" />
+        <path class="svt-wire" d="M170 38V120L170 140" />
+        <path class="svt-wire svt-wire--tip" d="M166 120 170 142 174 120Z" />
+        <path class="art-dots svt-stream" d="M170 150V238" />
+      </g>
+
+      <g class="svt-info svt-info--kz svt-anim">
+        <text class="svt-head" x="306" y="62"><%= t("kz.name", scope: scope) %></text>
+        <text class="svt-big" x="306" y="100"><%= t("kz.volts", scope: scope) %></text>
+        <text class="svt-big" x="306" y="130"><%= t("kz.amps", scope: scope) %></text>
+        <text class="svt-small" x="306" y="162"><%= t("kz.rate", scope: scope) %></text>
+        <text class="svt-small" x="306" y="184"><%= t("kz.use", scope: scope) %></text>
+      </g>
+      <g class="svt-info svt-info--gl svt-anim">
+        <text class="svt-head" x="306" y="62"><%= t("gl.name", scope: scope) %></text>
+        <text class="svt-big" x="306" y="100"><%= t("gl.volts", scope: scope) %></text>
+        <text class="svt-big" x="306" y="130"><%= t("gl.amps", scope: scope) %></text>
+        <text class="svt-small" x="306" y="162"><%= t("gl.note1", scope: scope) %></text>
+        <text class="svt-small svt-warn" x="306" y="184"><%= t("gl.note2", scope: scope) %></text>
+      </g>
+      <g class="svt-info svt-info--sp svt-anim">
+        <text class="svt-head" x="306" y="62"><%= t("sp.name", scope: scope) %></text>
+        <text class="svt-big" x="306" y="100"><%= t("sp.volts", scope: scope) %></text>
+        <text class="svt-big" x="306" y="130"><%= t("sp.amps", scope: scope) %></text>
+        <text class="svt-small" x="306" y="162"><%= t("sp.note1", scope: scope) %></text>
+        <text class="svt-small" x="306" y="184"><%= t("sp.note2", scope: scope) %></text>
+      </g>
+      <text class="svt-small" x="170" y="286" text-anchor="middle"><%= t("workpiece", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ kz gl sp ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "svt-say", "svt-say--#{phase}", "svt-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

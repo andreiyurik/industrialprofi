@@ -1,0 +1,53 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.sant_water_seal" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-water-seal", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="art-tag" x="12" y="24"><%= t("room", scope: scope) %></text>
+      <path class="art-far" d="M0 40H100M200 40H290" />
+      <path class="art-ink art-body" d="M102 28H198L184 58H116Z" />
+
+      <path class="sws-wall" d="M150 58V140A40 40 0 0 0 230 140V100H330M330 36V270" />
+      <path class="sws-bore" d="M150 58V140A40 40 0 0 0 230 140V100H330M330 36V270" />
+      <path class="sws-water" d="M150 112V140A40 40 0 0 0 230 140V100H330" />
+
+      <path class="sws-cap sws-novent-only" d="M318 30H342" />
+      <text class="sws-label sws-novent-only" x="330" y="20" text-anchor="middle"><%= t("capped", scope: scope) %></text>
+      <text class="sws-label sws-vent-only" x="330" y="20" text-anchor="middle"><%= t("vent", scope: scope) %></text>
+
+      <g class="sws-air sws-vent-only">
+        <path d="M330 44l-5 -8h10ZM330 62l-5 -8h10Z" />
+        <text class="sws-label" x="348" y="62"><%= t("air", scope: scope) %></text>
+      </g>
+
+      <text class="sws-label" x="10" y="122"><%= t("seal", scope: scope) %></text>
+      <text class="sws-label" x="10" y="142"><%= t("seal_height", scope: scope) %></text>
+
+      <g class="sws-blocked">
+        <path class="art-dots sws-gas" d="M323 235V100H230V108" />
+      </g>
+      <g class="sws-open"><path class="art-dots sws-gas" d="M323 235V100H230V140A40 40 0 0 1 150 140V10" /></g>
+      <text class="sws-label sws-gas-label" x="316" y="262" text-anchor="end"><%= t("gas", scope: scope) %></text>
+
+      <g class="sws-flush"><path class="art-dots sws-drop" d="M337 76V270" /></g>
+      <text class="sws-label sws-negative sws-vacuum sws-novent-only" x="348" y="150"><%= t("vacuum", scope: scope) %></text>
+      <text class="sws-label sws-flush-label" x="348" y="214"><%= t("flush", scope: scope) %></text>
+
+      <text class="sws-label sws-negative sws-smell" x="162" y="18"><%= t("smell", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[normal flush strip open refill vflush vhold].each do |phase| %>
+      <span class="sws-phase sws-phase--<%= phase %> <%= phase.start_with?("v") ? "sws-vent-only" : "sws-novent-only" %>"><%= t("phases.#{phase}", scope: scope) %></span>
+    <% end %>
+    <span class="sws-phase sws-phase--normal-v sws-vent-only"><%= t("phases.normal", scope: scope) %></span>
+  </p>
+  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("choose", scope: scope) %>">
+    <% %w[novent vent].each do |mode| %>
+      <label class="diagram__option">
+        <input type="radio" id="sant-water-seal-<%= mode %>" name="sant-water-seal-mode-<%= uid %>" <% if mode == "novent" %>checked<% end %>>
+        <%= t("modes.#{mode}", scope: scope) %>
+      </label>
+    <% end %>
+  </div>
+<% end %>

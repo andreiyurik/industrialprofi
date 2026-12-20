@@ -1,0 +1,16 @@
+en:
+  diagrams:
+    svar_polarity:
+      alt: "Two wiring diagrams of a DC welding power source. Straight polarity, DCEN: electrode to the negative pole, workpiece to the positive pole, more heat goes into the workpiece. Reverse polarity, DCEP: electrode to the positive pole, workpiece to the negative pole, more heat goes into the electrode"
+      direct:
+        title: "Straight · DCEN"
+        more_heat: "more heat in the workpiece"
+        connection: "electrode “−”, workpiece “+”"
+      reverse:
+        title: "Reverse · DCEP"
+        more_heat: "more heat in the electrode"
+        connection: "electrode “+”, workpiece “−”"
+      phases:
+        direct: "Straight polarity: electrode on “−”, workpiece on “+” — more heat goes into the workpiece"
+        reverse: "Reverse polarity: electrode on “+”, workpiece on “−” — more heat falls on the electrode"
+        both: "Polarity is which pole of the source the electrode is connected to; it decides where more heat is released"

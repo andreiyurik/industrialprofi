@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    dor_frost_heave:
+      alt: "Cross-section of the subgrade in winter: the freezing front moves down, frost-susceptible soil draws water up from below, ice lenses grow at the front and lift the pavement — more over the wetter section where groundwater is higher; in spring the ice melts, the soil settles unevenly and a crack appears along the boundary between sections"
+      dry: "drier section"
+      wet: "wetter section"
+      groundwater: "groundwater"
+      front_top: "freezing"
+      front_bottom: "front"
+      phases:
+        freeze: "In winter the freezing front moves down into the subgrade"
+        draw: "Frost-susceptible soil draws water up from below, and ice lenses grow at the front"
+        lift: "Ice takes up almost 9% more volume: the pavement lifts unevenly — more where there is more water"
+        thaw: "In spring the ice melts, the soil settles unevenly, and a crack appears along the boundary between sections"

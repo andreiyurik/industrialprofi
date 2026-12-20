@@ -1,0 +1,42 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.dor_roller_passes" %>
+<%= render layout: "diagrams/figure", locals: { slug: "dor-roller-passes", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 520 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="dor-rp-lane" x="20" y="66" width="380" height="164" />
+      <rect class="dor-rp-done" x="20" y="230" width="380" height="52" />
+      <text class="dor-rp-note" x="30" y="262"><%= t("neighbour", scope: scope) %></text>
+
+      <rect class="dor-rp-strip dor-rp-strip--one dor-rp-anim" x="20" y="166" width="380" height="64" />
+      <rect class="dor-rp-strip dor-rp-strip--two dor-rp-anim" x="20" y="116" width="380" height="64" />
+      <rect class="dor-rp-strip dor-rp-strip--three dor-rp-anim" x="20" y="66" width="380" height="64" />
+
+      <path class="art-ink" d="M20 230H400M20 66H400" />
+      <text class="dor-rp-note" x="412" y="235"><%= t("joint", scope: scope) %></text>
+
+      <g class="dor-rp-overlap dor-rp-overlap--one dor-rp-anim">
+        <rect class="dor-rp-band" x="20" y="166" width="380" height="14" />
+        <text class="dor-rp-note" x="412" y="170"><%= t("overlap_top", scope: scope) %></text>
+        <text class="dor-rp-note" x="412" y="187"><%= t("overlap_bottom", scope: scope) %></text>
+      </g>
+      <g class="dor-rp-overlap dor-rp-overlap--two dor-rp-anim">
+        <rect class="dor-rp-band" x="20" y="116" width="380" height="14" />
+        <text class="dor-rp-note" x="412" y="120"><%= t("overlap_top", scope: scope) %></text>
+        <text class="dor-rp-note" x="412" y="137"><%= t("overlap_bottom", scope: scope) %></text>
+      </g>
+
+      <g class="dor-rp-roller dor-rp-anim">
+        <rect class="dor-rp-drum" x="20" y="166" width="12" height="64" rx="3" />
+        <rect class="dor-rp-drum" x="78" y="166" width="12" height="64" rx="3" />
+        <rect class="art-ink art-body" x="32" y="180" width="46" height="36" rx="5" />
+        <rect class="art-quiet" x="42" y="188" width="26" height="20" rx="3" />
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ joint shift fill gaps ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "dor-rp-say", "dor-rp-say--#{phase}", "dor-rp-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

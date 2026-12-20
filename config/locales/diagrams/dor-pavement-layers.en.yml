@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    dor_pavement_layers:
+      alt: "Cross-section of a road structure: layers are laid bottom to top — subgrade, sand drainage layer, base, lower and upper surfacing courses; then the wheel load spreads downward as a widening, weakening cone"
+      layers:
+        upper: "upper surfacing course"
+        lower: "lower surfacing course"
+        base: "base"
+        sand: "sand layer"
+        earth: "subgrade"
+      phases:
+        build: "The road structure is built bottom to top, layer by layer, each accepted separately"
+        press: "The wheel presses on a small contact patch of the top layer"
+        spread: "Deeper down, the load spreads over a larger area and weakens — lower layers need different strength"

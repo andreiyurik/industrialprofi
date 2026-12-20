@@ -1,0 +1,48 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.dor_frost_heave" %>
+<%= render layout: "diagrams/figure", locals: { slug: "dor-frost-heave", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 520 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="dor-fh-side" x="114" y="34" text-anchor="middle"><%= t("dry", scope: scope) %></text>
+      <text class="dor-fh-side" x="306" y="34" text-anchor="middle"><%= t("wet", scope: scope) %></text>
+
+      <rect class="dor-fh-soil" x="20" y="90" width="380" height="180" />
+      <path class="dor-fh-water" d="M20 250H190C205 250 215 200 230 200H400V270H20Z" />
+      <path class="dor-fh-table" d="M20 250H190C205 250 215 200 230 200H400" />
+      <text class="dor-fh-note" x="30" y="266"><%= t("groundwater", scope: scope) %></text>
+      <path class="art-ink" d="M20 90V270H400V90" />
+
+      <% [ 60, 114, 168 ].each do |x| %>
+        <path class="art-dots dor-fh-rise dor-fh-anim" d="M<%= x %> 244V158" />
+      <% end %>
+      <% [ 252, 306, 360 ].each do |x| %>
+        <path class="art-dots dor-fh-rise dor-fh-anim" d="M<%= x %> 194V158" />
+      <% end %>
+
+      <rect class="dor-fh-lens dor-fh-lens--left dor-fh-anim" x="20" y="144" width="188" height="6" />
+      <rect class="dor-fh-lens dor-fh-lens--right dor-fh-anim" x="212" y="134" width="188" height="16" />
+
+      <g class="dor-fh-half dor-fh-half--left dor-fh-anim">
+        <rect class="dor-fh-slab dor-fh-anim" x="20" y="90" width="188" height="60" />
+        <rect class="dor-fh-road" x="20" y="66" width="188" height="24" rx="3" />
+      </g>
+      <g class="dor-fh-half dor-fh-half--right dor-fh-anim">
+        <rect class="dor-fh-slab dor-fh-anim" x="212" y="90" width="188" height="60" />
+        <rect class="dor-fh-road" x="212" y="66" width="188" height="24" rx="3" />
+      </g>
+      <path class="dor-fh-crack dor-fh-anim" d="M210 60 205 72 214 80 206 90 213 100" />
+
+      <g class="dor-fh-front dor-fh-anim">
+        <path class="dor-fh-line" d="M20 110H400" />
+        <text class="dor-fh-note" x="408" y="106"><%= t("front_top", scope: scope) %></text>
+        <text class="dor-fh-note" x="408" y="124"><%= t("front_bottom", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ freeze draw lift thaw ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "dor-fh-say", "dor-fh-say--#{phase}", "dor-fh-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

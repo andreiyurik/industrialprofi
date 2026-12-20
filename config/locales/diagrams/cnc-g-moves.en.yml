@@ -1,0 +1,27 @@
+en:
+  diagrams:
+    cnc_g_moves:
+      alt: "Four tool paths from point A to point B: G00 is a rapid move, the axes travel at once and the path may be bent; G01 is a straight line at feed F; G02 is a clockwise arc; G03 is a counter-clockwise arc"
+      center: "centre"
+      g00:
+        command: "G00 X10 Y10"
+        alt: "rapid traverse"
+        tag: "no cutting"
+      g01:
+        command: "G01 X10 Y10"
+        alt: "F is modal"
+        tag: "cutting, line"
+      g02:
+        command: "G02 X10 Y10 R10"
+        alt: "or I10 J0"
+        tag: "clockwise"
+      g03:
+        command: "G03 X10 Y10 R10"
+        alt: "or I0 J10"
+        tag: "counter-clockwise"
+      phases:
+        g00: "G00: both axes move at once, each at its own maximum speed, so the path is not necessarily straight — positioning only, never cutting"
+        g01: "G01: a straight move to the same point B at the programmed feed F"
+        g02: "G02: a clockwise arc; the centre is given from point A: I10 J0"
+        g03: "G03: a counter-clockwise arc; the centre is given from point A: I0 J10"
+        all: "Four commands lead from A to B in different ways: G00 and G01 along lines, G02 and G03 along arcs in opposite directions"

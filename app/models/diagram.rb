@@ -14,7 +14,26 @@ class Diagram
     osi-layers
     ohms-law
     dial-indicator
+    auto-four-stroke
+    auto-brake-circuit
+    auto-can-bus
     push-button
+    cnc-g-moves
+    cnc-lathe-zero
+    cnc-g71
+    dor-frost-heave
+    dor-pavement-layers
+    dor-roller-passes
+    foto-depth-of-field
+    foto-equal-exposure
+    foto-rolling-shutter
+    foto-shutter-angle
+    sant-heating-circuits
+    sant-pressure-test
+    sant-water-seal
+    svar-polarity
+    svar-tig-cycle
+    svar-transfer
   ].freeze
   STATIC = %w[cabinet-signal rs485-modbus].freeze
   FRAMED = %w[dial-indicator push-button].freeze
