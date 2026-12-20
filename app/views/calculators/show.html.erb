@@ -26,23 +26,12 @@
       <%= render "calculators/forms/#{@calculator.slug}", calculator: @calculator %>
     <% end %>
 
-    <%= render "calculators/method", calculator: @calculator %>
+    <%= render "calculators/method", calculator: @calculator, norm: t("calculators.#{@calculator.slug}.norm", default: "") %>
 
-    <% norm = t("calculators.#{@calculator.slug}.norm", default: "") %>
-    <% if norm.present? %>
-      <p class="calc-norm">
-        <%= icon_tag "file-text" %>
-        <span><%= norm %></span>
-      </p>
-    <% end %>
-
-    <div class="callout callout--important calc-disclaimer">
-      <p class="callout__label">
-        <%= icon_tag "info" %>
-        <span><%= t("calculators.disclaimer_label") %></span>
-      </p>
-      <p><%= t("calculators.disclaimer") %></p>
-    </div>
+    <p class="calc-norm calc-disclaimer">
+      <%= icon_tag "info" %>
+      <span><strong><%= t("calculators.disclaimer_label") %>.</strong> <%= t("calculators.disclaimer") %></span>
+    </p>
 
     <% lesson = @calculator.lesson %>
     <% if lesson && (lesson.publicly_visible? || Current.user&.can_edit_path?(lesson.path)) %>
