@@ -16,6 +16,18 @@ class GlossaryTerm < ApplicationRecord
       .where(courses: { status: "published" }, paths: { status: "published" })
   }
 
+  # SQLite folds case for Latin only, so Cyrillic is compared in Ruby.
+  def self.search(text, limit: 5)
+    needle = text.to_s.strip.downcase
+    return [] if needle.length < 2
+
+    ids = published.where(paths: { locale: I18n.locale }).pluck(:id, :abbr, :full)
+                   .select { |_id, abbr, full| abbr.downcase.start_with?(needle) || full.downcase.include?(needle) }
+                   .sort_by { |_id, abbr, _full| [ abbr.downcase == needle ? 0 : 1, abbr ] }
+                   .uniq { |_id, abbr, _full| abbr }.first(limit).map(&:first)
+    includes(lesson: :path).in_order_of(:id, ids).to_a
+  end
+
   def self.for_path(path)
     published.where(lessons: { path_id: path.id }).includes(:lesson).alphabetical
   end

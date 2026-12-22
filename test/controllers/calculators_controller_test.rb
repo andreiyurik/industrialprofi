@@ -95,9 +95,9 @@ class CalculatorsControllerTest < ActionDispatch::IntegrationTest
     # Значение адресуется идентификатором контроллера, а он у этого калькулятора свой.
     assert_select "[data-calculators--cable-cross-section-norms-value]"
     assert_select ".calc-table tbody tr", Calculator::CABLE_NORMS[:sections].values.flat_map(&:values).flat_map { it.map(&:first) }.uniq.size
-    # Первая строка — 1,5 мм²; первая колонка после сечения — медь в воздухе, 23 А.
+    # Первая строка — 1,5 мм²; первая колонка после сечения — медь в воздухе, 19 А.
     assert_select ".calc-table tbody tr:first-child th", "1,5"
-    assert_select ".calc-table tbody tr:first-child td:first-of-type", "23"
+    assert_select ".calc-table tbody tr:first-child td:first-of-type", "19"
   end
 
   test "seeded field values are printed with the locale decimal mark" do

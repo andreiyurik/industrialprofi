@@ -1,5 +1,5 @@
-<%# locals: (path:, completed_count: 0, courses_count: nil) -%>
-<% courses_count ||= path.courses_count %>
+<%# locals: (path:, completed_count: 0, lesson_counts: path.inventory.counts) -%>
+<% articles, tasks = lesson_counts.values_at("lesson", "practice").map(&:to_i) %>
 <%# view-transition-name must stay on this box (matching _hub_header's), never on the text inside — renaming either side kills the morph. %>
 <a href="<%= path_path(path) %>" class="panel panel--hover path-card"
    style="view-transition-name: path-<%= path.slug %>">
@@ -16,12 +16,12 @@
   <div class="path-card__foot">
     <div class="path-card__meta-row">
       <span class="path-card__meta">
-        <% if courses_count.positive? %><%= russian_pluralize(courses_count, :course) %> · <% end %><%= russian_pluralize(path.lessons_count, :lesson) %>
+        <%= t("courses.lessons_count", count: articles) %><% if tasks.positive? %> · <%= t("projects.tasks", count: tasks) %><% end %>
       </span>
       <span class="path-card__go" aria-hidden="true">→</span>
     </div>
     <% if completed_count.positive? %>
-      <%= render "shared/progress_bar", completed: completed_count, total: path.lessons_count %>
+      <%= render "shared/progress_bar", completed: completed_count, total: articles + tasks %>
     <% end %>
   </div>
 </a>

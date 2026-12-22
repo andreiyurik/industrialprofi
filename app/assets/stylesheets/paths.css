@@ -15,7 +15,9 @@
   margin-block-start: 3.5rem;
 }
 
+/* auto-fill keeps a lone card one column wide instead of a full-width poster. */
 .catalog-hobby .catalog-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
   margin-block-start: 0;
 }
 
@@ -200,7 +202,8 @@
 
 .path-card__poster--emblem {
   align-items: center;
-  aspect-ratio: 480 / 258;
+  aspect-ratio: 480 / 264;
+  box-sizing: content-box;
   color: var(--color-subtle-dark);
   display: flex;
   justify-content: center;
@@ -230,15 +233,11 @@
 
 /* Clamped so an editor's long description can't break the card's row alignment. */
 .path-card__desc {
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
   color: var(--color-subtle-dark);
-  display: -webkit-box;
   font-size: 0.875rem;
   hyphens: none;
   line-height: 1.5;
   margin-block: 0;
-  overflow: hidden;
 }
 
 /* margin-block-start: auto pins this to the card's base so cards in a row align. */

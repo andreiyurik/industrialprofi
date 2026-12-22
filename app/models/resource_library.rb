@@ -22,6 +22,13 @@ class ResourceLibrary
     [ scope.count, scope.maximum(:updated_at)&.to_f ]
   end
 
+  def self.search(text, limit: 5)
+    words = text.to_s.downcase.scan(SearchQuery::TERM)
+    return [] if words.join.length < 3
+
+    self.for.select { |entry| words.all? { |word| entry.title.downcase.include?(word) } }.first(limit)
+  end
+
   def initialize(path:, version: nil)
     @path = path
     @version = version

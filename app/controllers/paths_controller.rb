@@ -10,7 +10,7 @@ class PathsController < ApplicationController
 
     @paths = Path.in_catalog.localized.industrial.ordered
     @hobby_paths = Path.in_catalog.localized.hobby.ordered
-    @course_counts = Path.published_course_counts
+    @lesson_counts = Path.open_lesson_counts
     @completed_counts = signed_in? ? Current.user.lesson_completions.joins(:lesson).group("lessons.path_id").count : {}
     @pending_illustrations = IllustrationCensus.pending_total
     @revisions_count = LessonRevision.in_catalog.count
