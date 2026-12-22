@@ -43,4 +43,18 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     get new_session_path
     assert_redirected_to dashboard_path
   end
+
+  test "a return address with control characters is ignored" do
+    [ "/\t/evil.example", "/\\evil.example", "//evil.example" ].each do |address|
+      get new_session_path(return_to: address)
+      post session_path, params: { email_address: users(:member).email_address, password: "password" }
+      assert_redirected_to dashboard_path
+      delete session_path
+    end
+  end
+
+  test "the open direct-upload endpoint is closed" do
+    post "/rails/active_storage/direct_uploads", params: { blob: { filename: "a.png", byte_size: 1, checksum: "x", content_type: "image/png" } }
+    assert_response :not_found
+  end
 end
