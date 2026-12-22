@@ -16,4 +16,15 @@ class PaletteTest < ApplicationSystemTestCase
     assert_no_current_path paths_path
     assert_no_current_path(/search/)
   end
+
+  test "Enter right after typing waits for the new answer instead of opening the old one" do
+    LessonSearch.rebuild
+    visit paths_path
+    find("body").send_keys([ :control, "k" ])
+    find("#palette_q").set("заземление")
+    assert_selector ".palette-result", text: lessons(:zazemlenie).title
+
+    find("#palette_q").set("закон ома").send_keys(:enter)
+    assert_current_path calculator_path("ohms-law")
+  end
 end

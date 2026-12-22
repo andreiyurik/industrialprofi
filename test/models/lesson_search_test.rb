@@ -63,6 +63,16 @@ class LessonSearchTest < ActiveSupport::TestCase
     assert_empty LessonSearch.new("1.7.83").results
   end
 
+  test "an inflected word is not taken for a mistake" do
+    lessons(:zazemlenie).update!(title: "Заземление электроустановок")
+
+    assert_nil SearchQuery.new("заземлением").corrected
+  end
+
+  test "a runaway query is cut short" do
+    assert_equal SearchQuery::MAX_LENGTH, SearchQuery.new("а" * 10_000).text.length
+  end
+
   test "blank query returns nothing" do
     assert_empty LessonSearch.new("   ").results
   end
