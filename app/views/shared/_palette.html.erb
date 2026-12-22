@@ -1,6 +1,6 @@
 <%# /search is the full-page no-JS fallback; this dialog reuses the same server view for live results. %>
 <dialog id="palette" class="palette" data-palette-target="dialog"
-        data-action="keydown->palette#navigate click->palette#backdropClose turbo:before-cache@document->palette#close">
+        data-action="keydown->palette#navigate input->palette#forget close->palette#forget turbo:frame-load->palette#openAwaited click->palette#backdropClose turbo:before-cache@document->palette#close">
   <%= form_with url: search_path, method: :get, class: "palette__form",
         data: { controller: "auto-submit", auto_submit_debounce_value: 300,
                 turbo_frame: "palette_results" } do %>
