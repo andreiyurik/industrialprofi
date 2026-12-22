@@ -1,8 +1,8 @@
 class LessonSuggestionsController < ApplicationController
   # Requires an account: identity backs attribution and the trust ladder; signed-out
   # visitors hit the default auth gate, which returns them to the form after signing in.
-  rate_limit to: 5, within: 1.hour, only: :create,
-             with: -> { redirect_to lesson_path(params[:lesson_slug]), alert: t("auth.rate_limited") }
+  rate_limit to: 10, within: 1.hour, only: :create, by: -> { Current.user.id },
+             with: -> { return_draft(t("suggestions.rate_limited")) }
 
   # Caps standing backlog per account — the rate limit throttles velocity, this throttles
   # accumulation. Trusted editors are exempt: they clear the queue, they don't flood it.
@@ -18,28 +18,38 @@ class LessonSuggestionsController < ApplicationController
   end
 
   def create
-    @lesson = Lesson.find_by!(slug: params[:lesson_slug])
-
-    @suggestion = @lesson.lesson_suggestions.new(suggestion_params)
-    @suggestion.user = Current.user
-    @suggestion.author_name = Current.user.name
+    build_suggestion
     @suggestion.capture_base_content
 
     if @suggestion.save
       redirect_to lesson_path(@lesson), notice: I18n.t("flash.suggestion_submitted")
     else
-      @section = %w[body task description].include?(@suggestion.section) ? @suggestion.section : "body"
       render :new, status: :unprocessable_entity
     end
   end
 
   private
 
+  def build_suggestion
+    @lesson = Lesson.find_by!(slug: params[:lesson_slug])
+    @suggestion = @lesson.lesson_suggestions.new(suggestion_params)
+    @suggestion.user = Current.user
+    @suggestion.author_name = Current.user.name
+    @section = LessonRevision::SECTIONS.include?(@suggestion.section) ? @suggestion.section : "body"
+  end
+
+  # Re-renders the form with the author's text: a redirect would throw the work away.
+  def return_draft(message)
+    build_suggestion
+    flash.now[:alert] = message
+    render :new, status: :too_many_requests
+  end
+
   def ensure_pending_within_cap
     return if Current.user.can_edit_content?
     return if Current.user.lesson_suggestions.pending.count < MAX_PENDING_PER_USER
 
-    redirect_to lesson_path(params[:lesson_slug]), alert: t("flash.too_many_pending")
+    return_draft(t("flash.too_many_pending"))
   end
 
   def prepopulate_rich_body

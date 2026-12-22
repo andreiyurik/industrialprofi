@@ -20,8 +20,8 @@ class Admin::RevisionsControllerTest < ActionDispatch::IntegrationTest
     assert_match I18n.t("revisions.rollback"), response.body
   end
 
-  test "rollback restores a past version as a new revision" do
-    target = @lesson.lesson_revisions.find_by(version: 1)
+  test "rollback restores the text from before an edit as a new revision" do
+    target = @lesson.lesson_revisions.find_by(version: 2)
 
     assert_difference -> { @lesson.lesson_revisions.count }, 1 do
       post rollback_admin_lesson_revision_path(@lesson, target)
@@ -32,5 +32,15 @@ class Admin::RevisionsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "rollback", newest.source
     assert_equal 3, newest.version
     assert_redirected_to admin_lesson_revisions_path(@lesson)
+  end
+
+  test "rolling back an edit that dropped a diagram brings the diagram back" do
+    lesson = lessons(:zazemlenie)
+    lesson.update!(body: "Текст\n\n![Схема](diagram:current-loop)")
+    lesson.revise!(section: "body", html: "<p>Без схемы</p>", editor_name: "A", edit_reason: nil, source: "suggestion")
+
+    post rollback_admin_lesson_revision_path(lesson, lesson.lesson_revisions.first)
+
+    assert_includes lesson.reload.section_html("body"), "current-loop"
   end
 end

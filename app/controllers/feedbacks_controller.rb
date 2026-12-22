@@ -6,7 +6,11 @@ class FeedbacksController < ApplicationController
     @feedback = Feedback.new(page_url: params[:from].presence)
     # Arriving from the catalog's «предложить профессию» tile: tailors the page and
     # seeds a marker so profession ideas stand out. Still a plain Feedback, no separate model.
-    if params[:about] == "profession"
+    if params[:about] == "error"
+      @title = t("feedbacks.error_title")
+      @intro = t("feedbacks.error_intro")
+      @placeholder = t("feedbacks.error_placeholder")
+    elsif params[:about] == "profession"
       @feedback.body = t("feedbacks.profession_prefill")
       @title = t("feedbacks.profession_title")
       @intro = t("feedbacks.profession_intro")
@@ -18,7 +22,7 @@ class FeedbacksController < ApplicationController
 
     if @feedback.save
       FeedbackMailer.new_message(@feedback).deliver_later
-      redirect_to dashboard_path, notice: t("feedbacks.sent", email: Current.user.email_address)
+      redirect_to @feedback.lesson_page? ? @feedback.page_url : dashboard_path, notice: t("feedbacks.sent", email: Current.user.email_address)
     else
       render :new, status: :unprocessable_entity
     end

@@ -30,6 +30,23 @@ class FeedbacksControllerTest < ActionDispatch::IntegrationTest
     assert_select ".feedback__promise .icon--paper-plane-tilt"
   end
 
+  test "a mistake reported from an article returns to that article" do
+    sign_in_as users(:member)
+    article = lesson_path(lessons(:pteep))
+
+    get new_feedback_url(about: "error", from: article)
+    assert_match I18n.t("feedbacks.error_title"), response.body
+
+    post feedbacks_url, params: { feedback: { body: "Опечатка", page_url: article } }
+    assert_redirected_to article
+  end
+
+  test "a foreign page address never becomes the redirect target" do
+    sign_in_as users(:member)
+    post feedbacks_url, params: { feedback: { body: "Привет", page_url: "//evil.example/ru/lessons/x" } }
+    assert_redirected_to dashboard_url
+  end
+
   test "rejects an empty message" do
     sign_in_as users(:member)
 

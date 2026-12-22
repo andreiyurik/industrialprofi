@@ -208,6 +208,10 @@ module ApplicationHelper
   # Bump when the render pipeline changes — template-digest busting doesn't reach a helper cache.
   LESSON_CONTENT_RENDER_VERSION = 10
 
+  def return_to_params
+    controller_path == "lessons" ? { return_to: request.path } : {}
+  end
+
   def lesson_content(lesson, field)
     @lesson_content ||= {}
     @lesson_content[[ lesson.id, field ]] ||=

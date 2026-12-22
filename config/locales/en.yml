@@ -1671,6 +1671,7 @@ en:
     next_lesson: "Next article"
     found_error_question: "Found a mistake?"
     suggest_edit: "Suggest an edit"
+    report_error: "Report a mistake"
 
   about:
     page_title: "About — industrialprofi.com"
@@ -2246,6 +2247,9 @@ en:
   feedbacks:
     title: "Write to me"
     intro: "This is a direct line to the project's author. The project is at an early stage and built for the long run — right now every remark changes it noticeably. Ideas, bugs, questions, impressions — write as it is, no need to be formal."
+    error_title: "Found a mistake in an article?"
+    error_intro: "Say in a few words what is wrong. You don’t have to edit the article: I will check and fix it."
+    error_placeholder: "For example: the pressure table says 0.6 MPa but it should be 0.75"
     profession_title: "Suggest a profession"
     profession_intro: "Which profession is missing from the catalog? Name it and say why it's in demand — I take the most-requested ones next."
     profession_prefill: "Suggesting a profession: "
@@ -2415,6 +2419,7 @@ en:
     suggestion_submitted: "Thanks! Your suggestion was sent for review."
     too_many_pending: "You already have a lot of edits waiting for review. Wait for a decision on those before sending more."
     suggestion_approved: "Edit accepted and applied"
+    suggestion_needs_review: "This edit can’t be approved in one click: see the warning below."
     suggestion_rejected: "Edit rejected"
     reject_needs_reason: "Give a reason for rejecting it — the author will see it and can suggest a better edit."
     resource_suggestion_approved: "Source added to the article"
@@ -2431,6 +2436,8 @@ en:
     section_body: "Body"
     section_task: "Task"
     section_description: "Description"
+    no_uploads: "Files can’t be uploaded here. Suggest a picture by adding its link to the edit reason."
+    rate_limited: "Too many edits this hour. Your text below is safe: send it a little later."
     field_content: "Text (Markdown)"
     field_content_hint: "Edit the text below. Use the toolbar to format it."
     placeholder: "Edit the text and, if useful, explain what you're changing and why"
@@ -3036,16 +3043,19 @@ en:
     reason_hint: "What are you changing, and why? This helps the reviewer."
     reason_hint_admin: "Optional. Saved in the version history."
     reason_placeholder: "For example: clarified PUE clause 1.7.3"
-    rollback_reason: "Rolled back to version %{version}"
+    rollback_reason: "Restored the text from before version %{version}"
     show_more: "Show more"
     back: "Back to history"
     none: "No changes yet"
     dates:
       today: "Today"
       yesterday: "Yesterday"
-    rollback: "Roll back"
-    confirm_rollback: "Roll the article back to version %{version}?"
-    stale_warning: "The article has changed since this edit — the diff is shown against the current text."
+    rollback: "Restore the text before this edit"
+    confirm_rollback: "Restore the text from before version %{version}? Later edits to this section are undone too."
+    stale_warning: "The article changed after this edit was sent, so it can’t be approved: it would erase the newer text. Carry over what is useful in the article editor, or reject it and ask for a fresh one."
+    lost_figures_warning:
+      one: "This edit removes %{count} picture or diagram from the article. Approve only if that is intended."
+      other: "This edit removes %{count} pictures or diagrams from the article. Approve only if that is intended."
     sections:
       body: "Body"
       task: "Task"

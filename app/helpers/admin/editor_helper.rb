@@ -14,12 +14,27 @@ module Admin::EditorHelper
     }
   end
 
+  # Uploads stay blocked, but attachments must stay on: "false" strips the article's own images.
+  def lexxy_reader_options
+    {
+      data: {
+        controller: "lexxy-uploads",
+        "lexxy-uploads-max-bytes-value": 0,
+        "lexxy-uploads-message-value": t("suggestions.no_uploads")
+      }
+    }
+  end
+
   # Lexxy imports a plain <img> as image/* and drops it as not permitted, so images arrive as attachments.
   def editor_html(markdown)
     return "" if markdown.blank?
 
     html = sanitize(Lesson.encode_placeholder_srcs(Markdown.to_html(markdown)),
       tags: ApplicationHelper::MARKDOWN_TAGS, attributes: ApplicationHelper::MARKDOWN_ATTRS)
+    images_as_attachments(html)
+  end
+
+  def images_as_attachments(html)
     fragment = Nokogiri::HTML5.fragment(html)
     fragment.css("img").each do |img|
       if (attachment = editor_attachment_for(img))

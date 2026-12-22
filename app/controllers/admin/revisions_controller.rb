@@ -11,7 +11,7 @@ module Admin
       ActiveRecord::Base.transaction do
         @lesson.revise!(
           section: revision.section,
-          html: revision.content_after,
+          html: helpers.images_as_attachments(revision.content_before.to_s),
           editor_name: nil,
           edit_reason: I18n.t("revisions.rollback_reason", version: revision.version),
           source: "rollback"

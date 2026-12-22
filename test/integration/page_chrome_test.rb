@@ -23,7 +23,7 @@ class PageChromeTest < ActionDispatch::IntegrationTest
   test "sign-in page opts out of Turbo's snapshot cache" do
     get new_session_path
 
-    assert_select "meta[name=?][content=?]", "turbo-visit-control", "reload"
+    assert_select "meta[name=?][content=?]", "turbo-cache-control", "reload"
   end
 
   test "every page carries the language globe with a menu naming each language in its own tongue" do

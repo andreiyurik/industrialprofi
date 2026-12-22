@@ -3,10 +3,8 @@ class SessionsController < ApplicationController
   rate_limit to: 10, within: 3.minutes, only: :create,
              with: -> { redirect_to new_session_path, alert: t("auth.rate_limited") }
 
-  # return_to carries a guest back after signing in; the regex only allows a same-site
-  # path, so this can never be used to bounce someone off-site.
   def new
-    session[:return_to_after_authenticating] = params[:return_to] if params[:return_to]&.match?(%r{\A/[^/\\]})
+    remember_return_to
   end
 
   def create

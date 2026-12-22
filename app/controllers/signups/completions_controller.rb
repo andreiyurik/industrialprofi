@@ -14,7 +14,7 @@ class Signups::CompletionsController < ApplicationController
       signup.clear!
       start_new_session_for @user
       flash[:welcome_letter] = true
-      redirect_to dashboard_path
+      redirect_to post_authenticating_url
     else
       render :new, status: :unprocessable_entity
     end

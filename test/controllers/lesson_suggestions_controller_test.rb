@@ -59,8 +59,8 @@ class LessonSuggestionsControllerTest < ActionDispatch::IntegrationTest
         lesson_suggestion: { section: "body", body_markdown: "one more" }
       }
     end
-    assert_redirected_to lesson_path(lessons(:pteep))
-    assert_equal I18n.t("flash.too_many_pending"), flash[:alert]
+    assert_response :too_many_requests
+    assert_includes response.body, I18n.t("flash.too_many_pending")
   end
 
   test "decided suggestions do not count toward the pending cap" do
