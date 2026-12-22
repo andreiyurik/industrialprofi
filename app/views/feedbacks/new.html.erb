@@ -16,7 +16,7 @@
         <div class="feedback__field">
           <%= f.label :body, t("feedbacks.body_label"), class: "feedback__label" %>
           <%= f.text_area :body, rows: 7, required: true, maxlength: 5_000, autofocus: true,
-                placeholder: t("feedbacks.body_placeholder"), class: "input input--textarea" %>
+                placeholder: @placeholder || t("feedbacks.body_placeholder"), class: "input input--textarea" %>
         </div>
         <%= f.submit t("feedbacks.send"), class: "btn btn--reversed btn--large" %>
       <% end %>

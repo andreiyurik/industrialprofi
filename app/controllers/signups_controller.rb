@@ -7,6 +7,7 @@ class SignupsController < ApplicationController
              with: -> { redirect_to new_signup_path, alert: t("auth.rate_limited") }
 
   def new
+    remember_return_to
   end
 
   def create

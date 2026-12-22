@@ -12,6 +12,10 @@ module Admin
     end
 
     def approve
+      if @suggestion.pending? && (@suggestion.stale? || (params[:inline] && @suggestion.lost_figures.positive?))
+        return redirect_to admin_lesson_suggestion_path(@suggestion), alert: t("flash.suggestion_needs_review")
+      end
+
       if @suggestion.status == "pending"
         ActiveRecord::Base.transaction do
           stage_before = @suggestion.lesson.path.maturity_stage

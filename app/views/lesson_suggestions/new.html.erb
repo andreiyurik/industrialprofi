@@ -38,9 +38,8 @@
       <div class="admin-form__field admin-form__field--lg">
         <label><%= t("suggestions.field_content") %></label>
         <p class="admin-form__hint"><%= t("suggestions.field_content_hint") %></p>
-        <%# attachments: false disables uploads entirely — readers must never write files to the SQLite disk. %>
-        <%= f.rich_text_area :rich_body, class: "lexxy-content", attachments: "false",
-              placeholder: t("suggestions.placeholder") %>
+        <%= f.rich_text_area :rich_body, class: "lexxy-content lexxy-content--no-uploads",
+              placeholder: t("suggestions.placeholder"), **lexxy_reader_options %>
       </div>
 
       <div class="admin-form__field admin-form__field--lg">

@@ -63,7 +63,9 @@
 
     <%# One built stylesheet, not 64 <link> tags — each one blocks first paint. %>
     <%= render "shared/theme" %>
-    <%= stylesheet_link_tag "application", *vendor_stylesheets, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%# Editor pages load more of these; "reload" would refetch the next page and lose its flash. %>
+    <%= stylesheet_link_tag(*vendor_stylesheets, "data-turbo-track": "dynamic") if vendor_stylesheets.any? %>
     <%= javascript_importmap_tags %>
     <%# Preload Stimulus's two boot files directly, or importmap's on-demand loading adds two round trips before anything can react. %>
     <%= javascript_module_preload_tag asset_path("controllers/index.js"), asset_path("controllers/application.js") %>
@@ -159,11 +161,11 @@
                   <% end %>
                 </div>
                 <%# Signup row is drawer-only — the desktop header already has the CTA pill. %>
-                <%= link_to new_signup_path, class: "nav__link link-quiet header__menu-signup",
+                <%= link_to new_signup_path(return_to_params), rel: "nofollow", class: "nav__link link-quiet header__menu-signup",
                       aria: { current: ("page" if current_page?(new_signup_path)) } do %>
                   <%= icon_tag "user-plus" %><%= t("auth.sign_up") %>
                 <% end %>
-                <%= link_to new_session_path, class: "nav__link link-quiet header__menu-signin",
+                <%= link_to new_session_path(return_to_params), rel: "nofollow", class: "nav__link link-quiet header__menu-signin",
                       aria: { current: ("page" if current_page?(new_session_path)) } do %>
                   <%= icon_tag "sign-in" %><%= t("auth.sign_in") %>
                 <% end %>
@@ -226,7 +228,7 @@
             </div>
           <% else %>
             <%# The primary CTA stays visible on mobile (not buried in the menu). %>
-            <%= link_to t("auth.sign_up"), new_signup_path, class: "btn btn--small btn--reversed header__cta" %>
+            <%= link_to t("auth.sign_up"), new_signup_path(return_to_params), rel: "nofollow", class: "btn btn--small btn--reversed header__cta" %>
           <% end %>
         </div>
       </nav>

@@ -40,6 +40,10 @@
       <div class="revision-stale">⚠ <%= t("revisions.stale_warning") %></div>
     <% end %>
 
+    <% if @suggestion.lost_figures.positive? %>
+      <div class="revision-stale">⚠ <%= t("revisions.lost_figures_warning", count: @suggestion.lost_figures) %></div>
+    <% end %>
+
     <% if @suggestion.edit_reason.present? %>
       <div class="admin-edit-reason">
         <span class="admin-meta-card__label"><%= t("revisions.reason") %>:</span>
@@ -76,10 +80,12 @@
 
     <p class="admin-decision__hint"><%= t("admin.approve_hint") %></p>
     <div class="admin-decision">
+      <% unless @suggestion.stale? %>
       <%= button_to t("admin.approve"), approve_admin_lesson_suggestion_path(@suggestion),
             method: :patch, class: "btn btn--reversed btn--large",
             form: { class: "admin-decision__approve",
                     data: { turbo_confirm: t("admin.confirm_approve") } } %>
+      <% end %>
 
       <%= form_with(url: reject_admin_lesson_suggestion_path(@suggestion), method: :patch, class: "admin-decision__reject") do |f| %>
         <div class="admin-decision__reject-field">

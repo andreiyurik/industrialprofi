@@ -1,7 +1,7 @@
 <% meta_title(t("auth.sign_in_title")) %>
 <% @layout_class = "main--auth" %>
-<%# Never from Turbo's snapshot cache — else a signed-in header flashes behind the form. %>
-<% turbo_page_requires_reload %>
+<%# Not requires-reload: that reloads after a failed sign-in and loses the error. %>
+<% turbo_exempts_page_from_cache %>
 
 <section class="section">
   <div class="container">

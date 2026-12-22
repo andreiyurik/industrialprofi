@@ -49,6 +49,21 @@ class SignupsFlowTest < ActionDispatch::IntegrationTest
     assert_equal "new@example.com", User.order(:created_at).last.email_address
   end
 
+  test "signing up from an article returns to that article" do
+    article = lesson_path(lessons(:pteep))
+    get article
+    assert_select "a[href=?]", new_signup_path(return_to: article)
+
+    get new_signup_path(return_to: article)
+    code = request_code
+    post signup_verification_path, params: { code: code }
+    post signup_completion_path, params: { user: {
+      name: "Новый", password: "password123", password_confirmation: "password123"
+    } }
+
+    assert_redirected_to article
+  end
+
   test "rejects an invalid email" do
     post signup_path, params: { email_address: "not-an-email" }
     assert_response :unprocessable_entity

@@ -17,6 +17,11 @@ class Feedback < ApplicationRecord
     page_url == COAUTHOR_APPLICATION_PATH
   end
 
+  # Matched as a bare path, so the redirect after sending stays on this site.
+  def lesson_page?
+    page_url.to_s.match?(%r{\A/[a-z]{2}/lessons/[a-z0-9\-]+\z})
+  end
+
   # I18n header line makes the message recognizable among ordinary feedback.
   def self.compose_message(i18n_scope, fields:, values:)
     lines = [ I18n.t("#{i18n_scope}.message.header") ]

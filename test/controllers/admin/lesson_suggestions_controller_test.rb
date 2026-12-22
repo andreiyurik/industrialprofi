@@ -98,6 +98,33 @@ class Admin::LessonSuggestionsControllerTest < ActionDispatch::IntegrationTest
     assert_match %r{target="admin_waiting_count"}, response.body
   end
 
+  test "approve refuses an edit written against an older text" do
+    suggestion = lesson_suggestions(:pending_suggestion)
+    suggestion.update!(base_content: "<p>Старый текст</p>")
+
+    assert_no_difference -> { suggestion.lesson.lesson_revisions.count } do
+      patch approve_admin_lesson_suggestion_path(suggestion)
+    end
+
+    assert_redirected_to admin_lesson_suggestion_path(suggestion)
+    assert_equal "pending", suggestion.reload.status
+  end
+
+  test "one-click approve sends an edit that loses a diagram to the review page" do
+    suggestion = lesson_suggestions(:pending_suggestion)
+    suggestion.lesson.update!(body: "Текст\n\n![Схема](diagram:current-loop)")
+
+    patch approve_admin_lesson_suggestion_path(suggestion), params: { inline: true }, as: :turbo_stream
+    assert_redirected_to admin_lesson_suggestion_path(suggestion)
+    assert_equal "pending", suggestion.reload.status
+
+    get admin_lesson_suggestion_path(suggestion)
+    assert_select ".revision-stale"
+
+    patch approve_admin_lesson_suggestion_path(suggestion)
+    assert_equal "approved", suggestion.reload.status
+  end
+
   # Reject
 
   test "reject changes status and saves comment" do
