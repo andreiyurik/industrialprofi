@@ -5,7 +5,19 @@ import { voltageDrop, DROP_LIMIT_PERCENT } from "calculators/math/electrical"
 // Заполнение краснеет ровно там, где линия перестаёт укладываться в норму.
 const SCALE_MAX_PERCENT = 10
 
+const PHASE_VOLTS = { 1: 220, 3: 380 }
+
 export default class extends CalculatorController {
+  // Switching the network swaps its standard voltage; a voltage typed by hand stays.
+  compute(event) {
+    if (event?.target?.dataset?.field === "phase") {
+      const volts = this.element.querySelector('[data-field="u"]')
+      const standard = Object.values(PHASE_VOLTS).map(String)
+      if (volts && standard.includes(volts.value.trim())) volts.value = String(PHASE_VOLTS[event.target.value])
+    }
+    super.compute(event)
+  }
+
   paint(input) {
     const result = voltageDrop(input)
 

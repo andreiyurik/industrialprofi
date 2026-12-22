@@ -19,12 +19,33 @@
     <%= turbo_frame_tag "search_results", target: "_top" do %>
       <% if @query.blank? %>
         <p class="search__hint"><%= t("search.hint") %></p>
-      <% elsif @results.empty? && @calculators.empty? %>
+      <% elsif @nothing_found %>
         <p class="search__empty">
           <%= t("search.empty", query: @query) %>
           <%= link_to t("search.browse_catalog"), paths_path %>
         </p>
       <% else %>
+        <% if @understood_as %>
+          <p class="search__hint"><%= t("search.understood_as", query: @understood_as) %></p>
+        <% elsif @loose %>
+          <p class="search__hint"><%= t("search.loose") %></p>
+        <% end %>
+
+        <% if @terms.any? %>
+          <p class="search__group"><%= t("search.terms_group") %></p>
+          <ul class="search-results">
+            <% @terms.each do |term| %>
+              <li>
+                <%= link_to lesson_path(term.lesson), class: "search-result panel" do %>
+                  <span class="search-result__crumbs"><%= term.lesson.path.title %> · <%= term.lesson.title %></span>
+                  <span class="search-result__title"><%= term.abbr %> — <%= term.full %></span>
+                  <% if term.note.present? %><span class="search-result__snippet"><%= term.note %></span><% end %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+
         <% if @calculators.any? %>
           <p class="search__group"><%= t("search.calculators_group") %></p>
           <ul class="search-results">
@@ -49,6 +70,20 @@
                   <span class="search-result__crumbs"><%= result.lesson.path.title %> · <%= result.lesson.course.title %></span>
                   <span class="search-result__title"><%= result.lesson.title %></span>
                   <span class="search-result__snippet"><%= sanitize(result.snippet, tags: %w[mark]) %></span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+
+        <% if @sources.any? %>
+          <p class="search__group"><%= t("search.sources_group") %></p>
+          <ul class="search-results">
+            <% @sources.each do |source| %>
+              <li>
+                <%= link_to lesson_path(source.lessons.first.slug, anchor: "resources"), class: "search-result panel" do %>
+                  <span class="search-result__crumbs"><%= source.lessons.first.title %></span>
+                  <span class="search-result__title"><%= source.title %></span>
                 <% end %>
               </li>
             <% end %>

@@ -5,10 +5,10 @@
 <header class="hub<%= " hub--compact" unless overview %>">
   <%# view-transition-name pairs with the catalog card in paths/_path_card. %>
   <div class="hub__identity" style="view-transition-name: path-<%= path.slug %>">
-    <% ring = overview && progress.started? && path.lessons_count.positive? %>
+    <% ring = overview && progress.started? && (total = inventory.lessons + inventory.tasks).positive? %>
     <div class="topic-hero-icon<%= " topic-hero-icon--ring" if ring %>">
       <% if ring %>
-        <%= render layout: "shared/progress_ring", locals: { completed: progress.completed_count, total: path.lessons_count } do %>
+        <%= render layout: "shared/progress_ring", locals: { completed: progress.completed_count, total: total } do %>
           <%= render "shared/topic_badge", token: path.emblem %>
         <% end %>
       <% else %>

@@ -41,6 +41,28 @@ class LessonSearchTest < ActiveSupport::TestCase
     end
   end
 
+  test "a query typed in the wrong keyboard layout still finds the lesson" do
+    search = LessonSearch.new("pfptvktybt")
+
+    assert_includes search.results.map(&:lesson), lessons(:zazemlenie)
+    assert_equal "заземление", search.understood_as
+  end
+
+  test "a slip of the finger is corrected and admitted" do
+    lessons(:zazemlenie).update!(title: "Заземление электроустановок")
+    search = LessonSearch.new("зазмление")
+
+    assert_includes search.results.map(&:lesson), lessons(:zazemlenie)
+    assert_match(/\Aзаземлени/, search.understood_as)
+  end
+
+  test "a clause number matches whole, not digit by digit" do
+    lessons(:zazemlenie).update!(body: "Смотри ПУЭ 1.7.79 и таблицу 1 на странице 83")
+
+    assert_includes LessonSearch.new("1.7.79").results.map(&:lesson), lessons(:zazemlenie)
+    assert_empty LessonSearch.new("1.7.83").results
+  end
+
   test "blank query returns nothing" do
     assert_empty LessonSearch.new("   ").results
   end

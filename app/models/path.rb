@@ -50,8 +50,11 @@ class Path < ApplicationRecord
   }
   scope :localized, ->(locale = I18n.locale) { where(locale: locale) }
 
-  def self.published_course_counts
-    Course.where(status: "published").group(:path_id).count
+  # {path_id => {"lesson" => 24, "practice" => 5}}: only what a guest can open.
+  def self.open_lesson_counts
+    Lesson.publicly_visible.group(:path_id, :kind).count.each_with_object({}) do |((path_id, kind), size), counts|
+      (counts[path_id] ||= {})[kind] = size
+    end
   end
 
   def published? = status == "published"

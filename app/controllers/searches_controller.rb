@@ -7,10 +7,17 @@ class SearchesController < ApplicationController
 
   def show
     @query = params[:q].to_s.strip
-    @results = LessonSearch.new(@query).results
+    search = LessonSearch.new(@query)
+    @results = search.results
+    @understood_as = search.understood_as
     # Calculators live in code, not the FTS index — matching ~20 titles in memory beats
     # indexing them, and they answer a different query kind, so they get their own group.
-    @calculators = Calculator.search(@query)
+    meant = @understood_as || @query
+    @loose = search.loose? && @results.any?
+    @calculators = Calculator.search(meant).presence || Calculator.search(meant, loose: true)
+    @terms = GlossaryTerm.search(meant)
+    @sources = ResourceLibrary.search(meant)
+    @nothing_found = [ @results, @calculators, @terms, @sources ].all?(&:empty?)
     render :palette if turbo_frame_request_id == "palette_results"
   end
 end

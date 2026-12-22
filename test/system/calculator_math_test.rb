@@ -20,18 +20,26 @@ class CalculatorMathTest < ApplicationSystemTestCase
     power = electrical("cableCrossSection", { p: 10, phase: "3", material: "cu", laying: "air", cos: 0.95 }, norms)
     assert_in_delta 15.99, power["current"], DELTA
     assert_equal 1.5, power["section"]
-    assert_equal 23, power["allowed"]
-    assert_equal 20, power["breaker"]
+    assert_equal 19, power["allowed"]
+    assert_equal 16, power["breaker"]
     assert_equal 0, power["index"]
 
     # Ток задан напрямую — мощность не нужна, ответ едет по той же таблице.
-    direct = electrical("cableCrossSection", { i: 96, phase: "3", material: "cu", laying: "air" }, norms)
-    assert_equal 16, direct["section"]
-    assert_equal 100, direct["allowed"]
+    direct = electrical("cableCrossSection", { i: 90, phase: "3", material: "cu", laying: "air" }, norms)
+    assert_equal 25, direct["section"]
+    assert_equal 95, direct["allowed"]
 
     # В трубе та же нагрузка требует толще жилы, чем открыто в воздухе.
-    pipe = electrical("cableCrossSection", { i: 96, phase: "3", material: "cu", laying: "pipe" }, norms)
-    assert_equal 25, pipe["section"]
+    pipe = electrical("cableCrossSection", { i: 90, phase: "3", material: "cu", laying: "pipe" }, norms)
+    assert_equal 35, pipe["section"]
+
+    # Кабель на 10 мм² держит 55 А, а не 80 А, как одиночный провод.
+    assert_equal 55, electrical("cableCrossSection", { i: 55, phase: "3", material: "cu", laying: "air" }, norms)["allowed"]
+
+    # Отрицательный и нулевой ток — не ответ.
+    [ { i: -5 }, { i: 0 }, { p: 10, cos: 0 } ].each do |input|
+      assert_nil electrical("cableCrossSection", { phase: "3", material: "cu", laying: "air" }.merge(input), norms)["section"]
+    end
 
     # Выше последней строки таблицы сечения нет — и выдумывать его нельзя.
     over = electrical("cableCrossSection", { i: 500, phase: "3", material: "cu", laying: "air" }, norms)

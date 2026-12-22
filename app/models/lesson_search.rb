@@ -53,36 +53,63 @@ class LessonSearch
       end
   end
 
+  # The query that actually found something, when it isn't the one typed.
+  attr_reader :understood_as
+
   def initialize(query)
-    @query = query.to_s.strip
+    @query = SearchQuery.new(query)
   end
 
-  def results
-    return [] if match_expression.blank?
+  def results = @results ||= find
 
-    rows = self.class.connection.select_all(self.class.sanitize(<<~SQL, match_expression))
-      SELECT lesson_search_index.lesson_id AS lesson_id,
-             snippet(lesson_search_index, 2, '<mark>', '</mark>', '…', #{SNIPPET_WORDS}) AS snippet
-      FROM lesson_search_index
-      JOIN lessons ON lessons.id = lesson_search_index.lesson_id
-      JOIN courses ON courses.id = lessons.course_id AND courses.status = 'published'
-      JOIN paths   ON paths.id   = lessons.path_id   AND paths.status = 'published'
-      WHERE lesson_search_index MATCH ?
-      ORDER BY #{RANKING}
-      LIMIT #{LIMIT}
-    SQL
-
-    lessons = Lesson.where(id: rows.map { |row| row["lesson_id"] })
-                    .includes(:course, :path).index_by(&:id)
-    rows.filter_map do |row|
-      lesson = lessons[row["lesson_id"]]
-      Result.new(lesson: lesson, snippet: row["snippet"]) if lesson
-    end
-  end
+  # Nothing holds every word, so these hold only some of them.
+  def loose? = !!@loose
 
   private
-    # Each word quoted so FTS operators (NEAR/OR/-) stay inert; prefix-matched for morphology.
-    def match_expression
-      @query.scan(/\p{Word}+/).first(8).map { |term| %("#{term}"*) }.join(" ")
+    def find
+      return [] if @query.blank?
+
+      exact = search(all_terms(@query))
+      return exact if exact.any?
+
+      [ @query.relayouted, @query.corrected, @query.relayouted&.corrected ].compact.each do |guess|
+        found = search(all_terms(guess))
+        next if found.empty?
+
+        @understood_as = guess.text
+        return found
+      end
+
+      @loose = @query.terms.many?
+      @loose ? search(any_term(@query)) : []
     end
+
+    def search(match_expression)
+      return [] if match_expression.blank?
+
+      rows = self.class.connection.select_all(self.class.sanitize(<<~SQL, match_expression))
+        SELECT lesson_search_index.lesson_id AS lesson_id,
+               snippet(lesson_search_index, 2, '<mark>', '</mark>', '…', #{SNIPPET_WORDS}) AS snippet
+        FROM lesson_search_index
+        JOIN lessons ON lessons.id = lesson_search_index.lesson_id
+        JOIN courses ON courses.id = lessons.course_id AND courses.status = 'published'
+        JOIN paths   ON paths.id   = lessons.path_id   AND paths.status = 'published'
+        WHERE lesson_search_index MATCH ?
+        ORDER BY #{RANKING}
+        LIMIT #{LIMIT}
+      SQL
+
+      lessons = Lesson.where(id: rows.map { |row| row["lesson_id"] })
+                      .includes(:course, :path).index_by(&:id)
+      rows.filter_map do |row|
+        lesson = lessons[row["lesson_id"]]
+        Result.new(lesson: lesson, snippet: row["snippet"]) if lesson
+      end
+    end
+
+    # Each word quoted so FTS operators (NEAR/OR/-) stay inert; prefix-matched for morphology.
+    def all_terms(query) = query.terms.map { |term| %("#{term}"*) }.join(" ")
+
+    # Short words and bare numbers match half the catalog once they stand alone.
+    def any_term(query) = query.terms.select { |term| term.match?(/\p{L}{3,}/) }.map { |term| %("#{term}"*) }.join(" OR ")
 end
