@@ -1,8 +1,7 @@
 ---
 summary: Only «Инженер АСУ ТП» and «Электрик» stay in the catalog; the other professions are unlisted, not unpublished, and calculators join the header.
 date: 2026-11-01
-status: accepted
-revisit_when: two months of Metrika goals are in, or an unlisted profession out-draws a listed one in entry visits
+status: superseded by [many professions listed](2026-12-22-many-professions-listed.md)
 ---
 
 # Focus on two professions
