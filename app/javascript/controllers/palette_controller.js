@@ -31,14 +31,13 @@ export default class extends Controller {
   // Enter opens the first answer; the arrows walk the list, wrapping past its ends.
   navigate(event) {
     const links = [ ...this.dialogTarget.querySelectorAll("#palette_results a") ]
-    if (!links.length) return
-
     const at = links.indexOf(document.activeElement)
     if (event.key === "Enter") {
-      if (at >= 0 || !this.inputTarget.value.trim() || !this.dialogTarget.querySelector(".palette-result")) return
+      if (at >= 0 || !this.inputTarget.value.trim()) return
       event.preventDefault()
-      links[0].click()
+      this.#openFirst()
     } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!links.length) return
       event.preventDefault()
       const step = event.key === "ArrowDown" ? 1 : -1
       const next = at < 0 && step < 0 ? links.length - 1 : at + step
@@ -47,6 +46,22 @@ export default class extends Controller {
   }
 
   // Private
+
+  // The list trails the typing, so wait for the answer to what is in the field now.
+  #openFirst() {
+    const typed = this.inputTarget.value.trim()
+    const frame = this.dialogTarget.querySelector("#palette_results")
+    const ready = () => frame.querySelector("[data-query]")?.dataset.query === typed
+    const open = () => {
+      if (!ready()) return
+      frame.removeEventListener("turbo:frame-load", open)
+      frame.querySelector(".palette-result")?.click()
+    }
+    if (ready()) return open()
+
+    frame.addEventListener("turbo:frame-load", open)
+    this.inputTarget.form.requestSubmit()
+  }
 
   // "л" sits on the K key in ЙЦУКЕН, so the shortcut survives the RU layout.
   #commandK(event) {

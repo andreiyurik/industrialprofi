@@ -6,7 +6,7 @@ class SearchesController < ApplicationController
   rate_limit to: 60, within: 1.minute, only: :show
 
   def show
-    @query = params[:q].to_s.strip
+    @query = params[:q].to_s.strip.first(SearchQuery::MAX_LENGTH)
     search = LessonSearch.new(@query)
     @results = search.results
     @understood_as = search.understood_as
