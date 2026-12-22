@@ -18,6 +18,8 @@ measured usage behind them. The thirtieth feature adds less than the tenth learn
   electricians from Telegram channels, training centres and colleges walking through it.
   Revised by [focus on two professions](2026-11-01-focus-two-professions.md): readers
   picked АСУ ТП, so it leads with Электрик.
+- **New professions are allowed again** since
+  [2026-12-22](2026-12-22-many-professions-listed.md); the pause on mechanics stands.
 - **Resume features only from where they get stuck.** Illustrations, tasks and links
   for that profession come before anything new.
 

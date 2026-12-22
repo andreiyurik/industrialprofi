@@ -96,7 +96,7 @@ flowchart TB
   hub and its lessons stay public with a notice. The journal form keeps every profession so
   existing entries stay editable. `listed:` in `path.yml` applies only on create — after that
   the admin checkbox owns it. See
-  [the decision](../decisions/2026-11-01-focus-two-professions.md).
+  [the decision](../decisions/2026-12-22-many-professions-listed.md).
 - **Glossary**: `GlossaryTerm` rows are owned by the lesson that explains each term,
   edited next to its links, `terms:` in pack frontmatter.
 - `Path::Progress` is the per-reader null object the hub reads — no `Current.user`
