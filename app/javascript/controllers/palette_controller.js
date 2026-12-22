@@ -28,6 +28,24 @@ export default class extends Controller {
     }
   }
 
+  // Enter opens the first answer; the arrows walk the list, wrapping past its ends.
+  navigate(event) {
+    const links = [ ...this.dialogTarget.querySelectorAll("#palette_results a") ]
+    if (!links.length) return
+
+    const at = links.indexOf(document.activeElement)
+    if (event.key === "Enter") {
+      if (at >= 0 || !this.inputTarget.value.trim() || !this.dialogTarget.querySelector(".palette-result")) return
+      event.preventDefault()
+      links[0].click()
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault()
+      const step = event.key === "ArrowDown" ? 1 : -1
+      const next = at < 0 && step < 0 ? links.length - 1 : at + step
+      next < 0 || next >= links.length ? this.inputTarget.focus() : links[next].focus()
+    }
+  }
+
   // Private
 
   // "л" sits on the K key in ЙЦУКЕН, so the shortcut survives the RU layout.

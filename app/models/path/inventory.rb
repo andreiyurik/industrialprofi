@@ -5,6 +5,7 @@ class Path::Inventory
   end
 
   def chapters = @chapters ||= @path.courses.published.count
+  def counts = kinds
   def lessons = kinds["lesson"].to_i
   def tasks = kinds["practice"].to_i
   def documents = @documents ||= ResourceLibrary.for(path: @path).size
@@ -12,5 +13,5 @@ class Path::Inventory
   def terms = @terms ||= GlossaryTerm.for_path(@path).count
 
   private
-    def kinds = @kinds ||= @path.lessons.group(:kind).count
+    def kinds = @kinds ||= @path.lessons.where(course: @path.courses.published).group(:kind).count
 end

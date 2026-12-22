@@ -47,13 +47,26 @@
         <% @paths.each do |path| %>
           <%= render "path_card", path: path,
                 completed_count: @completed_counts.fetch(path.id, 0),
-                courses_count: @course_counts.fetch(path.id, 0) %>
+                lesson_counts: @lesson_counts.fetch(path.id, {}) %>
         <% end %>
       </div>
     <% else %>
       <div class="panel catalog-empty" id="catalog">
         <p class="catalog-empty__text"><%= t("paths.empty_locale_html") %></p>
         <%= link_to t("paths.empty_locale_cta"), root_path(locale: I18n.default_locale), class: "btn btn--reversed", lang: I18n.default_locale, hreflang: I18n.default_locale %>
+      </div>
+    <% end %>
+
+    <% if @hobby_paths.any? %>
+      <div class="catalog-hobby" id="hobby">
+        <h2 class="catalog-soon__label"><%= t("paths.group_hobby") %></h2>
+        <div class="catalog-grid">
+          <% @hobby_paths.each do |path| %>
+            <%= render "path_card", path: path,
+                  completed_count: @completed_counts.fetch(path.id, 0),
+                  lesson_counts: @lesson_counts.fetch(path.id, {}) %>
+          <% end %>
+        </div>
       </div>
     <% end %>
 
@@ -69,19 +82,6 @@
         <% end %>
       </p>
     </div>
-
-    <% if @hobby_paths.any? %>
-      <div class="catalog-hobby" id="hobby">
-        <h2 class="catalog-soon__label"><%= t("paths.group_hobby") %></h2>
-        <div class="catalog-grid">
-          <% @hobby_paths.each do |path| %>
-            <%= render "path_card", path: path,
-                  completed_count: @completed_counts.fetch(path.id, 0),
-                  courses_count: @course_counts.fetch(path.id, 0) %>
-          <% end %>
-        </div>
-      </div>
-    <% end %>
 
     <%# The work queues live below the learner's path; the first screen only names the door. %>
     <% if @pending_illustrations.positive? %>

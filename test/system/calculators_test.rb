@@ -7,7 +7,7 @@ class CalculatorsTest < ApplicationSystemTestCase
   test "the section ladder marks the section that carries the calculated current" do
     visit calculator_path("cable-cross-section")
 
-    # 10 кВт на 380 В — это 16 А, и первая же ступень (1,5 мм², 23 А) их держит.
+    # 10 кВт на 380 В — это 16 А, и первая же ступень (1,5 мм², 19 А) их держит.
     assert_selector "[data-step='0'][data-state='pick']"
     assert_selector "[data-figure='current']", text: "16 А"
     assert_equal "1,5", find("[data-output='section']").text
@@ -15,7 +15,7 @@ class CalculatorsTest < ApplicationSystemTestCase
     # 60 кВт — 96 А: окно едет за ответом, и он встаёт в середину лестницы.
     find("[data-field='p']").set("60")
     assert_selector "[data-step='2'][data-state='pick']"
-    assert_selector "[data-figure='section-2']", text: "16"
+    assert_selector "[data-figure='section-2']", text: "35"
   end
 
   test "the Ohm circuit separates what you entered from what it worked out" do
@@ -51,6 +51,22 @@ class CalculatorsTest < ApplicationSystemTestCase
     assert_equal "230", find("[data-field='u']").value
     assert_equal "", find("[data-field='p']").value
     assert_selector "[data-quantity='p'][data-state='derived']"
+  end
+
+  test "switching to one phase brings the 220 V network with it" do
+    visit calculator_path("voltage-drop")
+    find("[data-field='phase']").select(I18n.t("calculators.options.phase_1"))
+    assert_equal "220", find("[data-field='u']").value
+
+    find("[data-field='u']").set("230")
+    find("[data-field='phase']").select(I18n.t("calculators.options.phase_3"))
+    assert_equal "230", find("[data-field='u']").value
+  end
+
+  test "text after a number is not read as the number" do
+    visit calculator_path("cable-cross-section")
+    find("[data-field='p']").set("10abc")
+    assert_equal "—", find("[data-output='section']").text
   end
 
   test "the voltage drop figure turns red when the line stops meeting the norm" do

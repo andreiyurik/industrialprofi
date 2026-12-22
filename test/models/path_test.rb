@@ -153,4 +153,14 @@ class PathTest < ActiveSupport::TestCase
     assert_equal [ users(:member) ], path.contributors.faces.to_a
     assert_equal [ "Пётр Гость" ], path.contributors.guests
   end
+
+  test "counts promise only what a guest can open" do
+    path = lessons(:pteep).path
+    open_lessons = path.lessons.publicly_visible.group(:kind).count
+    path.courses.create!(title: "Черновая глава", slug: "chernovaya-glava", status: "draft", position: 99)
+        .lessons.create!(title: "Скрытая", slug: "skrytaya", position: 99)
+
+    assert_equal open_lessons, Path.open_lesson_counts[path.id]
+    assert_equal open_lessons, path.inventory.counts
+  end
 end

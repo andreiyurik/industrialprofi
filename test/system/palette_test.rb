@@ -1,0 +1,19 @@
+require "application_system_test_case"
+
+class PaletteTest < ApplicationSystemTestCase
+  test "the keyboard alone finds and opens an article" do
+    LessonSearch.rebuild
+    visit paths_path
+    find("body").send_keys([ :control, "k" ])
+    find("#palette_q").set("заземление")
+    assert_selector ".palette-result", text: lessons(:zazemlenie).title
+
+    find("#palette_q").send_keys(:arrow_down)
+    assert_equal "A", evaluate_script("document.activeElement.tagName")
+    page.active_element.send_keys(:arrow_up)
+    find("#palette_q").send_keys(:enter)
+
+    assert_no_current_path paths_path
+    assert_no_current_path(/search/)
+  end
+end

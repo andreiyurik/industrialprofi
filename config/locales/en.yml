@@ -167,6 +167,10 @@ en:
     hint: "We search the titles and text of every article. Start typing your query."
     empty: "No results for “%{query}”. Try another word, or"
     browse_catalog: "browse the profession catalog"
+    understood_as: "Showing results for “%{query}”."
+    loose: "No exact match; these are close."
+    terms_group: "Glossary"
+    sources_group: "Sources"
     calculators_group: "Calculators"
     found:
       one: "Found %{count} article"
@@ -540,7 +544,7 @@ en:
       title: "Cable cross-section calculator by power and current (PUE)"
       tagline: "Minimum conductor cross-section by continuous current rating — copper and aluminum."
       intro: "Conductor cross-section is chosen so the cable doesn't overheat under working current. Enter the current directly, or the load power — the calculator picks the smallest cross-section from PUE's continuous current tables."
-      norm: "PUE-7, Ch. 1.3: tables 1.3.4 / 1.3.6 (copper) and 1.3.7 / 1.3.8 (aluminum) — continuous current ratings for wires and cables."
+      norm: "PUE-7, Ch. 1.3: tables 1.3.6 and 1.3.7 (three-core cable in air), 1.3.4 and 1.3.5 (in conduit) — continuous current ratings."
       power_hint: "or enter current below"
       current_hint: "fill this in instead of power, if you know it"
       voltage_hint: "blank — by network type (220 / 380 V)"
@@ -580,14 +584,14 @@ en:
       info:
         allowed: "Continuous current rating — the current a conductor can carry indefinitely without overheating. Must be no less than the calculated load current."
         apparent: "Apparent power S (kVA) — the load including its reactive part. Used to size a generator, UPS, or transformer; active power (kW) is always lower."
-      table_caption: "Continuous current rating, A — PUE-7, Ch. 1.3 (tables 1.3.4 / 1.3.6 for copper, 1.3.7 / 1.3.8 for aluminum)"
-      factors_note: "A base selection without derating factors for ambient temperature, cable grouping, or insulation type. The breaker rating is chosen to protect the cable (In ≤ Iallowed) and to carry the load (In ≥ Icalc); refine the result by selectivity and curve (B/C/D). For a real project, apply the coefficients from PUE and GOST R 50571.5.52."
+      table_caption: "Continuous current rating of a three-core cable, A — PUE-7, Ch. 1.3 (in air: tables 1.3.6 and 1.3.7; in conduit: 1.3.4 and 1.3.5)"
+      factors_note: "Ratings are for a three-core cable, which runs hotter than single wires. Four- and five-core cables, bundles and hot rooms carry even less. This is a base selection without derating factors for ambient temperature, cable grouping, or insulation type. The breaker rating is chosen to protect the cable (In ≤ Iallowed) and to carry the load (In ≥ Icalc); refine the result by selectivity and curve (B/C/D). For a real project, apply the coefficients from PUE and GOST R 50571.5.52."
       method:
         steps:
           - "Calculate the load's working current: for three-phase, I = P / (√3 · U · cos φ); for single-phase, I = P / (U · cos φ). If the current is already known, enter it directly and skip power."
           - "In the continuous current table, find the smallest standard cross-section whose allowed current is no less than the calculated one — accounting for conductor material and installation method."
           - "Pick the breaker: its rating must be no higher than the cable's allowed current, so the breaker protects the cable, and no lower than the working current, so it doesn't trip under load."
-        example: "10 kW, three-phase 380 V, cos φ 0.95 → 16 A. Copper, open in air: the nearest cross-section is 1.5 mm² with an allowed current of 23 A. A standard breaker size — 20 A: bigger than the working 16 A, smaller than the allowed 23 A."
+        example: "10 kW, three-phase 380 V, cos φ 0.95 → 16 A. Copper, three-core cable open in air: the nearest cross-section is 1.5 mm² with an allowed current of 19 A. A standard breaker size is 16 A: no less than the working 15.99 A and no more than the allowed 19 A. That leaves almost no margin, so in practice 2.5 mm² is used."
     ma-scaling:
       title: "4-20 mA signal scaling calculator"
       tagline: "Convert a current loop ↔ physical value, both directions."
@@ -2026,8 +2030,8 @@ en:
             d: "An open project built by practitioners: how to suggest an edit without knowing git, how to take on a whole profession, and why the code is open."
           - t: "A clean dark interface"
             d: "Clean design in plain CSS, adapted for the phone."
-          - t: "Focus on two professions: process-control (ASU TP) engineer and electrician"
-            d: "Readers picked them, so the catalog shows only these two for now. Welder, plumber, auto mechanic, CNC operator and photographer-videographer aren't deleted: their articles and calculators open by link and in search, and they return to the catalog when their turn comes."
+          - t: "Seven professions in the Russian catalog"
+            d: "Electrician, welder, process-control engineer, CNC setter-operator, plumber, car mechanic, and photographer-videographer. The maps differ in maturity, and each profession’s page shows its own."
           - t: "About, FAQ, and this roadmap"
             d: "An honest account of why the project exists, where it's headed, and what it actually delivers (and what it doesn't)."
           - t: "Support and partnerships"

@@ -2,13 +2,26 @@
 <%= turbo_frame_tag "palette_results", target: "_top" do %>
   <% if @query.blank? %>
     <%= render "shared/palette_home" %>
-  <% elsif @results.empty? && @calculators.empty? %>
+  <% elsif @nothing_found %>
     <p class="palette__empty">
       <%= t("search.empty", query: @query) %>
       <%= link_to t("search.browse_catalog"), paths_path %>.
     </p>
   <% else %>
+    <% if @understood_as %>
+      <p class="palette__empty"><%= t("search.understood_as", query: @understood_as) %></p>
+    <% elsif @loose %>
+      <p class="palette__empty"><%= t("search.loose") %></p>
+    <% end %>
     <ul class="palette-results">
+      <% @terms.first(2).each do |term| %>
+        <li>
+          <%= link_to lesson_path(term.lesson), class: "palette-result" do %>
+            <span class="palette-result__title"><%= term.abbr %> — <%= term.full %></span>
+            <span class="palette-result__crumbs"><%= t("search.terms_group") %></span>
+          <% end %>
+        </li>
+      <% end %>
       <%# Инструменты первыми: «посчитать» — другой запрос, чем «почитать», и обычно спешат. %>
       <% @calculators.first(3).each do |calculator| %>
         <li>
@@ -27,6 +40,6 @@
         </li>
       <% end %>
     </ul>
-    <%= link_to t("palette.all_results", count: @results.size + @calculators.size), search_path(q: @query), class: "palette__all" %>
+    <%= link_to t("palette.all_results", count: [ @results, @calculators, @terms, @sources ].sum(&:size)), search_path(q: @query), class: "palette__all" %>
   <% end %>
 <% end %>

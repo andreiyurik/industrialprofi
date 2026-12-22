@@ -38,7 +38,7 @@ export function parseNumber(text) {
     normalized = cleaned.replace(",", ".")
   }
 
-  const value = Number.parseFloat(normalized)
+  const value = Number(normalized)
   return Number.isFinite(value) ? value : null
 }
 

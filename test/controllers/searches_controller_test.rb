@@ -20,6 +20,26 @@ class SearchesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".search-result__snippet mark"
   end
 
+  test "a glossary term and a source answer alongside the articles" do
+    lesson = lessons(:zazemlenie)
+    lesson.glossary_terms.create!(abbr: "АВДТ", full: "Автоматический выключатель дифференциального тока")
+    lesson.resources.create!(title: "ГОСТ Р 51321.1-2007 Устройства комплектные", kind: "norm")
+
+    get search_path(q: "авдт")
+    assert_select ".search-result__title", text: /АВДТ/
+
+    get search_path(q: "гост 51321")
+    assert_select "a[href=?]", lesson_path(lesson, anchor: "resources")
+  end
+
+  test "a query no article holds whole still offers what is close, and says so" do
+    get search_path(q: "сечение кабеля заземление 16 ампер")
+
+    assert_select ".search__hint", I18n.t("search.loose")
+    assert_select "a[href=?]", lesson_path(lessons(:zazemlenie))
+    assert_select "a[href=?]", calculator_path(Calculator.find("cable-cross-section"))
+  end
+
   test "shows an honest empty state" do
     get search_path(q: "квантовая хромодинамика")
 

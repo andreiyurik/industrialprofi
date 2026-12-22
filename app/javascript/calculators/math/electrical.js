@@ -32,7 +32,7 @@ export function ohmsLaw(input) {
 }
 
 /**
- * ПУЭ-7, таблицы 1.3.4/1.3.6 (медь), 1.3.7/1.3.8 (алюминий); без поправочных
+ * ПУЭ-7, трёхжильный кабель: таблицы 1.3.4–1.3.7; без поправочных
  * коэффициентов — отсюда дисклеймер в форме. `rows`/`index` — для схемы-лестницы.
  * @param {{p: number|null, i: number|null, u: number|null, cos: number|null,
  *          material: string, laying: string, phase: string}} input
@@ -47,12 +47,13 @@ export function cableCrossSection(input, norms) {
 
   const u = input.u ?? (input.phase === "1" ? 220 : 380)
   const cos = input.cos ?? 0.95
+  if (!(u > 0) || !(cos > 0 && cos <= 1)) return blank
   let current = input.i
   if (current == null && input.p != null) {
     const denom = input.phase === "1" ? u * cos : Math.sqrt(3) * u * cos
     current = denom ? (input.p * 1000) / denom : null
   }
-  if (current == null || !rows.length) return blank
+  if (!(current > 0) || !rows.length) return blank
 
   const found = rows.findIndex(([, amps]) => amps >= current)
   const index = found === -1 ? null : found
@@ -116,19 +117,19 @@ export function grounding(input) {
  */
 export function voltageDrop(input) {
   const { l, i, s, u } = input
-  if (l == null || i == null || s == null || s === 0) {
+  if (!(l > 0) || !(i > 0) || !(s > 0)) {
     return { drop: null, percent: null, remaining: null, withinLimit: null }
   }
 
   const rho = RESISTIVITY[input.material] ?? RESISTIVITY.cu
   const k = input.phase === "1" ? 2 : Math.sqrt(3)
   const drop = (k * rho * l * i) / s
-  const percent = u ? (drop / u) * 100 : null
+  const percent = u > 0 ? (drop / u) * 100 : null
 
   return {
     drop,
     percent,
-    remaining: u ? u - drop : null,
+    remaining: u > 0 ? u - drop : null,
     withinLimit: percent == null ? null : percent <= DROP_LIMIT_PERCENT
   }
 }
