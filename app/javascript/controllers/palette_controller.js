@@ -35,7 +35,9 @@ export default class extends Controller {
     if (event.key === "Enter") {
       if (at >= 0 || !this.inputTarget.value.trim()) return
       event.preventDefault()
-      this.#openFirst()
+      this.awaited = this.inputTarget.value.trim()
+      this.openAwaited()
+      if (this.awaited) this.inputTarget.form.requestSubmit()
     } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       if (!links.length) return
       event.preventDefault()
@@ -45,22 +47,22 @@ export default class extends Controller {
     }
   }
 
+  // The list trails the typing, so Enter waits for the answer to what is in the field now.
+  openAwaited() {
+    if (!this.awaited || this.#frame.querySelector("[data-query]")?.dataset.query !== this.awaited) return
+
+    this.awaited = null
+    this.#frame.querySelector(".palette-result")?.click()
+  }
+
+  forget() {
+    this.awaited = null
+  }
+
   // Private
 
-  // The list trails the typing, so wait for the answer to what is in the field now.
-  #openFirst() {
-    const typed = this.inputTarget.value.trim()
-    const frame = this.dialogTarget.querySelector("#palette_results")
-    const ready = () => frame.querySelector("[data-query]")?.dataset.query === typed
-    const open = () => {
-      if (!ready()) return
-      frame.removeEventListener("turbo:frame-load", open)
-      frame.querySelector(".palette-result")?.click()
-    }
-    if (ready()) return open()
-
-    frame.addEventListener("turbo:frame-load", open)
-    this.inputTarget.form.requestSubmit()
+  get #frame() {
+    return this.dialogTarget.querySelector("#palette_results")
   }
 
   // "л" sits on the K key in ЙЦУКЕН, so the shortcut survives the RU layout.
