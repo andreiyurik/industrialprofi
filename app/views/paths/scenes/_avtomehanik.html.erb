@@ -1,0 +1,125 @@
+<%# locals: (courses: [], mode: :full, uid: "scene") -%>
+<% chapters = courses.reject(&:coming_soon?).index_by(&:slug) %>
+<% scope = "paths.scenes.avtomehanik" %>
+<% poster = mode == :poster %>
+<% cylinders = [ [ 178, :up ], [ 222, :down ], [ 266, :down ], [ 310, :up ] ] %>
+<figure class="scene scene--art scene--<%= mode %> scene-auto">
+  <svg class="scene__art" viewBox="<%= poster ? "112 22 392 215.6" : "0 14 480 264" %>" <%= tag.attributes(poster ? { aria: { hidden: true } } : { role: "img", aria: { label: t("alt", scope: scope) } }) %>>
+    <defs>
+      <clipPath id="<%= uid %>-block"><path d="M156 116H332V196H338V222Q338 232 328 232H160Q150 232 150 222V196H156Z" /></clipPath>
+    </defs>
+
+    <% unless poster %>
+      <path class="art-far" d="M10 256H470" />
+
+      <g data-part="six">
+        <path class="art-quiet art-body" d="M16 142H24V256H16ZM130 142H138V256H130Z" />
+        <path class="art-ink art-body" d="M34 210V194Q36 187 46 185L58 169Q60 166 66 166H92Q98 166 102 171L114 184Q126 186 126 196V210Z" />
+        <path class="art-quiet" d="M56 184 66 172H78V184ZM84 184V172H93L104 184ZM81 188V208M84 192H89" />
+        <circle class="art-ink art-body" cx="54" cy="210" r="11" />
+        <circle class="art-ink art-body" cx="107" cy="210" r="11" />
+        <circle class="art-quiet" cx="54" cy="210" r="4.5" />
+        <circle class="art-quiet" cx="107" cy="210" r="4.5" />
+        <path class="art-ink art-body" d="M16 222H138V228H16Z" />
+      </g>
+
+      <g data-part="four">
+        <rect class="art-ink art-body" x="16" y="30" width="120" height="76" rx="8" />
+        <rect class="au-screen" x="23" y="37" width="106" height="50" rx="3" />
+        <% [ :first, :third, :fourth, :second ].each_with_index do |name, index| %>
+          <path class="au-pulse au-pulse--<%= name %>" d="M<%= 27 + index * 25 %> 78h5v-32l3 20h8l2 12h5" />
+          <path class="au-flat au-flat--<%= name %>" d="M<%= 27 + index * 25 %> 78h25" />
+        <% end %>
+        <path class="art-quiet" d="M30 97H42M50 97H62M70 97H82" stroke-width="3" />
+        <path class="art-wire art-wire--dashed" d="M136 48H156" />
+      </g>
+    <% end %>
+
+    <g data-part="one">
+      <path class="art-ink art-body" d="M156 116H332V196H338V222Q338 232 328 232H160Q150 232 150 222V196H156Z" />
+      <g clip-path="url(#<%= uid %>-block)">
+        <path class="art-ink" d="M156 216H332" stroke-width="3" />
+        <path class="art-ink art-body" d="M196 209H204V223H196ZM240 209H248V223H240ZM284 209H292V223H284Z" />
+        <% cylinders.each_with_index do |(x, _), index| %>
+          <rect class="au-bore" x="<%= x - 17 %>" y="112" width="34" height="76" />
+          <g class="au-firing au-firing--<%= index + 1 %>"><path class="au-flash au-flash--<%= index + 1 %>" d="M<%= x - 14 %> 118H<%= x + 14 %>L<%= x + 9 %> 132H<%= x - 9 %>Z" /></g>
+        <% end %>
+        <% [ :running, :stopped ].each do |state| %>
+          <g class="au-<%= state %>">
+            <% cylinders.each do |x, position| %>
+              <g class="au-piston au-piston--<%= position %>">
+                <path class="art-ink" d="M<%= x %> 150V204" stroke-width="4" />
+                <circle class="art-ink art-body" cx="<%= x %>" cy="206" r="5" />
+                <rect class="art-ink art-body" x="<%= x - 16 %>" y="134" width="32" height="22" rx="2" />
+                <path class="art-quiet" d="M<%= x - 16 %> 139H<%= x + 16 %>M<%= x - 16 %> 143H<%= x + 16 %>" />
+              </g>
+            <% end %>
+          </g>
+        <% end %>
+      </g>
+      <path class="au-misfire au-misfire--first" d="M161 117H195V187H161Z" />
+      <path class="au-misfire au-misfire--second" d="M205 117H239V187H205Z" />
+      <path class="art-ink art-body" d="M152 98H336V116H152Z" />
+    </g>
+
+    <g data-part="two">
+      <path class="art-wire" d="M<%= poster ? 178 : 156 %> 48H356" />
+      <% cylinders.each do |x, _| %><path class="art-wire" d="M<%= x %> 48V62" /><% end %>
+      <% cylinders.each_with_index do |(x, _), index| %>
+        <path class="art-ink art-body" d="M<%= x - 5 %> 98H<%= x + 5 %>V109H<%= x + 3 %>V116H<%= x - 3 %>V109H<%= x - 5 %>Z" />
+        <path class="art-ink" d="M<%= x %> 116V120M<%= x - 3 %> 122H<%= x + 1 %>" />
+        <g class="au-coil au-coil--<%= index + 1 %>">
+          <path class="art-ink art-body" d="M<%= x - 12 %> 62H<%= x + 12 %>V82H<%= x + 5 %>V98H<%= x - 5 %>V82H<%= x - 12 %>Z" />
+          <circle class="au-led" cx="<%= x %>" cy="72" r="4" />
+          <% if index.zero? %><path class="au-fault" d="M166 62H190V82H183V98H173V82H166Z" /><% end %>
+        </g>
+      <% end %>
+    </g>
+
+    <g data-part="five">
+      <path class="art-ink art-body" d="M394 96H430L425 109H399Z" />
+      <path class="art-quiet" d="M402 100.500H422M404 105H420" stroke-dasharray="1 4" stroke-width="2" />
+      <rect class="art-ink art-body" x="356" y="30" width="110" height="66" rx="10" />
+      <circle class="art-ink" cx="390" cy="63" r="24" />
+      <path class="art-quiet" d="M373 74A20 20 0 1 1 407 74" />
+      <g class="au-tach"><path class="au-needle" d="M390 63V46" /></g>
+      <path class="au-lamp" d="M426 55H431V50H428V47H443V50H440V55H447V60H451V55H455V73H451V68H447V74H433L429 70H426V74H422V57H426Z" />
+    </g>
+
+    <g data-part="three">
+      <path class="art-wire" d="M412 109V140" />
+      <path class="art-dots au-data" d="M412 109V140" />
+      <rect class="art-ink art-body" x="364" y="140" width="96" height="94" rx="10" />
+      <rect class="au-screen" x="372" y="149" width="80" height="42" rx="3" />
+      <text class="art-tag au-code au-code--first" x="412" y="177" text-anchor="middle">P0301</text>
+      <text class="art-tag au-code au-code--second" x="412" y="177" text-anchor="middle">P0302</text>
+      <path class="au-clear" pathLength="1" d="M401 170 409 178 424 161" />
+      <circle class="art-ink" cx="412" cy="212" r="12" />
+      <path class="art-quiet" d="M408 212H416M412 208V216M380 206H388M380 218H388M436 206H444M436 218H444" stroke-width="2.5" />
+    </g>
+
+    <g class="art-marks" aria-hidden="true">
+      <% [ [ 351, 180 ], [ 344, 80 ], [ 469, 160 ], [ 30, 120 ], [ 468, 106 ], [ 77, 150 ] ].each_with_index do |(x, y), index| %>
+        <circle cx="<%= x %>" cy="<%= y %>" r="10" />
+        <text x="<%= x %>" y="<%= y + 4 %>" text-anchor="middle"><%= index + 1 %></text>
+      <% end %>
+    </g>
+  </svg>
+
+  <% unless poster %>
+    <p class="scene__phases">
+      <span class="art-phase au-phase au-phase--code"><%= t("phase_code", scope: scope) %></span>
+      <span class="art-phase au-phase au-phase--swap"><%= t("phase_swap", scope: scope) %></span>
+      <span class="art-phase au-phase au-phase--fixed"><%= t("phase_fixed", scope: scope) %></span>
+    </p>
+
+    <ol class="scene__legend">
+      <%= scene_chip :engine, :one, scope: scope, course: chapters["avtomehanik-osnovy"] %>
+      <%= scene_chip :ignition, :two, scope: scope, course: chapters["avtomehanik-tormoza-elektrika"] %>
+      <%= scene_chip :scanner, :three, scope: scope, course: chapters["avtomehanik-diagnostika"] %>
+      <%= scene_chip :scope, :four, scope: scope, course: chapters["avtomehanik-diagnostika"] %>
+      <%= scene_chip :dash, :five, scope: scope, course: chapters["avtomehanik-osnovy"] %>
+      <%= scene_chip :lift, :six, scope: scope, course: chapters["avtomehanik-to-normativy"] %>
+    </ol>
+  <% end %>
+</figure>

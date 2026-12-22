@@ -1,0 +1,129 @@
+<%# locals: (courses: [], mode: :full, uid: "scene") -%>
+<% chapters = courses.reject(&:coming_soon?).index_by(&:slug) %>
+<% scope = "paths.scenes.svarshchik" %>
+<% poster = mode == :poster %>
+<figure class="scene scene--art scene--<%= mode %> scene-svarshchik">
+  <svg class="scene__art" viewBox="<%= poster ? "70 28 418 230" : "0 14 480 264" %>" <%= tag.attributes(poster ? { aria: { hidden: true } } : { role: "img", aria: { label: t("alt", scope: scope) } }) %>>
+    <defs>
+      <radialGradient id="<%= uid %>-glare">
+        <stop class="sv-glare__core" offset="0" />
+        <stop class="sv-glare__edge" offset="1" />
+      </radialGradient>
+      <clipPath id="<%= uid %>-groove"><path d="M200 140H272V158H264L238 210 242 222H230L234 210 208 158H200Z" /></clipPath>
+    </defs>
+
+    <path class="art-far" d="M<%= poster ? 80 : 14 %> 256H476" />
+    <path class="art-far" d="M<%= poster ? 100 : 44 %> 229V256M364 229V256" />
+
+    <g data-part="six">
+      <rect class="art-quiet art-body" x="116" y="34" width="80" height="64" rx="2" />
+      <path class="art-quiet" d="M126 52H146L154 68V72H126ZM186 52H166L158 68V72H186Z" />
+      <path class="sv-required" d="M146 52Q156 45 166 52L158 69Q156 74 154 69Z" />
+      <path class="art-quiet" d="M126 75V84M186 75V84M126 81H186M130 78.5 126 81 130 83.5M182 78.5 186 81 182 83.5" stroke-width="1" />
+      <path class="art-far" d="M164 98V89H196" />
+    </g>
+
+    <g class="sv-mask" data-part="one">
+      <path class="art-quiet" d="M42 50Q64 14 86 50" />
+      <circle class="art-ink art-body" cx="64" cy="31" r="3" />
+      <circle class="art-ink art-body" cx="33" cy="84" r="5" />
+      <circle class="art-ink art-body" cx="95" cy="84" r="5" />
+      <path class="art-ink art-body" d="M34 62Q36 44 64 44T94 62V106L84 134Q64 142 44 134L34 106Z" />
+      <path class="art-quiet" d="M44 134 50 106H78L84 134" />
+      <rect class="art-ink sv-visor" x="40" y="62" width="48" height="32" rx="4" />
+      <rect class="sv-shade" x="40" y="62" width="48" height="32" rx="4" />
+      <path class="sv-glint" d="M73 69 74.5 75.5 81 77 74.5 78.5 73 85 71.5 78.5 65 77 71.5 75.5Z" />
+    </g>
+
+    <g data-part="two">
+      <path class="art-wire" d="M456 190C460 118 404 84 330 87" />
+      <path class="art-dots sv-current" d="M456 190C460 118 404 84 330 87" />
+      <path class="art-wire" d="M404 241C410 250 408 238 418 238" />
+      <rect class="art-ink art-body" x="418" y="190" width="54" height="62" rx="6" />
+      <path class="art-ink" d="M424 252V256M466 252V256M426 190V183H444V190" />
+      <rect class="art-ink sv-display" x="423" y="196" width="44" height="21" rx="2" />
+      <text class="art-tag sv-amps" x="445" y="211" text-anchor="middle"><%= t("amps", scope: scope) %></text>
+      <circle class="art-ink" cx="454" cy="234" r="8" />
+      <path class="art-ink" d="M454 234 459 229" />
+      <circle class="sv-power" cx="433" cy="234" r="3" />
+    </g>
+
+    <g data-part="four">
+      <path class="art-ink art-body" d="M<%= poster ? 84 : 28 %> 222H380V229H<%= poster ? 84 : 28 %>Z" />
+      <path class="art-quiet art-body" d="M144 214H166V222H144ZM306 214H328V222H306Z" />
+      <path class="art-ink art-body" d="M132 158 166 138H242L208 158ZM264 158 298 138H374L340 158ZM340 158 374 138V194L340 214Z" />
+      <path class="sv-groove" d="M208 158 242 138H298L264 158Z" />
+      <path class="art-ink art-body" d="M132 158H208L234 210V214H132ZM340 158H264L238 210V214H340Z" />
+      <g class="sv-crown">
+        <path class="sv-bead" d="M204 158 238 138Q270 125 302 138L268 158Z" />
+        <% 6.times do |step| %>
+          <path class="art-quiet" d="M<%= (209 + step * 5.6).round(1) %> <%= (155 - step * 3.3).round(1) %>q32-13 64 0" />
+        <% end %>
+      </g>
+      <g clip-path="url(#<%= uid %>-groove)">
+        <path class="sv-bead sv-bead--root" d="M232 215Q236 220 240 215L238 210 246 194Q236 198 226 194L234 210Z" />
+        <path class="sv-bead sv-bead--fill" d="M226 194Q236 198 246 194L254.5 177Q236 182 217.5 177Z" />
+        <path class="sv-bead sv-bead--cap" d="M217.5 177Q236 182 254.5 177L264 158H268Q236 144 204 158H208Z" />
+      </g>
+      <path class="art-ink art-body" d="M364 221V217L384 214 402 207 405 211 388 221ZM364 230V234L384 237 402 244 405 240 388 230Z" />
+      <circle class="art-ink art-body" cx="388" cy="225.5" r="4" />
+    </g>
+
+    <g class="sv-smoke-stack">
+      <% 3.times do |index| %><circle class="sv-smoke sv-smoke--<%= index + 1 %>" cx="228" cy="146" r="<%= 6 + index %>" /><% end %>
+    </g>
+
+    <g class="sv-holder" data-part="three">
+      <g class="sv-weave">
+        <path class="art-ink" d="M236 74V96" stroke-width="4" />
+        <rect class="art-ink art-body sv-rod" x="232" y="95" width="8" height="108" rx="1.5" />
+        <g class="sv-arc">
+          <circle class="sv-glare" cx="236" cy="206" r="28" fill="url(#<%= uid %>-glare)" />
+          <path class="sv-sparks" d="M225 199 214 188M247 199 258 188M229 194 224 178M243 194 248 178" />
+          <path class="sv-core" d="M236 198 238 204 244 206 238 208 236 214 234 208 228 206 234 204Z" />
+        </g>
+      </g>
+      <path class="art-quiet" d="M284 66 280 70 287 73 280 76 286 80" />
+      <path class="art-ink art-body" d="M226 80H256L286 62 290 67 264 87H226Z" />
+      <path class="art-ink art-body" d="M226 88H264L272 80 318 78Q331 78 331 87T318 96L270 97H230Q226 97 226 93Z" />
+      <path class="art-quiet" d="M284 82V94M292 81.5V94M300 81.5V93.5M308 81.5V93.5" />
+      <circle class="art-ink art-body" cx="262" cy="87" r="3.5" />
+    </g>
+
+    <g class="sv-gauge" data-part="five">
+      <path class="art-ink art-body" d="M194 158V122Q194 118 198 118H274Q278 118 278 122V158H270L263 145H209L202 158Z" />
+      <g class="sv-slider">
+        <path class="art-ink art-body" d="M229 104H243V143L236 150.5 229 143Z" />
+        <path class="art-quiet" d="M229 110H234M229 115H237M229 120H234M229 125H237M229 130H234" />
+      </g>
+      <path class="art-ink" d="M218 125H227M221 122 227 125 221 128" />
+      <path class="sv-verdict" pathLength="1" d="M251 131 257 137 268 125" />
+    </g>
+
+    <g class="art-marks" aria-hidden="true">
+      <% [ [ 106, 122 ], [ 430, 170 ], [ 304, 116 ], [ 322, 192 ], [ 182, 122 ], [ 208, 44 ] ].each_with_index do |(x, y), index| %>
+        <g class="sv-mark-<%= index + 1 %>">
+          <circle cx="<%= x %>" cy="<%= y %>" r="10" />
+          <text x="<%= x %>" y="<%= y + 4 %>" text-anchor="middle"><%= index + 1 %></text>
+        </g>
+      <% end %>
+    </g>
+  </svg>
+
+  <% unless poster %>
+    <p class="scene__phases">
+      <span class="art-phase sv-phase sv-phase--root"><%= t("phase_root", scope: scope) %></span>
+      <span class="art-phase sv-phase sv-phase--fill"><%= t("phase_fill", scope: scope) %></span>
+      <span class="art-phase sv-phase sv-phase--check"><%= t("phase_check", scope: scope) %></span>
+    </p>
+
+    <ol class="scene__legend">
+      <%= scene_chip :mask, :one, scope: scope, course: chapters["svarshchik-bezopasnost"] %>
+      <%= scene_chip :source, :two, scope: scope, course: chapters["svarshchik-fizika-dugi"] %>
+      <%= scene_chip :rod, :three, scope: scope, course: chapters["svarshchik-ruchnaya-dugovaya"] %>
+      <%= scene_chip :metal, :four, scope: scope, course: chapters["svarshchik-metally"] %>
+      <%= scene_chip :check, :five, scope: scope, course: chapters["svarshchik-kontrol-kachestva"] %>
+      <%= scene_chip :drawing, :six, scope: scope, course: chapters["svarshchik-chertezhi"] %>
+    </ol>
+  <% end %>
+</figure>

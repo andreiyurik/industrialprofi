@@ -1,0 +1,105 @@
+<%# locals: (courses: [], mode: :full, uid: "scene") -%>
+<% chapters = courses.reject(&:coming_soon?).index_by(&:slug) %>
+<% scope = "paths.scenes.slesar_santehnik" %>
+<% poster = mode == :poster %>
+<figure class="scene scene--art scene--<%= mode %> scene-santehnik">
+  <svg class="scene__art" viewBox="<%= poster ? "50 20 418 230" : "0 14 480 264" %>" <%= tag.attributes(poster ? { aria: { hidden: true } } : { role: "img", aria: { label: t("alt", scope: scope) } }) %>>
+    <defs>
+      <clipPath id="<%= uid %>-basin"><path d="M316 142H410Q408 176 378 176H348Q318 176 316 142Z" /></clipPath>
+    </defs>
+
+    <path class="art-far" d="M<%= poster ? 58 : 14 %> 26H466M<%= poster ? 58 : 14 %> 232H466M<%= poster ? 58 : 14 %> 244H466" />
+    <path class="art-far" d="<%= (76..448).step(24).map { |x| "M#{x} 232l-8 12" }.join %>" />
+
+    <g data-part="six">
+      <path class="sn-pipe" d="M66 232V160H84M76 232V204H84" />
+      <% 6.times do |section| %>
+        <rect class="art-ink art-body" x="<%= 84 + section * 13 %>" y="150" width="13" height="64" rx="5" />
+        <path class="art-quiet" d="M<%= 90.5 + section * 13 %> 162V202" />
+      <% end %>
+      <path class="art-ink" d="M92 214V232M154 214V232" />
+      <path class="sn-warmth" d="M100 142q-5-6 0-12t0-12" />
+      <path class="sn-warmth sn-warmth--2" d="M123 142q-5-6 0-12t0-12" />
+      <path class="sn-warmth sn-warmth--3" d="M146 142q-5-6 0-12t0-12" />
+    </g>
+
+    <g data-part="one">
+      <% unless poster %><path class="sn-pipe" d="M34 26V232" /><% end %>
+      <path class="sn-pipe" d="M<%= poster ? 62 : 34 %> 96H312" />
+      <path class="art-dots sn-supply" d="M<%= poster ? 62 : 34 %> 96H312" />
+      <path class="art-ink art-body" d="M57 88 75 104V88L57 104Z" />
+      <path class="art-ink" d="M66 96V84" />
+      <path class="sn-lever" d="M66 83H86" />
+      <circle class="art-ink art-body" cx="112" cy="96" r="16" />
+      <rect class="art-quiet sn-window" x="102" y="87" width="20" height="8" rx="1" />
+      <path class="sn-rotor" d="M112 103V108M112 103 116.3 100.500M112 103 107.7 100.5" />
+    </g>
+
+    <g data-part="two">
+      <path class="art-ink" d="M156 96V78" />
+      <circle class="art-ink art-body" cx="156" cy="57" r="22" />
+      <path class="art-quiet" d="M142.5 68.500A17.5 17.5 0 1 1 169.5 68.5" />
+      <path class="sn-target" d="M170 47.5 175 44" />
+      <path class="sn-needle" d="M156 57V43" />
+      <circle class="sn-hub" cx="156" cy="57" r="2.5" />
+      <path class="art-ink" d="M200 96V126C200 150 174 152 179 180Q181 196 188 208" />
+      <path class="art-ink art-body" d="M176 208H228V228Q228 232 224 232H180Q176 232 176 228Z" />
+      <path class="art-quiet" d="M184 218H220" />
+      <path class="art-ink art-body" d="M206 190H220V208H206ZM210 183H216V190H210Z" />
+      <path class="art-ink sn-pump" d="M213 183 250 170" stroke-width="3" />
+    </g>
+
+    <g data-part="three">
+      <path class="art-ink art-body" d="M232 90H268V102H232Z" />
+      <path class="art-ink art-body" d="M240 86H260V106H240Z" />
+      <path class="art-quiet" d="M240 92.500H260M240 99.500H260" />
+      <path class="sn-drop" d="M250 108Q255 115 250 118Q245 115 250 108Z" />
+      <path class="sn-drop sn-drop--2" d="M250 108Q255 115 250 118Q245 115 250 108Z" />
+      <path class="sn-puddle" d="M236 231H264" />
+      <circle class="art-quiet" cx="392" cy="54" r="2" />
+      <path class="art-ink art-body sn-wrench" d="M237 104V84L244 75V54Q244 48 250 48T256 54V75L263 84V104H260V86H240V104ZM250 53a3 3 0 1 0 .1 0" />
+    </g>
+
+    <g data-part="five">
+      <path class="art-quiet art-body" d="M436 26H454V232H436Z" />
+      <path class="art-quiet" d="M432 184H458M432 206H458" />
+      <path class="sn-pipe" d="M363 176V200Q363 210 373 210T383 200V190L436 196" />
+      <path class="sn-seal" d="M363 194V200Q363 210 373 210T383 200V194" />
+      <path class="art-dots sn-drain" d="M363 176V200Q363 210 373 210T383 200V190L436 196" />
+      <path class="art-dots sn-drain" d="M445 198V230" />
+    </g>
+
+    <g data-part="four">
+      <path class="sn-stream" d="M348 112V164" />
+      <path class="art-ink art-body" d="M312 86H324V106H312Z" />
+      <path class="art-ink art-body" d="M324 91H342Q353 91 353 102V111H343V104Q343 101 340 101H324Z" />
+      <path class="art-ink sn-tap" d="M318 86V78H336" stroke-width="2.5" />
+      <path class="art-ink sn-basin" d="M316 142H410Q408 176 378 176H348Q318 176 316 142Z" />
+      <g clip-path="url(#<%= uid %>-basin)"><path class="sn-pool" d="M312 164Q324 160 336 164T360 164T384 164T414 164V180H312Z" /></g>
+    </g>
+
+    <g class="art-marks" aria-hidden="true">
+      <% [ [ 90, 62 ], [ 194, 52 ], [ 226, 120 ], [ 366, 122 ], [ 408, 216 ], [ 70, 140 ] ].each_with_index do |(x, y), index| %>
+        <circle cx="<%= x %>" cy="<%= y %>" r="10" />
+        <text x="<%= x %>" y="<%= y + 4 %>" text-anchor="middle"><%= index + 1 %></text>
+      <% end %>
+    </g>
+  </svg>
+
+  <% unless poster %>
+    <p class="scene__phases">
+      <span class="art-phase sn-phase sn-phase--leak"><%= t("phase_leak", scope: scope) %></span>
+      <span class="art-phase sn-phase sn-phase--hold"><%= t("phase_hold", scope: scope) %></span>
+      <span class="art-phase sn-phase sn-phase--flow"><%= t("phase_flow", scope: scope) %></span>
+    </p>
+
+    <ol class="scene__legend">
+      <%= scene_chip :fittings, :one, scope: scope, course: chapters["slesar-materialy"] %>
+      <%= scene_chip :test, :two, scope: scope, course: chapters["slesar-dokumentatsiya"] %>
+      <%= scene_chip :joint, :three, scope: scope, course: chapters["slesar-soedineniya"] %>
+      <%= scene_chip :water, :four, scope: scope, course: chapters["slesar-vodosnabzhenie"] %>
+      <%= scene_chip :drain, :five, scope: scope, course: chapters["slesar-kanalizatsiya"] %>
+      <%= scene_chip :heating, :six, scope: scope, course: chapters["slesar-otoplenie"] %>
+    </ol>
+  <% end %>
+</figure>

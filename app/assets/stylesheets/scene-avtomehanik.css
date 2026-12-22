@@ -1,0 +1,251 @@
+/* Lap: misfire in 1 2–22%, engine off and coils swapped 24–38%, misfire in 2 40–58%, new coil 60–74%, all four fire 76–96%. */
+.scene-auto {
+  --lap: 12s;
+  --poster: 1.2s;
+  --amber: oklch(var(--lch-amber));
+
+  .au-screen { fill: var(--color-bg); stroke: var(--color-subtle); }
+  .au-bore { fill: var(--color-bg); stroke: var(--color-subtle-dark); stroke-width: 1.25; }
+
+  .au-running { animation: au-running var(--lap) linear infinite; }
+  .au-stopped { animation: au-stopped var(--lap) linear infinite; opacity: 0; }
+  .au-piston--down { translate: 0 20px; }
+  .au-running .au-piston { animation: au-piston-up 0.6s ease-in-out infinite alternate; }
+  .au-running .au-piston--down { animation-name: au-piston-down; }
+
+  .au-firing { animation: au-running var(--lap) linear infinite; }
+  .au-firing--1 { animation-name: au-fires-first; }
+  .au-firing--2 { animation-name: au-fires-second; }
+
+  .au-flash {
+    animation: au-flash 2.4s linear infinite;
+    animation-delay: var(--delay, 0s);
+    fill: var(--amber);
+    opacity: 0;
+  }
+
+  .au-flash--3 { --delay: -1.8s; }
+  .au-flash--4 { --delay: -1.2s; }
+  .au-flash--2 { --delay: -0.6s; }
+
+  .au-misfire { fill: var(--color-negative); fill-opacity: 0.12; opacity: 0; stroke: var(--color-negative); stroke-width: 2; }
+  .au-misfire--first { animation: au-fault-first var(--lap) linear infinite; }
+  .au-misfire--second { animation: au-fault-second var(--lap) linear infinite; }
+
+  .au-led { fill: var(--color-positive); }
+  .au-coil--1 { animation: au-coil-faulty var(--lap) ease-in-out infinite; }
+  .au-coil--2 { animation: au-coil-good var(--lap) ease-in-out infinite; }
+
+  .au-fault {
+    animation: au-faulty var(--lap) linear infinite;
+    fill: var(--color-negative);
+    opacity: 0;
+    stroke: var(--color-negative);
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+  }
+
+  :is(.au-pulse, .au-flat) { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+  .au-pulse { animation: au-running var(--lap) linear infinite; stroke: var(--color-link); }
+  .au-pulse--first { animation-name: au-fires-first; }
+  .au-pulse--second { animation-name: au-fires-second; }
+  .au-flat { animation: au-stopped var(--lap) linear infinite; opacity: 0; stroke: var(--color-subtle-dark); }
+  .au-flat--first { animation-name: au-silent-first; }
+  .au-flat--second { animation-name: au-silent-second; }
+
+  .au-tach { animation: au-tach var(--lap) ease-in-out infinite; rotate: -45deg; transform-box: view-box; transform-origin: 390px 63px; }
+
+  .au-needle {
+    animation: au-shake 0.25s linear infinite alternate;
+    stroke: var(--color-negative);
+    stroke-linecap: round;
+    stroke-width: 2;
+    transform-box: view-box;
+    transform-origin: 390px 63px;
+  }
+
+  .au-lamp { animation: au-lamp var(--lap) linear infinite; fill: var(--color-subtle); stroke: var(--color-subtle-dark); stroke-linejoin: round; }
+
+  .art-dots.au-data { animation: scene-march 0.7s linear infinite, au-running var(--lap) linear infinite; }
+  .au-code { fill: var(--color-negative); font-size: 21px; font-weight: 700; opacity: 0; }
+  .au-code--first { animation: au-code-first var(--lap) linear infinite; }
+  .au-code--second { animation: au-code-second var(--lap) linear infinite; }
+
+  .au-clear {
+    animation: au-clear var(--lap) ease-out infinite;
+    fill: none;
+    stroke: var(--color-positive);
+    stroke-dasharray: 1 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3.5;
+  }
+
+  .au-phase { animation: au-phase-fixed var(--lap) linear infinite; }
+  .au-phase--code { animation-name: au-phase-code; opacity: 0; }
+  .au-phase--swap { animation-name: au-phase-swap; opacity: 0; }
+}
+
+@keyframes au-running {
+  0%, 1% { opacity: 0; }
+  2%, 22% { opacity: 1; }
+  23%, 39% { opacity: 0; }
+  40%, 58% { opacity: 1; }
+  59%, 75% { opacity: 0; }
+  76%, 97% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes au-stopped {
+  0%, 1% { opacity: 1; }
+  2%, 22% { opacity: 0; }
+  23%, 39% { opacity: 1; }
+  40%, 58% { opacity: 0; }
+  59%, 75% { opacity: 1; }
+  76%, 97% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes au-piston-up {
+  from { translate: 0 0; }
+  to { translate: 0 20px; }
+}
+
+@keyframes au-piston-down {
+  from { translate: 0 20px; }
+  to { translate: 0 0; }
+}
+
+@keyframes au-flash {
+  0% { opacity: 1; }
+  18% { opacity: 0.7; }
+  25%, 98% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes au-fires-first {
+  0%, 39% { opacity: 0; }
+  40%, 58% { opacity: 1; }
+  59%, 75% { opacity: 0; }
+  76%, 97% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes au-fires-second {
+  0%, 1% { opacity: 0; }
+  2%, 22% { opacity: 1; }
+  23%, 75% { opacity: 0; }
+  76%, 97% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes au-silent-first {
+  0%, 39% { opacity: 1; }
+  40%, 58% { opacity: 0; }
+  59%, 75% { opacity: 1; }
+  76%, 97% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes au-silent-second {
+  0%, 1% { opacity: 1; }
+  2%, 22% { opacity: 0; }
+  23%, 75% { opacity: 1; }
+  76%, 97% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+@keyframes au-fault-first {
+  0%, 3% { opacity: 0; }
+  5%, 22% { opacity: 1; }
+  24%, 100% { opacity: 0; }
+}
+
+@keyframes au-fault-second {
+  0%, 41% { opacity: 0; }
+  43%, 58% { opacity: 1; }
+  60%, 100% { opacity: 0; }
+}
+
+@keyframes au-coil-faulty {
+  0%, 25% { opacity: 1; translate: 0 0; }
+  28% { opacity: 1; translate: 0 -46px; }
+  34% { opacity: 1; translate: 44px -46px; }
+  37%, 61% { opacity: 1; translate: 44px 0; }
+  64% { opacity: 1; translate: 44px -26px; }
+  66%, 68% { opacity: 0; translate: 44px -26px; }
+  70% { opacity: 1; translate: 44px -26px; }
+  73%, 98.9% { opacity: 1; translate: 44px 0; }
+  99%, 100% { opacity: 1; translate: 0 0; }
+}
+
+@keyframes au-coil-good {
+  0%, 25% { translate: 0 0; }
+  28% { translate: 0 -10px; }
+  34% { translate: -44px -10px; }
+  37%, 98.9% { translate: -44px 0; }
+  99%, 100% { translate: 0 0; }
+}
+
+@keyframes au-faulty {
+  0%, 4% { opacity: 0; }
+  6%, 66% { opacity: 0.55; }
+  67%, 100% { opacity: 0; }
+}
+
+@keyframes au-tach {
+  0%, 1% { rotate: -120deg; }
+  3%, 22% { rotate: -60deg; }
+  24%, 39% { rotate: -120deg; }
+  41%, 58% { rotate: -60deg; }
+  60%, 75% { rotate: -120deg; }
+  78%, 97% { rotate: -45deg; }
+  99%, 100% { rotate: -120deg; }
+}
+
+@keyframes au-shake {
+  from { rotate: -2deg; }
+  to { rotate: 2deg; }
+}
+
+@keyframes au-lamp {
+  0%, 4% { fill: var(--color-subtle); }
+  5%, 77% { fill: var(--amber); }
+  78%, 100% { fill: var(--color-subtle); }
+}
+
+@keyframes au-code-first {
+  0%, 6% { opacity: 0; }
+  7%, 38% { opacity: 1; }
+  39%, 100% { opacity: 0; }
+}
+
+@keyframes au-code-second {
+  0%, 43% { opacity: 0; }
+  44%, 74% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+
+@keyframes au-clear {
+  0%, 78% { opacity: 1; stroke-dashoffset: 1; }
+  81%, 97% { opacity: 1; stroke-dashoffset: 0; }
+  99%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+@keyframes au-phase-code {
+  0%, 6% { opacity: 0; }
+  8%, 24% { opacity: 1; }
+  26%, 100% { opacity: 0; }
+}
+
+@keyframes au-phase-swap {
+  0%, 26% { opacity: 0; }
+  28%, 66% { opacity: 1; }
+  68%, 100% { opacity: 0; }
+}
+
+@keyframes au-phase-fixed {
+  0%, 74% { opacity: 0; }
+  76%, 97% { opacity: 1; }
+  99%, 100% { opacity: 0; }
+}
