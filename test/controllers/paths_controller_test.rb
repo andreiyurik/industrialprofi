@@ -78,6 +78,7 @@ class PathsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "index draws the sheet and hangs the professions on it as callouts" do
+    paths(:welder).update!(slug: "trade-without-a-scene")
     get paths_path
     assert_select ".blueprint svg.blueprint__art[aria-label]", 2, "one sheet for phones, one for wide screens"
     assert_select ".blueprint__art--tall a.bp-callout[data-chip=power][href=?]", path_path(paths(:electrician)), text: /#{paths(:electrician).title}/
@@ -270,8 +271,26 @@ class PathsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".scene__legend .scene__chip", 6
     assert_select ".scene__phases span", 3
 
+    paths(:welder).update!(slug: "trade-without-a-scene")
     get path_path(paths(:welder))
     assert_select ".scene", false
+  end
+
+  test "every scene tells three phases, names six parts and has a poster without a legend" do
+    Rails.root.glob("app/views/paths/scenes/_*.html.erb").each do |file|
+      slug = file.basename(".html.erb").to_s.delete_prefix("_").dasherize
+      path = Path.find_by(slug: slug) || paths(:welder).tap { it.update!(slug: slug) }
+
+      get path_path(path)
+      assert_select ".scene--full svg[role=img][aria-label]", 1, slug
+      assert_select ".scene--full .scene__chip", 6, slug
+      assert_select ".scene--full .scene__phases span", 3, slug
+      assert_select ".scene--full [data-part]", 6, slug
+
+      get paths_path
+      assert_select "a[href=?] .scene--poster svg[aria-hidden]", path_path(path), 1, slug
+      assert_select ".scene--poster .scene__legend", false, slug
+    end
   end
 
   test "the overview counts what is inside and opens a door to every tab" do

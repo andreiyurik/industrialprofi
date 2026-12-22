@@ -1,0 +1,211 @@
+/* Lap: pumping up 3–15%, leak 14–25%, pressure off 24–28%, wrench 28–42%, pumping 43–52%, needle holds to 63%, water on 66–95%. */
+.scene-santehnik {
+  --lap: 12s;
+  --poster: 9.8s;
+
+  .sn-pipe { fill: none; stroke: var(--color-subtle-dark); stroke-linejoin: round; stroke-opacity: 0.6; stroke-width: 4; }
+  .sn-window { fill: var(--color-bg); }
+
+  .art-dots.sn-supply { animation: scene-march 0.7s linear infinite, sn-flow var(--lap) linear infinite; }
+  .art-dots.sn-drain { animation: scene-march 0.9s linear infinite, sn-drain var(--lap) linear infinite; }
+
+  .sn-lever {
+    animation: sn-lever var(--lap) ease-in-out infinite;
+    fill: none;
+    stroke: var(--color-negative);
+    stroke-linecap: round;
+    stroke-width: 3.5;
+    transform-box: view-box;
+    transform-origin: 66px 83px;
+  }
+
+  .sn-rotor {
+    animation: sn-rotor var(--lap) linear infinite;
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-linecap: round;
+    stroke-width: 1.5;
+    transform-box: view-box;
+    transform-origin: 112px 103px;
+  }
+
+  .sn-needle {
+    animation: sn-needle var(--lap) ease-in-out infinite;
+    fill: none;
+    rotate: -15deg;
+    stroke: var(--color-negative);
+    stroke-linecap: round;
+    stroke-width: 2;
+    transform-box: view-box;
+    transform-origin: 156px 57px;
+  }
+
+  .sn-hub { fill: var(--color-ink); }
+  .sn-target { stroke: var(--color-positive); stroke-linecap: round; stroke-width: 3; }
+
+  .sn-pump { animation: sn-pump var(--lap) ease-in-out infinite; transform-box: view-box; transform-origin: 213px 183px; }
+
+  .sn-drop {
+    animation: sn-drop var(--lap) ease-in infinite;
+    fill: var(--color-link);
+    opacity: 0;
+  }
+
+  .sn-drop--2 { animation-name: sn-drop-second; }
+
+  .sn-puddle {
+    animation: sn-puddle var(--lap) linear infinite;
+    opacity: 0;
+    stroke: var(--color-link);
+    stroke-linecap: round;
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .sn-wrench {
+    animation: sn-wrench var(--lap) ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 250px 96px;
+    translate: 142px 0;
+  }
+
+  .sn-seal { fill: none; opacity: 0.6; stroke: var(--color-link); stroke-width: 3; }
+  .sn-basin { fill: var(--color-subtle-light); fill-opacity: 0.6; }
+
+  .sn-stream {
+    animation: sn-flow var(--lap) linear infinite;
+    fill: none;
+    stroke: var(--color-link);
+    stroke-linecap: round;
+    stroke-width: 4;
+  }
+
+  .sn-pool { animation: sn-flow var(--lap) linear infinite; fill: var(--color-link); fill-opacity: 0.35; }
+
+  .sn-tap { animation: sn-tap var(--lap) ease-in-out infinite; transform-box: view-box; transform-origin: 318px 78px; rotate: -30deg; }
+
+  .sn-warmth {
+    animation: sn-warmth 2.4s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    fill: none;
+    stroke: oklch(var(--lch-amber));
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+
+  .sn-warmth--2 { --delay: 0.8s; }
+  .sn-warmth--3 { --delay: 1.6s; }
+
+  .sn-phase { animation: sn-phase-flow var(--lap) linear infinite; }
+  .sn-phase--leak { animation-name: sn-phase-leak; opacity: 0; }
+  .sn-phase--hold { animation-name: sn-phase-hold; opacity: 0; }
+}
+
+@keyframes sn-lever {
+  0%, 64% { rotate: -90deg; }
+  67%, 95% { rotate: 0deg; }
+  98%, 100% { rotate: -90deg; }
+}
+
+@keyframes sn-flow {
+  0%, 68% { opacity: 0; }
+  70%, 94% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes sn-drain {
+  0%, 71% { opacity: 0; }
+  73%, 96% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes sn-rotor {
+  0%, 68% { rotate: 0deg; }
+  95%, 100% { rotate: 1080deg; }
+}
+
+@keyframes sn-needle {
+  0%, 3% { rotate: -125deg; }
+  15% { rotate: 55deg; }
+  24% { rotate: 20deg; }
+  28%, 43% { rotate: -125deg; }
+  52%, 64% { rotate: 55deg; }
+  67%, 95% { rotate: -15deg; }
+  98%, 100% { rotate: -125deg; }
+}
+
+@keyframes sn-pump {
+  0%, 3%, 7%, 11%, 15%, 43%, 46%, 49%, 52%, 100% { rotate: 0deg; }
+  5%, 9%, 13%, 44.5%, 47.5%, 50.5% { rotate: -28deg; }
+}
+
+@keyframes sn-drop {
+  0%, 13.5% { opacity: 0; translate: 0 0; }
+  14% { opacity: 1; translate: 0 0; }
+  18% { opacity: 1; translate: 0 112px; }
+  18.2% { opacity: 0; translate: 0 112px; }
+  18.4% { opacity: 0; translate: 0 0; }
+  19% { opacity: 1; translate: 0 0; }
+  23% { opacity: 1; translate: 0 112px; }
+  23.2%, 100% { opacity: 0; translate: 0 112px; }
+}
+
+@keyframes sn-drop-second {
+  0%, 16% { opacity: 0; translate: 0 0; }
+  16.5% { opacity: 1; translate: 0 0; }
+  20.5% { opacity: 1; translate: 0 112px; }
+  20.7% { opacity: 0; translate: 0 112px; }
+  20.9% { opacity: 0; translate: 0 0; }
+  21.5% { opacity: 1; translate: 0 0; }
+  25.5% { opacity: 1; translate: 0 112px; }
+  25.7%, 100% { opacity: 0; translate: 0 112px; }
+}
+
+@keyframes sn-puddle {
+  0%, 18% { opacity: 0; scale: 0.2 1; }
+  19% { opacity: 1; scale: 0.3 1; }
+  26%, 40% { opacity: 1; scale: 1 1; }
+  46%, 100% { opacity: 0; scale: 1 1; }
+}
+
+@keyframes sn-wrench {
+  0%, 26% { scale: 1 1; translate: 142px 0; }
+  29% { scale: 1 1; translate: 0 -18px; }
+  31% { scale: 1 1; translate: 0 0; }
+  34% { scale: 1 0.6; translate: 0 0; }
+  35.5% { scale: 1 1; translate: 0 0; }
+  38.5% { scale: 1 0.6; translate: 0 0; }
+  39.5% { scale: 1 1; translate: 0 0; }
+  41% { scale: 1 1; translate: 0 -18px; }
+  44%, 100% { scale: 1 1; translate: 142px 0; }
+}
+
+@keyframes sn-tap {
+  0%, 67% { rotate: 0deg; }
+  69%, 94% { rotate: -30deg; }
+  96%, 100% { rotate: 0deg; }
+}
+
+@keyframes sn-warmth {
+  0%, 100% { opacity: 0.25; translate: 0 2px; }
+  50% { opacity: 1; translate: 0 -2px; }
+}
+
+@keyframes sn-phase-leak {
+  0%, 13% { opacity: 0; }
+  15%, 25% { opacity: 1; }
+  27%, 100% { opacity: 0; }
+}
+
+@keyframes sn-phase-hold {
+  0%, 27% { opacity: 0; }
+  29%, 64% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+
+@keyframes sn-phase-flow {
+  0%, 69% { opacity: 0; }
+  71%, 95% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}

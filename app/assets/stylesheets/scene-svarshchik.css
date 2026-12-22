@@ -1,0 +1,237 @@
+/* Lap: root pass 4–17%, fill 19–32%, cap 34–48%, holder away 48–54%, gauge on the seam 56–92%, new joint 92–100%. */
+.scene-svarshchik {
+  --lap: 12s;
+  --poster: 3.4s;
+  --hot: oklch(var(--lch-amber));
+  --gauge-rest: -160px 64px;
+
+  .sv-groove { fill: var(--color-subtle); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 1.5; }
+  .sv-crown { animation: sv-crown var(--lap) linear infinite; }
+
+  .sv-bead {
+    fill: var(--color-subtle);
+    stroke: var(--color-ink);
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+
+  .sv-bead--root { animation: sv-bead-root var(--lap) linear infinite; }
+  .sv-bead--fill { animation: sv-bead-fill var(--lap) linear infinite; }
+  .sv-bead--cap { animation: sv-bead-cap var(--lap) linear infinite; }
+
+  .sv-visor { fill: var(--color-positive); fill-opacity: 0.35; }
+
+  .sv-shade {
+    animation: sv-arc-on var(--lap) linear infinite;
+    fill: var(--color-always-black);
+    fill-opacity: 0.88;
+    opacity: 0;
+  }
+
+  .sv-glint {
+    animation: sv-arc-on var(--lap) linear infinite;
+    fill: var(--hot);
+    opacity: 0;
+  }
+
+  .sv-display { fill: var(--color-bg); }
+  .sv-power { fill: var(--color-positive); }
+  .art-dots.sv-current { animation: scene-march 0.7s linear infinite, sv-arc-on var(--lap) linear infinite; opacity: 0; }
+
+  .sv-holder {
+    animation: sv-holder var(--lap) ease-in-out infinite;
+    rotate: 40deg;
+    transform-box: view-box;
+    transform-origin: 330px 87px;
+  }
+
+  .sv-weave {
+    animation: sv-weave 0.9s ease-in-out infinite alternate;
+    transform-box: view-box;
+    transform-origin: 236px 90px;
+  }
+
+  .sv-rod {
+    animation: sv-rod var(--lap) linear infinite;
+    scale: 1 0.574;
+    transform-box: fill-box;
+    transform-origin: center top;
+  }
+
+  .sv-arc { animation: sv-arc-on var(--lap) linear infinite, sv-arc-rise var(--lap) linear infinite; opacity: 0; }
+  .sv-glare__core { stop-color: var(--color-link); stop-opacity: 0.55; }
+  .sv-glare__edge { stop-color: var(--color-link); stop-opacity: 0; }
+  .sv-core { fill: var(--color-link); }
+
+  .sv-sparks {
+    animation: sv-sparks 0.3s linear infinite;
+    fill: none;
+    stroke: var(--hot);
+    stroke-linecap: round;
+    stroke-width: 2;
+    transform-box: view-box;
+    transform-origin: 236px 206px;
+  }
+
+  .sv-smoke-stack { animation: sv-arc-on var(--lap) linear infinite; opacity: 0; }
+
+  .sv-smoke {
+    animation: sv-smoke 2.4s linear infinite;
+    animation-delay: var(--delay, 0s);
+    fill: var(--color-subtle-dark);
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .sv-smoke--2 { --delay: 0.8s; }
+  .sv-smoke--3 { --delay: 1.6s; }
+
+  :is(.sv-gauge, .sv-mark-5) { animation: sv-gauge var(--lap) ease-in-out infinite; }
+  .sv-slider { animation: sv-slider var(--lap) ease-in-out infinite; }
+
+  .sv-verdict {
+    animation: sv-verdict var(--lap) ease-out infinite;
+    fill: none;
+    stroke: var(--color-positive);
+    stroke-dasharray: 1 1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+  }
+
+  .sv-required { animation: sv-required var(--lap) linear infinite; fill: var(--color-positive); }
+
+  .sv-phase { animation: sv-phase-check var(--lap) linear infinite; }
+  .sv-phase--root { animation-name: sv-phase-root; opacity: 0; }
+  .sv-phase--fill { animation-name: sv-phase-fill; opacity: 0; }
+
+  &.scene--poster {
+    --gauge-rest: -300px 64px;
+
+    [data-part="six"] { display: none; }
+    .sv-mask { transform: translateX(56px); }
+  }
+}
+
+@keyframes sv-arc-on {
+  0%, 4% { opacity: 0; }
+  4.5%, 17% { opacity: 1; }
+  17.5%, 19% { opacity: 0; }
+  19.5%, 32% { opacity: 1; }
+  32.5%, 34% { opacity: 0; }
+  34.5%, 48% { opacity: 1; }
+  48.5%, 100% { opacity: 0; }
+}
+
+@keyframes sv-arc-rise {
+  0%, 4% { translate: 0 0; }
+  17%, 19% { translate: 0 -14px; }
+  32%, 34% { translate: 0 -30px; }
+  48%, 100% { translate: 0 -46px; }
+}
+
+@keyframes sv-rod {
+  0%, 4% { scale: 1 1; }
+  17%, 19% { scale: 1 0.87; }
+  32%, 34% { scale: 1 0.722; }
+  48%, 93% { scale: 1 0.574; }
+  94%, 100% { scale: 1 1; }
+}
+
+@keyframes sv-weave {
+  from { rotate: -2deg; }
+  to { rotate: 2deg; }
+}
+
+@keyframes sv-sparks {
+  0% { opacity: 0.9; scale: 0.6; }
+  70% { opacity: 1; scale: 1.05; }
+  100% { opacity: 0; scale: 1.2; }
+}
+
+@keyframes sv-smoke {
+  0% { opacity: 0; scale: 0.5; translate: 0 0; }
+  20% { opacity: 0.35; }
+  100% { opacity: 0; scale: 1.7; translate: -14px -70px; }
+}
+
+@keyframes sv-bead-root {
+  0%, 4.5% { fill: var(--hot); opacity: 0; scale: 1 0.1; }
+  6% { fill: var(--hot); opacity: 1; scale: 1 0.2; }
+  17% { fill: var(--hot); opacity: 1; scale: 1 1; }
+  25%, 93% { fill: var(--color-subtle); opacity: 1; scale: 1 1; }
+  96%, 100% { fill: var(--color-subtle); opacity: 0; scale: 1 1; }
+}
+
+@keyframes sv-bead-fill {
+  0%, 19.5% { fill: var(--hot); opacity: 0; scale: 1 0.1; }
+  21% { fill: var(--hot); opacity: 1; scale: 1 0.2; }
+  32% { fill: var(--hot); opacity: 1; scale: 1 1; }
+  40%, 93% { fill: var(--color-subtle); opacity: 1; scale: 1 1; }
+  96%, 100% { fill: var(--color-subtle); opacity: 0; scale: 1 1; }
+}
+
+@keyframes sv-bead-cap {
+  0%, 34.5% { fill: var(--hot); opacity: 0; scale: 1 0.1; }
+  36% { fill: var(--hot); opacity: 1; scale: 1 0.2; }
+  48% { fill: var(--hot); opacity: 1; scale: 1 1; }
+  58%, 93% { fill: var(--color-subtle); opacity: 1; scale: 1 1; }
+  96%, 100% { fill: var(--color-subtle); opacity: 0; scale: 1 1; }
+}
+
+@keyframes sv-crown {
+  0%, 44% { opacity: 0; }
+  48%, 93% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+@keyframes sv-holder {
+  0%, 48.5% { rotate: 0deg; }
+  54%, 94% { rotate: 40deg; }
+  99%, 100% { rotate: 0deg; }
+}
+
+@keyframes sv-gauge {
+  0%, 54% { translate: var(--gauge-rest); }
+  61%, 91% { translate: 0 0; }
+  98%, 100% { translate: var(--gauge-rest); }
+}
+
+@keyframes sv-slider {
+  0%, 61% { translate: 0 -8px; }
+  64%, 91% { translate: 0 0; }
+  93%, 100% { translate: 0 -8px; }
+}
+
+@keyframes sv-verdict {
+  0%, 64% { opacity: 1; stroke-dashoffset: 1; }
+  67%, 90% { opacity: 1; stroke-dashoffset: 0; }
+  92%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+@keyframes sv-required {
+  0%, 64% { fill: var(--color-subtle); }
+  67%, 90% { fill: var(--color-positive); }
+  93%, 100% { fill: var(--color-subtle); }
+}
+
+@keyframes sv-phase-root {
+  0%, 3% { opacity: 0; }
+  5%, 18% { opacity: 1; }
+  20%, 100% { opacity: 0; }
+}
+
+@keyframes sv-phase-fill {
+  0%, 18% { opacity: 0; }
+  20%, 61% { opacity: 1; }
+  63%, 100% { opacity: 0; }
+}
+
+@keyframes sv-phase-check {
+  0%, 64% { opacity: 0; }
+  66%, 92% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}

@@ -1,0 +1,201 @@
+/* Lap: rough pass 4–21%, door opens 24–29%, measured 30,12 34–42%, offset in 43%, door shuts 47–50%, finish pass 52–64%, measured 30,00 76–91%, new blank 94–100%. */
+.scene-cnc {
+  --lap: 12s;
+  --poster: 10s;
+  --rest: 130.5px 40.5px;
+
+  .cn-axis { stroke-dasharray: 14 4 2 4; }
+
+  .cn-blur {
+    animation: scene-march 0.25s linear infinite;
+    fill: none;
+    opacity: 0.6;
+    stroke: var(--color-subtle-dark);
+    stroke-dasharray: 5.4 8.7;
+    stroke-width: 1.25;
+  }
+
+  .cn-spin { animation: cn-spin var(--lap) linear infinite; opacity: 0; }
+
+  .cn-layer { opacity: 0; transform-box: fill-box; transform-origin: left center; }
+  .cn-layer--rough { animation: cn-rough var(--lap) linear infinite; }
+  .cn-layer--finish { animation: cn-finish var(--lap) linear infinite; }
+
+  :is(.cn-tool, .cn-mark-3) { animation: cn-tool var(--lap) ease-in-out infinite; translate: 122px -14px; }
+  .cn-insert { fill: oklch(var(--lch-amber)); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 1.5; }
+  .cn-cutting { animation: cn-cutting var(--lap) linear infinite; opacity: 0; }
+
+  .cn-chip {
+    animation: cn-chip 0.6s linear infinite;
+    animation-delay: var(--delay, 0s);
+    fill: none;
+    stroke: oklch(var(--lch-amber));
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+
+  .cn-chip--2 { --delay: 0.2s; }
+  .cn-chip--3 { --delay: 0.4s; }
+
+  :is(.cn-door, .cn-mark-6) { animation: cn-door var(--lap) ease-in-out infinite; translate: 222px 0; }
+  .cn-glass { fill: var(--color-link); fill-opacity: 0.07; }
+
+  .cn-screen { fill: var(--color-bg); stroke: var(--color-subtle); }
+  .cn-block { animation: cn-block var(--lap) linear infinite; }
+  .cn-offset { animation: cn-offset var(--lap) linear infinite; fill: var(--color-link); }
+  .cn-start { fill: var(--color-positive); }
+  .cn-stop { fill: var(--color-negative); }
+  .cn-required { animation: cn-required var(--lap) linear infinite; fill: var(--color-positive); }
+
+  .cn-micrometer {
+    animation: cn-micrometer var(--lap) ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 287.5px 161.5px;
+    translate: -12px 0;
+  }
+
+  .cn-spindle { animation: cn-spindle var(--lap) ease-in-out infinite; }
+  .cn-mark-5 { animation: cn-mark var(--lap) ease-in-out infinite; translate: -12px 0; }
+
+  .cn-reading { font-size: 16px; font-weight: 700; }
+  .cn-reading--over { animation: cn-over var(--lap) linear infinite; fill: var(--color-negative); opacity: 0; }
+  .cn-reading--good { animation: cn-good var(--lap) linear infinite; fill: var(--color-positive); }
+
+  .cn-phase { animation: cn-good var(--lap) linear infinite; }
+  .cn-phase--cut { animation-name: cn-phase-cut; opacity: 0; }
+  .cn-phase--measure { animation-name: cn-phase-measure; opacity: 0; }
+
+  &.scene--poster :is([data-part="one"], [data-part="four"], [data-part="six"]) { display: none; }
+}
+
+@keyframes cn-spin {
+  0%, 1% { opacity: 0; }
+  2%, 22% { opacity: 1; }
+  24%, 49.5% { opacity: 0; }
+  50.5%, 65% { opacity: 1; }
+  67%, 100% { opacity: 0; }
+}
+
+@keyframes cn-rough {
+  0%, 5% { opacity: 1; scale: 1 1; }
+  20.8% { opacity: 1; scale: 0.01 1; }
+  21%, 94% { opacity: 0; scale: 0.01 1; }
+  94.1% { opacity: 0; scale: 1 1; }
+  98%, 100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes cn-finish {
+  0%, 52.8% { opacity: 1; scale: 1 1; }
+  63.8% { opacity: 1; scale: 0.01 1; }
+  64%, 94% { opacity: 0; scale: 0.01 1; }
+  94.1% { opacity: 0; scale: 1 1; }
+  98%, 100% { opacity: 1; scale: 1 1; }
+}
+
+@keyframes cn-tool {
+  0%, 2% { translate: 122px -14px; }
+  4% { animation-timing-function: linear; translate: 122px -6px; }
+  21% { translate: 0 -6px; }
+  22% { translate: 0 -14px; }
+  25%, 50% { translate: 122px -14px; }
+  52% { animation-timing-function: linear; translate: 122px 0; }
+  64% { translate: 0 0; }
+  65% { translate: 0 -14px; }
+  68%, 100% { translate: 122px -14px; }
+}
+
+@keyframes cn-cutting {
+  0%, 4% { opacity: 0; }
+  5%, 20.5% { opacity: 1; }
+  21.5%, 52% { opacity: 0; }
+  53%, 63.5% { opacity: 1; }
+  64.5%, 100% { opacity: 0; }
+}
+
+@keyframes cn-chip {
+  0% { opacity: 0; translate: 4px -4px; }
+  20% { opacity: 1; }
+  100% { opacity: 0; translate: -8px 34px; }
+}
+
+@keyframes cn-door {
+  0%, 24% { translate: 0 0; }
+  29%, 46.5% { translate: 222px 0; }
+  50%, 67% { translate: 0 0; }
+  71%, 95% { translate: 222px 0; }
+  99%, 100% { translate: 0 0; }
+}
+
+@keyframes cn-block {
+  0%, 2% { opacity: 0.55; }
+  3%, 21% { opacity: 1; }
+  23%, 50% { opacity: 0.55; }
+  51%, 64% { opacity: 1; }
+  66%, 100% { opacity: 0.55; }
+}
+
+@keyframes cn-offset {
+  0%, 42% { opacity: 0; }
+  43% { opacity: 1; }
+  44% { opacity: 0.2; }
+  45%, 94% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+
+@keyframes cn-required {
+  0%, 76% { fill: var(--color-subtle-dark); }
+  78%, 91% { fill: var(--color-positive); }
+  94%, 100% { fill: var(--color-subtle-dark); }
+}
+
+@keyframes cn-micrometer {
+  0%, 28% { rotate: -90deg; translate: var(--rest); }
+  34%, 42% { rotate: 0deg; translate: -12px -6px; }
+  46%, 70% { rotate: -90deg; translate: var(--rest); }
+  75%, 91% { rotate: 0deg; translate: -12px 0; }
+  95%, 100% { rotate: -90deg; translate: var(--rest); }
+}
+
+@keyframes cn-mark {
+  0%, 28% { translate: 76px -22px; }
+  34%, 42% { translate: -12px 0; }
+  46%, 70% { translate: 76px -22px; }
+  75%, 91% { translate: -12px 0; }
+  95%, 100% { translate: 76px -22px; }
+}
+
+@keyframes cn-spindle {
+  0%, 28% { translate: 0 4px; }
+  32% { translate: 0 18px; }
+  35%, 42% { translate: 0 12px; }
+  43% { translate: 0 18px; }
+  46%, 70% { translate: 0 4px; }
+  74% { translate: 0 18px; }
+  76%, 91% { translate: 0 0; }
+  92% { translate: 0 18px; }
+  95%, 100% { translate: 0 4px; }
+}
+
+@keyframes cn-over {
+  0%, 34.5% { opacity: 0; }
+  36%, 43% { opacity: 1; }
+  45%, 100% { opacity: 0; }
+}
+
+@keyframes cn-good {
+  0%, 76% { opacity: 0; }
+  78%, 91% { opacity: 1; }
+  93%, 100% { opacity: 0; }
+}
+
+@keyframes cn-phase-cut {
+  0%, 2% { opacity: 0; }
+  4%, 22% { opacity: 1; }
+  24%, 100% { opacity: 0; }
+}
+
+@keyframes cn-phase-measure {
+  0%, 34% { opacity: 0; }
+  36%, 73% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}

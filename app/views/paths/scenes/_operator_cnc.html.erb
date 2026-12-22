@@ -1,0 +1,114 @@
+<%# locals: (courses: [], mode: :full, uid: "scene") -%>
+<% chapters = courses.reject(&:coming_soon?).index_by(&:slug) %>
+<% scope = "paths.scenes.operator_cnc" %>
+<% poster = mode == :poster %>
+<figure class="scene scene--art scene--<%= mode %> scene-cnc">
+  <svg class="scene__art" viewBox="<%= poster ? "6 15 360 198" : "0 14 480 264" %>" <%= tag.attributes(poster ? { aria: { hidden: true } } : { role: "img", aria: { label: t("alt", scope: scope) } }) %>>
+    <defs>
+      <clipPath id="<%= uid %>-opening"><rect x="14" y="22" width="344" height="184" rx="6" /></clipPath>
+    </defs>
+
+    <% unless poster %>
+      <path class="art-far" d="M14 256H476M24 206V256M348 206V256M24 232H348M358 60H381M374 243V256M466 243V256" />
+    <% end %>
+    <rect class="art-quiet" x="14" y="22" width="344" height="184" rx="6" />
+
+    <g data-part="two">
+      <rect class="art-ink art-body" x="22" y="98" width="36" height="84" rx="4" />
+      <path class="art-quiet" d="M30 112H48M30 120H48M30 128H48" />
+      <rect class="art-ink art-body" x="58" y="88" width="40" height="104" rx="4" />
+      <rect class="art-ink art-body" x="98" y="108" width="78" height="64" />
+      <path class="art-ink art-body" d="M98 90H112L118 96V108H98ZM98 190H112L118 184V172H98Z" />
+      <g class="cn-spin">
+        <path class="cn-blur" d="M70 94V186" />
+        <path class="cn-blur" d="M86 94V186" />
+        <path class="cn-blur" d="M134 112V168" />
+        <path class="cn-blur" d="M156 112V168" />
+      </g>
+      <rect class="art-ink art-body" x="176" y="122" width="114" height="36" />
+      <rect class="art-ink art-body cn-layer cn-layer--finish" x="176" y="116" width="114" height="48" />
+      <rect class="art-ink art-body cn-layer cn-layer--rough" x="176" y="108" width="114" height="64" />
+      <path class="art-quiet cn-axis" d="M50 140H308" />
+    </g>
+
+    <g class="cn-tool" data-part="three">
+      <g class="cn-cutting">
+        <path class="art-dots" d="M200 74C203 90 200 107 186 119" />
+        <path class="cn-chip" d="M172 118q-9 1-7 8t-5 8" />
+        <path class="cn-chip cn-chip--2" d="M174 122q-8 3-5 10t-6 8" />
+        <path class="cn-chip cn-chip--3" d="M170 116q-10-2-10 6t-7 6" />
+      </g>
+      <path class="art-ink art-body" d="M178 108V62H195V112Z" />
+      <path class="art-ink art-body" d="M192 38H216L226 47V65L216 74H192L182 65V47Z" />
+      <circle class="art-ink" cx="204" cy="56" r="6" />
+      <path class="art-quiet" d="M193 46h.01M215 46h.01M193 66h.01M215 66h.01" stroke-width="3" />
+      <path class="cn-insert" d="M176 122 192 113 190 100 177 106Z" />
+    </g>
+
+    <g clip-path="url(#<%= uid %>-opening)" data-part="six">
+      <g class="cn-door">
+        <path class="cn-glass" d="M132 24H358V204H132Z" />
+        <path class="art-far" d="M232 60 208 96M246 60 208 117M330 130 306 166" />
+        <rect class="art-ink art-body" x="122" y="22" width="10" height="184" />
+        <rect class="art-ink art-body" x="117" y="126" width="6" height="32" rx="3" />
+      </g>
+    </g>
+
+    <g data-part="four">
+      <rect class="art-ink art-body" x="381" y="22" width="93" height="82" rx="6" />
+      <rect class="cn-screen" x="387" y="28" width="81" height="42" rx="3" />
+      <text class="art-tag cn-block" x="391" y="44">G01 F0.2</text>
+      <text class="art-tag cn-offset" x="391" y="63">X −0.12</text>
+      <circle class="cn-start" cx="396" cy="87" r="6" />
+      <circle class="cn-stop" cx="414" cy="87" r="6" />
+      <path class="art-quiet" d="M432 82H440M448 82H456M464 82h2M432 92H440M448 92H456M464 92h2" stroke-width="3" />
+    </g>
+
+    <g data-part="one">
+      <rect class="art-quiet art-body" x="381" y="112" width="93" height="44" rx="2" />
+      <path class="art-quiet" d="M389 122H402V146H389ZM402 127H426V141H402ZM385 134H432M428 127H440M428 141H440M436 127V141" />
+      <text class="art-tag cn-required" x="443" y="139">Ø30</text>
+    </g>
+
+    <% unless poster %><rect class="art-quiet art-body" x="364" y="238" width="112" height="5" rx="1" /><% end %>
+    <g class="cn-micrometer" data-part="five">
+      <path class="art-ink art-body" d="M252 104H274C342 104 342 180 274 180H252V170H270C322 170 322 114 270 114H252Z" />
+      <rect class="art-ink art-body" x="258" y="114" width="8" height="8" />
+      <g class="cn-spindle">
+        <rect class="art-ink art-body" x="258" y="158" width="8" height="34" />
+        <rect class="art-ink art-body" x="250" y="188" width="24" height="23" rx="2" />
+        <rect class="art-ink art-body" x="257" y="211" width="10" height="7" rx="1" />
+        <path class="art-quiet" d="M255 193V206M260 193V206M265 193V206M270 193V206" />
+      </g>
+      <rect class="art-ink art-body" x="254" y="170" width="16" height="16" rx="1" />
+    </g>
+    <text class="art-tag cn-reading cn-reading--over" x="226" y="192" text-anchor="end">30,12</text>
+    <text class="art-tag cn-reading cn-reading--good" x="226" y="192" text-anchor="end">30,00</text>
+
+    <g class="art-marks" aria-hidden="true">
+      <% [ [ 369, 134 ], [ 78, 72 ], [ 218, 92 ], [ 369, 88 ], [ 296, 194 ], [ 127, 219 ] ].each_with_index do |(x, y), index| %>
+        <g class="cn-mark-<%= index + 1 %>">
+          <circle cx="<%= x %>" cy="<%= y %>" r="10" />
+          <text x="<%= x %>" y="<%= y + 4 %>" text-anchor="middle"><%= index + 1 %></text>
+        </g>
+      <% end %>
+    </g>
+  </svg>
+
+  <% unless poster %>
+    <p class="scene__phases">
+      <span class="art-phase cn-phase cn-phase--cut"><%= t("phase_cut", scope: scope) %></span>
+      <span class="art-phase cn-phase cn-phase--measure"><%= t("phase_measure", scope: scope) %></span>
+      <span class="art-phase cn-phase cn-phase--good"><%= t("phase_good", scope: scope) %></span>
+    </p>
+
+    <ol class="scene__legend">
+      <%= scene_chip :drawing, :one, scope: scope, course: chapters["cnc-cherteji-i-dopuski"] %>
+      <%= scene_chip :chuck, :two, scope: scope, course: chapters["cnc-naladka"] %>
+      <%= scene_chip :cutter, :three, scope: scope, course: chapters["cnc-metally-i-rezanie"] %>
+      <%= scene_chip :panel, :four, scope: scope, course: chapters["cnc-g-kod"] %>
+      <%= scene_chip :micrometer, :five, scope: scope, course: chapters["cnc-kontrol-kachestva"] %>
+      <%= scene_chip :door, :six, scope: scope, course: chapters["cnc-bezopasnost"] %>
+    </ol>
+  <% end %>
+</figure>
