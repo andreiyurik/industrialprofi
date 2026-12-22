@@ -61,6 +61,20 @@
           </ul>
         <% end %>
 
+        <% if @sources.any? %>
+          <p class="search__group"><%= t("search.sources_group") %></p>
+          <ul class="search-results">
+            <% @sources.each do |source| %>
+              <li>
+                <%= link_to lesson_path(source.lessons.first.slug, anchor: "resources"), class: "search-result panel" do %>
+                  <span class="search-result__crumbs"><%= source.lessons.first.title %></span>
+                  <span class="search-result__title"><%= source.title %></span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+
         <% if @results.any? %>
           <p class="search__count"><%= t("search.found", count: @results.size) %></p>
           <ul class="search-results">
@@ -70,20 +84,6 @@
                   <span class="search-result__crumbs"><%= result.lesson.path.title %> · <%= result.lesson.course.title %></span>
                   <span class="search-result__title"><%= result.lesson.title %></span>
                   <span class="search-result__snippet"><%= sanitize(result.snippet, tags: %w[mark]) %></span>
-                <% end %>
-              </li>
-            <% end %>
-          </ul>
-        <% end %>
-
-        <% if @sources.any? %>
-          <p class="search__group"><%= t("search.sources_group") %></p>
-          <ul class="search-results">
-            <% @sources.each do |source| %>
-              <li>
-                <%= link_to lesson_path(source.lessons.first.slug, anchor: "resources"), class: "search-result panel" do %>
-                  <span class="search-result__crumbs"><%= source.lessons.first.title %></span>
-                  <span class="search-result__title"><%= source.title %></span>
                 <% end %>
               </li>
             <% end %>

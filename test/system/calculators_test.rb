@@ -63,10 +63,10 @@ class CalculatorsTest < ApplicationSystemTestCase
     assert_equal "230", find("[data-field='u']").value
   end
 
-  test "text after a number is not read as the number" do
+  test "a current typed with its unit is still that current" do
     visit calculator_path("cable-cross-section")
-    find("[data-field='p']").set("10abc")
-    assert_equal "—", find("[data-output='section']").text
+    find("[data-field='i']").set("25 А")
+    assert_equal "2,5", find("[data-output='section']").text
   end
 
   test "the voltage drop figure turns red when the line stops meeting the norm" do

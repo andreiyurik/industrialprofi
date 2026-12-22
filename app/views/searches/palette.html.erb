@@ -13,7 +13,7 @@
     <% elsif @loose %>
       <p class="palette__empty"><%= t("search.loose") %></p>
     <% end %>
-    <ul class="palette-results">
+    <ul class="palette-results" data-query="<%= @query %>">
       <% @terms.first(2).each do |term| %>
         <li>
           <%= link_to lesson_path(term.lesson), class: "palette-result" do %>
@@ -28,6 +28,14 @@
           <%= link_to calculator_path(calculator), class: "palette-result" do %>
             <span class="palette-result__title"><%= calculator.title %></span>
             <span class="palette-result__crumbs"><%= t("calculators.index.title") %></span>
+          <% end %>
+        </li>
+      <% end %>
+      <% @sources.first(2).each do |source| %>
+        <li>
+          <%= link_to lesson_path(source.lessons.first.slug, anchor: "resources"), class: "palette-result" do %>
+            <span class="palette-result__title"><%= source.title %></span>
+            <span class="palette-result__crumbs"><%= t("search.sources_group") %></span>
           <% end %>
         </li>
       <% end %>

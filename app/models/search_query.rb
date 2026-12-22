@@ -5,11 +5,15 @@ class SearchQuery
   # A dotted or dashed number stays whole, so «1.7.83» can't match 1.7.79.
   TERM = /\p{Word}+(?:[.\-–]\p{Word}+)*/
   MIN_CORRECTABLE = 5
+  # Russian inflects: a word whose stem is known is a form, not a mistake.
+  ENDING = 2
+  MAX_LENGTH = 100
+  MAX_CORRECTABLE = 25
 
   attr_reader :text
 
   def initialize(text)
-    @text = text.to_s.strip
+    @text = text.to_s.strip.first(MAX_LENGTH)
   end
 
   def terms = @terms ||= @text.scan(TERM).first(8)
@@ -29,10 +33,10 @@ class SearchQuery
 
   private
     def correct(term)
-      return term if term.length < MIN_CORRECTABLE || term.match?(/\d/)
+      return term unless term.length.between?(MIN_CORRECTABLE, MAX_CORRECTABLE) && !term.match?(/\d/)
 
       word = term.downcase
-      return term if vocabulary.any? { |known| known.start_with?(word) }
+      return term if vocabulary.any? { |known| known.start_with?(word[0...-ENDING]) }
 
       DidYouMean::SpellChecker.new(dictionary: vocabulary).correct(word).first || term
     end
