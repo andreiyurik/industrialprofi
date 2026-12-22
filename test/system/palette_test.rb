@@ -27,4 +27,15 @@ class PaletteTest < ApplicationSystemTestCase
     find("#palette_q").set("закон ома").send_keys(:enter)
     assert_current_path calculator_path("ohms-law")
   end
+
+  test "an abandoned Enter opens nothing later" do
+    LessonSearch.rebuild
+    visit paths_path
+    find("body").send_keys([ :control, "k" ])
+    find("#palette_q").set("закон ома").send_keys(:enter, " и заземление")
+    find("#palette_q").set("закон ома")
+
+    assert_selector ".palette-result", text: "Закон Ома"
+    assert_current_path paths_path
+  end
 end
