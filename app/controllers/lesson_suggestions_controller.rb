@@ -14,12 +14,13 @@ class LessonSuggestionsController < ApplicationController
     @lesson = Lesson.find_by!(slug: params[:lesson_slug])
     @section = %w[body task description].include?(params[:section]) ? params[:section] : "body"
     @suggestion = LessonSuggestion.new(lesson: @lesson, section: @section)
+    @opened_digest = LessonSuggestion.digest(@lesson.section_html(@section))
     prepopulate_rich_body
   end
 
   def create
     build_suggestion
-    @suggestion.capture_base_content
+    @suggestion.capture_base_content(@opened_digest)
 
     if @suggestion.save
       redirect_to lesson_path(@lesson), notice: I18n.t("flash.suggestion_submitted")
@@ -35,6 +36,7 @@ class LessonSuggestionsController < ApplicationController
     @suggestion = @lesson.lesson_suggestions.new(suggestion_params)
     @suggestion.user = Current.user
     @suggestion.author_name = Current.user.name
+    @opened_digest = params[:opened_digest].to_s
     @section = LessonRevision::SECTIONS.include?(@suggestion.section) ? @suggestion.section : "body"
   end
 

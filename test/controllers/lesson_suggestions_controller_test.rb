@@ -119,6 +119,25 @@ class LessonSuggestionsControllerTest < ActionDispatch::IntegrationTest
     assert_includes suggestion.base_content, "Содержание урока по ПТЭЭП"
   end
 
+  test "an article edited while the reader was writing makes the suggestion stale" do
+    lesson = lessons(:pteep)
+    get new_lesson_suggestion_path(lesson_slug: lesson.slug)
+    opened = css_select("input[name=opened_digest]").first["value"]
+    lesson.revise!(section: "body", html: "<p>Новый абзац редактора</p>", editor_name: "A", edit_reason: nil, source: "admin")
+
+    post lesson_suggestions_path(lesson), params: {
+      opened_digest: opened, lesson_suggestion: { section: "body", body_markdown: "Правка по старому тексту" }
+    }
+    assert_predicate LessonSuggestion.order(:id).last, :stale?
+
+    get new_lesson_suggestion_path(lesson_slug: lesson.slug)
+    post lesson_suggestions_path(lesson), params: {
+      opened_digest: css_select("input[name=opened_digest]").first["value"],
+      lesson_suggestion: { section: "body", body_markdown: "Правка по новому тексту" }
+    }
+    assert_not_predicate LessonSuggestion.order(:id).last, :stale?
+  end
+
   test "create without body_markdown re-renders form" do
     assert_no_difference "LessonSuggestion.count" do
       post lesson_suggestions_path(lessons(:pteep)), params: {

@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  # Rails leaves this open to every visitor; editors upload through admin/uploads instead.
+  match "/rails/active_storage/direct_uploads", to: ->(_env) { [ 404, {}, [] ] }, via: :all
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   # First in file — must win over every route below.

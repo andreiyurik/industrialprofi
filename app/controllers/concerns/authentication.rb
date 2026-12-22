@@ -75,7 +75,7 @@ module Authentication
 
     # Only a same-site path, so this can never bounce someone off-site.
     def remember_return_to
-      session[:return_to_after_authenticating] = params[:return_to] if params[:return_to]&.match?(%r{\A/[^/\\]})
+      session[:return_to_after_authenticating] = params[:return_to] if params[:return_to]&.match?(%r{\A/(?![/\\])[^\s[:cntrl:]\\]+\z})
     end
 
     def post_authenticating_url

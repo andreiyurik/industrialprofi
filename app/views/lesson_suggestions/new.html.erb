@@ -27,6 +27,7 @@
 
     <%= form_with(model: @suggestion, url: lesson_suggestions_path(@lesson)) do |f| %>
       <%= f.hidden_field :section %>
+      <%= hidden_field_tag :opened_digest, @opened_digest, id: nil %>
 
       <%# No honeypot: authors are signed-in and rate-limited; autofill tripped it and silently destroyed real work before. %>
 

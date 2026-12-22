@@ -89,4 +89,16 @@ class LessonSuggestionTest < ActiveSupport::TestCase
     )
     assert suggestion.stale?
   end
+
+  test "stale when only a picture was swapped since submission" do
+    lesson = lessons(:pteep)
+    lesson.update!(body: "Текст\n\n![Схема](TODO-shema.png)")
+    suggestion = lesson.lesson_suggestions.new(body_markdown: "Правка", author_name: "A", section: "body")
+    suggestion.capture_base_content
+    suggestion.save!
+    refute suggestion.stale?
+
+    lesson.update!(body: "Текст\n\n![Схема](/lesson-images/shema.png)")
+    assert suggestion.reload.stale?
+  end
 end
