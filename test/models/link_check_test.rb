@@ -13,11 +13,13 @@ class LinkCheckTest < ActiveSupport::TestCase
     assert_not_predicate file, :foreign?
   end
 
-  test "an old Cyrillic page that names its charset only in the markup is read right" do
-    html = %(<meta charset="windows-1251"><title>Дуговая сварка</title>).encode("windows-1251").force_encoding(LinkCheck.encoding(nil))
+  test "a page is read right whether its charset is in the markup, the header or nowhere" do
+    title = "<title>Дуговая сварка</title>"
+    cp1251 = %(<meta charset="windows-1251">#{title}).encode("windows-1251").b
 
-    assert_equal "Дуговая сварка", check("Дуговая сварка", html).page_title
-    assert_equal Encoding::BINARY, LinkCheck.encoding("utf8mb4")
+    [ [ cp1251, nil ], [ title.encode("windows-1251").b, "windows-1251" ], [ title.b, nil ], [ title.b, "utf8mb4" ] ].each do |bytes, charset|
+      assert_equal "Дуговая сварка", check("Дуговая сварка", LinkCheck.decode(bytes, charset)).page_title
+    end
   end
 
   test "an address that never answers is dead, not an exception" do
