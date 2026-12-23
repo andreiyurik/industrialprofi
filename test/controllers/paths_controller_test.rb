@@ -10,7 +10,7 @@ class PathsControllerTest < ActionDispatch::IntegrationTest
     get paths_path
     assert_match paths(:electrician).title, response.body
     assert_match paths(:welder).title, response.body
-    assert_select ".path-card__title", text: paths(:draft).title, count: 0
+    assert_no_match(/Черновик/, response.body)
   end
 
   test "index lists the wanted professions as plain copy, not paths" do
