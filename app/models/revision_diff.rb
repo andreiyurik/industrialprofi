@@ -80,7 +80,8 @@ class RevisionDiff
       text.scan(/\S+|\s+/)
     end
 
-    BLOCK = %r{\s*</?(?:p|div|ul|ol|li|h[1-6]|blockquote|table|thead|tbody|tr|figure|figcaption|pre|hr|br)\b[^>]*>\s*}i
+    BLOCK = %r{\s*</?(?:p|div|ul|ol|li|h[1-6]|blockquote|table|thead|tbody|tr|figure|figcaption|pre|hr)\b[^>]*>\s*}i
+    LINE_BREAK = %r{[^\S\n]*<br\b[^>]*>\n?}i
     CELL_START = %r{\s*<t[dh]\b[^>]*>\s*(?:<p>\s*)?}i
     CELL_END = %r{\s*(?:</p>\s*)?</t[dh]>\s*}i
 
@@ -88,7 +89,7 @@ class RevisionDiff
     def plain_text(html)
       return "" if html.blank?
 
-      lines = html.to_s.gsub(CELL_START, "").gsub(CELL_END, " | ").gsub(BLOCK, "\n")
+      lines = html.to_s.gsub(CELL_START, "").gsub(CELL_END, " | ").gsub(LINE_BREAK, "\n").gsub(BLOCK, "\n")
       text = CGI.unescapeHTML(ActionController::Base.helpers.strip_tags(lines))
       text.gsub(/[^\S\n]*\n(?:[^\S\n]*\n)*/, "\n").strip
     end
