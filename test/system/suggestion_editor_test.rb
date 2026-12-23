@@ -8,6 +8,8 @@ class SuggestionEditorTest < ApplicationSystemTestCase
     visit new_lesson_suggestion_path(lesson, section: "body")
 
     assert_selector "lexxy-editor figure"
+    assert_includes evaluate_script("getComputedStyle(document.querySelector('lexxy-editor .attachment__container'), '::before').content"),
+      I18n.t("suggestions.diagram_note")
     assert_no_selector "lexxy-toolbar button[name='image']"
 
     # The button moves down while the editor loads, so on a slow machine a mouse click lands beside it.

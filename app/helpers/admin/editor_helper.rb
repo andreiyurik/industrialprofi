@@ -4,6 +4,7 @@ module Admin::EditorHelper
   def lexxy_image_options
     max_bytes = LessonImageUpload::MAX_BYTES
     {
+      style: stand_in_notes,
       "permitted-attachment-types" => LessonImageUpload::PERMITTED_TYPES.join(" "),
       data: {
         direct_upload_url: admin_uploads_path,
@@ -17,6 +18,7 @@ module Admin::EditorHelper
   # Uploads stay blocked, but attachments must stay on: "false" strips the article's own images.
   def lexxy_reader_options
     {
+      style: stand_in_notes,
       data: {
         controller: "lexxy-uploads",
         "lexxy-uploads-max-bytes-value": 0,
@@ -45,6 +47,11 @@ module Admin::EditorHelper
   end
 
   private
+    # Drawings live in the app, not at a URL, so the editor shows a labelled card in their place (actiontext.css).
+    def stand_in_notes
+      "--diagram-note: '#{t("suggestions.diagram_note")}'; --placeholder-note: '#{t("suggestions.placeholder_note")}'"
+    end
+
     def editor_attachment_for(img)
       src = img["src"].to_s
       return if src.blank? || src.start_with?("data:")
