@@ -47,4 +47,8 @@ class RevisionDiffTest < ActiveSupport::TestCase
     assert_includes out, "\n", "block boundaries survive as newlines (rendered pre-wrap)"
     assert_not_includes out, "<ins>"
   end
+
+  test "an indent changed inside a code block counts as a change" do
+    assert_not RevisionDiff.new("<pre>if a:<br>    b<br>c</pre>", "<pre>if a:<br>    b<br>    c</pre>").identical?
+  end
 end

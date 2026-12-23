@@ -20,11 +20,11 @@ class EditorMarkup
     end
 
     def restore_pictures
-      @fragment.css("action-text-attachment[url]").each do |attachment|
+      @fragment.css("action-text-attachment[url]:not([sgid])").each do |attachment|
         picture = source_pictures[address(attachment["url"])]
         text = attachment["caption"].to_s.squish
         paragraph = @fragment.document.create_element("p")
-        paragraph << @fragment.document.create_element("img", src: address(attachment["url"]), alt: picture&.dig(:alt) || text)
+        paragraph << @fragment.document.create_element("img", src: address(attachment["url"]), alt: attachment["alt"].presence || picture&.dig(:alt) || text)
         if (caption = caption(text, picture, attachment["url"]))
           paragraph << @fragment.document.create_element("br") << caption
         end

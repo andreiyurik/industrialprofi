@@ -53,6 +53,12 @@ class EditorMarkupTest < ActionView::TestCase
     assert RevisionDiff.new(Markdown.to_html(BODY), edited).identical?
   end
 
+  test "an uploaded picture keeps the resized figure the server renders" do
+    html = %(<action-text-attachment sgid="abc" url="/rails/a.png"><figure><img src="/rails/a.webp" width="10"></figure></action-text-attachment>)
+
+    assert_equal html, EditorMarkup.new(html).to_html
+  end
+
   private
     def squeeze(html) = html.gsub(/>\s+/, ">").gsub(/\s+</, "<").gsub(%r{<br ?/?>}, "<br>")
 end
