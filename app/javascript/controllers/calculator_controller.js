@@ -47,15 +47,19 @@ export default class extends Controller {
     return data
   }
 
-  // One refused number blanks them all: formulas fall back to defaults and would answer for a different input.
+  // One refused number blanks them all; `refused` stops formulas that fall back to defaults for a blank.
   #refuseNegatives(data) {
     const fields = [ ...this.element.querySelectorAll("[data-positive]") ]
-    const refused = fields.filter((input) => data[input.dataset.field] != null && data[input.dataset.field] <= 0)
+    const refused = fields.filter(({ dataset }) => {
+      const value = data[dataset.field]
+      return value != null && (dataset.positive === "or_zero" ? value < 0 : value <= 0)
+    })
+    data.refused = refused.length > 0
     fields.forEach((input) => {
       const wrong = refused.includes(input)
       input.setAttribute("aria-invalid", wrong)
       input.closest(".calc-field").querySelector(".calc-field__error").hidden = !wrong
-      if (refused.length) data[input.dataset.field] = null
+      if (data.refused) data[input.dataset.field] = null
     })
   }
 

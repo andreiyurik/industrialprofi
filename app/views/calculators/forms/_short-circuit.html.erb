@@ -2,7 +2,7 @@
   <div class="calc__inputs">
     <h2 class="calc__heading"><%= t("calculators.inputs_heading") %></h2>
     <%= render "calculators/field", positive: true, field: "uf", label: t("calculators.short-circuit.uf"), unit: "В", value: 220 %>
-    <%= render "calculators/field", field: "zext", label: t("calculators.short-circuit.zext"), unit: "Ом", value: 0.1,
+    <%= render "calculators/field", positive: :or_zero, field: "zext", label: t("calculators.short-circuit.zext"), unit: "Ом", value: 0.1,
           hint: t("calculators.short-circuit.zext_hint"), info: t("calculators.short-circuit.info.zext") %>
     <%= render "calculators/material_select" %>
     <%= render "calculators/field", positive: true, field: "l", label: t("calculators.short-circuit.length"), unit: "м", value: 30 %>

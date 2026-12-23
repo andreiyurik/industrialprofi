@@ -296,6 +296,7 @@ en:
     results_heading: "Result"
     copy: "Copy result"
     what_is_it: "What does this mean?"
+    negative: "Enter zero or more"
     not_positive: "Enter a number above zero"
     verdict_idle: "Fill in the fields — the verdict will appear here"
     method_heading: "How it's calculated"
