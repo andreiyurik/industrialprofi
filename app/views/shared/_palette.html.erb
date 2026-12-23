@@ -8,6 +8,9 @@
           placeholder: t("palette.placeholder"), autofocus: true,
           autocomplete: "off", maxlength: 100,
           data: { palette_target: "input", action: "input->auto-submit#submit" } %>
+    <button type="button" class="palette__close" data-action="palette#close" aria-label="<%= t("common.close") %>">
+      <%= icon_tag "x" %>
+    </button>
   <% end %>
 
   <%= turbo_frame_tag "palette_results", target: "_top", class: "palette__results" do %>

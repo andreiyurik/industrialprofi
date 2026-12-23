@@ -15,9 +15,31 @@
   }
 }
 
+.palette__form {
+  align-items: center;
+  display: flex;
+  gap: 0.25rem;
+}
+
 .palette__input {
   font-size: 1.05rem;
   inline-size: 100%;
+  text-overflow: ellipsis;
+}
+
+.palette__close {
+  background: none;
+  border: 0;
+  color: var(--color-subtle-dark);
+  cursor: pointer;
+  display: none;
+  margin-inline-end: -0.5rem;
+  padding: 0.625rem;
+
+  .icon {
+    block-size: 1.5rem;
+    inline-size: 1.5rem;
+  }
 }
 
 /* Scrolls inside the dialog so the rounded frame, input and colophon stay put. */
@@ -69,6 +91,28 @@
   line-height: 1.5;
   margin-block: 0.75rem 0;
   text-align: center;
+}
+
+@media (max-width: 599px) {
+  .palette__close {
+    display: inline-flex;
+  }
+
+  .palette__quick {
+    grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+  }
+
+  .palette__tile {
+    font-size: 0.8rem;
+    padding-inline: 0.25rem;
+  }
+}
+
+/* The hint is about keyboard shortcuts. */
+@media (hover: none) {
+  .palette__hint {
+    display: none;
+  }
 }
 
 .palette-results {

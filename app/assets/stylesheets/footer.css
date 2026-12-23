@@ -69,6 +69,16 @@
   line-height: 1.35;
 }
 
+@media (max-width: 1023px) {
+  .footer__col {
+    gap: 0;
+  }
+
+  .footer__link {
+    padding-block: 0.4rem;
+  }
+}
+
 .footer__socials {
   display: flex;
   gap: var(--block-space);

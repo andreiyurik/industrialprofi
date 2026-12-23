@@ -912,6 +912,14 @@
   vertical-align: middle;
   block-size: 1.15rem;
   inline-size: 1.15rem;
+  position: relative;
+
+  /* A finger needs more than the glyph. */
+  &::after {
+    content: "";
+    inset: -0.7rem;
+    position: absolute;
+  }
 
   @media (any-hover: hover) {
     &:hover {

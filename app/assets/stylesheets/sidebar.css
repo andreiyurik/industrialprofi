@@ -115,12 +115,23 @@
   .lesson-contents-bar {
     align-items: center;
     background-color: var(--color-bg);
+    border-block-end: 1px solid var(--color-subtle);
     block-size: 3rem;
     display: flex;
-    inset-block-start: 0;
+    inset-block-start: var(--header-height);
     padding-inline: 0.625rem;
     position: sticky;
+    transition: inset-block-start 250ms ease;
     z-index: 20;
+
+    body:has(.header--hidden) & {
+      inset-block-start: 0;
+    }
+  }
+
+  /* The drawer's ✕ lands on the veiled menu button — hide that glyph while open. */
+  body:has(.lesson-layout--sidebar-open) .header__menu-toggle .icon {
+    opacity: 0;
   }
 
   .lesson-layout > .lesson {

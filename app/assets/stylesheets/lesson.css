@@ -66,6 +66,11 @@
 /* TOC anchors (sections + ## headings) must land below the sticky header. */
 .lesson :is(section[id], h2[id]) {
   scroll-margin-block-start: 5rem;
+
+  /* Below 1280px the contents bar sits under the header. */
+  @media (max-width: 1279.98px) {
+    scroll-margin-block-start: calc(var(--header-height) + 4rem);
+  }
 }
 
 /* Golos, not GOST — this heading is the most-read, often safety-critical; clarity wins over the "engineered" identity. */

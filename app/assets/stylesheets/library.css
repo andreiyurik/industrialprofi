@@ -73,6 +73,11 @@ a.lesson-resource__source {
     gap: 0.3rem;
     list-style: none;
 
+    @media (hover: none) {
+      margin-block: -0.6rem;
+      padding-block: 0.6rem;
+    }
+
     &::-webkit-details-marker {
       display: none;
     }
