@@ -1,0 +1,79 @@
+.diagram.diagram-svar-defects {
+  --lap: 12s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .sdf-title { font-size: 17px; font-weight: 700; }
+  .sdf-note { font-size: 15px; }
+
+  .sdf-weld { fill: var(--metal); }
+  .sdf-fill { opacity: 0.22; }
+  .sdf-bad { fill: var(--color-negative); }
+  .sdf-crack { fill: none; stroke: var(--color-negative); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+
+  .sdf-say:not(.sdf-say--all) { visibility: hidden; }
+
+  .sdf-anim { animation: var(--lap) linear infinite; }
+  .sdf-item--pores { animation-name: sdf-item-pores; }
+  .sdf-say--pores { animation-name: sdf-say-pores; }
+  .sdf-item--undercut { animation-name: sdf-item-undercut; }
+  .sdf-say--undercut { animation-name: sdf-say-undercut; }
+  .sdf-item--crack { animation-name: sdf-item-crack; }
+  .sdf-say--crack { animation-name: sdf-say-crack; }
+  .sdf-item--lack { animation-name: sdf-item-lack; }
+  .sdf-say--lack { animation-name: sdf-say-lack; }
+  .sdf-say--all { animation-name: sdf-never; }
+}
+
+@keyframes sdf-item-pores {
+  0%, 23% { opacity: 1; }
+  25%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes sdf-say-pores {
+  0%, 24.9% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}
+
+@keyframes sdf-item-undercut {
+  0%, 23% { opacity: 0.3; }
+  25%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0.3; }
+}
+
+@keyframes sdf-say-undercut {
+  0%, 24.9% { visibility: hidden; }
+  25%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes sdf-item-crack {
+  0%, 48% { opacity: 0.3; }
+  50%, 73% { opacity: 1; }
+  75%, 100% { opacity: 0.3; }
+}
+
+@keyframes sdf-say-crack {
+  0%, 49.9% { visibility: hidden; }
+  50%, 74.9% { visibility: visible; }
+  75%, 100% { visibility: hidden; }
+}
+
+@keyframes sdf-item-lack {
+  0%, 73% { opacity: 0.3; }
+  75%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes sdf-say-lack {
+  0%, 74.9% { visibility: hidden; }
+  75%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes sdf-never {
+  0%, 100% { visibility: hidden; }
+}

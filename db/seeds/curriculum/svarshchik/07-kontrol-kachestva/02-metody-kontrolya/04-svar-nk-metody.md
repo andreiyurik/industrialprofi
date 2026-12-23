@@ -88,8 +88,6 @@ terms:
 
 ## Метод 2: РК — радиографический контроль (RT, Radiographic Testing)
 
-![Радиограмма сварного шва](placeholder: рентгеновский снимок шва с видимыми порами или непроваром и эталоном чувствительности; тип изображения: фото / скан плёнки; тип изображения: фото (искать: «радиографический снимок сварного шва дефекты», «weld radiograph film porosity»))
-
 ![Специалист рассматривает рентгеновский снимок детали на просмотровом устройстве](/lesson-images/welding-radiograph-film-viewer.webp)
 *Расшифровка радиографического снимка: плёнку рассматривают на просмотровом устройстве, на ней видно изображение просвеченной детали. Фото: CEphoto, Uwe Aranas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cologne_Germany_Examination-of-fitting-xray-01.jpg).*
 

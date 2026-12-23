@@ -1,0 +1,74 @@
+.diagram.diagram-svar-gouging {
+  --lap: 12s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .sgg-title { font-size: 17px; font-weight: 700; }
+  .sgg-note { font-size: 15px; }
+
+  .sgg-rod { stroke: var(--color-ink); stroke-linecap: round; stroke-width: 5; }
+  .sgg-arrow { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .sgg-ghost { stroke-dasharray: 5 4; }
+  .sgg-rod { stroke: var(--color-ink); stroke-linecap: round; stroke-width: 9; }
+  .sgg-holder { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
+  .sgg-pool { fill: var(--metal); }
+  .sgg-arc { fill: var(--color-link); opacity: 0.45; }
+  .sgg-air { animation: 0.8s linear infinite sgg-blow; fill: none; stroke: var(--color-link); stroke-dasharray: 10 6; stroke-width: 2; }
+  .sgg-spark { animation: 0.8s linear infinite sgg-blow; fill: none; stroke: var(--metal); stroke-dasharray: 8 8; stroke-linecap: round; stroke-width: 4; }
+
+  .sgg-say:not(.sgg-say--all) { visibility: hidden; }
+
+  .sgg-anim { animation: var(--lap) linear infinite; }
+  .sgg-item--arc { animation-name: sgg-item-arc; }
+  .sgg-say--arc { animation-name: sgg-say-arc; }
+  .sgg-item--air { animation-name: sgg-item-air; }
+  .sgg-say--air { animation-name: sgg-say-air; }
+  .sgg-item--metal { animation-name: sgg-item-metal; }
+  .sgg-say--metal { animation-name: sgg-say-metal; }
+  .sgg-say--all { animation-name: sgg-never; }
+}
+
+@keyframes sgg-item-arc {
+  0%, 31.3% { opacity: 1; }
+  33.3%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes sgg-say-arc {
+  0%, 33.2% { visibility: visible; }
+  33.3%, 100% { visibility: hidden; }
+}
+
+@keyframes sgg-item-air {
+  0%, 31.3% { opacity: 0.3; }
+  33.3%, 64.7% { opacity: 1; }
+  66.7%, 100% { opacity: 0.3; }
+}
+
+@keyframes sgg-say-air {
+  0%, 33.2% { visibility: hidden; }
+  33.3%, 66.6% { visibility: visible; }
+  66.7%, 100% { visibility: hidden; }
+}
+
+@keyframes sgg-item-metal {
+  0%, 64.7% { opacity: 0.3; }
+  66.7%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes sgg-say-metal {
+  0%, 66.6% { visibility: hidden; }
+  66.7%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes sgg-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes sgg-blow {
+  to { stroke-dashoffset: -16; }
+}
