@@ -1,0 +1,59 @@
+.diagram.diagram-svar-tig-position {
+  --lap: 8s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .stp-title { font-size: 17px; font-weight: 700; }
+  .stp-note { font-size: 15px; }
+
+  .stp-weld { fill: var(--metal); }
+  .stp-rod { stroke: var(--color-ink); stroke-linecap: round; stroke-width: 5; }
+  .stp-arrow { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .stp-ghost { stroke-dasharray: 5 4; }
+  .stp-arc { fill: var(--color-link); opacity: 0.45; }
+  .stp-filler { stroke: var(--metal); stroke-linecap: round; stroke-width: 6; }
+  .stp-dip { animation: 1.6s ease-in-out infinite stp-dip; }
+
+  .stp-say:not(.stp-say--all) { visibility: hidden; }
+
+  .stp-anim { animation: var(--lap) linear infinite; }
+  .stp-item--torch { animation-name: stp-item-torch; }
+  .stp-say--torch { animation-name: stp-say-torch; }
+  .stp-item--filler { animation-name: stp-item-filler; }
+  .stp-say--filler { animation-name: stp-say-filler; }
+  .stp-say--all { animation-name: stp-never; }
+}
+
+@keyframes stp-item-torch {
+  0%, 48% { opacity: 1; }
+  50%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes stp-say-torch {
+  0%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes stp-item-filler {
+  0%, 48% { opacity: 0.3; }
+  50%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes stp-say-filler {
+  0%, 49.9% { visibility: hidden; }
+  50%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes stp-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes stp-dip {
+  0%, 30%, 100% { translate: 0 0; }
+  60%, 75% { translate: 23px -7px; }
+}

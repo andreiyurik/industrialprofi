@@ -1,0 +1,64 @@
+.diagram.diagram-svar-arc-vah {
+  --lap: 9s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .sva-title { font-size: 17px; font-weight: 700; }
+  .sva-note { font-size: 15px; }
+
+
+  .sva-name { font-size: 15px; font-weight: 700; }
+  .sva-curve { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-width: 5; }
+
+  .sva-say:not(.sva-say--all) { visibility: hidden; }
+
+  .sva-anim { animation: var(--lap) linear infinite; }
+  .sva-item--fall { animation-name: sva-item-fall; }
+  .sva-say--fall { animation-name: sva-say-fall; }
+  .sva-item--flat { animation-name: sva-item-flat; }
+  .sva-say--flat { animation-name: sva-say-flat; }
+  .sva-item--rise { animation-name: sva-item-rise; }
+  .sva-say--rise { animation-name: sva-say-rise; }
+  .sva-say--all { animation-name: sva-never; }
+}
+
+@keyframes sva-item-fall {
+  0%, 31.3% { opacity: 1; }
+  33.3%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes sva-say-fall {
+  0%, 33.2% { visibility: visible; }
+  33.3%, 100% { visibility: hidden; }
+}
+
+@keyframes sva-item-flat {
+  0%, 31.3% { opacity: 0.3; }
+  33.3%, 64.7% { opacity: 1; }
+  66.7%, 100% { opacity: 0.3; }
+}
+
+@keyframes sva-say-flat {
+  0%, 33.2% { visibility: hidden; }
+  33.3%, 66.6% { visibility: visible; }
+  66.7%, 100% { visibility: hidden; }
+}
+
+@keyframes sva-item-rise {
+  0%, 64.7% { opacity: 0.3; }
+  66.7%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes sva-say-rise {
+  0%, 66.6% { visibility: hidden; }
+  66.7%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes sva-never {
+  0%, 100% { visibility: hidden; }
+}

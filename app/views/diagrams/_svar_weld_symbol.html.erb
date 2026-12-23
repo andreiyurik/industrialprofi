@@ -1,0 +1,34 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_weld_symbol" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-weld-symbol", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 240" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sws-item sws-item--face sws-anim" transform="translate(0 0)">
+        <text class="sws-title" x="120" y="24" text-anchor="middle"><%= t("face", scope: scope) %></text>
+        <path class="art-ink art-body" d="M40 134H220V204H40Z" />
+        <path class="sws-line" d="M40 169H220" />
+        <path class="sws-leader" d="M50 66H232M50 66L104 169M104 169L104 156" />
+        <text class="sws-code" x="58" y="58" textLength="134" lengthAdjust="spacingAndGlyphs"><%= t("code", scope: scope) %></text>
+        <path class="sws-leader" d="M196 47V58H207Z" />
+        <text class="sws-code" x="210" y="58">6</text>
+        <text class="sws-note" x="130" y="226" text-anchor="middle"><%= t("face_line", scope: scope) %></text>
+      </g>
+      <g class="sws-item sws-item--back sws-anim" transform="translate(240 0)">
+        <text class="sws-title" x="120" y="24" text-anchor="middle"><%= t("back", scope: scope) %></text>
+        <path class="art-ink art-body" d="M40 134H220V204H40Z" />
+        <path class="sws-line sws-line--hidden" d="M40 169H220" />
+        <path class="sws-leader" d="M50 66H232M50 66L104 169M104 169L104 156" />
+        <text class="sws-code" x="70" y="84" textLength="122" lengthAdjust="spacingAndGlyphs"><%= t("code", scope: scope) %></text>
+        <path class="sws-leader" d="M196 73V84H207Z" />
+        <text class="sws-code" x="210" y="84">6</text>
+        <text class="sws-note" x="130" y="226" text-anchor="middle"><%= t("back_line", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ face back all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sws-say", "sws-say--#{phase}", "sws-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

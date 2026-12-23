@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    svar_distortion:
+      alt: "Four kinds of weld distortion: longitudinal shrinkage, transverse shrinkage, angular distortion and buckling of thin sheet; dashed lines show the shape before welding"
+      long: "along the weld"
+      cross: "across the weld"
+      angle: "angular"
+      buckle: "buckling"
+      phases:
+        long: "Longitudinal shrinkage: the part became shorter along the weld"
+        cross: "Transverse shrinkage: the edges were pulled together"
+        angle: "Angular: the wider top of the weld shrank more and lifted the sides"
+        buckle: "Buckling: thin sheet gave way under compression and went wavy"
+        all: "Dashed: before welding. Solid: after cooling"

@@ -1,0 +1,39 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_arc_zones" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-arc-zones", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 276" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-ink art-body" d="M40 220H230V262H40Z" />
+      <path class="saz-weld" d="M94 220Q135 212 176 220Q162 244 135 244T94 220Z" />
+      <path class="saz-column" d="M126 92Q96 150 88 214H182Q174 150 144 92Z" />
+      <path class="saz-hot" d="M130 94Q118 150 114 214H156Q152 150 140 94Z" />
+      <path class="art-ink art-body" d="M119 20H151V70L143 90H127L119 70Z" />
+      <ellipse class="saz-spot" cx="135" cy="91" rx="10" ry="4" />
+      <ellipse class="saz-spot" cx="135" cy="217" rx="28" ry="5" />
+      <path class="saz-electrons" d="M135 98V210" />
+      <text class="saz-sign" x="100" y="50" text-anchor="middle"><%= t("minus", scope: scope) %></text>
+      <text class="saz-sign" x="62" y="250" text-anchor="middle"><%= t("plus", scope: scope) %></text>
+      <g class="saz-item saz-item--cathode saz-anim">
+        <path class="art-quiet" d="M148 79H268" />
+        <text class="saz-title" x="276" y="84" text-anchor="start"><%= t("cathode", scope: scope) %></text>
+        <text class="saz-note" x="276" y="104" text-anchor="start"><%= t("cathode_t", scope: scope) %></text>
+      </g>
+      <g class="saz-item saz-item--column saz-anim">
+        <path class="art-quiet" d="M170 145H268" />
+        <text class="saz-title" x="276" y="150" text-anchor="start"><%= t("column", scope: scope) %></text>
+        <text class="saz-note" x="276" y="170" text-anchor="start"><%= t("column_t", scope: scope) %></text>
+      </g>
+      <g class="saz-item saz-item--anode saz-anim">
+        <path class="art-quiet" d="M168 209H268" />
+        <text class="saz-title" x="276" y="214" text-anchor="start"><%= t("anode", scope: scope) %></text>
+        <text class="saz-note" x="276" y="234" text-anchor="start"><%= t("anode_t", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ cathode column anode all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "saz-say", "saz-say--#{phase}", "saz-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

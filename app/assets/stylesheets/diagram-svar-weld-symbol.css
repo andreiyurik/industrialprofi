@@ -1,0 +1,52 @@
+.diagram.diagram-svar-weld-symbol {
+  --lap: 8s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .sws-title { font-size: 17px; font-weight: 700; }
+  .sws-note { font-size: 15px; }
+
+
+  .sws-line { fill: none; stroke: var(--metal); stroke-width: 4; }
+  .sws-line--hidden { stroke-dasharray: 9 6; }
+  .sws-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+  .sws-code { font-size: 15px; font-weight: 700; }
+
+  .sws-say:not(.sws-say--all) { visibility: hidden; }
+
+  .sws-anim { animation: var(--lap) linear infinite; }
+  .sws-item--face { animation-name: sws-item-face; }
+  .sws-say--face { animation-name: sws-say-face; }
+  .sws-item--back { animation-name: sws-item-back; }
+  .sws-say--back { animation-name: sws-say-back; }
+  .sws-say--all { animation-name: sws-never; }
+}
+
+@keyframes sws-item-face {
+  0%, 48% { opacity: 1; }
+  50%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes sws-say-face {
+  0%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes sws-item-back {
+  0%, 48% { opacity: 0.3; }
+  50%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes sws-say-back {
+  0%, 49.9% { visibility: hidden; }
+  50%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes sws-never {
+  0%, 100% { visibility: hidden; }
+}

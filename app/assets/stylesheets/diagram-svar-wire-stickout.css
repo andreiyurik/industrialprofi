@@ -1,0 +1,56 @@
+.diagram.diagram-svar-wire-stickout {
+  --lap: 8s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .swo-title { font-size: 17px; font-weight: 700; }
+  .swo-note { font-size: 15px; }
+
+  .swo-weld { fill: var(--metal); }
+  .swo-dim { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-width: 2; }
+  .swo-wire { stroke: var(--color-ink); stroke-width: 6; }
+  .swo-feed { animation: 1.2s linear infinite swo-feed; fill: none; stroke: var(--metal); stroke-dasharray: 4 20; stroke-width: 2.5; }
+  .swo-arc { fill: var(--color-link); opacity: 0.45; }
+
+  .swo-say:not(.swo-say--all) { visibility: hidden; }
+
+  .swo-anim { animation: var(--lap) linear infinite; }
+  .swo-item--stickout { animation-name: swo-item-stickout; }
+  .swo-say--stickout { animation-name: swo-say-stickout; }
+  .swo-item--arc { animation-name: swo-item-arc; }
+  .swo-say--arc { animation-name: swo-say-arc; }
+  .swo-say--all { animation-name: swo-never; }
+}
+
+@keyframes swo-item-stickout {
+  0%, 48% { opacity: 1; }
+  50%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes swo-say-stickout {
+  0%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes swo-item-arc {
+  0%, 48% { opacity: 0.3; }
+  50%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes swo-say-arc {
+  0%, 49.9% { visibility: hidden; }
+  50%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes swo-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes swo-feed {
+  to { stroke-dashoffset: -24; }
+}

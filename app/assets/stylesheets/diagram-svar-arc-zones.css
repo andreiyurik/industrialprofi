@@ -1,0 +1,71 @@
+.diagram.diagram-svar-arc-zones {
+  --lap: 9s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .saz-title { font-size: 17px; font-weight: 700; }
+  .saz-note { font-size: 15px; }
+
+  .saz-weld { fill: var(--metal); }
+  .saz-column { fill: var(--color-link); opacity: 0.22; }
+  .saz-hot { fill: var(--color-link); opacity: 0.35; }
+  .saz-spot { fill: var(--metal); }
+  .saz-sign { font-size: 22px; font-weight: 700; }
+  .saz-electrons { animation: 0.8s linear infinite saz-electrons; fill: none; stroke: var(--color-ink); stroke-dasharray: 0.1 16; stroke-linecap: round; stroke-width: 5; }
+
+  .saz-say:not(.saz-say--all) { visibility: hidden; }
+
+  .saz-anim { animation: var(--lap) linear infinite; }
+  .saz-item--cathode { animation-name: saz-item-cathode; }
+  .saz-say--cathode { animation-name: saz-say-cathode; }
+  .saz-item--column { animation-name: saz-item-column; }
+  .saz-say--column { animation-name: saz-say-column; }
+  .saz-item--anode { animation-name: saz-item-anode; }
+  .saz-say--anode { animation-name: saz-say-anode; }
+  .saz-say--all { animation-name: saz-never; }
+}
+
+@keyframes saz-item-cathode {
+  0%, 31.3% { opacity: 1; }
+  33.3%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes saz-say-cathode {
+  0%, 33.2% { visibility: visible; }
+  33.3%, 100% { visibility: hidden; }
+}
+
+@keyframes saz-item-column {
+  0%, 31.3% { opacity: 0.3; }
+  33.3%, 64.7% { opacity: 1; }
+  66.7%, 100% { opacity: 0.3; }
+}
+
+@keyframes saz-say-column {
+  0%, 33.2% { visibility: hidden; }
+  33.3%, 66.6% { visibility: visible; }
+  66.7%, 100% { visibility: hidden; }
+}
+
+@keyframes saz-item-anode {
+  0%, 64.7% { opacity: 0.3; }
+  66.7%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes saz-say-anode {
+  0%, 66.6% { visibility: hidden; }
+  66.7%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes saz-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes saz-electrons {
+  to { stroke-dashoffset: -16.1; }
+}

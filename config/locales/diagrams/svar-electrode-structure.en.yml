@@ -1,0 +1,15 @@
+en:
+  diagrams:
+    svar_electrode_structure:
+      alt: "A covered electrode in section: bare end for the holder, steel core and coating. At the arc: shielding gas, metal drops, slag and weld metal"
+      bare: "bare end"
+      core: "core"
+      coat: "coating"
+      gas: "gas"
+      drops: "metal drops"
+      slag: "slag"
+      weld: "weld metal"
+      phases:
+        rod: "The bare end goes into the holder, the core and coating melt"
+        melt: "The coating melts with the core: gas shields the arc, slag covers the weld"
+        all: "The core gives metal, the coating gives protection"

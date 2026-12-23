@@ -1,0 +1,15 @@
+en:
+  diagrams:
+    svar_wire_stickout:
+      alt: "MIG gun in section: nozzle, contact tip and wire. Stick-out runs from the tip to the wire end, 10–20 mm; arc length runs from the wire end to the pool"
+      stickout: "stick-out"
+      mm: "10–20 mm"
+      arc: "arc length"
+      nozzle: "nozzle"
+      tip: "contact tip"
+      wire: "wire"
+      work: "workpiece"
+      phases:
+        stickout: "Stick-out is the live piece of wire between the tip and the arc"
+        arc: "Arc length runs from the wire end to the pool, the power source holds it"
+        all: "Stick-out is measured from the contact tip, not from the nozzle"
