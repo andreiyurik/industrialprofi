@@ -1,0 +1,37 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_gouging" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-gouging", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 225" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-ink art-body" d="M20 182H222Q246 182 258 150H460V214H20Z" />
+      <path class="art-quiet sgg-ghost" d="M20 150H258" />
+      <g class="sgg-item sgg-item--arc sgg-anim">
+        <path class="sgg-pool" d="M222 182Q246 182 258 150L250 150Q240 172 222 176Z" />
+        <path class="sgg-arc" d="M236 158L228 178Q244 176 252 158L242 152Z" />
+      </g>
+      <path class="sgg-rod" d="M130 44L240 154" />
+      <path class="sgg-holder" d="M70 20L96 -6L150 48L124 74Z" transform="translate(6 14)" />
+      <g class="sgg-item sgg-item--air sgg-anim">
+        <path class="sgg-air" d="M122 92L214 176M211.4 168.4L214 176L206.2 174.1" />
+        <path class="sgg-air" d="M134 88L222 168M219.4 160.4L222 168L214.2 166.1" />
+        <text class="sgg-title" x="100" y="128" text-anchor="middle"><%= t("air", scope: scope) %></text>
+      </g>
+      <g class="sgg-item sgg-item--metal sgg-anim">
+        <path class="sgg-spark" d="M262 144L306 112M266 148L330 130M256 140L282 96" />
+        <text class="sgg-title" x="340" y="112" text-anchor="start"><%= t("metal", scope: scope) %></text>
+      </g>
+      <text class="sgg-note" x="214" y="66" text-anchor="start"><%= t("electrode", scope: scope) %></text>
+      <path class="art-quiet" d="M210 62L176 84" />
+      <text class="sgg-note" x="66" y="204" text-anchor="middle"><%= t("groove", scope: scope) %></text>
+      <text class="sgg-note" x="400" y="204" text-anchor="middle"><%= t("work", scope: scope) %></text>
+      <path class="sgg-arrow" d="M330 40L410 40M403.0 36.2L410 40L403.0 43.8" />
+      <text class="sgg-note" x="370" y="28" text-anchor="middle"><%= t("travel", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ arc air metal all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sgg-say", "sgg-say--#{phase}", "sgg-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

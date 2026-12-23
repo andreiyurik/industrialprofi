@@ -1,0 +1,15 @@
+en:
+  diagrams:
+    svar_gouging:
+      alt: "Air carbon arc gouging in section: the arc between a carbon electrode and the work melts the metal, air jets along the electrode blow it forward and a groove is left behind"
+      electrode: "carbon electrode"
+      air: "air"
+      metal: "molten metal"
+      groove: "groove"
+      work: "work"
+      travel: "travel"
+      phases:
+        arc: "The arc between the carbon electrode and the work melts the metal"
+        air: "Air from the holder blows along the electrode under the arc"
+        metal: "The jet blows the molten metal forward, ahead of the cut"
+        all: "A groove is left behind: grind it bright, then weld it"

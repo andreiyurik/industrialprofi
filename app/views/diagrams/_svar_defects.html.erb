@@ -1,0 +1,51 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_defects" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-defects", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 290" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sdf-item sdf-item--pores sdf-anim" transform="translate(0 0)">
+        <text class="sdf-title" x="120" y="24" text-anchor="middle"><%= t("pores", scope: scope) %></text>
+        <path class="art-ink art-body" d="M20 62H92L114 112H20Z" />
+        <path class="art-ink art-body" d="M220 62H148L126 112H220Z" />
+        <path class="sdf-weld sdf-fill" d="M92 62Q120 46 148 62L126 112Q120 118 114 112Z" />
+        <circle class="sdf-bad" cx="108" cy="72" r="4" />
+        <circle class="sdf-bad" cx="122" cy="66" r="3" />
+        <circle class="sdf-bad" cx="131" cy="79" r="4" />
+        <circle class="sdf-bad" cx="116" cy="87" r="3" />
+        <circle class="sdf-bad" cx="123" cy="99" r="3" />
+        <text class="sdf-note" x="120" y="136" text-anchor="middle"><%= t("pores_sub", scope: scope) %></text>
+      </g>
+      <g class="sdf-item sdf-item--undercut sdf-anim" transform="translate(240 0)">
+        <text class="sdf-title" x="120" y="24" text-anchor="middle"><%= t("undercut", scope: scope) %></text>
+        <path class="art-ink art-body" d="M20 62H78Q88 63 90 74L107 112H20Z" />
+        <path class="art-ink art-body" d="M220 62H162Q152 63 150 74L133 112H220Z" />
+        <path class="sdf-weld sdf-fill" d="M94 70Q100 50 120 49T146 70L148 78L133 112Q120 120 107 112L92 78Z" />
+        <path class="sdf-bad" d="M78 62H95L93 72Q91 77 88 71Q85 63 78 62Z" />
+        <path class="sdf-bad" d="M162 62H145L147 72Q149 77 152 71Q155 63 162 62Z" />
+        <text class="sdf-note" x="120" y="136" text-anchor="middle"><%= t("undercut_sub", scope: scope) %></text>
+      </g>
+      <g class="sdf-item sdf-item--crack sdf-anim" transform="translate(0 145)">
+        <text class="sdf-title" x="120" y="24" text-anchor="middle"><%= t("crack", scope: scope) %></text>
+        <path class="art-ink art-body" d="M20 62H92L114 112H20Z" />
+        <path class="art-ink art-body" d="M220 62H148L126 112H220Z" />
+        <path class="sdf-weld sdf-fill" d="M92 62Q120 46 148 62L126 112Q120 118 114 112Z" />
+        <path class="sdf-crack" d="M120 54L116 64L123 73L118 83L122 94" />
+        <text class="sdf-note" x="120" y="136" text-anchor="middle"><%= t("crack_sub", scope: scope) %></text>
+      </g>
+      <g class="sdf-item sdf-item--lack sdf-anim" transform="translate(240 145)">
+        <text class="sdf-title" x="120" y="24" text-anchor="middle"><%= t("lack", scope: scope) %></text>
+        <path class="art-ink art-body" d="M20 62H92L108 98L117 98V112H20Z" />
+        <path class="art-ink art-body" d="M220 62H148L132 98L123 98V112H220Z" />
+        <path class="sdf-weld sdf-fill" d="M92 62Q120 46 148 62L133 95Q120 101 107 95Z" />
+        <path class="sdf-bad" d="M107 95Q120 101 133 95L132 98H123V112H117V98H108Z" />
+        <text class="sdf-note" x="120" y="136" text-anchor="middle"><%= t("lack_sub", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ pores undercut crack lack all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sdf-say", "sdf-say--#{phase}", "sdf-anim" ] %>
+    <% end %>
+  </p>
+<% end %>
