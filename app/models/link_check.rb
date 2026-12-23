@@ -24,7 +24,8 @@ class LinkCheck
 
   # Left binary, Nokogiri reads the charset from the page's own <meta>.
   def self.decode(html, charset)
-    return html if html.force_encoding("UTF-8").valid_encoding?
+    text = html.dup.force_encoding("UTF-8").scrub("")
+    return text if text.bytesize > html.bytesize - 4
 
     html.force_encoding(Encoding.find(charset.to_s))
   rescue ArgumentError
