@@ -28,6 +28,26 @@ class ResourceLibraryTest < ActiveSupport::TestCase
     assert matches.first.required?, "required if any merged source is required"
   end
 
+  test "one standard cited by different chapters is one entry named after the whole document" do
+    course = courses(:el_basics)
+    [ "СП 99.13330.2016 «Системы зданий», раздел «Отопление»", "СП 99.13330.2016 «Системы зданий», пп. 7.2.1–7.2.2 (испытания)",
+      "СП 99.13330.2016 «Системы зданий»", "СП 99.13330.2020 «Системы зданий»" ].each_with_index do |title, index|
+      course.lessons.create!(title: "Норма #{index}", slug: "norma-#{index}", stage: "S", kind: "lesson")
+            .resources.create!(title:, kind: "norm")
+    end
+
+    entries = ResourceLibrary.for(path: paths(:electrician)).select { |e| e.title.start_with?("СП 99") }
+    assert_equal [ [ "СП 99.13330.2016 «Системы зданий»", 3 ], [ "СП 99.13330.2020 «Системы зданий»", 1 ] ], entries.map { [ it.title, it.lesson_count ] }.sort
+  end
+
+  test "a title naming two standards is not folded into either" do
+    lesson = courses(:el_basics).lessons.create!(title: "Два", slug: "dva", stage: "S", kind: "lesson")
+    lesson.resources.create!(title: "ГОСТ 777-80 Швы", kind: "norm")
+    lesson.resources.create!(title: "ГОСТ 777-80 и ГОСТ 888-76: сравнение", kind: "article")
+
+    assert_equal 2, ResourceLibrary.for(path: paths(:electrician)).count { |e| e.title.include?("777-80") }
+  end
+
   test "carries the referencing lessons (deduped, for linking back)" do
     course = courses(:el_basics)
     url = "https://example.com/back-link"
