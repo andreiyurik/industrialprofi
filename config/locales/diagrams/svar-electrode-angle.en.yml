@@ -1,0 +1,12 @@
+en:
+  diagrams:
+    svar_electrode_angle:
+      alt: "Electrode angle in stick welding: dragging points the arc at the finished weld and penetrates deeper, pushing points it at cold metal and penetrates less"
+      drag: "drag"
+      push: "push"
+      ang: "10–20°"
+      travel: "travel"
+      phases:
+        drag: "Drag: the arc pushes on the pool, digs deeper and keeps the slag behind"
+        push: "Push: the arc heats cold metal, less depth, a wider pool"
+        all: "The tilt is counted from vertical: 10–⁠20° is 70–⁠80° to the surface"

@@ -1,0 +1,34 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_joint_types" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-joint-types", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sjt-item sjt-item--butt sjt-anim" transform="translate(0 0)">
+        <text class="sjt-title" x="120" y="26" text-anchor="middle"><%= t("butt", scope: scope) %></text>
+        <path class="art-ink art-body" d="M24 78H117V104H24ZM123 78H216V104H123Z" />
+        <path class="sjt-weld" d="M102 78Q120 66 138 78L125 104Q120 108 115 104Z" />
+      </g>
+      <g class="sjt-item sjt-item--corner sjt-anim" transform="translate(240 0)">
+        <text class="sjt-title" x="120" y="26" text-anchor="middle"><%= t("corner", scope: scope) %></text>
+        <path class="art-ink art-body" d="M76 104H190V126H76ZM76 44H98V104H76Z" />
+        <path class="sjt-weld" d="M98 82Q104 98 120 104H98Z" />
+      </g>
+      <g class="sjt-item sjt-item--tee sjt-anim" transform="translate(0 150)">
+        <text class="sjt-title" x="120" y="26" text-anchor="middle"><%= t("tee", scope: scope) %></text>
+        <path class="art-ink art-body" d="M34 104H206V126H34ZM109 44H131V104H109Z" />
+        <path class="sjt-weld" d="M109 82Q103 98 87 104H109ZM131 82Q137 98 153 104H131Z" />
+      </g>
+      <g class="sjt-item sjt-item--lap sjt-anim" transform="translate(240 150)">
+        <text class="sjt-title" x="120" y="26" text-anchor="middle"><%= t("lap", scope: scope) %></text>
+        <path class="art-ink art-body" d="M24 96H146V118H24ZM94 74H216V96H94Z" />
+        <path class="sjt-weld" d="M94 76Q90 90 72 96H94ZM146 116Q150 102 168 96H146Z" />
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ butt corner tee lap all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sjt-say", "sjt-say--#{phase}", "sjt-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

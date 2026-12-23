@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    svar_positions:
+      alt: "Four welding positions: flat, horizontal on a vertical wall, vertical upwards and overhead, showing where the metal runs"
+      flat: "flat"
+      horizontal: "horizontal"
+      vertical: "vertical"
+      overhead: "overhead"
+      phases:
+        flat: "Flat: the electrode is above, the metal rests in the weld"
+        horizontal: "Horizontal: the weld runs along a wall, metal sags to the lower edge"
+        vertical: "Vertical: welded upwards, the frozen metal holds the pool"
+        overhead: "Overhead: the electrode is below, surface tension holds the pool"
+        all: "The harder gravity pulls metal out of the weld, the harder the position"

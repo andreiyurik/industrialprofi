@@ -1,0 +1,50 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_distortion" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-distortion", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 320" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sds-item sds-item--long sds-anim" transform="translate(0 0)">
+        <text class="sds-title" x="120" y="154" text-anchor="middle"><%= t("long", scope: scope) %></text>
+        <path class="art-quiet sds-ghost" d="M26 50H214V110H26Z" />
+        <g class="sds-move sds-move--long">
+          <path class="art-ink art-body" d="M36 50H204V110H36Z" />
+          <path class="sds-seam" d="M36 80H204" />
+        </g>
+        <path class="sds-arrow" d="M10 80L32 80M25.0 76.2L32 80L25.0 83.8" />
+        <path class="sds-arrow" d="M230 80L208 80M215.0 83.8L208 80L215.0 76.2" />
+      </g>
+      <g class="sds-item sds-item--cross sds-anim" transform="translate(240 0)">
+        <text class="sds-title" x="120" y="154" text-anchor="middle"><%= t("cross", scope: scope) %></text>
+        <path class="art-quiet sds-ghost" d="M46 38H194V122H46Z" />
+        <g class="sds-move sds-move--cross">
+          <path class="art-ink art-body" d="M46 47H194V113H46Z" />
+          <path class="sds-seam" d="M46 80H194" />
+        </g>
+        <path class="sds-arrow" d="M120 24L120 43M123.8 36.0L120 43L116.2 36.0" />
+        <path class="sds-arrow" d="M120 136L120 117M116.2 124.0L120 117L123.8 124.0" />
+      </g>
+      <g class="sds-item sds-item--angle sds-anim" transform="translate(0 160)">
+        <text class="sds-title" x="120" y="154" text-anchor="middle"><%= t("angle", scope: scope) %></text>
+        <path class="art-quiet sds-ghost" d="M26 92H214V106H26Z" />
+        <g class="sds-turn sds-turn--left">
+          <path class="art-ink art-body" d="M26 92H112L118 106H26Z" />
+        </g>
+        <g class="sds-turn sds-turn--right">
+          <path class="art-ink art-body" d="M214 92H128L122 106H214Z" />
+        </g>
+        <path class="sds-weld" d="M110 92Q120 84 130 92L123 107H117Z" />
+      </g>
+      <g class="sds-item sds-item--buckle sds-anim" transform="translate(240 160)">
+        <text class="sds-title" x="120" y="154" text-anchor="middle"><%= t("buckle", scope: scope) %></text>
+        <path class="art-quiet sds-ghost" d="M26 90H214" />
+        <path class="sds-sheet" d="M28 90C48 62 64 62 82 88S122 116 142 90S186 64 212 88" />
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ long cross angle buckle all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sds-say", "sds-say--#{phase}", "sds-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

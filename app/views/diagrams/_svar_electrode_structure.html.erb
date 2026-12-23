@@ -1,0 +1,40 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_electrode_structure" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-electrode-structure", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 290" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-ink art-body" d="M20 238H220V276H20Z" />
+      <path class="ses-weld" d="M20 238Q22 226 34 226H128Q148 228 156 238Q146 260 122 260H20Z" />
+      <path class="ses-slag" d="M20 228Q22 216 34 216H112Q124 218 130 226H34Q22 228 20 238Z" />
+      <path class="ses-gas" d="M118 196Q92 214 84 234H196Q186 212 162 196Z" />
+      <path class="ses-arc" d="M134 194L124 232H158L146 194Z" />
+      <path class="art-ink art-body" d="M126 70H154V202H147V190H133V202H126Z" />
+      <path class="ses-core" d="M133 18H147V190H133Z" />
+      <circle class="ses-dropm" cx="140" cy="198" r="4" />
+      <g class="ses-item ses-item--rod ses-anim">
+        <path class="art-quiet" d="M148 34L236 27H252" />
+        <text class="ses-note" x="258" y="32" text-anchor="start"><%= t("bare", scope: scope) %></text>
+        <path class="art-quiet" d="M141 96L236 63H252" />
+        <text class="ses-note" x="258" y="68" text-anchor="start"><%= t("core", scope: scope) %></text>
+        <path class="art-quiet" d="M153 122L236 101H252" />
+        <text class="ses-note" x="258" y="106" text-anchor="start"><%= t("coat", scope: scope) %></text>
+      </g>
+      <g class="ses-item ses-item--melt ses-anim">
+        <path class="art-quiet" d="M170 206L236 147H252" />
+        <text class="ses-note" x="258" y="152" text-anchor="start"><%= t("gas", scope: scope) %></text>
+        <path class="art-quiet" d="M146 200L236 183H252" />
+        <text class="ses-note" x="258" y="188" text-anchor="start"><%= t("drops", scope: scope) %></text>
+        <path class="art-quiet" d="M110 220L236 219H252" />
+        <text class="ses-note" x="258" y="224" text-anchor="start"><%= t("slag", scope: scope) %></text>
+        <path class="art-quiet" d="M128 248L236 253H252" />
+        <text class="ses-note" x="258" y="258" text-anchor="start"><%= t("weld", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ rod melt all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "ses-say", "ses-say--#{phase}", "ses-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

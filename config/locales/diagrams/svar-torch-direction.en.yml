@@ -1,0 +1,12 @@
+en:
+  diagrams:
+    svar_torch_direction:
+      alt: "MIG welding: dragging points the wire at the finished weld and penetrates deeper, pushing points it at cold metal and penetrates less"
+      drag: "drag"
+      push: "push"
+      ang: "5–15°"
+      travel: "travel"
+      phases:
+        drag: "Drag: the wire points at the finished weld, deeper and narrower"
+        push: "Push: the wire points at cold metal, shallower and wider"
+        all: "The gun travels right in both cases, only the tilt changes"

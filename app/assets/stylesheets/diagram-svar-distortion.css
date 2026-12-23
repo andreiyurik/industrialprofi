@@ -1,0 +1,83 @@
+.diagram.diagram-svar-distortion {
+  --lap: 12s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .sds-title { font-size: 17px; font-weight: 700; }
+  .sds-note { font-size: 15px; }
+
+  .sds-weld { fill: var(--metal); }
+  .sds-arrow { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .sds-ghost { stroke-dasharray: 5 4; }
+  .sds-seam { fill: none; stroke: var(--metal); stroke-width: 6; }
+  .sds-sheet { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 5; }
+  .sds-turn { transform-box: view-box; transform-origin: 120px 100px; }
+  .sds-turn--left { rotate: 7deg; }
+  .sds-turn--right { rotate: -7deg; }
+
+  .sds-say:not(.sds-say--all) { visibility: hidden; }
+
+  .sds-anim { animation: var(--lap) linear infinite; }
+  .sds-item--long { animation-name: sds-item-long; }
+  .sds-say--long { animation-name: sds-say-long; }
+  .sds-item--cross { animation-name: sds-item-cross; }
+  .sds-say--cross { animation-name: sds-say-cross; }
+  .sds-item--angle { animation-name: sds-item-angle; }
+  .sds-say--angle { animation-name: sds-say-angle; }
+  .sds-item--buckle { animation-name: sds-item-buckle; }
+  .sds-say--buckle { animation-name: sds-say-buckle; }
+  .sds-say--all { animation-name: sds-never; }
+}
+
+@keyframes sds-item-long {
+  0%, 23% { opacity: 1; }
+  25%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes sds-say-long {
+  0%, 24.9% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}
+
+@keyframes sds-item-cross {
+  0%, 23% { opacity: 0.3; }
+  25%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0.3; }
+}
+
+@keyframes sds-say-cross {
+  0%, 24.9% { visibility: hidden; }
+  25%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes sds-item-angle {
+  0%, 48% { opacity: 0.3; }
+  50%, 73% { opacity: 1; }
+  75%, 100% { opacity: 0.3; }
+}
+
+@keyframes sds-say-angle {
+  0%, 49.9% { visibility: hidden; }
+  50%, 74.9% { visibility: visible; }
+  75%, 100% { visibility: hidden; }
+}
+
+@keyframes sds-item-buckle {
+  0%, 73% { opacity: 0.3; }
+  75%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes sds-say-buckle {
+  0%, 74.9% { visibility: hidden; }
+  75%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes sds-never {
+  0%, 100% { visibility: hidden; }
+}

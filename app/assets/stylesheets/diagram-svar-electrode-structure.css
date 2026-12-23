@@ -1,0 +1,58 @@
+.diagram.diagram-svar-electrode-structure {
+  --lap: 8s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .ses-title { font-size: 17px; font-weight: 700; }
+  .ses-note { font-size: 15px; }
+
+  .ses-weld { fill: var(--metal); }
+  .ses-core { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
+  .ses-gas { fill: var(--color-link); opacity: 0.16; }
+  .ses-arc { fill: var(--metal); opacity: 0.45; }
+  .ses-slag { fill: var(--color-subtle-dark); }
+  .ses-dropm { animation: 0.9s ease-in infinite ses-melt; fill: var(--metal); }
+
+  .ses-say:not(.ses-say--all) { visibility: hidden; }
+
+  .ses-anim { animation: var(--lap) linear infinite; }
+  .ses-item--rod { animation-name: ses-item-rod; }
+  .ses-say--rod { animation-name: ses-say-rod; }
+  .ses-item--melt { animation-name: ses-item-melt; }
+  .ses-say--melt { animation-name: ses-say-melt; }
+  .ses-say--all { animation-name: ses-never; }
+}
+
+@keyframes ses-item-rod {
+  0%, 48% { opacity: 1; }
+  50%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes ses-say-rod {
+  0%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes ses-item-melt {
+  0%, 48% { opacity: 0.3; }
+  50%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes ses-say-melt {
+  0%, 49.9% { visibility: hidden; }
+  50%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes ses-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes ses-melt {
+  0% { opacity: 1; translate: 0 -4px; }
+  90%, 100% { opacity: 0; translate: 0 30px; }
+}

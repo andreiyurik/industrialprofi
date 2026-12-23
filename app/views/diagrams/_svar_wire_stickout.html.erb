@@ -1,0 +1,37 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_wire_stickout" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-wire-stickout", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 270" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-ink art-body" d="M40 226H440V256H40Z" />
+      <path class="swo-weld" d="M206 226Q240 216 274 226Q262 244 240 244T206 226Z" />
+      <path class="swo-arc" d="M236 192L220 224H260L244 192Z" />
+      <path class="art-ink art-body" d="M188 26H200V150L206 162H196L188 150ZM292 26H280V150L274 162H284L292 150Z" />
+      <path class="art-ink art-body" d="M226 26H254V112L248 120H232L226 112Z" />
+      <path class="swo-wire" d="M240 14V192" />
+      <path class="swo-feed" d="M240 14V190" />
+      <path class="art-far" d="M250 120H336M246 192H336M262 226H336" />
+      <g class="swo-item swo-item--stickout swo-anim">
+        <path class="swo-dim" d="M326 122V190M322 128L326 121L330 128M322 184L326 191L330 184" />
+        <text class="swo-title" x="338" y="152" text-anchor="start"><%= t("stickout", scope: scope) %></text>
+        <text class="swo-note" x="338" y="172" text-anchor="start"><%= t("mm", scope: scope) %></text>
+      </g>
+      <g class="swo-item swo-item--arc swo-anim">
+        <path class="swo-dim" d="M326 194V224M322 200L326 193L330 200M322 218L326 225L330 218" />
+        <text class="swo-title" x="338" y="214" text-anchor="start"><%= t("arc", scope: scope) %></text>
+      </g>
+      <path class="art-quiet" d="M170 60H190M170 96H228" />
+      <text class="swo-note" x="164" y="65" text-anchor="end"><%= t("nozzle", scope: scope) %></text>
+      <text class="swo-note" x="164" y="101" text-anchor="end"><%= t("tip", scope: scope) %></text>
+      <text class="swo-note" x="338" y="40" text-anchor="start"><%= t("wire", scope: scope) %></text>
+      <path class="art-quiet" d="M332 36H262L242 20" />
+      <text class="swo-note" x="60" y="247" text-anchor="start"><%= t("work", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ stickout arc all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "swo-say", "swo-say--#{phase}", "swo-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

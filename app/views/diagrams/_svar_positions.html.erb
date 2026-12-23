@@ -1,0 +1,42 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_positions" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-positions", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="spz-item spz-item--flat spz-anim" transform="translate(0 0)">
+        <text class="spz-title" x="120" y="24" text-anchor="middle"><%= t("flat", scope: scope) %></text>
+        <path class="art-ink art-body" d="M36 104H204V122H36Z" />
+        <path class="spz-weld" d="M102 104Q120 92 138 104Z" />
+        <path class="spz-rod" d="M122 92L146 42" />
+      </g>
+      <g class="spz-item spz-item--horizontal spz-anim" transform="translate(240 0)">
+        <text class="spz-title" x="120" y="24" text-anchor="middle"><%= t("horizontal", scope: scope) %></text>
+        <path class="art-ink art-body" d="M66 40H86V136H66Z" />
+        <path class="spz-weld" d="M86 74Q100 90 86 100Z" />
+        <path class="spz-rod" d="M100 88L176 102" />
+        <path class="spz-drop" d="M92 104q-5 8 0 11q5 -3 0 -11Z" />
+      </g>
+      <g class="spz-item spz-item--vertical spz-anim" transform="translate(0 150)">
+        <text class="spz-title" x="120" y="24" text-anchor="middle"><%= t("vertical", scope: scope) %></text>
+        <path class="art-ink art-body" d="M66 40H86V136H66Z" />
+        <path class="spz-weld" d="M86 84Q95 86 94 96V134H86Z" />
+        <path class="spz-rod" d="M99 83L176 104" />
+        <path class="spz-arrow" d="M52 128L52 70M48.2 77.0L52 70L55.8 77.0" />
+        <path class="spz-drop" d="M102 96q-5 8 0 11q5 -3 0 -11Z" />
+      </g>
+      <g class="spz-item spz-item--overhead spz-anim" transform="translate(240 150)">
+        <text class="spz-title" x="120" y="24" text-anchor="middle"><%= t("overhead", scope: scope) %></text>
+        <path class="art-ink art-body" d="M36 44H204V62H36Z" />
+        <path class="spz-weld" d="M102 62Q120 74 138 62Z" />
+        <path class="spz-rod" d="M122 75L146 134" />
+        <path class="spz-drop" d="M108 74q-5 8 0 11q5 -3 0 -11Z" />
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ flat horizontal vertical overhead all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "spz-say", "spz-say--#{phase}", "spz-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    svar_groove_shapes:
+      alt: "Four groove shapes in section: V with angle, gap and root face, single bevel, X and U"
+      v: "V · both edges"
+      one: "single bevel"
+      x: "X · both sides"
+      u: "U · radius"
+      angle: "angle"
+      gap: "gap"
+      face: "root face"
+      phases:
+        v: "V: both edges are bevelled, welded from one side"
+        one: "Single bevel: the other edge stays straight"
+        x: "X: bevels above and below, less filler but both sides must be reachable"
+        u: "U: a radius bevel for thick metal, machined"
+        all: "The groove opens the way for the arc to the root"

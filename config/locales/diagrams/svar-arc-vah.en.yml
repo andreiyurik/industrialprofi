@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    svar_arc_vah:
+      alt: "Graph of arc voltage against current. At low current the voltage falls, at medium current it is almost constant, at high current density it rises"
+      u: "arc U"
+      i: "current I"
+      fall: "falling"
+      flat: "flat"
+      rise: "rising"
+      fall_i: "low current"
+      flat_i: "medium current"
+      rise_i: "high current"
+      phases:
+        fall: "Falling part: the current grows, the arc voltage drops"
+        flat: "Flat part: the current changes, the voltage hardly does"
+        rise: "Rising part: the arc has no room to widen, voltage grows with current"
+        all: "One arc has three parts: current and electrode thickness decide which you get"

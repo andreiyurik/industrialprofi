@@ -1,0 +1,16 @@
+en:
+  diagrams:
+    svar_tig_position:
+      alt: "Hand position in TIG welding: the torch tilts 10–15° from vertical and points forward, the filler rod enters the leading edge of the pool from the front at 15–20° to the surface"
+      torch: "torch"
+      torch_angle: "70–80°"
+      tilt: "10–15°"
+      filler: "filler rod"
+      filler_angle: "15–20°"
+      travel: "travel"
+      weld: "weld"
+      pool: "pool"
+      phases:
+        torch: "The torch is almost upright and points forward at cold metal"
+        filler: "The rod enters the leading edge of the pool from the front and never touches the tungsten"
+        all: "The torch heats, the rod adds metal: they come from opposite sides"

@@ -1,0 +1,34 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_boat_position" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-boat-position", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 240" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sbp-item sbp-item--plain sbp-anim" transform="translate(0 0)">
+        <text class="sbp-title" x="120" y="24" text-anchor="middle"><%= t("plain", scope: scope) %></text>
+        <g transform="translate(118 184)">
+          <path class="art-ink art-body" d="M-86 0H86V20H-86Z" />
+          <path class="art-ink art-body" d="M-20 -92H0V0H-20Z" />
+          <path class="sbp-weld" d="M0 -20Q8 -12 34 0H0Z" />
+        </g>
+        <path class="sbp-rod" d="M146 160L196 110" />
+        <text class="sbp-note" x="120" y="228" text-anchor="middle"><%= t("plain_n", scope: scope) %></text>
+      </g>
+      <g class="sbp-item sbp-item--boat sbp-anim" transform="translate(240 0)">
+        <text class="sbp-title" x="120" y="24" text-anchor="middle"><%= t("boat", scope: scope) %></text>
+        <g transform="translate(120 150) rotate(-45)">
+          <path class="art-ink art-body" d="M-46 0H74V20H-46Z" />
+          <path class="art-ink art-body" d="M-20 -92H0V0H-20Z" />
+          <path class="sbp-weld" d="M0 -30Q8 -8 30 0H0Z" />
+        </g>
+        <path class="sbp-rod" d="M120 114V48" />
+        <text class="sbp-note" x="120" y="228" text-anchor="middle"><%= t("boat_n", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ plain boat all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sbp-say", "sbp-say--#{phase}", "sbp-anim" ] %>
+    <% end %>
+  </p>
+<% end %>
