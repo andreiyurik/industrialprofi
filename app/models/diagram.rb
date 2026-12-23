@@ -65,9 +65,11 @@ class Diagram
     svar-arc-vah
     svar-arc-zones
     svar-boat-position
+    svar-defects
     svar-distortion
     svar-electrode-angle
     svar-electrode-structure
+    svar-gouging
     svar-groove-shapes
     svar-joint-types
     svar-positions
