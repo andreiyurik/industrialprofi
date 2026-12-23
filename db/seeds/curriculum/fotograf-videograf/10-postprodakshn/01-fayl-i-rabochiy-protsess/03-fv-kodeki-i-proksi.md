@@ -14,6 +14,7 @@ resources:
     required: false
     note: "Стандарт де-факто для любых операций с видеофайлами из командной строки: конвертация, прокси, разбор потока"
   - title: "Рекомендация МСЭ-R BT.709 — Parameter values for the HDTV standards"
+    url: "https://www.itu.int/rec/R-REC-BT.709"
     kind: norm
     required: false
     language: en

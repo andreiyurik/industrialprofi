@@ -4,6 +4,7 @@ position: 1
 kind: lesson
 resources:
   - title: "James D. Halderman, «Automotive Technology: Principles, Diagnosis, and Service» — глава о системном подходе к диагностике"
+    url: "https://www.pearson.com/en-us/subject-catalog/p/automotive-technology-principles-diagnosis-and-service/P200000009691/9780135334447"
     kind: book
     required: true
     language: en

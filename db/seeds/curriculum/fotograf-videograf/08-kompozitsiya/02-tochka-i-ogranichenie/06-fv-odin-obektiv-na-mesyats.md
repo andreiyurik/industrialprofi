@@ -4,11 +4,13 @@ position: 6
 kind: practice
 difficulty: intermediate
 resources:
-  - title: "Michael Freeman. «The Photographer's Eye»"
+  - title: "Майкл Фриман. «Взгляд фотографа»"
+    url: "https://search.rsl.ru/ru/record/01006566450"
+    note: "по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
     kind: book
     required: false
-    language: en
   - title: "Дыко Л. П. «Основы композиции в фотографии»"
+    url: "https://search.rsl.ru/ru/record/01001425871"
     kind: book
     required: false
 ---

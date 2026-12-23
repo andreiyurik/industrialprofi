@@ -14,6 +14,7 @@ resources:
     required: false
     note: "Одной командой держит третью копию вне дома. Тот же инструмент, которым делают резервные копии серверов"
   - title: "Steven Ascher, Edward Pincus. «The Filmmaker's Handbook», разделы о работе с материалом"
+    url: "https://www.penguinrandomhouse.com/books/309499/the-filmmakers-handbook-by-steven-ascher/"
     kind: book
     required: false
     language: en

@@ -7,6 +7,7 @@ resources:
     kind: doc
     required: true
   - title: "American Cinematographer Manual (ASC)"
+    url: "https://store.ascmag.com/products/ac-manual-11th-ed-paperback"
     kind: book
     required: false
     language: en

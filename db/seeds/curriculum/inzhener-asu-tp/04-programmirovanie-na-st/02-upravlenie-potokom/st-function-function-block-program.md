@@ -4,7 +4,7 @@ position: 2
 kind: lesson
 resources:
   - title: "ГОСТ Р МЭК 61131-3-2016 «Контроллеры программируемые. Часть 3. Языки программирования»"
-    url: "https://allgosts.ru/25/040/gost_r_mek_61131-3-2016"
+    url: "https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/15/gost_r_mek_61131-3-2016_natsionalnyy_standart_rossiyskoy.html"
     kind: norm
     required: true
     country_code: RU
@@ -14,7 +14,7 @@ resources:
     kind: tool
     required: false
     note: "документация CODESYS Online Help"
-  - title: "Group: Programs, Functions, Function Blocks"
+  - title: "CODESYS Online Help — Object: POU"
     url: "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_f_obj_pou.html"
     kind: tool
     required: false
@@ -135,7 +135,7 @@ Siemens TIA Portal — второй по частоте пункт в вакан
 
 ## Мост к первоисточнику
 
-[ГОСТ Р МЭК 61131-3-2016](https://allgosts.ru/25/040/gost_r_mek_61131-3-2016) закрепляет именно это разделение — `FUNCTION`/`FUNCTION_BLOCK`/`PROGRAM` называются одинаково в любой МЭК-совместимой среде (CODESYS, TIA Portal, Studio 5000), меняется только то, где в конкретной IDE создаётся новый POU и как настраивается его привязка к задаче. Разница «с памятью / без памяти», однажды понятая, переносится на любой контроллер без переобучения.
+[ГОСТ Р МЭК 61131-3-2016](https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/15/gost_r_mek_61131-3-2016_natsionalnyy_standart_rossiyskoy.html) закрепляет именно это разделение — `FUNCTION`/`FUNCTION_BLOCK`/`PROGRAM` называются одинаково в любой МЭК-совместимой среде (CODESYS, TIA Portal, Studio 5000), меняется только то, где в конкретной IDE создаётся новый POU и как настраивается его привязка к задаче. Разница «с памятью / без памяти», однажды понятая, переносится на любой контроллер без переобучения.
 
 > [!ПРОВЕРЬ]
 > 1. Почему `FUNCTION` не может содержать экземпляр `TON` внутри себя?

@@ -5,7 +5,7 @@ kind: practice
 difficulty: intermediate
 resources:
   - title: "ПУЭ 7-е изд. Глава 7.1 и Глава 1.3. Таблица 1.3.4"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: true
     country_code: RU

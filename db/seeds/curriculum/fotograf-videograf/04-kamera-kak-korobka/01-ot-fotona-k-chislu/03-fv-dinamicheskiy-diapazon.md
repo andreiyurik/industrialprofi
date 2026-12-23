@@ -4,14 +4,16 @@ position: 3
 kind: lesson
 resources:
   - title: "Рекомендация МСЭ-R BT.2100 — Image parameter values for high dynamic range television for use in production and international programme exchange"
+    url: "https://www.itu.int/rec/R-REC-BT.2100"
     kind: norm
     required: false
     language: en
     note: "Как индустрия описывает расширенный диапазон яркостей: PQ и HLG"
-  - title: "Ansel Adams. «The Negative» — зонная система"
+  - title: "Ансель Адамс. «Камера. Негатив. Отпечаток», часть «Негатив» — зонная система"
+    url: "https://search.rsl.ru/ru/record/01011224461"
     kind: book
     required: true
-    note: "Самая строгая система работы с диапазоном яркостей, придуманная задолго до цифры. Логика переносится один в один"
+    note: "Самая строгая система работы с диапазоном яркостей, придуманная задолго до цифры. Логика переносится один в один; по-русски — МИФ, 2022, один том"
 ---
 Динамический диапазон камеры: сколько стопов реально записывается, почему тени шумят раньше пересвета и как это меняет съёмку.
 ---

@@ -4,11 +4,13 @@ position: 3
 kind: lesson
 resources:
   - title: "Рекомендация МСЭ-R BT.709 — Parameter values for the HDTV standards for production and international programme exchange"
+    url: "https://www.itu.int/rec/R-REC-BT.709"
     kind: norm
     required: true
     language: en
     note: "Откуда берутся уровни чёрного и белого, по которым размечен waveform"
   - title: "American Cinematographer Manual (ASC)"
+    url: "https://store.ascmag.com/products/ac-manual-11th-ed-paperback"
     kind: book
     required: false
     language: en

@@ -3,12 +3,13 @@ title: "Четыре свойства света"
 position: 1
 kind: lesson
 resources:
-  - title: "Fil Hunter, Steven Biver, Paul Fuqua. «Light — Science & Magic: An Introduction to Photographic Lighting»"
+  - title: "Фил Хантер, Стивен Бивер, Пол Фукуа. «Освещение в фотографии. Библия света»"
+    url: "https://search.rsl.ru/ru/record/01006705522"
     kind: book
     required: true
-    language: en
-    note: "Лучшая книга о физике света для съёмки. Главы о природе источника и угловом размере — фундамент этой статьи"
+    note: "Лучшая книга о физике света для съёмки. Главы о природе источника и угловом размере — фундамент этой статьи; по-русски — «Питер», 2014 (оригинал Light — Science & Magic)"
   - title: "John Alton. «Painting With Light»"
+    url: "https://www.ucpress.edu/books/painting-with-light-2/paper"
     kind: book
     required: false
     language: en

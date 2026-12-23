@@ -13,6 +13,11 @@ resources:
     kind: document
     required: false
     country_code: RU
+  - title: "Сибикин Ю.Д., Сибикин М.Ю. Монтаж, эксплуатация и ремонт электрооборудования промышленных предприятий и установок"
+    url: "https://znanium.ru/catalog/document?id=466466"
+    note: "разделы про эксплуатацию и ремонт: что осматривают и какие неисправности ищут; доступ по подписке"
+    kind: book
+    required: false
 terms:
   - term: "ППР"
     full: "Планово-предупредительный ремонт"

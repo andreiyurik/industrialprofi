@@ -2,6 +2,13 @@
 title: "Конструкционные стали — марки и обрабатываемость"
 position: 8
 kind: lesson
+resources:
+  - title: "Sandvik Coromant: Workpiece materials"
+    url: "https://www.sandvik.coromant.com/en-gb/knowledge/materials/workpiece-materials"
+    kind: doc
+    required: false
+    language: en
+    note: "группа ISO P (стали): чем марки различаются по обрабатываемости"
 ---
 Разобраться, почему одинаковые режимы резания дают разный результат на разных марках стали — ключ к грамотной наладке.
 ---

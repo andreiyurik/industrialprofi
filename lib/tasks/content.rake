@@ -128,34 +128,19 @@ namespace :content do
     end
   end
 
-  desc "Check that every resource link still resolves (hits the network — slow)"
+  desc "Check that every resource link opens and shows the document it is named after (network)"
   task links: :environment do
-    require "net/http"
+    checks = LinkCheck.run(Resource.where.not(url: [ nil, "" ]).includes(:lesson))
+    dead, foreign = checks.select(&:dead?), checks.select(&:foreign?)
 
-    check = lambda do |url|
-      uri = URI.parse(url)
-      return :skip unless uri.is_a?(URI::HTTP)
-
-      response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https",
-                                 open_timeout: 8, read_timeout: 8) do |http|
-        http.get(uri.request_uri, "User-Agent" => "Mozilla/5.0 (IndustrialProfi link check)")
-      end
-      Integer(response.code).between?(200, 399) ? :ok : "HTTP #{response.code}"
-    rescue StandardError => e
-      e.class.name
+    puts "✓ Все ссылки открываются и ведут по адресу." if dead.empty? && foreign.empty?
+    if foreign.any?
+      puts "Заголовок страницы не похож на название (#{foreign.size}) — открой и сравни:"
+      foreign.each { |check| puts "  · #{check.url}\n      у нас: #{check.title}\n      там:   #{check.page_title}" }
     end
-
-    dead = []
-    Resource.where.not(url: [ nil, "" ]).find_each do |resource|
-      result = check.call(resource.url)
-      dead << [ resource, result ] unless result == :ok || result == :skip
-    end
-
-    if dead.empty?
-      puts "✓ Битых ссылок не найдено."
-    else
+    if dead.any?
       puts "Недоступные ссылки (#{dead.size}) — проверь вручную (403/таймаут часто = защита от ботов, ложная тревога):"
-      dead.each { |resource, why| puts "  · [#{resource.lesson&.slug}] #{why} — #{resource.url}  «#{resource.title}»" }
+      dead.each { |check| puts "  · [#{check.lesson_slug}] #{check.status} — #{check.url}  «#{check.title}»" }
     end
   end
 

@@ -3,11 +3,13 @@ title: "Охрана труда: нормативы, инструктажи, н�
 position: 3
 kind: lesson
 resources:
-  - title: "Приказ Минтруда № 924н от 17.12.2020 — Правила по охране труда при эксплуатации теплоснабжающих установок и тепловых сетей"
+  - title: "Приказ Минтруда № 924н от 17.12.2020 — Правила по охране труда при эксплуатации объектов теплоснабжения и теплопотребляющих установок"
+    url: http://publication.pravo.gov.ru/Document/View/0001202012300149
     kind: norm
     required: true
     country_code: RU
   - title: "Приказ Минтруда № 835н от 27.11.2020 — Правила по охране труда при работе с инструментом и приспособлениями"
+    url: http://publication.pravo.gov.ru/Document/View/0001202012140033
     kind: norm
     required: true
     country_code: RU
@@ -16,6 +18,7 @@ resources:
     required: true
     country_code: RU
   - title: "Постановление Правительства № 2464 от 24.12.2021 — Порядок обучения по охране труда и проверки знаний требований охраны труда"
+    url: http://publication.pravo.gov.ru/Document/View/0001202112290004
     kind: norm
     required: true
     country_code: RU

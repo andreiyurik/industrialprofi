@@ -3,15 +3,18 @@ title: "Горячее водоснабжение: бойлеры, полоте�
 position: 20
 kind: lesson
 resources:
-  - title: "СП 30.13330.2020 Внутренний водопровод и канализация зданий, раздел 8 (горячее водоснабжение)"
+  - title: "СП 30.13330.2020 Внутренний водопровод и канализация зданий, разделы 9–10 (горячее водоснабжение)"
+    url: https://protect.gost.ru/sp/details/8cd57a35-8503-4bb8-802a-324b64f3e0e7
     kind: norm
     required: true
     country_code: RU
-  - title: "СП 73.13330.2016 Внутренние санитарно-технические системы зданий, раздел 5 (ГВС)"
+  - title: "СП 73.13330.2016 Внутренние санитарно-технические системы зданий, п. 6.2 (холодное и горячее водоснабжение)"
+    url: https://protect.gost.ru/sp/details/59cc2092-1db7-4155-b100-2e4148605f3d
     kind: norm
     required: true
     country_code: RU
   - title: "СанПиН 2.1.3684-21 Санитарно-эпидемиологические требования к воде (температура ГВС)"
+    url: http://publication.pravo.gov.ru/Document/View/0001202102050027
     kind: norm
     required: true
     country_code: RU

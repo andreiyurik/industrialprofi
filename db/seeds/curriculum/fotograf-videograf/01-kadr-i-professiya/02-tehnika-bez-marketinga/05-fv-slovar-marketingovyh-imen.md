@@ -4,11 +4,13 @@ position: 5
 kind: lesson
 resources:
   - title: "Рекомендация МСЭ-R BT.709 — Parameter values for the HDTV standards for production and international programme exchange"
+    url: "https://www.itu.int/rec/R-REC-BT.709"
     kind: norm
     required: true
     language: en
     note: "Стандарт, к которому в итоге приводят все «фирменные» профили. Читать раздел с параметрами передаточной функции"
   - title: "Charles Poynton. «Digital Video and HD: Algorithms and Interfaces»"
+    url: "https://shop.elsevier.com/books/digital-video-and-hd/poynton/978-0-12-391926-7"
     kind: book
     required: false
     language: en

@@ -15,6 +15,12 @@ resources:
     required: false
     country_code: RU
     note: "практическая демонстрация замены масла на YBR 125 — наглядно закрывает шаг с заменой масла из задания"
+  - title: "NGK. How do I «read» a spark plug?"
+    url: "https://ngksparkplugs.com/en/resources/read-spark-plug"
+    kind: doc
+    required: false
+    language: en
+    note: "цвет и отложения на свече: норма, сухой и мокрый нагар — открой, когда выкрутишь свечу"
 ---
 Пройти регламентное ТО простого мотоцикла своими руками — способ закрепить теорию четырёх узлов на практике, без сервиса и без специнструмента сверх минимума.
 ---

@@ -4,7 +4,6 @@ position: 4
 kind: lesson
 resources:
   - title: "ГОСТ 12893-83 «Клапаны регулирующие односедельные и двухседельные. Общие технические условия»"
-    url: "https://snmash.ru/pdf/gost/12893_83.doc"
     kind: norm
     required: true
     country_code: RU

@@ -8,11 +8,6 @@ resources:
     kind: document
     required: true
     country_code: RU
-  - title: "Проверка Ростехнадзора: что смотрят и как подготовиться"
-    url: "https://www.elec.ru/articles/proverka-rostekhnadzora-chto-smotryat/"
-    kind: article
-    required: false
-    country_code: RU
 ---
 ПТЭЭП требует конкретный пакет документов на каждую электроустановку — знай этот список наизусть, потому что при проверке Ростехнадзора его проверяют первым.
 ---

@@ -2,6 +2,13 @@
 title: "Настройка полуавтомата: напряжение, скорость проволоки и режимы переноса металла"
 position: 20
 kind: lesson
+resources:
+  - title: "MIG Welding: Setting the Correct Parameters — Miller Electric"
+    url: "https://www.millerwelds.com/en-us/resources/knowledge-hub/mig-welding/how-to/mig-welding-setting-the-correct-parameters"
+    note: "руководство производителя: как подобрать напряжение и скорость подачи под толщину металла"
+    kind: doc
+    required: false
+    language: en
 ---
 Три режима переноса металла (КЗ, капельный, струйный) определяют, где и как сваривать: неправильная настройка — главная причина брака на полуавтомате.
 ---

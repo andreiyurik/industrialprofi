@@ -4,7 +4,7 @@ position: 7
 kind: lesson
 resources:
   - title: "ГОСТ Р МЭК 61131-3-2016 — стандартные функциональные блоки (TON, TOF, TP, CTU, CTD)"
-    url: "https://allgosts.ru/25/040/gost_r_mek_61131-3-2016"
+    url: "https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/15/gost_r_mek_61131-3-2016_natsionalnyy_standart_rossiyskoy.html"
     kind: norm
     required: true
     country_code: RU

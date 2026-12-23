@@ -4,17 +4,20 @@ position: 5
 kind: lesson
 resources:
   - title: "Рекомендация МСЭ-R BT.2100 — Image parameter values for high dynamic range television for use in production and international programme exchange"
+    url: "https://www.itu.int/rec/R-REC-BT.2100"
     kind: norm
     required: true
     language: en
     note: "Здесь определены PQ и HLG — то, что в камерах подписано как «HDR-профиль»"
   - title: "Рекомендация МСЭ-R BT.1886 — Reference electro-optical transfer function for flat panel displays used in HDTV studio production"
+    url: "https://www.itu.int/rec/R-REC-BT.1886"
     kind: norm
     required: false
     language: en
   - title: "Charles Poynton. «Digital Video and HD», главы о передаточных функциях и гамме"
+    url: "https://shop.elsevier.com/books/digital-video-and-hd/poynton/978-0-12-391926-7"
     kind: book
-    required: true
+    required: false
     language: en
 ---
 Log, HLG или плоский профиль: как выбрать кривую записи под задачу и честно посчитать, во что log обходится в постобработке.

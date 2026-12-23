@@ -4,7 +4,7 @@ position: 2
 kind: lesson
 resources:
   - title: "ГОСТ Р 59853-2021 — Информационные технологии. Комплекс стандартов на АС. Термины и определения"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=242079"
+    url: "https://meganorm.ru/Index/76/76161.htm"
     kind: norm
     required: true
     country_code: RU
@@ -12,6 +12,11 @@ resources:
   - title: "Видео: «Лекция 2.1. Структура АСУ ТП и АСУ П, полевой уровень» (наглядный разбор архитектуры)"
     url: "https://www.youtube.com/watch?v=J4_Cxh2Q7pM"
     kind: video
+    required: false
+  - title: "Денисенко В.В. Компьютерное управление технологическим процессом, экспериментом, оборудованием"
+    url: "https://www.reallab.ru/bookasutp/"
+    note: "бесплатный онлайн-текст книги у компании автора: начни с главы об архитектуре АСУ ТП, дальше — спутник по интерфейсам, ПИД и ПЛК"
+    kind: book
     required: false
 terms:
   - term: "АСУ ТП"

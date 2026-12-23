@@ -3,14 +3,17 @@ title: "Линии, ритм и слои"
 position: 2
 kind: lesson
 resources:
-  - title: "Michael Freeman. «The Photographer's Eye», разделы о линиях и о графических элементах кадра"
+  - title: "Майкл Фриман. «Взгляд фотографа», разделы о линиях и о графических элементах кадра"
+    url: "https://search.rsl.ru/ru/record/01006566450"
+    note: "по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
     kind: book
     required: true
-    language: en
   - title: "Дыко Л. П. «Основы композиции в фотографии»"
+    url: "https://search.rsl.ru/ru/record/01001425871"
     kind: book
     required: true
   - title: "Медынский С. Е. «Компонуем кинокадр»"
+    url: "https://search.rsl.ru/ru/record/01001627755"
     kind: book
     required: false
     note: "Отечественное операторское пособие: композиция применительно к движущемуся изображению"

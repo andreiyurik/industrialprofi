@@ -4,13 +4,15 @@ position: 4
 kind: lesson
 resources:
   - title: "CIE 015:2018 — Colorimetry (разделы о хроматической адаптации)"
+    url: "https://cie.co.at/publications/colorimetry-4th-edition"
     kind: norm
     required: false
     language: en
-  - title: "Fil Hunter, Steven Biver, Paul Fuqua. «Light — Science & Magic», глава о восприятии и о том, что видит камера"
+  - title: "Фил Хантер, Стивен Бивер, Пол Фукуа. «Освещение в фотографии. Библия света», глава о восприятии и о том, что видит камера"
+    url: "https://search.rsl.ru/ru/record/01006705522"
+    note: "по-русски — «Питер», 2014 (оригинал Light — Science & Magic)"
     kind: book
     required: true
-    language: en
 ---
 Почему глаз врёт при съёмке: адаптация, константность светлоты и цвета — три механизма зрения, из-за которых кадр выходит не таким, как виделось.
 ---

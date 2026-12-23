@@ -2,6 +2,13 @@
 title: "Алюминий, чугун, нержавейка — особенности обработки"
 position: 9
 kind: lesson
+resources:
+  - title: "Sandvik Coromant: Workpiece materials"
+    url: "https://www.sandvik.coromant.com/en-gb/knowledge/materials/workpiece-materials"
+    kind: doc
+    required: false
+    language: en
+    note: "группы ISO M, K и N: нержавейка, чугун, алюминий"
 ---
 Алюминий, чугун и нержавейка — три материала, которые ведут себя на станке совершенно по-разному и требуют разного подхода к инструменту и режимам.
 ---

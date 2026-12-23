@@ -4,7 +4,6 @@ position: 22
 kind: lesson
 resources:
   - title: "ISO 6983-1:2009 — Numerical control of machines. Program format and definitions of address words"
-    url: "https://www.iso.org/standard/34608.html"
     kind: norm
     required: true
     language: en

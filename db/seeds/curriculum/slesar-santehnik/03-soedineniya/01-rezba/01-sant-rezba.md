@@ -4,14 +4,17 @@ position: 11
 kind: lesson
 resources:
   - title: "ГОСТ 3262-75 — Трубы стальные водогазопроводные. Технические условия"
+    url: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/5/gost_3262-75_gosudarstvennyy_standart_soyuza_ssr_truby.html
     kind: norm
     required: true
     country_code: RU
   - title: "ГОСТ 6357-81 — Основные нормы взаимозаменяемости. Резьба трубная цилиндрическая (G/BSP)"
+    url: https://protect.gost.ru/gost/details/280db5f4-d895-4d4b-98cf-dcf5851877c5
     kind: norm
     required: true
     country_code: RU
   - title: "СП 73.13330.2016 — Внутренние санитарно-технические системы зданий (монтаж)"
+    url: https://protect.gost.ru/sp/details/59cc2092-1db7-4155-b100-2e4148605f3d
     kind: norm
     required: true
     country_code: RU

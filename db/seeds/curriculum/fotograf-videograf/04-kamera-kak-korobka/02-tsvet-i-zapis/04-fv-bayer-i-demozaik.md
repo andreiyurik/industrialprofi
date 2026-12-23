@@ -4,13 +4,15 @@ position: 4
 kind: lesson
 resources:
   - title: "CIE 015:2018 — Colorimetry"
+    url: "https://cie.co.at/publications/colorimetry-4th-edition"
     kind: norm
     required: true
     language: en
     note: "Как цвет описывают числами. Без этого разговор о цветовых пространствах превращается в спор о вкусах"
   - title: "Charles Poynton. «Digital Video and HD: Algorithms and Interfaces», главы о цветовых пространствах и матрицах преобразования"
+    url: "https://shop.elsevier.com/books/digital-video-and-hd/poynton/978-0-12-391926-7"
     kind: book
-    required: true
+    required: false
     language: en
 ---
 Мозаика Байера и демозаик: почему матрица не видит цвета, откуда берётся муар и что на самом деле стоит за «цветовой наукой» бренда.

@@ -4,10 +4,21 @@ position: 1
 kind: lesson
 resources:
   - title: "ПУЭ 7-е издание, гл. 1.3 (длительно допустимые токи)"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: false
     country_code: RU
+  - title: "Бессонов Л.А. Теоретические основы электротехники. Электрические цепи (Юрайт)"
+    url: "https://urait.ru/bcode/387365"
+    note: "главы о цепях постоянного и синусоидального тока и о трёхфазных цепях: разобранные задачи для самопроверки; доступ на платформе может быть платным"
+    kind: book
+    required: false
+  - title: "MIT OpenCourseWare 6.002 Circuits and Electronics"
+    url: "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/"
+    note: "бесплатный курс MIT: первые лекции про законы Кирхгофа и расчёт цепей, задачи с решениями"
+    kind: course
+    required: false
+    language: en
 terms:
   - term: "ЭДС"
     full: "Электродвижущая сила"

@@ -13,6 +13,12 @@ resources:
     required: false
     language: en
     note: "с чем сравнивать снятую осциллограмму, если сигнал непонятен"
+  - title: "PicoScope. Automotive Guided Tests"
+    url: "https://www.picoauto.com/library/automotive-guided-tests/"
+    kind: doc
+    required: false
+    language: en
+    note: "пошаговые проверки датчиков и исполнительных механизмов с настройками осциллографа и примерами осциллограмм"
 ---
 Автомобильный осциллограф показывает реальное напряжение на проводе в реальном времени — то, чего сканер не покажет, ведь он лишь пересказывает данные ЭБУ.
 ---

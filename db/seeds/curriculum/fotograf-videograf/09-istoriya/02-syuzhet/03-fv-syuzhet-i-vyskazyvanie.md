@@ -3,16 +3,16 @@ title: "Сюжет: как из кадров складывается выска
 position: 3
 kind: lesson
 resources:
-  - title: "Michael Rabiger. «Directing the Documentary»"
+  - title: "Майкл Рабигер. «Режиссура документального кино»"
+    url: "https://search.rsl.ru/ru/record/01003048606"
     kind: book
     required: true
-    language: en
-    note: "Разделы о поиске темы и о том, чем тема отличается от сюжета"
-  - title: "Robert McKee. «Story: Substance, Structure, Style and the Principles of Screenwriting»"
+    note: "Разделы о поиске темы и о том, чем тема отличается от сюжета; по-русски — ГИТР, 4-е изд., 2006 (оригинал Directing the Documentary)"
+  - title: "Роберт Макки. «История на миллион долларов»"
+    url: "https://search.rsl.ru/ru/record/01005438865"
     kind: book
     required: false
-    language: en
-    note: "Про игровое кино, но принципы структуры переносятся на документальную работу и на фотосерию"
+    note: "Про игровое кино, но принципы структуры переносятся на документальную работу и на фотосерию; по-русски — 4-е изд., 2012 (оригинал Story)"
 ---
 Сюжет в фотосерии и документальном ролике: чем тема отличается от истории, зачем логлайн и почему в работе что-то должно измениться.
 ---

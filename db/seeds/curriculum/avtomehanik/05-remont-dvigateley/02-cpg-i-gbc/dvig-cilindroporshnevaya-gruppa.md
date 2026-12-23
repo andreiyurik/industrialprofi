@@ -9,6 +9,7 @@ resources:
     country_code: RU
     note: "система ЕСДП — как читать поле допуска и посадку при подборе ремонтного размера поршня/гильзы"
   - title: "Карагодин В.И., Митрохин Н.Н. «Ремонт автомобилей и двигателей» (учебник, 3-е изд.)"
+    url: "https://search.rsl.ru/ru/record/01008760119"
     kind: book
     required: false
     country_code: RU
@@ -24,6 +25,12 @@ resources:
     required: false
     language: en
     note: "глубокий разбор хонингования от инженера-строителя двигателей: crosshatch, plateau-финиш, торцевая плита — на английском, но по делу"
+  - title: "Motorservice. Piston damage and causes"
+    url: "https://www.ms-motorservice.com/en/technipedia/post/piston-damage-and-causes/"
+    kind: doc
+    required: false
+    language: en
+    note: "каталог повреждений поршня и гильзы с причинами — сверяй с тем, что увидел после разборки, чтобы не поставить новую деталь на старую причину"
 ---
 Цилиндропоршневая группа — сердце капремонта: именно здесь измеряют износ и решают, растачивать блок или менять гильзы.
 ---

@@ -3,6 +3,13 @@ title: "Практика: пишем первую программу точен�
 position: 24
 kind: practice
 difficulty: beginner
+resources:
+  - title: "Haas Automation: Lathe Programming Workbook"
+    url: "https://web.mae.ufl.edu/designlab/TA/Manuals/Haas%20SL-10%20Programming%20Workbook.pdf"
+    kind: doc
+    required: false
+    language: en
+    note: "структура программы, безопасный старт и цикл G71: сверь свою программу с примерами"
 ---
 Напиши от руки полную программу Fanuc для токарного ЧПУ: заготовка, режимы, циклы, M-коды — всё вместе в одной реальной задаче.
 ---

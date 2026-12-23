@@ -4,14 +4,16 @@ position: 7
 kind: practice
 difficulty: beginner
 resources:
-  - title: "Michael Freeman. «The Photographer's Eye»"
+  - title: "Майкл Фриман. «Взгляд фотографа»"
+    url: "https://search.rsl.ru/ru/record/01006566450"
+    note: "по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
     kind: book
     required: false
-    language: en
-  - title: "Bruce Block. «The Visual Story»"
+  - title: "Брюс Блок. «Визуальное повествование»"
+    url: "https://search.rsl.ru/ru/record/01006615281"
+    note: "по-русски — ГИТР, 2-е изд., 2012 (оригинал The Visual Story)"
     kind: book
     required: false
-    language: en
 ---
 Съёмка по заданной теме: двадцать кадров на одну тему за неделю учат больше, чем двести случайных, — как ставить себе такие задания.
 ---

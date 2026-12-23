@@ -4,7 +4,7 @@ position: 2
 kind: lesson
 resources:
   - title: "ПУЭ 7-е изд. Глава 7.1. Электроустановки жилых и общественных зданий"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: true
     country_code: RU

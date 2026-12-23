@@ -3,18 +3,21 @@ title: "Что композиция решает на самом деле"
 position: 1
 kind: lesson
 resources:
-  - title: "Michael Freeman. «The Photographer's Eye: Composition and Design for Better Digital Photos»"
+  - title: "Майкл Фриман. «Взгляд фотографа»"
+    url: "https://search.rsl.ru/ru/record/01006566450"
+    note: "по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
     kind: book
     required: true
-    language: en
   - title: "Дыко Л. П. «Основы композиции в фотографии»"
+    url: "https://search.rsl.ru/ru/record/01001425871"
     kind: book
     required: true
     note: "Отечественная классика. Читать как систему понятий, а не как сборник правил"
-  - title: "Rudolf Arnheim. «Art and Visual Perception: A Psychology of the Creative Eye»"
+  - title: "Рудольф Арнхейм. «Искусство и визуальное восприятие»"
+    url: "https://search.rsl.ru/ru/record/01003130523"
+    note: "по-русски — «Архитектура-С», 2007 (оригинал Art and Visual Perception)"
     kind: book
     required: false
-    language: en
 ---
 Композиция в фотографии: не расположение объектов по правилу третей, а управление вниманием зрителя — что притягивает взгляд и в каком порядке.
 ---

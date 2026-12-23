@@ -4,14 +4,16 @@ position: 3
 kind: lesson
 resources:
   - title: "ISO 2720 — Photography. General purpose photographic exposure meters (photoelectric type). Guide to product specification"
+    url: "https://standards.iteh.ai/catalog/standards/iso/ec1380fa-571d-4495-aed0-ff9b77e71d78/iso-2720-1974"
     kind: norm
     required: true
     language: en
     note: "Как устроено измерение экспозиции как метрологическая процедура, а не как «автомат подскажет»"
-  - title: "Ansel Adams. «The Negative» (The Ansel Adams Photography Series)"
+  - title: "Ансель Адамс. «Камера. Негатив. Отпечаток», часть «Негатив»"
+    url: "https://search.rsl.ru/ru/record/01011224461"
     kind: book
     required: false
-    note: "Зонная система — самый строгий способ думать о количестве света, придуманный до всякой автоматики"
+    note: "Зонная система — самый строгий способ думать о количестве света, придуманный до всякой автоматики; по-русски — МИФ, 2022, один том"
 ---
 Сколько света в сцене: шкала EV, правило «солнечных 16» и таблица типовых значений, позволяющая предсказать экспозицию до замера.
 ---

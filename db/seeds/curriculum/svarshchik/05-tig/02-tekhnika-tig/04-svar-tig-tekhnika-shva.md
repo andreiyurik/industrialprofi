@@ -2,20 +2,23 @@
 title: "Техника ведения шва ТИГ: горелка, присадка, ванна"
 kind: lesson
 resources:
-  - title: "ГОСТ Р ИСО 9692-4-2015 — Сварка и родственные процессы. Подготовка кромок. Часть 4: Плакированные стали"
-    url: "https://docs.cntd.ru/document/1200133474"
+  - title: "ГОСТ Р ИСО 9692-4-2020 — Сварка и родственные процессы. Рекомендации по подготовке соединений. Часть 4. Плакированные стали"
+    url: "https://protect.gost.ru/gost/details/2fe5ee93-2e59-4e88-aba7-0241304239c7"
     kind: norm
     required: false
     country_code: RU
-  - title: "TIG Welding Techniques — Lincoln Electric"
-    url: "https://www.lincolnelectric.com/en/education-center/welding-processes/tig-welding-techniques"
+  - title: "Guide to TIG Welding Basics — Miller Electric"
+    url: "https://www.millerwelds.com/en-us/resources/knowledge-hub/tig-welding/how-to/guide-to-tig-welding-basics"
     kind: article
-    required: true
-    note: "практическое руководство Lincoln — держи под рукой при отработке подачи присадки и контроля ванны"
-  - title: "TIG Welding for Beginners — видео-урок канала Welding Tips and Tricks"
-    url: "https://www.youtube.com/watch?v=hBMKX3bpN1w"
+    required: false
+    language: en
+    note: "руководство производителя: настройка и первые швы ТИГ — держи под рукой при отработке подачи присадки"
+  - title: "Basics on How to Start TIG Welding — Hobart"
+    url: "https://www.youtube.com/watch?v=aj__cifR9ic"
+    note: "как подготовить вольфрам и металл и начать вести ванну"
     kind: video
     required: false
+    language: en
 ---
 ТИГ требует независимой работы двух рук и полного контроля ванны: пока одна держит горелку, другая подаёт присадку — скоординировать это можно только через практику с правильной базой.
 ---

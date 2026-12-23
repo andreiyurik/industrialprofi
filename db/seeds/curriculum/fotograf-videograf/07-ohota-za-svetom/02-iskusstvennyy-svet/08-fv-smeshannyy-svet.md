@@ -4,14 +4,16 @@ position: 8
 kind: lesson
 resources:
   - title: "EBU Tech 3355 — Method for the Assessment of the Colorimetric Properties of Luminaires (TLCI)"
+    url: "https://tech.ebu.ch/publications/tech3355"
     kind: norm
     required: true
     language: en
     note: "Оценка источников с точки зрения камеры. Пригодится при выборе приборов и при разборе, почему конкретная лампа портит кожу"
-  - title: "Fil Hunter, Steven Biver, Paul Fuqua. «Light — Science & Magic»"
+  - title: "Фил Хантер, Стивен Бивер, Пол Фукуа. «Освещение в фотографии. Библия света»"
+    url: "https://search.rsl.ru/ru/record/01006705522"
+    note: "по-русски — «Питер», 2014 (оригинал Light — Science & Magic)"
     kind: book
     required: false
-    language: en
 ---
 Смешанный свет в кадре: четыре способа решить конфликт окна и ламп на площадке, пока это ещё исправимо, а не в редакторе.
 ---

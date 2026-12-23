@@ -4,11 +4,13 @@ position: 5
 kind: lesson
 resources:
   - title: "Гражданский кодекс РФ, часть четвёртая — исключительное право на произведение, договор об отчуждении и лицензионный договор"
+    url: "https://rulaws.ru/gk-rf-chast-4/"
     kind: norm
     required: true
     country_code: RU
     note: "Основа ценообразования: ты продаёшь не файлы, а объём переданных прав. Читать различие между отчуждением и лицензией"
   - title: "Гражданский кодекс РФ, статья 152.1 — Охрана изображения гражданина"
+    url: "https://rulaws.ru/gk-rf-chast-1/Razdel-I/Glava-8/Statya-152.1"
     kind: norm
     required: false
     country_code: RU

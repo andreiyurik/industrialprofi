@@ -4,7 +4,7 @@ position: 5
 kind: lesson
 resources:
   - title: "ГОСТ Р МЭК 61131-3-2016 «Контроллеры программируемые. Часть 3. Языки программирования» — раздел о языке функциональных блоковых диаграмм (FBD)"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=203374"
+    url: "https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/15/gost_r_mek_61131-3-2016_natsionalnyy_standart_rossiyskoy.html"
     kind: norm
     required: true
     country_code: RU
@@ -14,7 +14,7 @@ resources:
     kind: article
     required: false
   - title: "Язык функциональных блоковых диаграмм (FBD) и его применение"
-    url: "http://electrik.info/main/automation/1320-yazyk-funkcionalnyh-blokovyh-diagramm-fbd-i-ego-primenenie.html"
+    url: "https://electrik.info/main/automation/1320-yazyk-funkcionalnyh-blokovyh-diagramm-fbd-i-ego-primenenie.html"
     kind: article
     required: false
     note: "хорошо заходит, если ты уже читаешь функциональные схемы (ФСА) — блок-схема FBD устроена по той же логике"

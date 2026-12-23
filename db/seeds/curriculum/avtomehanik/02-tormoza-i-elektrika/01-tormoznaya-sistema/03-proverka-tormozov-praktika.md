@@ -13,6 +13,12 @@ resources:
     kind: tool
     required: false
     note: "для точного замера остатка накладки через смотровое отверстие суппорта — необязателен, на старте хватит визуальной оценки"
+  - title: "Brembo. Instructions for replacement of brake disc"
+    url: "https://www.bremboparts.com/europe/en/support/car/car-fitting/instructions-for-replacement-of-brake-disc-278446"
+    kind: doc
+    required: false
+    language: en
+    note: "пошаговая замена диска с проверкой биения ступицы — что следует за плохим результатом осмотра"
 ---
 Как оценить состояние тормозов на глаз и на слух, без подъёмника и диагностического стенда — навык, с которого начинается любой осмотр автомобиля.
 ---

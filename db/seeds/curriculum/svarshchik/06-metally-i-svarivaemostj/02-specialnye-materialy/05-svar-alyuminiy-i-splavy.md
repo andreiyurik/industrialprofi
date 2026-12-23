@@ -3,10 +3,10 @@ title: "Алюминий и его сплавы: оксидная плёнка, 
 position: 27
 kind: lesson
 resources:
-  - title: "ГОСТ Р ИСО 18273-2010 — Материалы сварочные. Проволока и прутки для сварки алюминия и алюминиевых сплавов. Классификация"
-    url: "https://docs.cntd.ru/document/1200079827"
+  - title: "ISO 18273 — Welding consumables. Wire electrodes, wires and rods for welding of aluminium and aluminium alloys. Classification"
     kind: norm
     required: true
+    language: en
     country_code: RU
     note: "классификация присадок для алюминия — соответствие Св-АМг5 и СвАК5 обозначениям ER5356/ER4043"
 ---

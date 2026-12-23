@@ -3,11 +3,13 @@ title: "Точка съёмки: высота, дистанция, ракурс"
 position: 5
 kind: lesson
 resources:
-  - title: "Michael Freeman. «The Photographer's Eye», разделы о точке зрения"
+  - title: "Майкл Фриман. «Взгляд фотографа», разделы о точке зрения"
+    url: "https://search.rsl.ru/ru/record/01006566450"
+    note: "по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
     kind: book
     required: true
-    language: en
   - title: "Волынец М. М. «Профессия — оператор»"
+    url: "https://search.rsl.ru/ru/record/01005387418"
     kind: book
     required: false
     note: "Отечественное операторское пособие: ракурс и точка съёмки как выразительные средства"

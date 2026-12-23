@@ -4,12 +4,12 @@ position: 32
 kind: lesson
 resources:
   - title: "ГОСТ 9244-75 Нутромеры с ценой деления 0,001 и 0,002 мм. Технические условия"
-    url: "https://docs.cntd.ru/document/1200009495"
+    url: "https://protect.gost.ru/gost/details/cf3002a5-092c-4660-8a88-7593494754d8"
     kind: norm
     required: true
     country_code: RU
   - title: "ГОСТ 577-68 Индикаторы часового типа с ценой деления 0,01 мм. Технические условия"
-    url: "https://docs.cntd.ru/document/1200009369"
+    url: "https://files.stroyinf.ru/Data1/8/8735/index.htm"
     kind: norm
     required: true
     country_code: RU

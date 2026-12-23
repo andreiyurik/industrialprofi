@@ -8,6 +8,7 @@ resources:
     required: true
     note: "Главный документ этой карты. Скачай сейчас — он понадобится в каждой технической статье"
   - title: "Steven Ascher, Edward Pincus. «The Filmmaker's Handbook: A Comprehensive Guide for the Digital Age»"
+    url: "https://www.penguinrandomhouse.com/books/309499/the-filmmakers-handbook-by-steven-ascher/"
     kind: book
     required: false
     language: en

@@ -4,16 +4,19 @@ position: 6
 kind: lesson
 resources:
   - title: "Гражданский кодекс РФ, статья 152.1 — Охрана изображения гражданина"
+    url: "https://rulaws.ru/gk-rf-chast-1/Razdel-I/Glava-8/Statya-152.1"
     kind: norm
     required: true
     country_code: RU
     note: "Ключевая статья для фотографа. Читать целиком: она короткая, и в ней три исключения, которые всё определяют"
   - title: "Гражданский кодекс РФ, статья 1276 — Свободное использование произведения, постоянно находящегося в месте, открытом для свободного посещения"
+    url: "https://rulaws.ru/gk-rf-chast-4/Razdel-VII/Glava-70/Statya-1276/"
     kind: norm
     required: true
     country_code: RU
     note: "«Свобода панорамы»: обрати внимание на разницу между пунктом 1 и пунктом 2"
   - title: "Гражданский кодекс РФ, статья 1274 — Свободное использование произведения в информационных, научных, учебных или культурных целях"
+    url: "https://rulaws.ru/gk-rf-chast-4/Razdel-VII/Glava-70/Statya-1274/"
     kind: norm
     required: false
     country_code: RU

@@ -13,11 +13,9 @@ resources:
     kind: tool
     required: false
   - title: "qModMaster — бесплатный опросчик Modbus RTU/TCP с открытым исходным кодом"
-    url: "https://sourceforge.net/projects/qmodmaster/"
     kind: tool
     required: false
   - title: "Просто о Modbus RTU — подробное описание протокола с примерами (регистры, функции, адресация), рус."
-    url: "https://ipc2u.ru/articles/prostye-resheniya/modbus-rtu/"
     kind: article
     required: false
 ---

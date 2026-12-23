@@ -4,11 +4,16 @@ position: 2
 kind: lesson
 resources:
   - title: "ПУЭ 7-е изд. Глава 2.1 п. 2.1.21. Соединения проводников"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: true
     country_code: RU
     note: "п. 2.1.21 — короткий пункт: перечень разрешённых соединений и запрет скрутки, сверь по первоисточнику"
+  - title: "Сибикин Ю.Д., Сибикин М.Ю. Технология электромонтажных работ (ФОРУМ: ИНФРА-М, 2026)"
+    url: "https://znanium.ru/catalog/document?id=482473"
+    note: "разделы про соединение и оконцевание жил и про прокладку проводок — читать перед практикой; доступ по подписке"
+    kind: book
+    required: false
 ---
 ПУЭ 2.1.21 прямо запрещает скрутку — разбираем, какие методы разрешены, чем WAGO отличается от гильзы и когда что применять.
 ---

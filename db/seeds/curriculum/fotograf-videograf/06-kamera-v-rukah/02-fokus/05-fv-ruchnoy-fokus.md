@@ -4,11 +4,13 @@ position: 5
 kind: lesson
 resources:
   - title: "American Cinematographer Manual (ASC)"
+    url: "https://store.ascmag.com/products/ac-manual-11th-ed-paperback"
     kind: book
     required: true
     language: en
-    note: "Разделы о работе фокус-пуллера: разметка, дистанции, репетиция перевода"
+    note: "Разделы о работе фокус-пуллера: разметка, дистанции, репетиция перевода; книга на английском, русского издания не нашлось"
   - title: "Steven Ascher, Edward Pincus. «The Filmmaker's Handbook», разделы о фокусировке"
+    url: "https://www.penguinrandomhouse.com/books/309499/the-filmmakers-handbook-by-steven-ascher/"
     kind: book
     required: false
     language: en

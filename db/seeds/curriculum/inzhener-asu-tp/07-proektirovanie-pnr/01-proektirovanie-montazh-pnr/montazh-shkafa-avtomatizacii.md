@@ -8,7 +8,7 @@ resources:
     kind: video
     required: false
   - title: "ПУЭ, 7-е изд., гл. 1.7 — Заземление и защитные меры электробезопасности (в части шкафов автоматики)"
-    url: "https://www.elec.ru/library/direction/pue/razdel-1-7-17.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: norm
     required: false
     country_code: RU

@@ -4,7 +4,6 @@ position: 1
 kind: lesson
 resources:
   - title: "MATLAB/Simulink Control System Toolbox — «Разомкнутый и замкнутый контуры управления» (справка, наглядно про разницу)"
-    url: "https://docs.exponenta.ru/R2021a_nmtnew/mcb/gs/open-loop-and-closed-loop-control.html"
     kind: article
     required: false
   - title: "Энциклопедия АСУ ТП: классический ПИД-регулятор — замкнутый контур, уставка, сигнал рассогласования (RealLab)"

@@ -4,11 +4,13 @@ position: 6
 kind: lesson
 resources:
   - title: "Rudolf Kingslake. «A History of the Photographic Lens»"
+    url: "https://shop.elsevier.com/books/a-history-of-the-photographic-lens/kingslake/978-0-08-050817-7"
     kind: book
     required: true
     language: en
-    note: "Откуда взялись классические схемы — Petzval, Planar, Sonnar, Biotar — и чем они отличаются по характеру"
+    note: "Откуда взялись классические схемы — Petzval, Planar, Sonnar, Biotar — и чем они отличаются по характеру; книга на английском, русского издания не нашлось"
   - title: "Sidney F. Ray. «Applied Photographic Optics», разделы о виньетировании выходного зрачка"
+    url: "https://www.routledge.com/Applied-Photographic-Optics/Ray/p/book/9780240515403"
     kind: book
     required: false
     language: en

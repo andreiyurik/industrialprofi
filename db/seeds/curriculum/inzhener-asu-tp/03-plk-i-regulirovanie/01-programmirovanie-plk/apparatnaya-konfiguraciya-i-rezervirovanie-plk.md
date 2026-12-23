@@ -9,10 +9,6 @@ resources:
     required: true
     country_code: RU
     note: "живой пример объявления модулей и адресов ввода-вывода в CODESYS на контроллерах ОВЕН"
-  - title: "Видео: «TIA Portal — аппаратная конфигурация ПЛК и периферийных модулей»"
-    url: "https://www.youtube.com/watch?v=O2UuDaPy4gA"
-    kind: video
-    required: false
   - title: "Энциклопедия АСУ ТП, §8.2: «Резервирование ПЛК и устройств ввода-вывода» (горячий резерв, hot standby)"
     url: "https://www.reallab.ru/bookasutp/8-apparatnoe-rezervirovanie/8-2-rezervirovanie-plk/"
     kind: article

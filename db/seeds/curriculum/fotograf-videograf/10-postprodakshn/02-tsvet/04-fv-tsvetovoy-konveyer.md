@@ -4,22 +4,26 @@ position: 4
 kind: lesson
 resources:
   - title: "Рекомендация МСЭ-R BT.709 — Parameter values for the HDTV standards for production and international programme exchange"
+    url: "https://www.itu.int/rec/R-REC-BT.709"
     kind: norm
     required: true
     language: en
     note: "Целевое пространство почти всей твоей работы. Смотреть первичные цвета, белую точку и передаточную функцию"
   - title: "Рекомендация МСЭ-R BT.1886 — Reference electro-optical transfer function for flat panel displays used in HDTV studio production"
+    url: "https://www.itu.int/rec/R-REC-BT.1886"
     kind: norm
     required: true
     language: en
     note: "Гамма эталонного дисплея. Отвечает на вопрос, что именно должен показывать правильно настроенный монитор"
   - title: "ACES — Academy Color Encoding System (Academy of Motion Picture Arts and Sciences)"
+    url: "https://acescentral.com/"
     kind: norm
     required: false
     language: en
   - title: "Charles Poynton. «Digital Video and HD: Algorithms and Interfaces»"
+    url: "https://shop.elsevier.com/books/digital-video-and-hd/poynton/978-0-12-391926-7"
     kind: book
-    required: true
+    required: false
     language: en
 ---
 Цветовой конвейер: зачем входное преобразование для log, чем LUT отличается от управления цветом и почему монитор врёт.

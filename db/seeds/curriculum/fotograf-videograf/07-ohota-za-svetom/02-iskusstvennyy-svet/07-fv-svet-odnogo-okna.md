@@ -4,10 +4,11 @@ position: 7
 kind: practice
 difficulty: beginner
 resources:
-  - title: "Fil Hunter, Steven Biver, Paul Fuqua. «Light — Science & Magic»"
+  - title: "Фил Хантер, Стивен Бивер, Пол Фукуа. «Освещение в фотографии. Библия света»"
+    url: "https://search.rsl.ru/ru/record/01006705522"
+    note: "по-русски — «Питер», 2014 (оригинал Light — Science & Magic)"
     kind: book
     required: true
-    language: en
 ---
 Практика с одним окном: десять кадров одного объекта, где меняется только его положение относительно света, — и весь язык светотени.
 ---

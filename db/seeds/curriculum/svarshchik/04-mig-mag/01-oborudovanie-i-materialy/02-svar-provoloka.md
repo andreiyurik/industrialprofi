@@ -3,8 +3,8 @@ title: "Сварочная проволока: марки, маркировка 
 position: 18
 kind: lesson
 resources:
-  - title: "ГОСТ 2246-70 — Проволока стальная сварочная. Технические условия (проверить актуальность: возможно введены изменения)"
-    url: "https://docs.cntd.ru/document/1200004921"
+  - title: "ГОСТ 2246-70 — Проволока стальная сварочная. Технические условия"
+    url: "https://protect.gost.ru/gost/details/c891b70b-6176-42ab-a2f7-43b83a994b51"
     kind: norm
     required: true
     country_code: RU

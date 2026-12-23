@@ -4,15 +4,16 @@ position: 6
 kind: practice
 difficulty: advanced
 resources:
-  - title: "Michael Rabiger. «Directing the Documentary»"
+  - title: "Майкл Рабигер. «Режиссура документального кино»"
+    url: "https://search.rsl.ru/ru/record/01003048606"
     kind: book
     required: true
-    language: en
-    note: "Настольная книга на всё время работы над выпускной: от поиска темы до сдачи"
-  - title: "Walter Murch. «In the Blink of an Eye»"
+    note: "Настольная книга на всё время работы над выпускной: от поиска темы до сдачи; по-русски — ГИТР, 4-е изд., 2006 (оригинал Directing the Documentary)"
+  - title: "Уолтер Мёрч. «Искусство монтажа»"
+    url: "https://eksmo.ru/book/iskusstvo-montazha-ITD1045928/"
+    note: "по-русски — «Бомбора», 2020 (оригинал In the Blink of an Eye)"
     kind: book
     required: false
-    language: en
   - title: "DaVinci Resolve — монтаж, грейд и звук (blackmagicdesign.com)"
     url: "https://www.blackmagicdesign.com/products/davinciresolve"
     kind: software

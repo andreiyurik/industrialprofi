@@ -10,7 +10,7 @@ resources:
     country_code: RU
     note: "категорирование объектов КИИ и обязанности владельцев — пойми, попадает ли твой объект под закон"
   - title: "Приказ ФСТЭК России от 14.03.2014 № 31 — Требования к защите информации в АСУ производственными и технологическими процессами"
-    url: "https://fstec.ru/dokumenty/vse-dokumenty/prikazy/prikaz-fstek-rossii-ot-14-marta-2014-g-n-31"
+    url: "https://rg.ru/documents/2014/08/06/fstek-dok.html"
     kind: norm
     required: true
     country_code: RU

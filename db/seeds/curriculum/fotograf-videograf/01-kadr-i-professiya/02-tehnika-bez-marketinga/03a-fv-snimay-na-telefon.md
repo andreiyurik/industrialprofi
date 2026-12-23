@@ -7,11 +7,11 @@ resources:
     kind: doc
     required: true
     note: "Почти у всех есть ручной режим и запись DNG. Найди, как включаются, — без этого телефон снимает за тебя"
-  - title: "Michael Freeman. «The Photographer's Eye: Composition and Design for Better Digital Photos»"
+  - title: "Майкл Фриман. «Взгляд фотографа»"
+    url: "https://search.rsl.ru/ru/record/01006566450"
     kind: book
     required: false
-    language: en
-    note: "Книга целиком про то, что не зависит от техники: как устроен кадр"
+    note: "Книга целиком про то, что не зависит от техники: как устроен кадр; по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
 ---
 Можно ли снимать красиво на телефон: что он физически может, где упирается в предел и почему это не мешает сделать сильный кадр.
 ---

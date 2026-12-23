@@ -3,11 +3,11 @@ title: "Почему низкое солнце другое"
 position: 1
 kind: lesson
 resources:
-  - title: "Fil Hunter, Steven Biver, Paul Fuqua. «Light — Science & Magic»"
+  - title: "Фил Хантер, Стивен Бивер, Пол Фукуа. «Освещение в фотографии. Библия света»"
+    url: "https://search.rsl.ru/ru/record/01006705522"
     kind: book
     required: true
-    language: en
-    note: "Разделы о направлении света и о контрасте: физика того, почему боковой свет даёт фактуру"
+    note: "Разделы о направлении света и о контрасте: физика того, почему боковой свет даёт фактуру; по-русски — «Питер», 2014 (оригинал Light — Science & Magic)"
   - title: "SunCalc — расчёт положения солнца на карте (suncalc.org)"
     url: "https://www.suncalc.org/"
     kind: tool

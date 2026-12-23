@@ -2,6 +2,13 @@
 title: "Техника РД: зажигание дуги, движения электродом, наплавка валика"
 position: 11
 kind: lesson
+resources:
+  - title: "Капцевич В. М., Корнеева В. К. «Практика ознакомительная инженерная. Сварочные работы», БГАТУ, 2025"
+    url: "https://rep.bsatu.by/bitstream/doc/24807/1/praktika-oznakomitelnaya-inzhenernaya-svarochnye-raboty.pdf"
+    note: "бесплатное пособие: раздел 2 — подготовка деталей, режимы и техника ручной дуговой сварки"
+    kind: book
+    required: false
+    country_code: BY
 terms:
   - term: "РД"
     full: "Ручная дуговая сварка покрытым электродом"

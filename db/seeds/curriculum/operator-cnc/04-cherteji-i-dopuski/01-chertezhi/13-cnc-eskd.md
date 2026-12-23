@@ -4,13 +4,13 @@ position: 13
 kind: lesson
 resources:
   - title: "ГОСТ 2.305-2008 ЕСКД. Изображения — виды, разрезы, сечения"
-    url: "https://docs.cntd.ru/document/1200069771"
+    url: "https://meganorm.ru/Index2/1/4293830/4293830650.htm"
     kind: norm
     required: true
     country_code: RU
     note: "как строятся и обозначаются виды, разрезы и сечения — база для чтения любого чертежа"
   - title: "ГОСТ 2.307-2011 ЕСКД. Нанесение размеров и предельных отклонений"
-    url: "https://docs.cntd.ru/document/1200086504"
+    url: "https://files.stroyinf.ru/Index2/1/4293800/4293800223.htm"
     kind: norm
     required: true
     country_code: RU

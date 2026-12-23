@@ -4,13 +4,16 @@ position: 1
 kind: lesson
 resources:
   - title: "Henri Cartier-Bresson. «Images à la sauvette» / «The Decisive Moment»"
+    language: en
+    url: "https://steidl.de/Books/The-Decisive-Moment-0516515559.html"
     kind: book
     required: true
-    note: "Источник самого понятия решающего момента. Смотреть кадры и разбирать их по методике из практики разбора"
-  - title: "Michael Freeman. «The Photographer's Eye»"
+    note: "Источник самого понятия решающего момента. Смотреть кадры и разбирать их по методике из практики разбора; книга на английском, русского издания не нашлось"
+  - title: "Майкл Фриман. «Взгляд фотографа»"
+    url: "https://search.rsl.ru/ru/record/01006566450"
+    note: "по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
     kind: book
     required: false
-    language: en
 ---
 Репортажная съёмка: как предвидеть момент вместо реакции на него, зачем зонная фокусировка и почему серийная съёмка не помогает.
 ---

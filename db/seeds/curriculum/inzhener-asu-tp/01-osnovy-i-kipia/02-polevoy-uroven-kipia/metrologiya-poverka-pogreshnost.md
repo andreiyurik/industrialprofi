@@ -15,7 +15,6 @@ resources:
     required: false
     country_code: RU
   - title: "ФГИС «Аршин» — реестр средств измерений и сведений о поверке (Росстандарт)"
-    url: "https://fgis.gost.ru/fundmetrology/cm/results/"
     kind: tool
     required: false
     country_code: RU

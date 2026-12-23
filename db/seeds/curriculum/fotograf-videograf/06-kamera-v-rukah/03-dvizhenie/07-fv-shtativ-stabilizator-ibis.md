@@ -4,8 +4,9 @@ position: 7
 kind: lesson
 resources:
   - title: "Steven Ascher, Edward Pincus. «The Filmmaker's Handbook», разделы об опоре камеры и стабилизации"
+    url: "https://www.penguinrandomhouse.com/books/309499/the-filmmakers-handbook-by-steven-ascher/"
     kind: book
-    required: true
+    required: false
     language: en
   - title: "Полное руководство по эксплуатации твоей камеры — раздел о стабилизации и её отключении"
     kind: doc

@@ -4,11 +4,13 @@ position: 1
 kind: lesson
 resources:
   - title: "Вахламов В.К., Шатров М.Г., Юрчевский А.А. «Автомобили: Теория и конструкция автомобиля и двигателя»"
+    url: "https://search.rsl.ru/ru/record/01004645507"
     kind: book
     required: true
     country_code: RU
     note: "главы про рабочий цикл бензинового и дизельного ДВС — теоретическая база, на которую опирается весь курс устройства"
   - title: "Пузанков А.Г. «Автомобили: Устройство и техническое обслуживание»"
+    url: "https://search.rsl.ru/ru/record/01005447883"
     kind: book
     required: false
     country_code: RU

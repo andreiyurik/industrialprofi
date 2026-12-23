@@ -4,14 +4,16 @@ position: 5
 kind: lesson
 resources:
   - title: "EBU R 128 — Loudness normalisation and permitted maximum level of audio signals"
+    url: "https://tech.ebu.ch/publications/r128"
     kind: norm
     required: true
     language: en
     note: "Отраслевой стандарт громкости. Читать определение LUFS и целевые уровни — по ним нормализуют готовый материал"
-  - title: "Michael Rabiger. «Directing the Documentary», разделы о работе с героем и об интервью"
+  - title: "Майкл Рабигер. «Режиссура документального кино», разделы о работе с героем и об интервью"
+    url: "https://search.rsl.ru/ru/record/01003048606"
+    note: "по-русски — ГИТР, 4-е изд., 2006 (оригинал Directing the Documentary)"
     kind: book
     required: true
-    language: en
 ---
 Съёмка интервью: свет, звук и кадр для синхрона, как задавать вопросы и почему молчание работает лучше уточнений.
 ---

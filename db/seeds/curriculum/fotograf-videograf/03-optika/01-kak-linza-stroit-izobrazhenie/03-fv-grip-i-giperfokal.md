@@ -4,10 +4,13 @@ position: 3
 kind: lesson
 resources:
   - title: "Sidney F. Ray. «Applied Photographic Optics», разделы о глубине резкости и кружке нерезкости"
+    url: "https://www.routledge.com/Applied-Photographic-Optics/Ray/p/book/9780240515403"
+    note: "книга на английском, русского издания не нашлось"
     kind: book
     required: true
     language: en
   - title: "ISO 12233 — Photography. Electronic still picture imaging. Resolution and spatial frequency responses"
+    url: "https://standards.iteh.ai/catalog/standards/iso/43e54ae4-437b-425b-907f-6e59dcdde234/iso-12233-2024"
     kind: norm
     required: false
     language: en

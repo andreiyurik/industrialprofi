@@ -3,15 +3,16 @@ title: "Осознанная практика: как на самом деле �
 position: 1
 kind: lesson
 resources:
-  - title: "Anders Ericsson, Robert Pool. «Peak: Secrets from the New Science of Expertise»"
+  - title: "Андерс Эрикссон, Роберт Пул. «Максимум»"
+    url: "https://search.rsl.ru/ru/record/01008743322"
     kind: book
     required: true
-    language: en
-    note: "Первоисточник понятия осознанной практики. Важно: автор возражает против трактовки «десять тысяч часов» — читать именно про механизм, а не про число"
-  - title: "Michael Freeman. «The Photographer's Eye»"
+    note: "Первоисточник понятия осознанной практики. Важно: автор возражает против трактовки «десять тысяч часов» — читать именно про механизм, а не про число; по-русски — «КоЛибри», 2016 (оригинал Peak)"
+  - title: "Майкл Фриман. «Взгляд фотографа»"
+    url: "https://search.rsl.ru/ru/record/01006566450"
+    note: "по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
     kind: book
     required: false
-    language: en
 ---
 Осознанная практика в фотографии: чем она отличается от простого повторения и как собрать личный план роста на двенадцать недель.
 ---

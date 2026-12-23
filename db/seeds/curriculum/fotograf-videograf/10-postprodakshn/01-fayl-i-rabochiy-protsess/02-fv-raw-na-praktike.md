@@ -14,6 +14,7 @@ resources:
     required: false
     note: "Альтернатива darktable. Полезен, когда нужно управлять алгоритмом демозаика вручную"
   - title: "Charles Poynton. «Digital Video and HD: Algorithms and Interfaces»"
+    url: "https://shop.elsevier.com/books/digital-video-and-hd/poynton/978-0-12-391926-7"
     kind: book
     required: false
     language: en

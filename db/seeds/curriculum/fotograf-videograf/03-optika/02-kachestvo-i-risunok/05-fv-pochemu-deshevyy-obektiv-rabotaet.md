@@ -4,6 +4,8 @@ position: 5
 kind: lesson
 resources:
   - title: "Sidney F. Ray. «Applied Photographic Optics», разделы о зависимости аберраций от апертуры"
+    url: "https://www.routledge.com/Applied-Photographic-Optics/Ray/p/book/9780240515403"
+    note: "книга на английском, русского издания не нашлось"
     kind: book
     required: true
     language: en

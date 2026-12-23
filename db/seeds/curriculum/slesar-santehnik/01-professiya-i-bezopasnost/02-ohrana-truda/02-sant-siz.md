@@ -9,6 +9,7 @@ resources:
     required: true
     country_code: RU
   - title: "Приказ Минтруда № 835н от 27.11.2020 — Правила по охране труда при работе с инструментом и приспособлениями (раздел про СИЗ)"
+    url: http://publication.pravo.gov.ru/Document/View/0001202012140033
     kind: norm
     required: true
     country_code: RU

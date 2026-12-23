@@ -4,11 +4,13 @@ position: 2
 kind: lesson
 resources:
   - title: "ISO 12232 — Photography. Digital still cameras. Determination of exposure index, ISO speed ratings, standard output sensitivity and recommended exposure index"
+    url: "https://standards.iteh.ai/catalog/standards/iso/538f7b10-2317-4145-9d3e-7d6fac550149/iso-12232-2019"
     kind: norm
     required: true
     language: en
     note: "Строгое определение того, что вообще означает число ISO. Прочитав его, ты перестанешь считать ISO «чувствительностью матрицы»"
   - title: "Charles Poynton. «Digital Video and HD: Algorithms and Interfaces»"
+    url: "https://shop.elsevier.com/books/digital-video-and-hd/poynton/978-0-12-391926-7"
     kind: book
     required: false
     language: en

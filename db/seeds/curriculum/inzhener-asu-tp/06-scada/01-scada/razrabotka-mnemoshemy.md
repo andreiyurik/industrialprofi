@@ -4,7 +4,7 @@ position: 4
 kind: practice
 difficulty: intermediate
 resources:
-  - title: "SCADA TRACE MODE — бесплатная базовая версия (до 32 каналов) для сборки мнемосхемы"
+  - title: "SCADA TRACE MODE 6 — страница загрузки (АдАстра)"
     url: "http://www.adastra.ru/products/dev/scada/"
     kind: tool
     required: false

@@ -5,6 +5,7 @@ kind: practice
 difficulty: intermediate
 resources:
   - title: "СП 73.13330.2016 «Внутренние санитарно-технические системы зданий», раздел «Монтаж отопительных приборов»"
+    url: https://protect.gost.ru/sp/details/59cc2092-1db7-4155-b100-2e4148605f3d
     kind: norm
     required: true
     country_code: RU

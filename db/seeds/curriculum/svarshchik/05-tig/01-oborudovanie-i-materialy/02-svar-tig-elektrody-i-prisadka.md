@@ -3,19 +3,20 @@ title: "Вольфрамовые электроды и присадочная п
 kind: lesson
 resources:
   - title: "ГОСТ 23949-80 — Электроды вольфрамовые сварочные неплавящиеся"
-    url: "https://docs.cntd.ru/document/1200006527"
+    url: "https://protect.gost.ru/gost/details/59393d61-a915-46fa-9ef5-7f1a370d3bea"
     kind: norm
     required: true
     country_code: RU
     note: "нужна таблица соответствия отечественных марок ЭВЧ/ЭВЛ/ЭВИ международным WP/WL/WC"
   - title: "ISO 6848:2015 — Arc welding and cutting. Nonconsumable tungsten electrodes"
-    url: "https://www.iso.org/standard/63837.html"
     kind: norm
     required: false
-  - title: "Подбор вольфрамовых электродов для ТИГ — ESAB"
-    url: "https://www.esab.com/en/en/education/blog/how-to-choose-the-right-tungsten-electrode.cfm"
+  - title: "All About Tungsten in TIG Welding — Miller Electric"
+    url: "https://www.millerwelds.com/en-us/resources/knowledge-hub/tig-welding/filler-metal-equipment-setup/all-about-tungsten-in-tig-welding-types-selection-and-use"
+    note: "типы и цветовая маркировка вольфрама, выбор диаметра и заточка"
     kind: article
     required: false
+    language: en
 ---
 Выбор электрода определяет стабильность дуги и качество шва: неправильный тип — и дуга блуждает, электрод плавится, шов пористый.
 ---

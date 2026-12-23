@@ -21,8 +21,8 @@
   .spt-line { fill: none; stroke: var(--color-link); stroke-dasharray: 1 2; stroke-dashoffset: 1; stroke-width: 4; }
   .spt-line--over { stroke: var(--color-negative); }
   .spt-head { fill: var(--color-ink); offset-rotate: 0deg; opacity: 0; }
-  .spt-ok .spt-head { offset-path: path("M220 80L460 105"); }
-  .spt-leak .spt-head { offset-path: path("M220 80L460 205"); }
+  .spt-ok .spt-head { offset-path: path("M220 80L460 100"); }
+  .spt-leak .spt-head { offset-path: path("M220 80L460 200"); }
   .spt-dp { opacity: 0; }
   .spt-dp--ok { fill: var(--color-positive); }
   .spt-dp--bad { fill: var(--color-negative); }
@@ -57,12 +57,12 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .spt-needle { rotate: 24.3deg; }
+    .spt-needle { rotate: 21.6deg; }
     .spt-line { stroke-dashoffset: 0; }
     .spt-head { offset-distance: 100%; opacity: 1; }
     .spt-dp, .spt-phase--verdict-ok { opacity: 1; }
     &:has(#sant-pressure-test-leak:checked) {
-      .spt-needle { rotate: 13.5deg; }
+      .spt-needle { rotate: -5.4deg; }
       .spt-phase--verdict-bad { opacity: 1; }
     }
   }
@@ -71,13 +71,13 @@
 @keyframes spt-needle-ok {
   0% { rotate: -135deg; }
   20%, 27% { rotate: 27deg; }
-  86%, 97% { rotate: 24.3deg; }
+  86%, 97% { rotate: 21.6deg; }
   100% { rotate: -135deg; }
 }
 @keyframes spt-needle-leak {
   0% { rotate: -135deg; }
   20%, 27% { rotate: 27deg; }
-  86%, 97% { rotate: 13.5deg; }
+  86%, 97% { rotate: -5.4deg; }
   100% { rotate: -135deg; }
 }
 @keyframes spt-pump { 0%, 19% { opacity: 1; } 21%, 100% { opacity: 0; } }

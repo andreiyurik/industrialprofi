@@ -4,7 +4,7 @@ position: 3
 kind: lesson
 resources:
   - title: "ПУЭ 7-е изд. п. 7.1.76. Электрооборудование ванных комнат"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: true
     country_code: RU

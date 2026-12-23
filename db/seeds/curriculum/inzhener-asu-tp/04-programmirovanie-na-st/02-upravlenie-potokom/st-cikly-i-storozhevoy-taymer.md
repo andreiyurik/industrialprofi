@@ -4,7 +4,7 @@ position: 1
 kind: lesson
 resources:
   - title: "ГОСТ Р МЭК 61131-3-2016 «Контроллеры программируемые. Часть 3. Языки программирования»"
-    url: "https://allgosts.ru/25/040/gost_r_mek_61131-3-2016"
+    url: "https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/15/gost_r_mek_61131-3-2016_natsionalnyy_standart_rossiyskoy.html"
     kind: norm
     required: true
     country_code: RU
@@ -92,7 +92,7 @@ END_REPEAT;
 
 ## Мост к первоисточнику
 
-[ГОСТ Р МЭК 61131-3-2016](https://allgosts.ru/25/040/gost_r_mek_61131-3-2016) в разделе «Инструкции языка ST» задаёт синтаксис `FOR`/`WHILE`/`REPEAT`/`EXIT` — этот синтаксис одинаков у CODESYS, TIA Portal (SCL) и Studio 5000, различаются только мелкие детали среды (например, где смотреть настройки watchdog). Собеседующий, скорее всего, спросит именно про механику «что будет, если цикл не завершится» — а не про синтаксис, который легко подсмотреть в справке.
+[ГОСТ Р МЭК 61131-3-2016](https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/15/gost_r_mek_61131-3-2016_natsionalnyy_standart_rossiyskoy.html) в разделе «Инструкции языка ST» задаёт синтаксис `FOR`/`WHILE`/`REPEAT`/`EXIT` — этот синтаксис одинаков у CODESYS, TIA Portal (SCL) и Studio 5000, различаются только мелкие детали среды (например, где смотреть настройки watchdog). Собеседующий, скорее всего, спросит именно про механику «что будет, если цикл не завершится» — а не про синтаксис, который легко подсмотреть в справке.
 
 > [!ПРОВЕРЬ]
 > 1. Почему `FOR` в принципе не может зациклить контроллер, а `WHILE` — может?

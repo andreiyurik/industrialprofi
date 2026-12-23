@@ -3,14 +3,22 @@ title: "Вентиляция канализации: фановые трубы �
 position: 25
 kind: lesson
 resources:
-  - title: "СП 30.13330.2020 «Внутренний водопровод и канализация зданий», раздел «Вентиляция внутренней канализации» (пп. 8.13–8.20 — проверить нумерацию по актуальной редакции)"
+  - title: "СП 30.13330.2020 «Внутренний водопровод и канализация зданий», раздел 18 «Устройство систем водоотведения»"
+    url: https://protect.gost.ru/sp/details/8cd57a35-8503-4bb8-802a-324b64f3e0e7
     kind: norm
     required: true
     country_code: RU
   - title: "СП 73.13330.2016 «Внутренние санитарно-технические системы зданий»"
+    url: https://protect.gost.ru/sp/details/59cc2092-1db7-4155-b100-2e4148605f3d
     kind: norm
     required: false
     country_code: RU
+  - title: "Geberit Drainage Systems — Planning and Installation Guide (2023)"
+    url: https://www.geberit.co.uk/_assets/local-media/literature/installation-guides/geberit-drainage-systems-installation-guide.pdf
+    note: "Крепление канализационных труб, расчёт стояков и раздел 5.4 о воздушном клапане; европейские правила, нормы РФ смотри в СП"
+    kind: doc
+    required: false
+    language: en
 ---
 Понимаешь, зачем канализационной системе нужен воздух и как водяной затвор защищает жильцов от газов.
 ---

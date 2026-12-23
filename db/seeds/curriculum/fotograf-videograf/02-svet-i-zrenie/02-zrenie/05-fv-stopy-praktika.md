@@ -5,10 +5,13 @@ kind: practice
 difficulty: beginner
 resources:
   - title: "ISO 2720 — Photography. General purpose photographic exposure meters (photoelectric type). Guide to product specification"
+    url: "https://standards.iteh.ai/catalog/standards/iso/ec1380fa-571d-4495-aed0-ff9b77e71d78/iso-2720-1974"
     kind: norm
     required: true
     language: en
-  - title: "Ansel Adams. «The Negative» — зонная система"
+  - title: "Ансель Адамс. «Камера. Негатив. Отпечаток», часть «Негатив» — зонная система"
+    url: "https://search.rsl.ru/ru/record/01011224461"
+    note: "по-русски — МИФ, 2022, один том"
     kind: book
     required: false
 ---
