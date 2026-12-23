@@ -50,6 +50,27 @@ lexxy-editor blockquote {
   font-style: normal;
 }
 
+/* "diagram:", "placeholder:" and "TODO-" as Lesson.encode_placeholder writes them. */
+lexxy-editor .attachment__container:has(img:is([src^="%64%69%61%67%72%61%6D"], [src^="%70%6C%61%63%65"], [src^="%54%4F%44%4F"])) {
+  border: 1px dashed var(--color-subtle-dark);
+  border-radius: 0.5em;
+  color: var(--color-subtle-dark);
+  padding: 1.5rem 1rem;
+  text-align: center;
+
+  &::before {
+    content: var(--placeholder-note);
+  }
+
+  &:has(img[src^="%64"])::before {
+    content: var(--diagram-note);
+  }
+
+  img {
+    display: none;
+  }
+}
+
 /* Lexxy's prompt menu is built for "avatar + short name"; lesson titles are long, so widen it. */
 .lexxy-prompt-menu {
   min-inline-size: 26ch;
