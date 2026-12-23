@@ -22,6 +22,13 @@ class LinkCheck
     Array.new(checks.size) { checks.pop }.sort_by(&:url)
   end
 
+  # Left binary, Nokogiri reads the charset from the page's own <meta>.
+  def self.encoding(charset)
+    Encoding.find(charset.to_s)
+  rescue ArgumentError
+    Encoding::BINARY
+  end
+
   def initialize(url:, title:, lesson_slug: nil)
     @url, @title, @lesson_slug = url, title.to_s, lesson_slug
   end
@@ -62,7 +69,7 @@ class LinkCheck
         html << chunk
         break if html.bytesize > MAX_BYTES
       end
-      html.force_encoding(response.type_params["charset"] || "UTF-8").encode("UTF-8", invalid: :replace, undef: :replace)
+      html.force_encoding(LinkCheck.encoding(response.type_params["charset"]))
     end
 
     def stems(text) = text.downcase.scan(WORD).map { |word| word.first(STEM) }.to_set
