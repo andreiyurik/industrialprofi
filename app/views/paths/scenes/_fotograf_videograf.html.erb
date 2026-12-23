@@ -2,154 +2,134 @@
 <% chapters = courses.reject(&:coming_soon?).index_by(&:slug) %>
 <% scope = "paths.scenes.fotograf_videograf" %>
 <% poster = mode == :poster %>
-<figure class="scene scene--art scene--<%= mode %> scene-photo">
-  <svg class="scene__art" viewBox="<%= poster ? "58 23 422 232.1" : "0 14 480 264" %>" <%= tag.attributes(poster ? { aria: { hidden: true } } : { role: "img", aria: { label: t("alt", scope: scope) } }) %>>
+<% trunk = "M-4 48Q-1 30-3 10H5Q4 30 7 48Z" %>
+<% crown = "M-8 14Q-24 18-28 6-38-4-28-14-28-30-14-32-6-48 6-42 20-44 22-30 36-24 30-10 36 4 22 10 14 20 4 14Z" %>
+<% ground = "176C240 208 262 248 330 248" %>
+<figure class="scene scene--art scene--<%= mode %> scene-light">
+  <svg class="scene__art" viewBox="<%= poster ? "22 18 452 248.6" : "0 14 480 264" %>" <%= tag.attributes(poster ? { aria: { hidden: true } } : { role: "img", aria: { label: t("alt", scope: scope) } }) %>>
     <defs>
-      <clipPath id="<%= uid %>-photo"><rect width="112" height="75" /></clipPath>
-      <clipPath id="<%= uid %>-histogram"><rect x="352" y="125" width="112" height="32" /></clipPath>
-      <linearGradient id="<%= uid %>-beam" gradientUnits="userSpaceOnUse" x1="186" y1="74" x2="104" y2="122">
-        <stop class="ph-beam-near" offset="0" />
-        <stop class="ph-beam-far" offset="1" />
+      <radialGradient id="<%= uid %>-glow" gradientUnits="userSpaceOnUse" cx="104" cy="152" r="80">
+        <stop class="li-glow-near" offset="0" />
+        <stop class="li-glow-far" offset="1" />
+      </radialGradient>
+      <linearGradient id="<%= uid %>-dusk" x1="0" y1="0" x2="0" y2="1">
+        <stop class="li-dusk-high" offset="0" />
+        <stop class="li-dusk-mid" offset="0.55" />
+        <stop class="li-dusk-low" offset="1" />
       </linearGradient>
+      <clipPath id="<%= uid %>-print"><rect width="70" height="44" /></clipPath>
     </defs>
 
-    <path class="art-far" d="M<%= poster ? 66 : 10 %> 248H470M<%= poster ? 66 : 10 %> 28H470" />
-
-    <path class="ph-beam ph-lit" fill="url(#<%= uid %>-beam)" d="M174 53 92 84 80 196H176L198 95Z" />
-
-    <path class="art-quiet art-body" d="M106 134Q86 140 83 160L80 196H143L139 158Q137 142 122 135Z" />
-    <path class="art-ink art-body" d="M103 118V139Q113 148 123 138V128L128 129Q135 128 134 120L137 118 136 112 141 109 135 101V94Q132 80 117 80 98 80 98 99 98 110 103 118Z" />
-    <path class="ph-hair" d="M135 95Q124 97 118 92 119 104 112 106 106 109 107 119L103 118Q98 110 98 99 98 80 117 80 132 80 135 95Z" />
-    <circle class="ph-eye" cx="129" cy="104" r="1.6" />
-    <path class="ph-rim ph-lit" d="M135 95V101L141 109 136 112 137 118 134 120Q135 128 128 129M124 137Q136 142 139 158" />
-    <path class="art-ink art-body" d="M153 162H169L166 169Q177 176 175 185 173 196 166 196H156Q149 196 147 185 145 176 156 169Z" />
-    <path class="art-ink art-body" d="M97 154Q91 186 107 190L142 187Q149 186 148 181 147 177 141 178L114 179 113 156" />
-    <path class="art-ink art-body" d="M66 196H184V202H66ZM72 202H78V248H72ZM172 202H178V248H172Z" />
+    <path class="li-warm" fill="url(#<%= uid %>-glow)" d="M24 176V72H184V176Z" />
+    <path class="art-far" stroke-dasharray="2 5" d="M44 44Q92 84 104 148" />
 
     <g data-part="one">
-      <path class="art-quiet" d="M218 28V52" stroke-width="2.5" />
-      <g transform="translate(200 66) rotate(-30)">
-        <path class="art-ink art-body" d="M14-9H29V9H14ZM-14-24 14-9V9L-14 24Z" />
-        <path class="ph-glow ph-lit" d="M-19-25H-14V25H-19Z" />
-        <path class="art-ink" d="M-19-25H-14V25H-19Z" />
+      <g class="li-sun">
+        <path class="li-rays" d="M104 127V120M119 133 124 128M125 148H132M119 163 124 168M89 163 84 168M83 148H76M89 133 84 128" />
+        <circle class="li-disc" cx="104" cy="148" r="14" />
+        <circle class="li-disc li-disc--low li-warm" cx="104" cy="148" r="14" />
       </g>
     </g>
 
-    <path class="art-dots ph-light ph-lit" d="M146 110 214 117" />
+    <path class="art-quiet li-hills" d="M<%= poster ? 24 : 10 %> 176 40 146 62 164 84 154 112 171 132 161 152 174 186 152 224 176Z" />
+    <path class="art-quiet" d="M<%= poster ? 24 : 10 %> 176H262" />
+    <path class="art-far" d="M400 176H470" />
+    <path class="li-water" d="M22 184H46M62 192H84M30 200H52M120 186H138M112 200H130" />
+    <path class="li-glint li-warm" d="M92 182H116M96 188H112M90 194H118M98 200H110" />
+    <path class="art-quiet li-birds" d="M186 62Q191 56 196 62 201 56 206 62M212 78Q216 73 220 78 224 73 228 78" />
+
+    <path class="li-shadow" pathLength="1" d="M168 208H<%= ground %>" />
+    <path class="art-ink" d="M<%= poster ? 24 : 10 %> 208H<%= ground %>H470" />
+
+    <g transform="translate(168 160)">
+      <path class="art-ink art-body" d="<%= trunk %>" />
+      <path class="art-ink li-crown" d="<%= crown %>" />
+      <path class="li-rim li-warm" d="M-8 14Q-24 18-28 6-38-4-28-14-28-30-14-32-6-48 6-42M-4 48Q-1 30-3 16" />
+    </g>
 
     <g data-part="three">
-      <path class="art-ink art-body" d="M289 144H305V152H289Z" />
-      <path class="art-ink" d="M294 152 266 248M297 152V248M300 152 328 248" stroke-width="2.5" />
-      <path class="art-quiet" d="M281 200H313" />
-      <path class="art-ink art-body" d="M284 97 289 85H307L312 97Z" />
-      <path class="art-ink art-body" d="M270 100Q270 96 274 96H320Q324 96 324 100V140Q324 144 320 144H274Q270 144 270 140Z" />
-      <path class="art-quiet" d="M313 97V143" />
-      <path class="ph-button" d="M274 96V92H283V96Z" />
-      <path class="art-quiet" d="M300 104V134" />
-      <path class="ph-sensor" d="M304 106V132" />
-      <path class="art-wire" d="M324 119H344" />
-      <path class="art-dots ph-lit" d="M324 119H344" />
+      <path class="art-ink" d="M344 210 316 248M352 210V248M360 210 388 248" stroke-width="2.5" />
+      <path class="art-ink art-body" d="M340 202H364V211H340ZM326 118 333 105H367L374 118Z" />
+      <path class="li-button" d="M382 118V112H393V118Z" />
+      <rect class="art-ink li-chamber" x="304" y="118" width="96" height="84" rx="6" />
+      <path class="li-sensor" d="M368 126V194" />
+      <g class="li-image" transform="translate(368 160) scale(-0.667)">
+        <path d="<%= trunk %>" />
+        <path d="<%= crown %>" />
+      </g>
     </g>
 
     <g data-part="two">
-      <path class="art-ink art-body" d="M242 103H270V135H242Z" />
-      <path class="art-quiet" d="M249 103V135M253 103V135M257 103V135" />
-      <g class="ph-focus">
-        <path class="art-ink art-body" d="M214 98H242V140H214Z" />
-        <path class="ph-glass" d="M224 103Q233 119 224 135 215 119 224 103Z" />
-      </g>
-      <path class="ph-glass" d="M264 108Q270 119 264 130 258 119 264 108Z" />
-      <path class="ph-ray ph-lit" d="M224 106 264 112 304 119 264 126 224 132" />
+      <path class="art-ink li-chamber" d="M262 130H304V190H262Z" />
+      <path class="art-quiet" d="M270 130V134M276 130V134M282 130V134M288 130V134M270 186V190M276 186V190M282 186V190M288 186V190" />
+      <path class="li-glass" d="M284 137Q295 160 284 183 273 160 284 137Z" />
     </g>
 
-    <path class="art-ink art-body" d="M340 226H476V232H340ZM348 232H354V248H348ZM462 232H468V248H462Z" />
-    <path class="art-ink art-body" d="M400 212H416V222H428V226H388V222H400Z" />
-    <rect class="art-ink art-body" x="344" y="36" width="128" height="176" rx="6" />
+    <path class="li-beam" d="M168 112 368 192M168 208 368 128" />
+    <path class="art-dots" d="M168 112 368 192" />
+    <path class="art-dots" d="M168 208 368 128" />
 
-    <g data-part="five">
-      <g transform="translate(352 44)">
-        <rect class="ph-black" width="112" height="75" />
-        <g clip-path="url(#<%= uid %>-photo)">
-          <g class="ph-exposed">
-            <g class="ph-sharpness">
-              <g class="ph-view">
-                <rect class="ph-wall" x="-30" y="-30" width="190" height="140" />
-                <path class="ph-window" d="M4-2H34V28H4Z" />
-                <path class="ph-line" d="M19-2V28M4 13H34" />
-                <path class="ph-coat" d="M46 80Q46 56 66 50H84Q104 56 104 80Z" />
-                <path class="ph-apron" d="M62 80V62H88V80ZM64 62 68 50M86 62 82 50" />
-                <path class="ph-skin" d="M69 40H81V51Q75 57 69 51ZM62 25Q62 12 75 12 88 12 88 25 88 45 75 46 62 45 62 25Z" />
-                <path class="ph-shade" d="M75 12Q88 12 88 25 88 45 75 46 82 36 80 26Z" />
-                <path class="ph-crop" d="M61 27Q58 8 75 8 92 8 89 27 87 18 79 18 68 20 64 18 62 22 61 27Z" />
-                <path class="ph-line" d="M70 38Q75 41 80 38" />
-                <circle class="ph-black" cx="70" cy="28" r="1.5" />
-                <circle class="ph-black" cx="80" cy="28" r="1.5" />
-                <path class="ph-jug" d="M30 40H44L42 46Q51 52 49 60 47 68 42 68H32Q27 68 25 60 23 52 32 46Z" />
-                <path class="ph-table" d="M-30 68H160V110H-30Z" />
+    <g data-part="four">
+      <path class="li-blade li-blade--top" d="M298 131V149" />
+      <path class="li-blade li-blade--bottom" d="M298 189V171" />
+    </g>
+
+    <path class="art-wire" d="M376 118V64M368 64H384" />
+    <% [ [ :noon, "five", 290 ], [ :dusk, "six", 384 ] ].each do |light, part, x| %>
+      <g data-part="<%= part %>">
+        <g transform="translate(<%= x %> 32)">
+          <rect class="art-quiet li-slot" width="78" height="60" rx="2" />
+          <g class="li-print li-print--<%= light %>">
+            <rect class="li-paper" width="78" height="60" rx="2" />
+            <g transform="translate(4 4)" clip-path="url(#<%= uid %>-print)">
+              <g class="li-develop li-develop--<%= light %>">
+                <% if light == :noon %>
+                  <rect class="li-noon-sky" width="70" height="44" />
+                  <path class="li-noon-hills" d="M0 24 12 15 22 21 36 14 52 23 62 17 70 22V28H0Z" />
+                  <rect class="li-noon-grass" y="28" width="70" height="16" />
+                  <g class="li-noon-tree" transform="translate(35 22) scale(0.28)"><path d="<%= trunk %>" /><path d="<%= crown %>" /></g>
+                <% else %>
+                  <rect width="70" height="44" fill="url(#<%= uid %>-dusk)" />
+                  <circle class="li-dusk-sun" cx="29" cy="25" r="5" />
+                  <path class="li-dusk-hills" d="M0 27 10 19 20 27 32 31 46 24 58 30 70 23V33H0Z" />
+                  <rect class="li-dusk-lake" y="32" width="70" height="12" />
+                  <path class="li-dusk-glint" d="M23 34H35M25 37H33M24 40H34" />
+                  <path class="li-dusk-land" d="M0 44V42Q30 38 70 39V44Z" />
+                  <g class="li-dusk-land" transform="translate(47 24) scale(0.34)"><path d="<%= trunk %>" /><path d="<%= crown %>" /></g>
+                <% end %>
               </g>
             </g>
           </g>
-          <path class="ph-grid" pathLength="1" d="M37.300 0V75" />
-          <path class="ph-grid" pathLength="1" d="M74.700 0V75" />
-          <path class="ph-grid" pathLength="1" d="M0 25H112" />
-          <path class="ph-grid" pathLength="1" d="M0 50H112" />
-          <path class="ph-lock" d="M57 14V8H63M87 8H93V14M93 42V48H87M63 48H57V42" />
-          <rect class="ph-blink" width="112" height="75" />
         </g>
-        <rect class="art-quiet" width="112" height="75" />
       </g>
-    </g>
-
-    <g data-part="four">
-      <rect class="ph-screen" x="352" y="125" width="112" height="32" />
-      <path class="art-far" d="M380 125V157M408 125V157M436 125V157" />
-      <g clip-path="url(#<%= uid %>-histogram)">
-        <path class="ph-histogram" d="M340 158H362Q376 156 384 146 390 138 396 143 402 148 408 135 414 126 420 138 428 153 446 156L456 158Z" />
-      </g>
-    </g>
-
-    <g data-part="six">
-      <rect class="ph-screen" x="352" y="163" width="112" height="41" />
-      <% 4.times do |index| %>
-        <g transform="translate(<%= 355 + index * 27 %> 167)">
-          <rect class="ph-slot" width="25" height="17" />
-          <g class="<%= "ph-take" if index == 3 %>">
-            <rect class="ph-black" width="25" height="17" />
-            <rect class="ph-wall" width="25" height="17" />
-            <% if index == 0 %><path class="ph-jug" d="M9 5H16L15 7Q19 10 17 14H8Q6 10 10 7Z" />
-            <% elsif index == 1 %><path class="ph-skin" d="M2 9 12 7 20 8V11L12 12 2 14ZM20 6H23V13H20Z" />
-            <% elsif index == 2 %><path class="ph-window" d="M4 3H12V11H4ZM15 3H21V11H15Z" />
-            <% else %><path class="ph-coat" d="M10 17Q10 12 16 11 23 12 23 17Z" /><circle class="ph-skin" cx="16.500" cy="7" r="4" /><path class="ph-jug" d="M5 10H9L10 14 8 17H5L4 14Z" />
-            <% end %>
-          </g>
-        </g>
-      <% end %>
-      <path class="ph-sound" d="M356 192V197M361 189V200M366 191V198M371 193V196M376 190V199M381 188V201M386 191V198M391 193V196M396 189V200M401 190V199M406 192V197M411 188V201M416 191V198M421 193V196M426 190V199M431 189V200M436 192V197M441 188V201M446 190V199M451 192V197M456 191V198M460 193V196" />
-      <path class="ph-playhead" d="M355 165V202" />
-    </g>
+    <% end %>
 
     <g class="art-marks" aria-hidden="true">
-      <% [ [ 156, 42 ], [ 240, 84 ], [ 258, 156 ], [ 332, 150 ], [ 332, 70 ], [ 332, 184 ] ].each_with_index do |(x, y), index| %>
+      <g class="li-sun">
+        <circle cx="66" cy="136" r="10" />
+        <text x="66" y="140" text-anchor="middle">1</text>
+      </g>
+      <% [ [ 276, 114 ], [ 414, 150 ], [ 276, 206 ], [ 276, 62 ], [ 423, 106 ] ].each_with_index do |(x, y), index| %>
         <circle cx="<%= x %>" cy="<%= y %>" r="10" />
-        <text x="<%= x %>" y="<%= y + 4 %>" text-anchor="middle"><%= index + 1 %></text>
+        <text x="<%= x %>" y="<%= y + 4 %>" text-anchor="middle"><%= index + 2 %></text>
       <% end %>
     </g>
   </svg>
 
   <% unless poster %>
     <p class="scene__phases">
-      <span class="art-phase ph-phase ph-phase--dark"><%= t("phase_dark", scope: scope) %></span>
-      <span class="art-phase ph-phase ph-phase--build"><%= t("phase_build", scope: scope) %></span>
-      <span class="art-phase ph-phase ph-phase--shot"><%= t("phase_shot", scope: scope) %></span>
+      <span class="art-phase li-phase li-phase--noon"><%= t("phase_noon", scope: scope) %></span>
+      <span class="art-phase li-phase li-phase--wait"><%= t("phase_wait", scope: scope) %></span>
+      <span class="art-phase li-phase li-phase--dusk"><%= t("phase_dusk", scope: scope) %></span>
     </p>
 
     <ol class="scene__legend">
-      <%= scene_chip :light, :one, scope: scope, course: chapters["fv-svet-i-zrenie"] %>
+      <%= scene_chip :sun, :one, scope: scope, course: chapters["fv-ohota-za-svetom"] %>
       <%= scene_chip :lens, :two, scope: scope, course: chapters["fv-optika"] %>
-      <%= scene_chip :camera, :three, scope: scope, course: chapters["fv-kamera-korobka"] %>
-      <%= scene_chip :exposure, :four, scope: scope, course: chapters["fv-ekspozitsiya"] %>
-      <%= scene_chip :composition, :five, scope: scope, course: chapters["fv-kompozitsiya"] %>
-      <%= scene_chip :editing, :six, scope: scope, course: chapters["fv-postprodakshn"] %>
+      <%= scene_chip :sensor, :three, scope: scope, course: chapters["fv-kamera-korobka"] %>
+      <%= scene_chip :aperture, :four, scope: scope, course: chapters["fv-ekspozitsiya"] %>
+      <%= scene_chip :noon, :five, scope: scope, course: chapters["fv-svet-i-zrenie"] %>
+      <%= scene_chip :dusk, :six, scope: scope, course: chapters["fv-kompozitsiya"] %>
     </ol>
   <% end %>
 </figure>
