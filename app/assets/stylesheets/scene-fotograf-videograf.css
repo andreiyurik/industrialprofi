@@ -1,4 +1,4 @@
-/* Lap: noon 0–20% with its shutter at 6%, the sun sinks 20–58%, shutter 63%, the dusk print develops 65–76% and stays to 96%. */
+/* Lap: noon 0–20% with its shutter at 2%, the sun sinks 20–58%, shutter 63%, the dusk print develops 65–72% and stays to 96%. */
 .scene-light {
   --lap: 13s;
   --poster: 11s;
@@ -12,7 +12,7 @@
   .li-glow-far { stop-color: var(--amber); stop-opacity: 0; }
 
   .li-sun { animation: li-sun var(--lap) ease-in-out infinite; }
-  .li-disc { fill: oklch(var(--lch-yellow)); }
+  .li-disc { fill: color-mix(in oklab, var(--amber) 65%, var(--white)); }
   .li-disc--low { fill: var(--low-sun); }
   .li-rays { fill: none; stroke: var(--amber); stroke-linecap: round; stroke-width: 2; }
 
@@ -53,7 +53,8 @@
 
   .li-noon-sky { fill: color-mix(in oklab, oklch(var(--lch-cyan)) 22%, var(--white)); }
   .li-noon-hills { fill: color-mix(in oklab, oklch(var(--lch-cyan)) 35%, oklch(var(--lch-gray-mid))); }
-  .li-noon-grass { fill: color-mix(in oklab, oklch(var(--lch-green)) 60%, oklch(var(--lch-gray-mid))); }
+  .li-noon-lake { fill: color-mix(in oklab, oklch(var(--lch-cyan)) 55%, var(--white)); }
+  .li-noon-land { fill: color-mix(in oklab, oklch(var(--lch-green)) 60%, oklch(var(--lch-gray-mid))); }
   .li-noon-tree { fill: color-mix(in oklab, oklch(var(--lch-green)) 45%, var(--black)); }
 
   .li-dusk-high { stop-color: color-mix(in oklab, oklch(var(--lch-purple)), var(--black) 45%); }
@@ -63,7 +64,7 @@
   .li-dusk-hills { fill: color-mix(in oklab, oklch(var(--lch-purple)), var(--black) 55%); }
   .li-dusk-lake { fill: color-mix(in oklab, oklch(var(--lch-rose)), var(--black) 35%); }
   .li-dusk-glint { fill: none; stroke: oklch(var(--lch-yellow)); stroke-linecap: round; stroke-width: 1.25; }
-  .li-dusk-land { fill: color-mix(in oklab, oklch(var(--lch-purple)), var(--black) 86%); }
+  :is(.li-dusk-land, .li-dusk-tree) { fill: color-mix(in oklab, oklch(var(--lch-purple)), var(--black) 86%); }
 
   .li-phase { animation: li-phase-dusk var(--lap) linear infinite; }
   .li-phase--noon { animation-name: li-phase-noon; opacity: 0; }
@@ -111,16 +112,16 @@
 }
 
 @keyframes li-button {
-  0%, 5% { translate: 0 0; }
-  6%, 7% { translate: 0 4px; }
-  8%, 62% { translate: 0 0; }
+  0%, 1% { translate: 0 0; }
+  2%, 3% { translate: 0 4px; }
+  4%, 62% { translate: 0 0; }
   63%, 64% { translate: 0 4px; }
   65%, 100% { translate: 0 0; }
 }
 
 @keyframes li-print-noon {
-  0%, 7% { opacity: 0; }
-  8%, 96% { opacity: 1; }
+  0%, 2% { opacity: 0; }
+  3%, 96% { opacity: 1; }
   99%, 100% { opacity: 0; }
 }
 
@@ -131,29 +132,29 @@
 }
 
 @keyframes li-develop-noon {
-  0%, 8% { opacity: 0; }
-  16%, 100% { opacity: 1; }
+  0%, 3% { opacity: 0; }
+  8%, 100% { opacity: 1; }
 }
 
 @keyframes li-develop-dusk {
   0%, 65% { opacity: 0; }
-  76%, 100% { opacity: 1; }
+  72%, 100% { opacity: 1; }
 }
 
 @keyframes li-phase-noon {
-  0%, 1% { opacity: 0; }
-  3%, 20% { opacity: 1; }
+  0%, 4% { opacity: 0; }
+  6%, 20% { opacity: 1; }
   22%, 100% { opacity: 0; }
 }
 
 @keyframes li-phase-wait {
   0%, 22% { opacity: 0; }
-  24%, 60% { opacity: 1; }
-  62%, 100% { opacity: 0; }
+  24%, 64% { opacity: 1; }
+  66%, 100% { opacity: 0; }
 }
 
 @keyframes li-phase-dusk {
-  0%, 62% { opacity: 0; }
-  64%, 97% { opacity: 1; }
+  0%, 66% { opacity: 0; }
+  68%, 97% { opacity: 1; }
   99%, 100% { opacity: 0; }
 }
