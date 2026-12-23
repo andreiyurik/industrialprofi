@@ -30,6 +30,23 @@ class CalculatorsTest < ApplicationSystemTestCase
     assert_selector "[data-step='2'][data-state='pick']"
   end
 
+  test "a refused rod length leaves no answer for the default rod" do
+    visit calculator_path("grounding")
+
+    find("[data-field='l']").set("-3")
+    assert_text I18n.t("calculators.not_positive")
+    assert_equal "—", find("[data-output='rgroup']").text
+
+    find("[data-field='l']").set("3")
+    find("[data-field='h']").set("-1")
+    assert_text I18n.t("calculators.negative")
+    assert_equal "—", find("[data-output='rgroup']").text
+
+    find("[data-field='h']").set("0")
+    assert_no_text I18n.t("calculators.negative")
+    assert_no_selector "[data-output='rgroup']", text: "—"
+  end
+
   test "the Ohm circuit separates what you entered from what it worked out" do
     visit calculator_path("ohms-law")
 

@@ -77,7 +77,7 @@ export function cableCrossSection(input, norms) {
  * Норма обычно 4 Ом (ПУЭ 1.7). Длина/заглубление/число электродов возвращаются
  * рядом с ответом — по ним схема рисует контур в масштабе.
  * @param {{rho: number|null, psi: number|null, l: number|null, d: number|null,
- *          h: number|null, n: number|null, eta: number|null, target: number|null}} input
+ *          h: number|null, n: number|null, eta: number|null, target: number|null, refused?: boolean}} input
  * @returns {{single: number|null, group: number|null, required: number|null,
  *            withinTarget: boolean|null, length: number, depth: number, count: number}}
  */
@@ -90,7 +90,7 @@ export function grounding(input) {
   const eta = input.eta != null && input.eta > 0 ? input.eta : 1
   const target = input.target != null && input.target > 0 ? input.target : 4
   const shape = { length, depth, count }
-  if (length <= 0 || diameter <= 0 || rho <= 0) {
+  if (input.refused || length <= 0 || diameter <= 0 || rho <= 0) {
     return { single: null, group: null, required: null, withinTarget: null, ...shape }
   }
 

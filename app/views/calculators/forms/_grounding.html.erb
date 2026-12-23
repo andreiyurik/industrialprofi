@@ -21,7 +21,7 @@
             ], info: t("calculators.grounding.info.psi") %>
       <%= render "calculators/field", positive: true, field: "l", label: t("calculators.grounding.length"), unit: "м", value: 3 %>
       <%= render "calculators/field", positive: true, field: "d", label: t("calculators.grounding.diameter"), unit: "мм", value: 16 %>
-      <%= render "calculators/field", field: "h", label: t("calculators.grounding.depth"), unit: "м", value: 0.7 %>
+      <%= render "calculators/field", positive: :or_zero, field: "h", label: t("calculators.grounding.depth"), unit: "м", value: 0.7 %>
       <%= render "calculators/field", positive: true, field: "n", label: t("calculators.grounding.count"), unit: "шт", value: 4 %>
       <%= render "calculators/field", positive: true, field: "eta", label: t("calculators.grounding.eta"), value: 0.7,
             hint: t("calculators.grounding.eta_hint"), info: t("calculators.grounding.info.eta") %>
