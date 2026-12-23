@@ -17,7 +17,8 @@ class LinkCheckTest < ActiveSupport::TestCase
     title = "<title>Дуговая сварка</title>"
     cp1251 = %(<meta charset="windows-1251">#{title}).encode("windows-1251").b
 
-    [ [ cp1251, nil ], [ title.encode("windows-1251").b, "windows-1251" ], [ title.b, nil ], [ title.b, "utf8mb4" ] ].each do |bytes, charset|
+    [ [ cp1251, nil ], [ title.encode("windows-1251").b, "windows-1251" ], [ title.b, nil ], [ title.b, "utf8mb4" ],
+      [ "#{title}<p>Шов".b.chop, nil ] ].each do |bytes, charset|
       assert_equal "Дуговая сварка", check("Дуговая сварка", LinkCheck.decode(bytes, charset)).page_title
     end
   end
