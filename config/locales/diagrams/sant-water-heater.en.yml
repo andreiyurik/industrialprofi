@@ -1,0 +1,16 @@
+en:
+  diagrams:
+    sant_water_heater:
+      alt: "Storage water heater connection: a valve, a strainer and a relief valve with a drain on the cold inlet, hot water leaves from the top of the tank"
+      hot: "hot"
+      valve: "valve"
+      filter: "strainer"
+      relief: "relief"
+      drain: "drain"
+      tank: "tank"
+      phases:
+        valve: "The valve cuts the tank off from the riser"
+        filter: "The strainer catches sand and scale"
+        relief: "The relief valve lets extra pressure out. No valve between it and the tank"
+        hot: "Hot water is taken from the top of the tank, where it is warmest"
+        all: "The relief valve drips while the tank heats up, and that is normal"

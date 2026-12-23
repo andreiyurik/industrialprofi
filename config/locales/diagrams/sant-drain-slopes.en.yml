@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    sant_drain_slopes:
+      alt: "Indoor drainage: DN50 branches from the sink and bath and a DN110 branch from the toilet slope to the stack, the outlet is below, the top of the stack is open for air"
+      riser: "stack"
+      sink: "sink"
+      bath: "bath"
+      wc: "toilet"
+      slope50: "DN50 · 3 cm/m"
+      slope110: "DN110 · 2 cm/m"
+      outlet: "outlet"
+      phases:
+        branch: "Sink and bath: the DN50 pipe drops 3 cm per metre towards the stack"
+        wc: "Toilet: DN110 pipe, 2 cm per metre, it joins the stack lowest"
+        riser: "The stack collects from every floor, its top is open to air"
+        outlet: "The outlet takes the flow out of the building"
+        all: "Water runs by itself, so every stretch has a slope"

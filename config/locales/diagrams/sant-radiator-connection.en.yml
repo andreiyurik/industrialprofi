@@ -1,0 +1,12 @@
+en:
+  diagrams:
+    sant_radiator_connection:
+      alt: "Three ways to connect a radiator: side, diagonal and bottom, dots show the path of the water"
+      side: "side"
+      diagonal: "diagonal"
+      bottom: "bottom"
+      phases:
+        side: "Side: in at the top, out at the bottom on the same side"
+        diagonal: "Diagonal: in at the top, out at the bottom on the other side, every section is warm"
+        bottom: "Bottom: the water runs along the bottom, the top warms less"
+        all: "Red is hot water, blue has cooled"

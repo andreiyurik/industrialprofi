@@ -1,0 +1,28 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_expansion_loop" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-expansion-loop", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 205" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sel-item sel-item--cold sel-anim" transform="translate(0 0)">
+        <path class="sel-pipe" d="M28 150H88V70H152V150H212" />
+        <path class="sel-part sel-shut" d="M22 132H34V168H22ZM206 132H218V168H206Z" />
+        <text class="sel-title" x="120" y="194" text-anchor="middle"><%= t("cold", scope: scope) %></text>
+        <text class="sel-note" x="120" y="44" text-anchor="middle"><%= t("loop", scope: scope) %></text>
+      </g>
+      <g class="sel-item sel-item--hot sel-anim" transform="translate(240 0)">
+        <path class="art-quiet sel-ghost" d="M88 150V70H152V150" />
+        <path class="sel-pipe sel-pipe--hot" d="M28 150H102L88 70H152L138 150H212" />
+        <path class="sel-part sel-shut" d="M22 132H34V168H22ZM206 132H218V168H206Z" />
+        <path class="sel-arrow" d="M56 120L92 120M85.0 116.2L92 120L85.0 123.8" />
+        <path class="sel-arrow" d="M184 120L148 120M155.0 123.8L148 120L155.0 116.2" />
+        <text class="sel-title" x="120" y="194" text-anchor="middle"><%= t("hot", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ cold hot all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sel-say", "sel-say--#{phase}", "sel-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

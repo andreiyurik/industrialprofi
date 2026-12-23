@@ -1,0 +1,74 @@
+.diagram.diagram-sant-radiator-connection {
+  --lap: 9s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .src-title { font-size: 17px; font-weight: 700; }
+  .src-note { font-size: 15px; }
+
+
+  .src-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .src-pipe--hot { stroke: var(--color-negative); }
+  .src-pipe--thin { stroke-width: 6; }
+  .src-dots { animation: 0.9s linear infinite src-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .src-dots--hot { stroke: var(--color-negative); }
+  .src-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .src-shut { fill: var(--color-ink); }
+  .src-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+
+  .src-say:not(.src-say--all) { visibility: hidden; }
+
+  .src-anim { animation: var(--lap) linear infinite; }
+  .src-item--side { animation-name: src-item-side; }
+  .src-say--side { animation-name: src-say-side; }
+  .src-item--diagonal { animation-name: src-item-diagonal; }
+  .src-say--diagonal { animation-name: src-say-diagonal; }
+  .src-item--bottom { animation-name: src-item-bottom; }
+  .src-say--bottom { animation-name: src-say-bottom; }
+  .src-say--all { animation-name: src-never; }
+}
+
+@keyframes src-item-side {
+  0%, 31.3% { opacity: 1; }
+  33.3%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes src-say-side {
+  0%, 33.2% { visibility: visible; }
+  33.3%, 100% { visibility: hidden; }
+}
+
+@keyframes src-item-diagonal {
+  0%, 31.3% { opacity: 0.3; }
+  33.3%, 64.7% { opacity: 1; }
+  66.7%, 100% { opacity: 0.3; }
+}
+
+@keyframes src-say-diagonal {
+  0%, 33.2% { visibility: hidden; }
+  33.3%, 66.6% { visibility: visible; }
+  66.7%, 100% { visibility: hidden; }
+}
+
+@keyframes src-item-bottom {
+  0%, 64.7% { opacity: 0.3; }
+  66.7%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes src-say-bottom {
+  0%, 66.6% { visibility: hidden; }
+  66.7%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes src-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes src-flow {
+  to { stroke-dashoffset: -16; }
+}

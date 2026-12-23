@@ -1,0 +1,102 @@
+.diagram.diagram-sant-axonometry {
+  --lap: 15s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .sax-title { font-size: 17px; font-weight: 700; }
+  .sax-note { font-size: 15px; }
+
+  .sax-arrow { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .sax-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .sax-pipe--hot { stroke: var(--color-negative); }
+  .sax-pipe--thin { stroke-width: 6; }
+  .sax-dots { animation: 0.9s linear infinite sax-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .sax-dots--hot { stroke: var(--color-negative); }
+  .sax-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .sax-shut { fill: var(--color-ink); }
+  .sax-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+
+  .sax-say:not(.sax-say--all) { visibility: hidden; }
+
+  .sax-anim { animation: var(--lap) linear infinite; }
+  .sax-item--riser { animation-name: sax-item-riser; }
+  .sax-say--riser { animation-name: sax-say-riser; }
+  .sax-item--branch { animation-name: sax-item-branch; }
+  .sax-say--branch { animation-name: sax-say-branch; }
+  .sax-item--valve { animation-name: sax-item-valve; }
+  .sax-say--valve { animation-name: sax-say-valve; }
+  .sax-item--size { animation-name: sax-item-size; }
+  .sax-say--size { animation-name: sax-say-size; }
+  .sax-item--level { animation-name: sax-item-level; }
+  .sax-say--level { animation-name: sax-say-level; }
+  .sax-say--all { animation-name: sax-never; }
+}
+
+@keyframes sax-item-riser {
+  0%, 18% { opacity: 1; }
+  20%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes sax-say-riser {
+  0%, 19.9% { visibility: visible; }
+  20%, 100% { visibility: hidden; }
+}
+
+@keyframes sax-item-branch {
+  0%, 18% { opacity: 0.3; }
+  20%, 38% { opacity: 1; }
+  40%, 100% { opacity: 0.3; }
+}
+
+@keyframes sax-say-branch {
+  0%, 19.9% { visibility: hidden; }
+  20%, 39.9% { visibility: visible; }
+  40%, 100% { visibility: hidden; }
+}
+
+@keyframes sax-item-valve {
+  0%, 38% { opacity: 0.3; }
+  40%, 58% { opacity: 1; }
+  60%, 100% { opacity: 0.3; }
+}
+
+@keyframes sax-say-valve {
+  0%, 39.9% { visibility: hidden; }
+  40%, 59.9% { visibility: visible; }
+  60%, 100% { visibility: hidden; }
+}
+
+@keyframes sax-item-size {
+  0%, 58% { opacity: 0.3; }
+  60%, 78% { opacity: 1; }
+  80%, 100% { opacity: 0.3; }
+}
+
+@keyframes sax-say-size {
+  0%, 59.9% { visibility: hidden; }
+  60%, 79.9% { visibility: visible; }
+  80%, 100% { visibility: hidden; }
+}
+
+@keyframes sax-item-level {
+  0%, 78% { opacity: 0.3; }
+  80%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes sax-say-level {
+  0%, 79.9% { visibility: hidden; }
+  80%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes sax-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes sax-flow {
+  to { stroke-dashoffset: -16; }
+}

@@ -1,0 +1,11 @@
+en:
+  diagrams:
+    sant_water_manifold:
+      alt: "Two ways to run water pipes: tees, with all taps on one pipe, and a manifold, with a pipe and a valve for every tap"
+      tee: "tees"
+      manifold: "manifold"
+      taps: "taps"
+      phases:
+        tee: "Tees: one pipe for all, open one tap and the far one loses pressure"
+        manifold: "Manifold: every tap has its own pipe and valve"
+        all: "A manifold takes more pipe, but leaves no joints in the wall"

@@ -1,0 +1,60 @@
+.diagram.diagram-sant-radiator-bypass {
+  --lap: 8s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .srb-title { font-size: 17px; font-weight: 700; }
+  .srb-note { font-size: 15px; }
+
+
+  .srb-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .srb-pipe--hot { stroke: var(--color-negative); }
+  .srb-pipe--thin { stroke-width: 6; }
+  .srb-dots { animation: 0.9s linear infinite srb-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .srb-dots--hot { stroke: var(--color-negative); }
+  .srb-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .srb-shut { fill: var(--color-ink); }
+  .srb-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+
+  .srb-say:not(.srb-say--all) { visibility: hidden; }
+
+  .srb-anim { animation: var(--lap) linear infinite; }
+  .srb-item--open { animation-name: srb-item-open; }
+  .srb-say--open { animation-name: srb-say-open; }
+  .srb-item--shut { animation-name: srb-item-shut; }
+  .srb-say--shut { animation-name: srb-say-shut; }
+  .srb-say--all { animation-name: srb-never; }
+}
+
+@keyframes srb-item-open {
+  0%, 48% { opacity: 1; }
+  50%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes srb-say-open {
+  0%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes srb-item-shut {
+  0%, 48% { opacity: 0.3; }
+  50%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes srb-say-shut {
+  0%, 49.9% { visibility: hidden; }
+  50%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes srb-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes srb-flow {
+  to { stroke-dashoffset: -16; }
+}

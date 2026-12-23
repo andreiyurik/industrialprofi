@@ -1,0 +1,16 @@
+en:
+  diagrams:
+    sant_axonometry:
+      alt: "Axonometric drawing of a water system: riser, a branch on one floor to two taps, the valve symbol, the pipe size on a leader and the height mark"
+      riser: "riser"
+      tap: "tap"
+      valve: "valve"
+      size: "DN20"
+      mark: "+1.000"
+      phases:
+        riser: "The vertical line is the riser, it runs through every floor"
+        branch: "Lines to the side and at a slant are the branch: the slant shows depth"
+        valve: "Two triangles mean a shut-off valve"
+        size: "The pipe size stands on the leader"
+        level: "The mark is the pipe height above the ground floor, in metres"
+        all: "There is no scale: take lengths from the plan"

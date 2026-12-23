@@ -1,0 +1,10 @@
+en:
+  diagrams:
+    sant_pp_joint:
+      alt: "Socket fusion of a polypropylene pipe and fitting in section: with the right time the inner bead is thin, overheating leaves a ridge that narrows the bore"
+      good: "correct"
+      over: "overheated"
+      phases:
+        good: "Correct: an even bead outside, hardly any inside"
+        over: "Overheated: it looks alike outside, but a ridge inside blocks part of the bore"
+        all: "You cannot see the ridge from outside, so keep to the heating time in the table"

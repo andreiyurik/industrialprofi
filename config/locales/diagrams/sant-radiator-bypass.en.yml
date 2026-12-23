@@ -1,0 +1,10 @@
+en:
+  diagrams:
+    sant_radiator_bypass:
+      alt: "Radiator with a bypass on a riser: with the valves open water runs through the radiator and the bypass, with them shut only through the bypass"
+      open: "valves open"
+      shut: "valves shut"
+      phases:
+        open: "Valves open: some water heats the radiator, some takes the bypass"
+        shut: "Valves shut: the radiator can come off and the riser keeps working"
+        all: "The bypass is the link before the radiator, drawn thinner"

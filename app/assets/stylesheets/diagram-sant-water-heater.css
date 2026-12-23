@@ -1,0 +1,96 @@
+.diagram.diagram-sant-water-heater {
+  --lap: 12s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .swh-title { font-size: 17px; font-weight: 700; }
+  .swh-note { font-size: 15px; }
+
+
+  .swh-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .swh-pipe--hot { stroke: var(--color-negative); }
+  .swh-pipe--thin { stroke-width: 6; }
+  .swh-dots { animation: 0.9s linear infinite swh-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .swh-dots--hot { stroke: var(--color-negative); }
+  .swh-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .swh-shut { fill: var(--color-ink); }
+  .swh-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+  .swh-heater { fill: none; stroke: var(--color-negative); stroke-width: 4; }
+  .swh-anode { stroke: var(--metal); stroke-width: 6; }
+  .swh-drip { animation: 1.6s ease-in infinite swh-drip; fill: var(--color-link); }
+
+  .swh-say:not(.swh-say--all) { visibility: hidden; }
+
+  .swh-anim { animation: var(--lap) linear infinite; }
+  .swh-item--valve { animation-name: swh-item-valve; }
+  .swh-say--valve { animation-name: swh-say-valve; }
+  .swh-item--filter { animation-name: swh-item-filter; }
+  .swh-say--filter { animation-name: swh-say-filter; }
+  .swh-item--relief { animation-name: swh-item-relief; }
+  .swh-say--relief { animation-name: swh-say-relief; }
+  .swh-item--hot { animation-name: swh-item-hot; }
+  .swh-say--hot { animation-name: swh-say-hot; }
+  .swh-say--all { animation-name: swh-never; }
+}
+
+@keyframes swh-item-valve {
+  0%, 23% { opacity: 1; }
+  25%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes swh-say-valve {
+  0%, 24.9% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}
+
+@keyframes swh-item-filter {
+  0%, 23% { opacity: 0.3; }
+  25%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0.3; }
+}
+
+@keyframes swh-say-filter {
+  0%, 24.9% { visibility: hidden; }
+  25%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes swh-item-relief {
+  0%, 48% { opacity: 0.3; }
+  50%, 73% { opacity: 1; }
+  75%, 100% { opacity: 0.3; }
+}
+
+@keyframes swh-say-relief {
+  0%, 49.9% { visibility: hidden; }
+  50%, 74.9% { visibility: visible; }
+  75%, 100% { visibility: hidden; }
+}
+
+@keyframes swh-item-hot {
+  0%, 73% { opacity: 0.3; }
+  75%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes swh-say-hot {
+  0%, 74.9% { visibility: hidden; }
+  75%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes swh-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes swh-flow {
+  to { stroke-dashoffset: -16; }
+}
+
+@keyframes swh-drip {
+  0% { opacity: 1; translate: 0 0; }
+  80%, 100% { opacity: 0; translate: 0 18px; }
+}

@@ -28,6 +28,16 @@ class Diagram
     foto-equal-exposure
     foto-rolling-shutter
     foto-shutter-angle
+    sant-axonometry
+    sant-drain-slopes
+    sant-expansion-loop
+    sant-pp-joint
+    sant-radiator-bypass
+    sant-radiator-connection
+    sant-socket-joint
+    sant-water-heater
+    sant-water-manifold
+    sant-water-meter
     sant-heating-circuits
     sant-pressure-test
     sant-water-seal
@@ -62,6 +72,16 @@ class Diagram
     dor-pavement-layers
     dor-roller-passes
     rs485-modbus
+    sant-axonometry
+    sant-drain-slopes
+    sant-expansion-loop
+    sant-pp-joint
+    sant-radiator-bypass
+    sant-radiator-connection
+    sant-socket-joint
+    sant-water-heater
+    sant-water-manifold
+    sant-water-meter
     svar-arc-vah
     svar-arc-zones
     svar-boat-position

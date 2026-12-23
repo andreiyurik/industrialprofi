@@ -1,0 +1,42 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_drain_slopes" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-drain-slopes", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 320" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sdr-item sdr-item--riser sdr-anim">
+        <path class="sdr-pipe" d="M292 20V270" />
+        <path class="sdr-dots" d="M292 20V270" />
+        <text class="sdr-title" x="280" y="34" text-anchor="end"><%= t("riser", scope: scope) %></text>
+        <path class="art-quiet" d="M240 56H344" />
+      </g>
+      <g class="sdr-item sdr-item--branch sdr-anim">
+        <path class="sdr-pipe" d="M54 176L292 202" />
+        <path class="sdr-dots" d="M54 176L292 202" />
+        <path class="sdr-pipe" d="M54 130V176M170 130V188" />
+        <path class="sdr-dots" d="M54 130V176M170 130V188" />
+        <path class="sdr-part" d="M32 108H76Q74 130 54 130T32 108ZM122 108H218Q216 130 200 130H140Q124 130 122 108Z" />
+        <text class="sdr-note" x="54" y="98" text-anchor="middle"><%= t("sink", scope: scope) %></text>
+        <text class="sdr-note" x="170" y="98" text-anchor="middle"><%= t("bath", scope: scope) %></text>
+        <text class="sdr-title" x="20" y="226" text-anchor="start"><%= t("slope50", scope: scope) %></text>
+      </g>
+      <g class="sdr-item sdr-item--wc sdr-anim">
+        <path class="sdr-pipe" d="M400 150V214L292 224" />
+        <path class="sdr-dots" d="M400 150V214L292 224" />
+        <path class="sdr-part" d="M378 112H390V126H424Q424 150 406 150H394Q380 146 378 112Z" />
+        <text class="sdr-note" x="400" y="98" text-anchor="middle"><%= t("wc", scope: scope) %></text>
+        <text class="sdr-title" x="312" y="246" text-anchor="start"><%= t("slope110", scope: scope) %></text>
+      </g>
+      <g class="sdr-item sdr-item--outlet sdr-anim">
+        <path class="sdr-pipe" d="M292 270L466 286" />
+        <path class="sdr-dots" d="M292 270L466 286" />
+        <text class="sdr-title" x="280" y="284" text-anchor="end"><%= t("outlet", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ branch wc riser outlet all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sdr-say", "sdr-say--#{phase}", "sdr-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

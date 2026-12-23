@@ -59,6 +59,16 @@
 @use "diagram-plc-scan";
 @use "diagram-rcd-leak";
 @use "diagram-rs485-modbus";
+@use "diagram-sant-axonometry";
+@use "diagram-sant-drain-slopes";
+@use "diagram-sant-expansion-loop";
+@use "diagram-sant-pp-joint";
+@use "diagram-sant-radiator-bypass";
+@use "diagram-sant-radiator-connection";
+@use "diagram-sant-socket-joint";
+@use "diagram-sant-water-heater";
+@use "diagram-sant-water-manifold";
+@use "diagram-sant-water-meter";
 @use "diagram-sant-heating-circuits";
 @use "diagram-sant-pressure-test";
 @use "diagram-sant-water-seal";

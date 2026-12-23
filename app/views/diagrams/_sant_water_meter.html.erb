@@ -1,0 +1,40 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_water_meter" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-water-meter", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 190" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="swm-pipe" d="M10 110H470" />
+      <path class="swm-dots" d="M10 110H470" />
+      <g class="swm-item swm-item--stop swm-anim">
+        <path class="swm-part" d="M-13 -9V9L13 -9V9Z" transform="translate(52 110)" />
+        <text class="swm-title" x="52" y="80" text-anchor="middle"><%= t("stop", scope: scope) %></text>
+      </g>
+      <g class="swm-item swm-item--filter swm-anim">
+        <path class="swm-part" d="M122 100H162V120H154L142 142L130 120H122Z" />
+        <text class="swm-title" x="142" y="80" text-anchor="middle"><%= t("filter", scope: scope) %></text>
+      </g>
+      <g class="swm-item swm-item--meter swm-anim">
+        <circle class="swm-part" cx="236" cy="110" r="28" />
+        <g class="swm-wheel">
+          <path class="swm-leader" d="M236 92V128M218 110H254M223 97L249 123M249 97L223 123" />
+        </g>
+        <text class="swm-title" x="236" y="72" text-anchor="middle"><%= t("meter", scope: scope) %></text>
+      </g>
+      <g class="swm-item swm-item--check swm-anim">
+        <path class="swm-part" d="M318 97H346V123H318Z" />
+        <path class="swm-leader" d="M322 120L342 100M342 100L334 101M342 100L341 108" />
+        <text class="swm-title" x="332" y="160" text-anchor="middle"><%= t("check", scope: scope) %></text>
+      </g>
+      <g class="swm-item swm-item--stop2 swm-anim">
+        <path class="swm-part" d="M-13 -9V9L13 -9V9Z" transform="translate(424 110)" />
+        <text class="swm-title" x="424" y="80" text-anchor="middle"><%= t("stop2", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ stop filter meter check stop2 all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "swm-say", "swm-say--#{phase}", "swm-anim" ] %>
+    <% end %>
+  </p>
+<% end %>
