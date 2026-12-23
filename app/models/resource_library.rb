@@ -4,8 +4,19 @@ class ResourceLibrary
   # Internal authoring notes leaked into titles; stripped from display and ignored when deduping.
   AUTHORING_NOTE = /\s*\((?:для аудита|для самопроверки|аудит|черновик)\)\s*/i
 
+  NORM_NUMBER = /
+    (?<![[:alnum:]])(?:
+      (?:ГОСТ|СП|СНиП|СанПиН|ВСН|РД|ПБ|ОСТ|ТР\s+ТС|ISO|IEC|EN)(?:\s+(?:Р|ISO|IEC|EN|ИСО|МЭК|ИСО\/МЭК|ISO\/IEC))*\s+\d[\d.\-–\/]*\d
+      | №\s*\d+(?:н|\/пр)(?![[:alnum:]])
+    )/xi
+  # Lessons cite a chapter of the document; the library lists the document.
+  CITED_PART = /(?:[,.]?\s+(?:—\s+)?(?:раздел|глава|пункт|приложени|п\.|пп\.)|,\s+требования к|\s+\((?:раздел|глава|п\.|пп\.)).*\z/i
+  # "Приказ Минтруда № … от …" with nothing said about its subject.
+  BARE_LENGTH = 32
+  REPLACED_NORM = /\(актуализированная редакция[^)]*\)/i
+
   # Bump when Entry's shape changes — Solid Cache survives deploys.
-  CACHE_VERSION = 2
+  CACHE_VERSION = 3
 
   Entry = Struct.new(:url, :title, :kind, :required, :lessons, keyword_init: true) do
     def required? = required
@@ -46,14 +57,13 @@ class ResourceLibrary
           .sort_by { |entry| [ entry.required? ? 0 : 1, -entry.lesson_count, entry.title.downcase ] }
     end
 
-    # Multi-part standards ("…часть 1"/"часть 2") stay separate — titles normalize to distinct keys.
     def merge(group)
       best = group.max_by { |(url, _t, _k, required, _s, _lt)| [ type_boolean(required) ? 1 : 0, group.count { |r| r[0] == url } ] }
       lessons = group.map { |(_u, _t, _k, _r, slug, title)| LessonRef.new(slug:, title:) }
                      .uniq(&:slug)
                      .sort_by { |ref| ref.title.to_s.downcase }
       Entry.new(
-        url: best[0], kind: best[2], title: display_title(best[1]),
+        url: best[0], kind: best[2], title: shared_title(group, best),
         required: group.any? { |(_u, _t, _k, required, _s, _lt)| type_boolean(required) },
         lessons: lessons
       )
@@ -63,7 +73,20 @@ class ResourceLibrary
       title.to_s.gsub(AUTHORING_NOTE, " ").squeeze(" ").strip
     end
 
+    def shared_title(group, best)
+      titles = group.map { |row| display_title(row[1]) }.uniq
+      return titles.first if titles.one?
+
+      whole = titles.map { it.remove(REPLACED_NORM).squeeze(" ").strip.sub(CITED_PART, "") }
+      named = whole.reject { it.remove(NORM_NUMBER).length < BARE_LENGTH }
+      (named.presence || whole).tally.max_by { |title, count| [ count, title.length ] }.first
+    end
+
+    # Multi-part standards ("…часть 1"/"часть 2") stay separate.
     def dedup_key(title)
+      numbers = title.to_s.remove(REPLACED_NORM).scan(NORM_NUMBER).uniq
+      return [ numbers.first.downcase.gsub(/[\s–]+/, " "), title[/часть\s+\S+/i]&.downcase ].compact.join(" ") if numbers.one?
+
       display_title(title).downcase.gsub(/[^a-zа-яё0-9]+/, " ").squeeze(" ").strip
     end
 
