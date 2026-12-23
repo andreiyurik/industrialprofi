@@ -39,7 +39,7 @@ export default class extends Controller {
     if (!this.element.classList.contains(this.openClass)) return
 
     this.element.classList.remove(this.openClass)
-    this.toggleTarget.focus({ preventScroll: true })
+    this.toggleTargets.find((toggle) => toggle.offsetParent).focus({ preventScroll: true })
     this.#announce()
   }
 
@@ -52,7 +52,7 @@ export default class extends Controller {
   #announce() {
     const { classList } = this.element
     const shown = this.#docked ? !classList.contains(this.collapsedClass) : classList.contains(this.openClass)
-    this.toggleTarget.setAttribute("aria-expanded", shown)
+    this.toggleTargets.forEach((toggle) => toggle.setAttribute("aria-expanded", shown))
   }
 
   get #docked() {

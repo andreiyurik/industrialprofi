@@ -30,14 +30,8 @@
 
   <div class="lesson-sidebar-backdrop" data-action="click->lesson-sidebar#close" aria-hidden="true"></div>
 
-  <div class="lesson-contents-bar">
-    <button type="button" class="lesson-contents-toggle"
-            data-lesson-sidebar-target="toggle" data-action="lesson-sidebar#toggle"
-            aria-controls="lesson_sidebar"
-            aria-label="<%= t("lessons.sidebar_label") %>" title="<%= t("lessons.sidebar_label") %>">
-      <%= icon_tag "sidebar-simple" %>
-    </button>
-  </div>
+  <%# Two places, one shown at a time: beside the docked rail on wide screens, in the breadcrumb row below 1280px. %>
+  <div class="lesson-contents-bar"><%= render "lessons/contents_toggle" %></div>
 
   <%# --fillable reveals fill links baked hidden into the shared cached HTML; set per-request, outside the cache. %>
   <div class="lesson<%= " lesson--fillable" if Current.user&.can_edit_path?(@lesson.path) %>">
@@ -54,6 +48,7 @@
        data-copy-link-copied-class="lesson__copy--copied"
        data-copy-link-goal-value="link_copied">
     <div class="lesson__trail">
+      <%= render "lessons/contents_toggle" %>
       <%= render "shared/breadcrumbs", crumbs: [
         { title: @path.title, path: path_path(@path) },
         { title: @course.title, path: course_path(@course) }
