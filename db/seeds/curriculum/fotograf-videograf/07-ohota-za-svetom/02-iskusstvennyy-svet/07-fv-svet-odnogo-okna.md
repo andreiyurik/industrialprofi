@@ -1,6 +1,6 @@
 ---
 title: "Свет одного окна"
-position: 7
+position: 8
 kind: practice
 difficulty: beginner
 resources:
