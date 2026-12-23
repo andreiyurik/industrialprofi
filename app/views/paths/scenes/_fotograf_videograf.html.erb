@@ -65,8 +65,8 @@
       <path class="li-glass" d="M284 137Q295 160 284 183 273 160 284 137Z" />
     </g>
 
-    <path class="li-beam" d="M168 112 368 192M168 208 368 128" />
-    <path class="art-dots" d="M168 112 368 192" />
+    <path class="li-beam" d="M168 115 368 190M168 208 368 128" />
+    <path class="art-dots" d="M168 115 368 190" />
     <path class="art-dots" d="M168 208 368 128" />
 
     <g data-part="four">
@@ -85,18 +85,17 @@
               <g class="li-develop li-develop--<%= light %>">
                 <% if light == :noon %>
                   <rect class="li-noon-sky" width="70" height="44" />
-                  <path class="li-noon-hills" d="M0 24 12 15 22 21 36 14 52 23 62 17 70 22V28H0Z" />
-                  <rect class="li-noon-grass" y="28" width="70" height="16" />
-                  <g class="li-noon-tree" transform="translate(35 22) scale(0.28)"><path d="<%= trunk %>" /><path d="<%= crown %>" /></g>
                 <% else %>
                   <rect width="70" height="44" fill="url(#<%= uid %>-dusk)" />
                   <circle class="li-dusk-sun" cx="29" cy="25" r="5" />
-                  <path class="li-dusk-hills" d="M0 27 10 19 20 27 32 31 46 24 58 30 70 23V33H0Z" />
-                  <rect class="li-dusk-lake" y="32" width="70" height="12" />
-                  <path class="li-dusk-glint" d="M23 34H35M25 37H33M24 40H34" />
-                  <path class="li-dusk-land" d="M0 44V42Q30 38 70 39V44Z" />
-                  <g class="li-dusk-land" transform="translate(47 24) scale(0.34)"><path d="<%= trunk %>" /><path d="<%= crown %>" /></g>
                 <% end %>
+                <path class="li-<%= light %>-hills" d="M0 27 10 19 20 27 32 31 46 24 58 30 70 23V33H0Z" />
+                <rect class="li-<%= light %>-lake" y="32" width="70" height="12" />
+                <% if light == :dusk %>
+                  <path class="li-dusk-glint" d="M23 34H35M25 37H33M24 40H34" />
+                <% end %>
+                <path class="li-<%= light %>-land" d="M0 44V42Q30 38 70 39V44Z" />
+                <g class="li-<%= light %>-tree" transform="translate(47 24) scale(0.34)"><path d="<%= trunk %>" /><path d="<%= crown %>" /></g>
               </g>
             </g>
           </g>
