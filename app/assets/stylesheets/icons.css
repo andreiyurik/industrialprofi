@@ -77,6 +77,7 @@
 .icon--question { --svg: url("icons/question.svg"); }
 .icon--ruler { --svg: url("icons/ruler.svg"); }
 .icon--shield-check { --svg: url("icons/shield-check.svg"); }
+.icon--sidebar-simple { --svg: url("icons/sidebar-simple.svg"); }
 .icon--sign-in { --svg: url("icons/sign-in.svg"); }
 .icon--sign-out { --svg: url("icons/sign-out.svg"); }
 .icon--sliders { --svg: url("icons/sliders.svg"); }

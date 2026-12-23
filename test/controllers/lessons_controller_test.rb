@@ -223,6 +223,20 @@ class LessonsControllerTest < ActionDispatch::IntegrationTest
     assert_select "div.lesson-layout--reading"
   end
 
+  test "collapsed sidebar cookie renders the layout server-side and busts a guest's cached page" do
+    get lesson_path(lessons(:pteep))
+    assert_select "div.lesson-layout--sidebar-collapsed", false
+    validators = { "If-None-Match" => response.headers["ETag"], "If-Modified-Since" => response.headers["Last-Modified"] }
+
+    get lesson_path(lessons(:pteep)), headers: validators
+    assert_response :not_modified
+
+    cookies[:lesson_sidebar] = "collapsed"
+    get lesson_path(lessons(:pteep)), headers: validators
+    assert_response :success
+    assert_select "div.lesson-layout--sidebar-collapsed"
+  end
+
   test "show renders both required and optional resource groups" do
     get lesson_path(lessons(:pteep))
     assert_response :success

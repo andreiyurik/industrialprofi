@@ -40,8 +40,15 @@
   }
 
   .lesson-sidebar__close,
-  .lesson-sidebar-backdrop {
+  .lesson-sidebar-backdrop,
+  .lesson-layout--sidebar-collapsed .lesson-sidebar {
     display: none;
+  }
+
+  /* An empty column as wide as the right rail keeps the text centred on the page. */
+  .lesson-layout--sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    padding-inline-start: 15rem;
   }
 }
 
@@ -118,6 +125,10 @@
   /* Must come after display:inline-flex above — moved earlier, it would lose the same-specificity cascade to it. */
   @media (min-width: 1280px) {
     display: none;
+
+    .lesson-layout--sidebar-collapsed & {
+      display: inline-flex;
+    }
   }
 }
 
@@ -186,6 +197,38 @@
     &:hover {
       color: var(--color-ink);
     }
+  }
+}
+
+.lesson-sidebar__collapse {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: var(--color-subtle-dark);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.8rem;
+  gap: 0.4em;
+  inset-block-start: -0.35rem;
+  inset-inline-end: 0;
+  padding: 0.35rem 0.5rem;
+  position: absolute;
+  transition: color 150ms ease;
+
+  .icon {
+    block-size: 1.2em;
+    inline-size: 1.2em;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      color: var(--color-ink);
+    }
+  }
+
+  @media (max-width: 1279.98px), (scripting: none) {
+    display: none;
   }
 }
 
@@ -397,6 +440,7 @@ body:has(.lesson-layout--reading) :is(.header, .support-cta, .footer) {
 
 .lesson-layout--reading {
   display: block;
+  padding-inline-start: 0;
 
   /* The tool cluster hides too, or its row floats against the fixed corner exit on a different axis and reads as a bug. */
   .lesson-sidebar,
