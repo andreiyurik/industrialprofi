@@ -1,0 +1,12 @@
+en:
+  diagrams:
+    svar_boat_position:
+      alt: "A tee joint in two positions. On the left the flange lies flat and metal runs onto it. On the right the joint is turned 45° so the corner is at the bottom, the electrode is vertical and the weld is even"
+      plain: "flange flat"
+      boat: "turned 45°"
+      plain_n: "metal runs down"
+      boat_n: "metal lies level"
+      phases:
+        plain: "Flange flat: the pool slides onto it and may undercut the web"
+        boat: "Turned 45°: the corner is at the bottom, the pool lies as in a trough"
+        all: "Turn the part 45° and a fillet weld becomes an ordinary flat one"

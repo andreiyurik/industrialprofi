@@ -1,0 +1,40 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_electrode_angle" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-electrode-angle", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 210" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sea-item sea-item--drag sea-anim" transform="translate(0 0)">
+        <text class="sea-title" x="120" y="24" text-anchor="middle"><%= t("drag", scope: scope) %></text>
+        <path class="art-ink art-body" d="M16 128H224V176H16Z" />
+        <path class="sea-weld" d="M16 128Q18 118 28 118H104Q124 119 130 128Q126 160 104 160H16Z" />
+        <g transform="rotate(16 124 122)">
+          <path class="sea-rod sea-rod--coat" d="M124 60V112" />
+          <path class="sea-rod" d="M124 44V117" />
+        </g>
+        <path class="art-quiet sea-ghost" d="M124 122V48" />
+        <text class="sea-note" x="78" y="70" text-anchor="middle"><%= t("ang", scope: scope) %></text>
+        <path class="sea-arrow" d="M150 196L206 196M199.0 192.2L206 196L199.0 199.8" />
+        <text class="sea-note" x="142" y="201" text-anchor="end"><%= t("travel", scope: scope) %></text>
+      </g>
+      <g class="sea-item sea-item--push sea-anim" transform="translate(240 0)">
+        <text class="sea-title" x="120" y="24" text-anchor="middle"><%= t("push", scope: scope) %></text>
+        <path class="art-ink art-body" d="M16 128H224V176H16Z" />
+        <path class="sea-weld" d="M16 128Q18 118 28 118H104Q124 119 130 128Q126 143 104 143H16Z" />
+        <g transform="rotate(-16 124 122)">
+          <path class="sea-rod sea-rod--coat" d="M124 60V112" />
+          <path class="sea-rod" d="M124 44V117" />
+        </g>
+        <path class="art-quiet sea-ghost" d="M124 122V48" />
+        <text class="sea-note" x="170" y="70" text-anchor="middle"><%= t("ang", scope: scope) %></text>
+        <path class="sea-arrow" d="M150 196L206 196M199.0 192.2L206 196L199.0 199.8" />
+        <text class="sea-note" x="142" y="201" text-anchor="end"><%= t("travel", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ drag push all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sea-say", "sea-say--#{phase}", "sea-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

@@ -1,0 +1,33 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_arc_vah" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-arc-vah", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 264" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-ink" d="M60 24V230H452M55 33L60 23L65 33M443 225L453 230L443 235" />
+      <text class="sva-title" x="76" y="34" text-anchor="start"><%= t("u", scope: scope) %></text>
+      <text class="sva-title" x="448" y="252" text-anchor="end"><%= t("i", scope: scope) %></text>
+      <path class="art-far art-wire--dashed" d="M170 60V230M320 60V230" />
+      <g class="sva-item sva-item--fall sva-anim">
+        <path class="sva-curve" d="M82 60Q100 150 170 164" />
+        <text class="sva-name" x="116" y="196" text-anchor="middle"><%= t("fall", scope: scope) %></text>
+        <text class="sva-note" x="116" y="216" text-anchor="middle"><%= t("fall_i", scope: scope) %></text>
+      </g>
+      <g class="sva-item sva-item--flat sva-anim">
+        <path class="sva-curve" d="M170 164Q245 172 320 164" />
+        <text class="sva-name" x="245" y="196" text-anchor="middle"><%= t("flat", scope: scope) %></text>
+        <text class="sva-note" x="245" y="216" text-anchor="middle"><%= t("flat_i", scope: scope) %></text>
+      </g>
+      <g class="sva-item sva-item--rise sva-anim">
+        <path class="sva-curve" d="M320 164Q380 154 432 76" />
+        <text class="sva-name" x="386" y="196" text-anchor="middle"><%= t("rise", scope: scope) %></text>
+        <text class="sva-note" x="386" y="216" text-anchor="middle"><%= t("rise_i", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ fall flat rise all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sva-say", "sva-say--#{phase}", "sva-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

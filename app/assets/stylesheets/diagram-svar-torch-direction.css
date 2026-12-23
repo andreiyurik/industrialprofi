@@ -1,0 +1,52 @@
+.diagram.diagram-svar-torch-direction {
+  --lap: 8s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .std-title { font-size: 17px; font-weight: 700; }
+  .std-note { font-size: 15px; }
+
+  .std-weld { fill: var(--metal); }
+  .std-rod { stroke: var(--color-ink); stroke-linecap: round; stroke-width: 5; }
+  .std-arrow { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .std-ghost { stroke-dasharray: 5 4; }
+  .std-rod--coat { stroke: var(--color-subtle); stroke-width: 13; }
+
+  .std-say:not(.std-say--all) { visibility: hidden; }
+
+  .std-anim { animation: var(--lap) linear infinite; }
+  .std-item--drag { animation-name: std-item-drag; }
+  .std-say--drag { animation-name: std-say-drag; }
+  .std-item--push { animation-name: std-item-push; }
+  .std-say--push { animation-name: std-say-push; }
+  .std-say--all { animation-name: std-never; }
+}
+
+@keyframes std-item-drag {
+  0%, 48% { opacity: 1; }
+  50%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes std-say-drag {
+  0%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes std-item-push {
+  0%, 48% { opacity: 0.3; }
+  50%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes std-say-push {
+  0%, 49.9% { visibility: hidden; }
+  50%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes std-never {
+  0%, 100% { visibility: hidden; }
+}

@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    svar_joint_types:
+      alt: "Four types of welded joints in section: butt, corner, tee and lap, with the welds in colour"
+      butt: "С · butt"
+      corner: "У · corner"
+      tee: "Т · tee"
+      lap: "Н · lap"
+      phases:
+        butt: "Butt: the parts lie in one plane, the weld joins their ends"
+        corner: "Corner: the parts meet at their edges at an angle"
+        tee: "Tee: the end of one part stands on the face of the other"
+        lap: "Lap: the parts overlap, the weld runs along the edge"
+        all: "Every welded joint is one of four types"

@@ -1,0 +1,40 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_groove_shapes" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-groove-shapes", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 370" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sgs-item sgs-item--v sgs-anim" transform="translate(0 0)">
+        <path class="art-ink art-body" d="M20 66H92L116 118V126H20ZM220 66H148L124 118V126H220Z" />
+        <path class="sgs-weld sgs-fill" d="M92 66Q120 54 148 66L124 118V126H116V118Z" />
+        <path class="art-quiet" d="M92 60L86 47M148 60L154 47" />
+        <path class="sgs-dim" d="M88 51Q120 38 152 51" />
+        <path class="sgs-dim" d="M116 130V140M124 130V140M126 122H138V136" />
+        <text class="sgs-note" x="120" y="37" text-anchor="middle"><%= t("angle", scope: scope) %></text>
+        <text class="sgs-note" x="110" y="146" text-anchor="end"><%= t("gap", scope: scope) %></text>
+        <text class="sgs-note" x="132" y="150" text-anchor="start"><%= t("face", scope: scope) %></text>
+        <text class="sgs-title" x="120" y="176" text-anchor="middle"><%= t("v", scope: scope) %></text>
+      </g>
+      <g class="sgs-item sgs-item--one sgs-anim" transform="translate(240 0)">
+        <path class="art-ink art-body" d="M20 66H116V126H20ZM220 66H176L124 118V126H220Z" />
+        <path class="sgs-weld sgs-fill" d="M116 66Q146 54 176 66L124 118V126H116Z" />
+        <text class="sgs-title" x="120" y="176" text-anchor="middle"><%= t("one", scope: scope) %></text>
+      </g>
+      <g class="sgs-item sgs-item--x sgs-anim" transform="translate(0 185)">
+        <path class="art-ink art-body" d="M20 66H104L116 92V100L104 126H20ZM220 66H136L124 92V100L136 126H220Z" />
+        <path class="sgs-weld sgs-fill" d="M104 66Q120 56 136 66L124 92V100L136 126Q120 136 104 126L116 100V92Z" />
+        <text class="sgs-title" x="120" y="176" text-anchor="middle"><%= t("x", scope: scope) %></text>
+      </g>
+      <g class="sgs-item sgs-item--u sgs-anim" transform="translate(240 185)">
+        <path class="art-ink art-body" d="M20 66H88L94 98Q97 116 116 118V126H20ZM220 66H152L146 98Q143 116 124 118V126H220Z" />
+        <path class="sgs-weld sgs-fill" d="M88 66Q120 54 152 66L146 98Q143 116 124 118V126H116V118Q97 116 94 98Z" />
+        <text class="sgs-title" x="120" y="176" text-anchor="middle"><%= t("u", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ v one x u all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sgs-say", "sgs-say--#{phase}", "sgs-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

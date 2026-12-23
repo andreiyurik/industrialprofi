@@ -1,0 +1,78 @@
+.diagram.diagram-svar-groove-shapes {
+  --lap: 12s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .sgs-title { font-size: 17px; font-weight: 700; }
+  .sgs-note { font-size: 15px; }
+
+  .sgs-weld { fill: var(--metal); }
+  .sgs-dim { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-width: 2; }
+  .sgs-fill { opacity: 0.22; }
+
+  .sgs-say:not(.sgs-say--all) { visibility: hidden; }
+
+  .sgs-anim { animation: var(--lap) linear infinite; }
+  .sgs-item--v { animation-name: sgs-item-v; }
+  .sgs-say--v { animation-name: sgs-say-v; }
+  .sgs-item--one { animation-name: sgs-item-one; }
+  .sgs-say--one { animation-name: sgs-say-one; }
+  .sgs-item--x { animation-name: sgs-item-x; }
+  .sgs-say--x { animation-name: sgs-say-x; }
+  .sgs-item--u { animation-name: sgs-item-u; }
+  .sgs-say--u { animation-name: sgs-say-u; }
+  .sgs-say--all { animation-name: sgs-never; }
+}
+
+@keyframes sgs-item-v {
+  0%, 23% { opacity: 1; }
+  25%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes sgs-say-v {
+  0%, 24.9% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}
+
+@keyframes sgs-item-one {
+  0%, 23% { opacity: 0.3; }
+  25%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0.3; }
+}
+
+@keyframes sgs-say-one {
+  0%, 24.9% { visibility: hidden; }
+  25%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes sgs-item-x {
+  0%, 48% { opacity: 0.3; }
+  50%, 73% { opacity: 1; }
+  75%, 100% { opacity: 0.3; }
+}
+
+@keyframes sgs-say-x {
+  0%, 49.9% { visibility: hidden; }
+  50%, 74.9% { visibility: visible; }
+  75%, 100% { visibility: hidden; }
+}
+
+@keyframes sgs-item-u {
+  0%, 73% { opacity: 0.3; }
+  75%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes sgs-say-u {
+  0%, 74.9% { visibility: hidden; }
+  75%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes sgs-never {
+  0%, 100% { visibility: hidden; }
+}

@@ -1,0 +1,76 @@
+.diagram.diagram-svar-joint-types {
+  --lap: 12s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .sjt-title { font-size: 17px; font-weight: 700; }
+  .sjt-note { font-size: 15px; }
+
+  .sjt-weld { fill: var(--metal); }
+
+  .sjt-say:not(.sjt-say--all) { visibility: hidden; }
+
+  .sjt-anim { animation: var(--lap) linear infinite; }
+  .sjt-item--butt { animation-name: sjt-item-butt; }
+  .sjt-say--butt { animation-name: sjt-say-butt; }
+  .sjt-item--corner { animation-name: sjt-item-corner; }
+  .sjt-say--corner { animation-name: sjt-say-corner; }
+  .sjt-item--tee { animation-name: sjt-item-tee; }
+  .sjt-say--tee { animation-name: sjt-say-tee; }
+  .sjt-item--lap { animation-name: sjt-item-lap; }
+  .sjt-say--lap { animation-name: sjt-say-lap; }
+  .sjt-say--all { animation-name: sjt-never; }
+}
+
+@keyframes sjt-item-butt {
+  0%, 23% { opacity: 1; }
+  25%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes sjt-say-butt {
+  0%, 24.9% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}
+
+@keyframes sjt-item-corner {
+  0%, 23% { opacity: 0.3; }
+  25%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0.3; }
+}
+
+@keyframes sjt-say-corner {
+  0%, 24.9% { visibility: hidden; }
+  25%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes sjt-item-tee {
+  0%, 48% { opacity: 0.3; }
+  50%, 73% { opacity: 1; }
+  75%, 100% { opacity: 0.3; }
+}
+
+@keyframes sjt-say-tee {
+  0%, 49.9% { visibility: hidden; }
+  50%, 74.9% { visibility: visible; }
+  75%, 100% { visibility: hidden; }
+}
+
+@keyframes sjt-item-lap {
+  0%, 73% { opacity: 0.3; }
+  75%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes sjt-say-lap {
+  0%, 74.9% { visibility: hidden; }
+  75%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes sjt-never {
+  0%, 100% { visibility: hidden; }
+}

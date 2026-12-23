@@ -1,0 +1,40 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_torch_direction" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-torch-direction", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 210" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="std-item std-item--drag std-anim" transform="translate(0 0)">
+        <text class="std-title" x="120" y="24" text-anchor="middle"><%= t("drag", scope: scope) %></text>
+        <path class="art-ink art-body" d="M16 128H224V176H16Z" />
+        <path class="std-weld" d="M16 128Q18 118 28 118H104Q124 119 130 128Q126 160 104 160H16Z" />
+        <g transform="rotate(16 124 122)">
+          <path class="art-ink art-body" d="M112 54H136V96L131 106H117L112 96Z" />
+          <path class="std-rod" d="M124 106V119" />
+        </g>
+        <path class="art-quiet std-ghost" d="M124 122V48" />
+        <text class="std-note" x="78" y="70" text-anchor="middle"><%= t("ang", scope: scope) %></text>
+        <path class="std-arrow" d="M150 196L206 196M199.0 192.2L206 196L199.0 199.8" />
+        <text class="std-note" x="142" y="201" text-anchor="end"><%= t("travel", scope: scope) %></text>
+      </g>
+      <g class="std-item std-item--push std-anim" transform="translate(240 0)">
+        <text class="std-title" x="120" y="24" text-anchor="middle"><%= t("push", scope: scope) %></text>
+        <path class="art-ink art-body" d="M16 128H224V176H16Z" />
+        <path class="std-weld" d="M16 128Q18 118 28 118H104Q124 119 130 128Q126 143 104 143H16Z" />
+        <g transform="rotate(-16 124 122)">
+          <path class="art-ink art-body" d="M112 54H136V96L131 106H117L112 96Z" />
+          <path class="std-rod" d="M124 106V119" />
+        </g>
+        <path class="art-quiet std-ghost" d="M124 122V48" />
+        <text class="std-note" x="170" y="70" text-anchor="middle"><%= t("ang", scope: scope) %></text>
+        <path class="std-arrow" d="M150 196L206 196M199.0 192.2L206 196L199.0 199.8" />
+        <text class="std-note" x="142" y="201" text-anchor="end"><%= t("travel", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ drag push all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "std-say", "std-say--#{phase}", "std-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

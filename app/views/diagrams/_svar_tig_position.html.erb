@@ -1,0 +1,39 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.svar_tig_position" %>
+<%= render layout: "diagrams/figure", locals: { slug: "svar-tig-position", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 280" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-ink art-body" d="M20 206H460V240H20Z" />
+      <path class="stp-weld" d="M20 206Q24 198 34 198H190Q240 200 252 206Q240 226 206 226H20Z" />
+      <path class="stp-arc" d="M224 186L206 204H250L230 186Z" />
+      <g transform="rotate(-13 227 190)">
+        <path class="art-ink art-body" d="M200 40H254V120L246 156H208L200 120Z" />
+        <path class="stp-rod" d="M227 156V186" />
+      </g>
+      <path class="art-quiet stp-ghost" d="M227 186V44" />
+      <g class="stp-item stp-item--filler stp-anim">
+        <g class="stp-dip">
+          <path class="stp-filler" d="M250 202L432 146" />
+        </g>
+        <text class="stp-title" x="372" y="136" text-anchor="middle"><%= t("filler", scope: scope) %></text>
+        <text class="stp-note" x="398" y="194" text-anchor="middle"><%= t("filler_angle", scope: scope) %></text>
+      </g>
+      <g class="stp-item stp-item--torch stp-anim">
+        <text class="stp-title" x="110" y="74" text-anchor="middle"><%= t("torch", scope: scope) %></text>
+        <text class="stp-note" x="110" y="96" text-anchor="middle"><%= t("torch_angle", scope: scope) %></text>
+        <text class="stp-note" x="262" y="60" text-anchor="start"><%= t("tilt", scope: scope) %></text>
+      </g>
+      <path class="stp-arrow" d="M320 262L400 262M393.0 258.2L400 262L393.0 265.8" />
+      <text class="stp-note" x="310" y="267" text-anchor="end"><%= t("travel", scope: scope) %></text>
+      <text class="stp-note" x="84" y="190" text-anchor="middle"><%= t("weld", scope: scope) %></text>
+      <text class="stp-note" x="290" y="232" text-anchor="start"><%= t("pool", scope: scope) %></text>
+      <path class="art-quiet" d="M286 228L238 210" />
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ torch filler all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "stp-say", "stp-say--#{phase}", "stp-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

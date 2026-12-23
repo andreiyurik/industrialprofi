@@ -31,6 +31,19 @@ class Diagram
     sant-heating-circuits
     sant-pressure-test
     sant-water-seal
+    svar-arc-vah
+    svar-arc-zones
+    svar-boat-position
+    svar-distortion
+    svar-electrode-angle
+    svar-electrode-structure
+    svar-groove-shapes
+    svar-joint-types
+    svar-positions
+    svar-tig-position
+    svar-torch-direction
+    svar-weld-symbol
+    svar-wire-stickout
     svar-polarity
     svar-tig-cycle
     svar-transfer
@@ -47,6 +60,19 @@ class Diagram
     dor-pavement-layers
     dor-roller-passes
     rs485-modbus
+    svar-arc-vah
+    svar-arc-zones
+    svar-boat-position
+    svar-distortion
+    svar-electrode-angle
+    svar-electrode-structure
+    svar-groove-shapes
+    svar-joint-types
+    svar-positions
+    svar-tig-position
+    svar-torch-direction
+    svar-weld-symbol
+    svar-wire-stickout
     svar-polarity
     svar-tig-cycle
     svar-transfer
