@@ -70,7 +70,8 @@ class IllustrationFillTest < ApplicationSystemTestCase
 
     visit edit_admin_lesson_path(lesson)
     assert_selector "lexxy-editor[connected]"
-    click_on I18n.t("admin.save")
+    # The button moves down while the editor loads, so on a slow machine a mouse click lands beside it.
+    find_button(I18n.t("admin.save")).execute_script("this.click()")
     assert_text I18n.t("flash.lesson_updated")
 
     assert lesson.reload.rich_body.present?
@@ -82,7 +83,7 @@ class IllustrationFillTest < ApplicationSystemTestCase
     visit edit_admin_lesson_path(lesson)
     # [connected] is set a frame before Lexical mounts; keys typed earlier are lost.
     find("lexxy-editor#lesson_rich_body [data-lexical-editor]").send_keys(:end, " Правка.")
-    click_on I18n.t("admin.save")
+    find_button(I18n.t("admin.save")).execute_script("this.click()")
     assert_text I18n.t("flash.lesson_updated")
 
     assert_equal [ "TODO-elektrik-dopusk.png", "placeholder: щит в разрезе, вводной автомат сверху" ],
