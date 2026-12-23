@@ -9,10 +9,12 @@ class ResourceLibrary
       (?:ГОСТ|СП|СНиП|СанПиН|ВСН|РД|ПБ|ОСТ|ТР\s+ТС|ISO|IEC|EN)(?:\s+(?:Р|ISO|IEC|EN|ИСО|МЭК|ИСО\/МЭК|ISO\/IEC))*\s+\d[\d.\-–\/]*\d
       | №\s*\d+(?:н|\/пр)(?![[:alnum:]])
     )/xi
+  NORM_DATE = /от\s+(\d{2}\.\d{2}\.\d{4})/
   # Lessons cite a chapter of the document; the library lists the document.
-  CITED_PART = /(?:[,.]?\s+(?:—\s+)?(?:раздел|глава|пункт|приложени|п\.|пп\.)|,\s+требования к|\s+\((?:раздел|глава|п\.|пп\.)).*\z/i
+  CITED_PART = /(?:[,.]?\s+(?:—\s+)?(?:раздел|глава|пункт|приложени|п\.|пп\.)|(?:,|\s+—)\s+требования к|\s+\((?:раздел|глава|п\.|пп\.)).*\z/i
   # "Приказ Минтруда № … от …" with nothing said about its subject.
   BARE_LENGTH = 32
+  REVISION = /\(ред\.[^)]*\)/i
   REPLACED_NORM = /\(актуализированная редакция[^)]*\)/i
 
   # Bump when Entry's shape changes — Solid Cache survives deploys.
@@ -51,19 +53,28 @@ class ResourceLibrary
 
   private
     def build
-      rows.group_by { |row| dedup_key(row[1]) }
-          .reject { |key, _group| key.blank? }
+      keyed = rows.group_by { |row| dedup_key(row[1]) }.reject { |key, _group| key.blank? }
+      join_undated_orders(keyed)
           .map { |_key, group| merge(group) }
           .sort_by { |entry| [ entry.required? ? 0 : 1, -entry.lesson_count, entry.title.downcase ] }
     end
 
+    # Ministries reuse order numbers, so an order named without its date joins a dated one only when there is no choice.
+    def join_undated_orders(keyed)
+      keyed.keys.grep(/\A№\S*\z/).each do |number|
+        dated = keyed.keys.select { |key| key.start_with?("#{number} ") }
+        keyed[dated.first] += keyed.delete(number) if dated.one?
+      end
+      keyed
+    end
+
     def merge(group)
-      best = group.max_by { |(url, _t, _k, required, _s, _lt)| [ type_boolean(required) ? 1 : 0, group.count { |r| r[0] == url } ] }
+      best = group.max_by { |(url, _t, _k, required, _s, _lt)| [ url.present? ? 1 : 0, type_boolean(required) ? 1 : 0, group.count { |r| r[0] == url } ] }
       lessons = group.map { |(_u, _t, _k, _r, slug, title)| LessonRef.new(slug:, title:) }
                      .uniq(&:slug)
                      .sort_by { |ref| ref.title.to_s.downcase }
       Entry.new(
-        url: best[0], kind: best[2], title: shared_title(group, best),
+        url: best[0], kind: best[2], title: shared_title(group),
         required: group.any? { |(_u, _t, _k, required, _s, _lt)| type_boolean(required) },
         lessons: lessons
       )
@@ -73,21 +84,27 @@ class ResourceLibrary
       title.to_s.gsub(AUTHORING_NOTE, " ").squeeze(" ").strip
     end
 
-    def shared_title(group, best)
-      titles = group.map { |row| display_title(row[1]) }.uniq
-      return titles.first if titles.one?
+    def shared_title(group)
+      titles = group.map { |row| display_title(row[1]) }
+      return titles.first if titles.uniq.one?
 
       whole = titles.map { it.remove(REPLACED_NORM).squeeze(" ").strip.sub(CITED_PART, "") }
-      named = whole.reject { it.remove(NORM_NUMBER).length < BARE_LENGTH }
-      (named.presence || whole).tally.max_by { |title, count| [ count, title.length ] }.first
+      named = whole.reject { it.remove(NORM_NUMBER, REVISION).length < BARE_LENGTH }
+      (named.presence || whole).tally.max_by { |title, count| [ count, -title.length ] }.first
     end
 
     # Multi-part standards ("…часть 1"/"часть 2") stay separate.
     def dedup_key(title)
       numbers = title.to_s.remove(REPLACED_NORM).scan(NORM_NUMBER).uniq
-      return [ numbers.first.downcase.gsub(/[\s–]+/, " "), title[/часть\s+\S+/i]&.downcase ].compact.join(" ") if numbers.one?
+      return norm_key(numbers.first, title) if numbers.one?
 
       display_title(title).downcase.gsub(/[^a-zа-яё0-9]+/, " ").squeeze(" ").strip
+    end
+
+    def norm_key(number, title)
+      return [ number.gsub(/\s/, "").downcase, title[NORM_DATE, 1] ].compact.join(" ") if number.start_with?("№")
+
+      [ number.downcase.gsub(/[\s–]+/, " "), title[/часть\s+\S+/i]&.downcase ].compact.join(" ")
     end
 
     def rows
