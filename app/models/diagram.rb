@@ -77,8 +77,6 @@ class Diagram
     svar-torch-direction
     svar-weld-symbol
     svar-wire-stickout
-    svar-defects
-    svar-gouging
     svar-polarity
     svar-tig-cycle
     svar-transfer
