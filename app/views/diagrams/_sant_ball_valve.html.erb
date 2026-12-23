@@ -1,0 +1,35 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_ball_valve" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-ball-valve", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 190" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sbv-item sbv-item--open sbv-anim" transform="translate(0 0)">
+        <path class="sbv-pipe" d="M6 100H234" />
+        <path class="sbv-part" d="M46 76H76Q84 58 120 58T164 76H194V86H46ZM46 124H76Q84 142 120 142T164 124H194V114H46Z" />
+        <circle class="sbv-ball" cx="120" cy="100" r="33" />
+        <path class="sbv-bore" d="M88 86H152V114H88Z" />
+        <path class="sbv-dots" d="M6 100H234" />
+        <path class="sbv-stem" d="M120 66V40" />
+        <path class="sbv-stem" d="M112 38H200" />
+        <text class="sbv-title" x="120" y="176" text-anchor="middle"><%= t("open", scope: scope) %></text>
+      </g>
+      <g class="sbv-item sbv-item--shut sbv-anim" transform="translate(240 0)">
+        <path class="sbv-pipe" d="M6 100H88" />
+        <path class="sbv-part" d="M46 76H76Q84 58 120 58T164 76H194V86H46ZM46 124H76Q84 142 120 142T164 124H194V114H46Z" />
+        <circle class="sbv-ball" cx="120" cy="100" r="33" />
+        <path class="sbv-bore" d="M106 68H134V132H106Z" />
+        <path class="sbv-dots" d="M6 100H84" />
+        <path class="sbv-stem" d="M120 66V40" />
+        <path class="sbv-stem" d="M114 38H126" />
+        <circle class="sbv-part" cx="120" cy="38" r="9" />
+        <text class="sbv-title" x="120" y="176" text-anchor="middle"><%= t("shut", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ open shut all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sbv-say", "sbv-say--#{phase}", "sbv-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

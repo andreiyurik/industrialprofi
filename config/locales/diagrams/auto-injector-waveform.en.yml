@@ -1,0 +1,15 @@
+en:
+  diagrams:
+    auto_injector_waveform:
+      alt: "Fuel injector waveform: the voltage drops to zero while the injector is on, then a spike at switch-off and a small kink when the needle seats"
+      v12: "12"
+      v0: "0 V"
+      time: "time"
+      open: "on"
+      spike: "spike"
+      hump: "needle shut"
+      phases:
+        open: "The unit grounds the circuit: the voltage falls near zero, fuel flows"
+        spike: "The circuit opens: the coil gives a spike of tens of volts"
+        hump: "A small kink on the way down: the needle has seated"
+        all: "No kink, or a spike lower than the reference: check the injector and its circuit"

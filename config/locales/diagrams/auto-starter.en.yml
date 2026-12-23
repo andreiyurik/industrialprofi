@@ -1,0 +1,13 @@
+en:
+  diagrams:
+    auto_starter:
+      alt: "Starter motor in section: the solenoid pushes the pinion into the flywheel teeth through a fork, then the electric motor starts"
+      fly: "flywheel"
+      relay: "solenoid"
+      pinion: "pinion"
+      motor: "electric motor"
+      phases:
+        relay: "The key is turned: the solenoid pulls its core and moves the fork"
+        pinion: "The fork slides the pinion into the flywheel teeth"
+        motor: "Now the solenoid closes the power contact: the starter turns the flywheel"
+        all: "The engine is running: the one-way clutch lets the starter go"

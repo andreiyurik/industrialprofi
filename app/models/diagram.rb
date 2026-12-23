@@ -14,6 +14,14 @@ class Diagram
     osi-layers
     ohms-law
     dial-indicator
+    auto-automatic-gearboxes
+    auto-diagnosis-loop
+    auto-ecu
+    auto-injector-waveform
+    auto-obd-connector
+    auto-power-steering
+    auto-starter
+    auto-wheel-alignment
     auto-four-stroke
     auto-brake-circuit
     auto-can-bus
@@ -38,6 +46,9 @@ class Diagram
     sant-water-heater
     sant-water-manifold
     sant-water-meter
+    sant-air-valve
+    sant-ball-valve
+    sant-pex-layers
     sant-heating-circuits
     sant-pressure-test
     sant-water-seal
@@ -63,6 +74,14 @@ class Diagram
   STATIC = %w[
     auto-brake-circuit
     auto-can-bus
+    auto-automatic-gearboxes
+    auto-diagnosis-loop
+    auto-ecu
+    auto-injector-waveform
+    auto-obd-connector
+    auto-power-steering
+    auto-starter
+    auto-wheel-alignment
     auto-four-stroke
     cabinet-signal
     cnc-g-moves
@@ -72,9 +91,12 @@ class Diagram
     dor-pavement-layers
     dor-roller-passes
     rs485-modbus
+    sant-air-valve
     sant-axonometry
+    sant-ball-valve
     sant-drain-slopes
     sant-expansion-loop
+    sant-pex-layers
     sant-pp-joint
     sant-radiator-bypass
     sant-radiator-connection

@@ -1,0 +1,75 @@
+.diagram.diagram-auto-ecu {
+  --lap: 9s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .aec-title { font-size: 17px; font-weight: 700; }
+  .aec-note { font-size: 15px; }
+
+  .aec-arrow { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .aec-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .aec-pipe--hot { stroke: var(--color-negative); }
+  .aec-pipe--thin { stroke-width: 6; }
+  .aec-dots { animation: 0.9s linear infinite aec-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .aec-dots--hot { stroke: var(--color-negative); }
+  .aec-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .aec-shut { fill: var(--color-ink); }
+  .aec-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+  .aec-map { fill: var(--metal); fill-opacity: 0.35; }
+
+  .aec-say:not(.aec-say--all) { visibility: hidden; }
+
+  .aec-anim { animation: var(--lap) linear infinite; }
+  .aec-item--in { animation-name: aec-item-in; }
+  .aec-say--in { animation-name: aec-say-in; }
+  .aec-item--think { animation-name: aec-item-think; }
+  .aec-say--think { animation-name: aec-say-think; }
+  .aec-item--out { animation-name: aec-item-out; }
+  .aec-say--out { animation-name: aec-say-out; }
+  .aec-say--all { animation-name: aec-never; }
+}
+
+@keyframes aec-item-in {
+  0%, 31.3% { opacity: 1; }
+  33.3%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes aec-say-in {
+  0%, 33.2% { visibility: visible; }
+  33.3%, 100% { visibility: hidden; }
+}
+
+@keyframes aec-item-think {
+  0%, 31.3% { opacity: 0.3; }
+  33.3%, 64.7% { opacity: 1; }
+  66.7%, 100% { opacity: 0.3; }
+}
+
+@keyframes aec-say-think {
+  0%, 33.2% { visibility: hidden; }
+  33.3%, 66.6% { visibility: visible; }
+  66.7%, 100% { visibility: hidden; }
+}
+
+@keyframes aec-item-out {
+  0%, 64.7% { opacity: 0.3; }
+  66.7%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes aec-say-out {
+  0%, 66.6% { visibility: hidden; }
+  66.7%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes aec-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes aec-flow {
+  to { stroke-dashoffset: -16; }
+}

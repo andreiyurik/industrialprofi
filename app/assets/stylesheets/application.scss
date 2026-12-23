@@ -37,6 +37,14 @@
 @use "dashboard";
 @use "diagram-auto-brake-circuit";
 @use "diagram-auto-can-bus";
+@use "diagram-auto-automatic-gearboxes";
+@use "diagram-auto-diagnosis-loop";
+@use "diagram-auto-ecu";
+@use "diagram-auto-injector-waveform";
+@use "diagram-auto-obd-connector";
+@use "diagram-auto-power-steering";
+@use "diagram-auto-starter";
+@use "diagram-auto-wheel-alignment";
 @use "diagram-auto-four-stroke";
 @use "diagram-cabinet-signal";
 @use "diagram-cnc-g-moves";
@@ -69,6 +77,9 @@
 @use "diagram-sant-water-heater";
 @use "diagram-sant-water-manifold";
 @use "diagram-sant-water-meter";
+@use "diagram-sant-air-valve";
+@use "diagram-sant-ball-valve";
+@use "diagram-sant-pex-layers";
 @use "diagram-sant-heating-circuits";
 @use "diagram-sant-pressure-test";
 @use "diagram-sant-water-seal";

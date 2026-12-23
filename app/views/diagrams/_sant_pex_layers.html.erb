@@ -1,0 +1,33 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_pex_layers" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-pex-layers", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 230" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="spx-item spx-item--outer spx-anim">
+        <circle class="spx-pex" cx="130" cy="115" r="88" />
+        <path class="spx-leader" d="M176 40H264" />
+        <text class="spx-title" x="272" y="45" text-anchor="start"><%= t("outer", scope: scope) %></text>
+      </g>
+      <circle class="spx-gap" cx="130" cy="115" r="70" />
+      <g class="spx-item spx-item--foil spx-anim">
+        <circle class="spx-foil" cx="130" cy="115" r="70" />
+        <path class="spx-leader" d="M190 80H264" />
+        <text class="spx-title" x="272" y="85" text-anchor="start"><%= t("foil", scope: scope) %></text>
+      </g>
+      <circle class="spx-gap" cx="130" cy="115" r="62" />
+      <g class="spx-item spx-item--inner spx-anim">
+        <circle class="spx-pex" cx="130" cy="115" r="62" />
+        <path class="spx-leader" d="M182 150H264" />
+        <text class="spx-title" x="272" y="155" text-anchor="start"><%= t("inner", scope: scope) %></text>
+      </g>
+      <circle class="spx-bore" cx="130" cy="115" r="42" />
+      <text class="spx-note" x="130" y="120" text-anchor="middle"><%= t("water", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ inner foil outer all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "spx-say", "spx-say--#{phase}", "spx-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

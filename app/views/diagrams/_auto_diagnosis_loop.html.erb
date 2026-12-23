@@ -1,0 +1,45 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.auto_diagnosis_loop" %>
+<%= render layout: "diagrams/figure", locals: { slug: "auto-diagnosis-loop", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 225" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="adl-item adl-item--ask adl-anim">
+        <rect class="adl-part" x="16" y="30" width="124" height="54" rx="8" />
+        <text class="adl-title" x="78" y="63" text-anchor="middle"><%= t("ask", scope: scope) %></text>
+      </g>
+      <g class="adl-item adl-item--codes adl-anim">
+        <rect class="adl-part" x="178" y="30" width="124" height="54" rx="8" />
+        <text class="adl-title" x="240" y="63" text-anchor="middle"><%= t("codes", scope: scope) %></text>
+      </g>
+      <g class="adl-item adl-item--guess adl-anim">
+        <rect class="adl-part" x="340" y="30" width="124" height="54" rx="8" />
+        <text class="adl-title" x="402" y="63" text-anchor="middle"><%= t("guess", scope: scope) %></text>
+      </g>
+      <g class="adl-item adl-item--test adl-anim">
+        <rect class="adl-part" x="340" y="140" width="124" height="54" rx="8" />
+        <text class="adl-title" x="402" y="173" text-anchor="middle"><%= t("test", scope: scope) %></text>
+      </g>
+      <g class="adl-item adl-item--fix adl-anim">
+        <rect class="adl-part" x="178" y="140" width="124" height="54" rx="8" />
+        <text class="adl-title" x="240" y="173" text-anchor="middle"><%= t("fix", scope: scope) %></text>
+      </g>
+      <g class="adl-item adl-item--check adl-anim">
+        <rect class="adl-part" x="16" y="140" width="124" height="54" rx="8" />
+        <text class="adl-title" x="78" y="173" text-anchor="middle"><%= t("check", scope: scope) %></text>
+      </g>
+      <path class="adl-arrow" d="M144 57L174 57M167.0 53.2L174 57L167.0 60.8" />
+      <path class="adl-arrow" d="M306 57L336 57M329.0 53.2L336 57L329.0 60.8" />
+      <path class="adl-arrow" d="M420 88L420 136M423.8 129.0L420 136L416.2 129.0" />
+      <path class="adl-arrow" d="M336 167L306 167M313.0 170.8L306 167L313.0 163.2" />
+      <path class="adl-arrow" d="M174 167L144 167M151.0 170.8L144 167L151.0 163.2" />
+      <path class="adl-back" d="M376 136V90M370 98L376 89L382 98" />
+      <text class="adl-note" x="364" y="117" text-anchor="end"><%= t("miss", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ ask codes guess test fix check all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "adl-say", "adl-say--#{phase}", "adl-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

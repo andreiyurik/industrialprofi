@@ -1,0 +1,76 @@
+.diagram.diagram-auto-injector-waveform {
+  --lap: 12s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .aiw-title { font-size: 17px; font-weight: 700; }
+  .aiw-note { font-size: 15px; }
+
+  .aiw-dim { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-width: 2; }
+  .aiw-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .aiw-pipe--hot { stroke: var(--color-negative); }
+  .aiw-pipe--thin { stroke-width: 6; }
+  .aiw-dots { animation: 0.9s linear infinite aiw-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .aiw-dots--hot { stroke: var(--color-negative); }
+  .aiw-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .aiw-shut { fill: var(--color-ink); }
+  .aiw-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+  .aiw-wave { fill: none; stroke: var(--metal); stroke-linejoin: round; stroke-width: 3.5; }
+  .aiw-mark { fill: none; stroke: var(--color-link); stroke-width: 2.5; }
+
+  .aiw-say:not(.aiw-say--all) { visibility: hidden; }
+
+  .aiw-anim { animation: var(--lap) linear infinite; }
+  .aiw-item--open { animation-name: aiw-item-open; }
+  .aiw-say--open { animation-name: aiw-say-open; }
+  .aiw-item--spike { animation-name: aiw-item-spike; }
+  .aiw-say--spike { animation-name: aiw-say-spike; }
+  .aiw-item--hump { animation-name: aiw-item-hump; }
+  .aiw-say--hump { animation-name: aiw-say-hump; }
+  .aiw-say--all { animation-name: aiw-never; }
+}
+
+@keyframes aiw-item-open {
+  0%, 31.3% { opacity: 1; }
+  33.3%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes aiw-say-open {
+  0%, 33.2% { visibility: visible; }
+  33.3%, 100% { visibility: hidden; }
+}
+
+@keyframes aiw-item-spike {
+  0%, 31.3% { opacity: 0.3; }
+  33.3%, 64.7% { opacity: 1; }
+  66.7%, 100% { opacity: 0.3; }
+}
+
+@keyframes aiw-say-spike {
+  0%, 33.2% { visibility: hidden; }
+  33.3%, 66.6% { visibility: visible; }
+  66.7%, 100% { visibility: hidden; }
+}
+
+@keyframes aiw-item-hump {
+  0%, 64.7% { opacity: 0.3; }
+  66.7%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes aiw-say-hump {
+  0%, 66.6% { visibility: hidden; }
+  66.7%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes aiw-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes aiw-flow {
+  to { stroke-dashoffset: -16; }
+}

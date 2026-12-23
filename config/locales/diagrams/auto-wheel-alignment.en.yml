@@ -1,0 +1,12 @@
+en:
+  diagrams:
+    auto_wheel_alignment:
+      alt: "Wheel alignment: camber is the tilt of the wheel from vertical, seen from the front, toe is the turn of the wheels towards each other, seen from above"
+      camber: "camber"
+      toe: "toe"
+      front: "front view"
+      top: "top view"
+      phases:
+        camber: "Camber: how far the wheel leans from vertical"
+        toe: "Toe: how much closer the front edges of the wheels are than the rear ones"
+        all: "The angles are drawn larger than life: really it is a fraction of a degree or a couple"

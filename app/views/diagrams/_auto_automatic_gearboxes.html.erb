@@ -1,0 +1,46 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.auto_automatic_gearboxes" %>
+<%= render layout: "diagrams/figure", locals: { slug: "auto-automatic-gearboxes", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 175" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="agb-item agb-item--at agb-anim" transform="translate(0 0)">
+        <path class="agb-part" d="M28 44Q50 80 28 116Q14 108 14 80T28 44ZM34 44Q56 52 56 80T34 116Q54 80 34 44Z" />
+        <circle class="agb-part" cx="104" cy="80" r="34" />
+        <g class="agb-spin">
+          <circle class="agb-gear" cx="104.0" cy="60.0" r="8" />
+          <circle class="agb-gear" cx="121.4" cy="89.9" r="8" />
+          <circle class="agb-gear" cx="86.7" cy="90.0" r="8" />
+          <circle class="agb-ghosted" cx="104" cy="80" r="33" />
+        </g>
+        <circle class="agb-sun" cx="104" cy="80" r="10" />
+        <path class="agb-leader" d="M56 80H70" />
+        <text class="agb-title" x="80" y="146" text-anchor="middle"><%= t("at", scope: scope) %></text>
+        <text class="agb-note" x="80" y="166" text-anchor="middle"><%= t("at_n", scope: scope) %></text>
+      </g>
+      <g class="agb-item agb-item--cvt agb-anim" transform="translate(160 0)">
+        <path class="agb-belt" d="M48 56L112 46A34 34 0 1 1 112 114L48 104A24 24 0 0 1 48 56Z" />
+        <circle class="agb-part" cx="46" cy="80" r="21" />
+        <circle class="agb-part" cx="112" cy="80" r="31" />
+        <circle class="agb-sun" cx="46" cy="80" r="5" />
+        <circle class="agb-sun" cx="112" cy="80" r="5" />
+        <text class="agb-title" x="80" y="146" text-anchor="middle"><%= t("cvt", scope: scope) %></text>
+        <text class="agb-note" x="80" y="166" text-anchor="middle"><%= t("cvt_n", scope: scope) %></text>
+      </g>
+      <g class="agb-item agb-item--dct agb-anim" transform="translate(320 0)">
+        <path class="agb-leader" d="M30 60H146M30 100H146" />
+        <path class="agb-sun" d="M26 40H33V120H26Z" />
+        <path class="agb-c1" d="M40 42H48V78H40Z" />
+        <path class="agb-c2" d="M40 82H48V118H40Z" />
+        <path class="agb-gear" d="M72 44H82V76H72ZM104 50H114V70H104ZM88 86H98V114H88ZM122 90H132V110H122Z" />
+        <text class="agb-title" x="88" y="146" text-anchor="middle"><%= t("dct", scope: scope) %></text>
+        <text class="agb-note" x="88" y="166" text-anchor="middle"><%= t("dct_n", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ at cvt dct all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "agb-say", "agb-say--#{phase}", "agb-anim" ] %>
+    <% end %>
+  </p>
+<% end %>
