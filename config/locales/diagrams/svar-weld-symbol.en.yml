@@ -6,7 +6,7 @@ en:
       back: "back side"
       face_line: "visible weld: solid"
       back_line: "hidden weld: dashed"
-      code: "ГОСТ 5264-80-Т3-"
+      code: "ГОСТ 5264-80-Т1-"
       phases:
         face: "From the face side the text stands on the shelf"
         back: "From the back side the same text goes below the shelf"

@@ -1,13 +1,13 @@
 en:
   diagrams:
     svar_arc_zones:
-      alt: "A welding arc with straight polarity: cathode spot on the electrode about 2600 °C, arc column 6000–8000 °C, anode spot on the workpiece about 2400 °C with the pool below"
+      alt: "A welding arc with straight polarity: cathode spot on the electrode about 2400 °C, arc column 6000–8000 °C, anode spot on the workpiece about 2600 °C with the pool below"
       cathode: "cathode spot"
-      cathode_t: "≈ 2600 °C"
+      cathode_t: "≈ 2400 °C"
       column: "arc column"
       column_t: "6000–8000 °C"
       anode: "anode spot"
-      anode_t: "≈ 2400 °C"
+      anode_t: "≈ 2600 °C"
       minus: "−"
       plus: "+"
       phases:
