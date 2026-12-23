@@ -1,6 +1,6 @@
 ---
 title: "Затвор и rolling shutter"
-position: 6
+position: 8
 kind: lesson
 resources:
   - title: "Полное руководство по эксплуатации твоей камеры — разделы о типах затвора и о подавлении мерцания"

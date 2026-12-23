@@ -1,6 +1,6 @@
 ---
 title: "Один источник: схемы, которые работают"
-position: 6
+position: 7
 kind: lesson
 resources:
   - title: "Fil Hunter, Steven Biver, Paul Fuqua. «Light — Science & Magic»"

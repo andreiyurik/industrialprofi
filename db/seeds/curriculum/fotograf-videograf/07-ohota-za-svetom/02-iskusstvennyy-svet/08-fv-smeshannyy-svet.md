@@ -1,6 +1,6 @@
 ---
 title: "Смешанный свет и как его не проиграть"
-position: 8
+position: 9
 kind: lesson
 resources:
   - title: "EBU Tech 3355 — Method for the Assessment of the Colorimetric Properties of Luminaires (TLCI)"
