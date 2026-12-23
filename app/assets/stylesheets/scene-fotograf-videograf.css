@@ -1,0 +1,165 @@
+/* Lap: dark 0–20%, light on 21–25%, focus 32–38%, reframed by thirds 42–50%, shutter 62%, frame lands 65–70%, playback 72–95%, dark again 98%. */
+.scene-photo {
+  --lap: 12s;
+  --poster: 6.9s;
+  --amber: oklch(var(--lch-amber));
+  --white: oklch(var(--lch-always-white));
+
+  .ph-lit { animation: ph-lit var(--lap) linear infinite; }
+  .art-dots.ph-lit { animation: scene-march 0.7s linear infinite, ph-lit var(--lap) linear infinite; }
+  .ph-beam-near { stop-color: var(--amber); stop-opacity: 0.4; }
+  .ph-beam-far { stop-color: var(--amber); stop-opacity: 0.04; }
+  .ph-glow { fill: var(--amber); }
+  .ph-rim { fill: none; stroke: var(--amber); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .ph-eye { fill: var(--color-ink); }
+
+  .ph-glass { fill: var(--color-link); fill-opacity: 0.3; stroke: var(--color-link); stroke-width: 1.25; }
+  .ph-ray { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-width: 1.25; }
+  .ph-sensor { fill: none; stroke: var(--color-positive); stroke-linecap: round; stroke-width: 3; }
+  .ph-focus { animation: ph-focus var(--lap) ease-in-out infinite; }
+  .ph-button { animation: ph-button var(--lap) linear infinite; fill: var(--color-ink); }
+
+  .ph-screen { fill: var(--color-bg); stroke: var(--color-subtle); }
+  .ph-black { fill: oklch(var(--lch-always-black)); }
+  .ph-exposed { animation: ph-exposed var(--lap) linear infinite; }
+  .ph-sharpness { animation: ph-sharpness var(--lap) ease-in-out infinite; }
+  .ph-view { animation: ph-view var(--lap) ease-in-out infinite; }
+  .ph-wall { fill: oklch(var(--lch-action) / 0.5); }
+  .ph-window { fill: oklch(var(--lch-cyan) / 0.75); }
+  .ph-coat { fill: oklch(var(--lch-action)); }
+  .ph-apron { fill: oklch(var(--lch-orange) / 0.55); stroke: oklch(var(--lch-orange)); }
+  .ph-skin { fill: color-mix(in oklch, oklch(var(--lch-orange)), var(--white) 45%); }
+  .ph-shade { fill: oklch(var(--lch-always-black) / 0.18); }
+  :is(.ph-crop, .ph-hair) { fill: color-mix(in oklch, oklch(var(--lch-orange)), oklch(var(--lch-always-black)) 55%); }
+  .ph-jug { fill: oklch(var(--lch-signal)); }
+  .ph-table { fill: color-mix(in oklch, oklch(var(--lch-orange)), oklch(var(--lch-always-black)) 60%); }
+  .ph-line { fill: none; stroke: oklch(var(--lch-always-black) / 0.55); stroke-linecap: round; stroke-width: 1.5; }
+
+  .ph-grid {
+    animation: ph-grid var(--lap) ease-out infinite;
+    fill: none;
+    stroke: var(--white);
+    stroke-dasharray: 1 1;
+    stroke-opacity: 0.6;
+    stroke-width: 0.8;
+  }
+
+  .ph-lock { animation: ph-lock var(--lap) linear infinite; fill: none; stroke: oklch(var(--lch-green)); stroke-width: 2; }
+  .ph-blink { animation: ph-blink var(--lap) linear infinite; fill: var(--white); opacity: 0; }
+  .ph-histogram { animation: ph-histogram var(--lap) ease-in-out infinite; fill: var(--color-subtle-dark); }
+
+  .ph-slot { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 2 2; }
+  .ph-take { animation: ph-take var(--lap) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ph-sound { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-width: 1.75; }
+
+  .ph-playhead {
+    animation: ph-playhead var(--lap) linear infinite;
+    stroke: var(--color-ink);
+    stroke-linecap: round;
+    stroke-width: 2;
+  }
+
+  .ph-phase { animation: ph-phase-shot var(--lap) linear infinite; }
+  .ph-phase--dark { animation-name: ph-phase-dark; opacity: 0; }
+  .ph-phase--build { animation-name: ph-phase-build; opacity: 0; }
+}
+
+@keyframes ph-lit {
+  0%, 21% { opacity: 0; }
+  22% { opacity: 0.6; }
+  22.5% { opacity: 0.2; }
+  25%, 96% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes ph-exposed {
+  0%, 21% { opacity: 0.22; }
+  22% { opacity: 0.6; }
+  22.5% { opacity: 0.35; }
+  25%, 96% { opacity: 1; }
+  98%, 100% { opacity: 0.22; }
+}
+
+@keyframes ph-histogram {
+  0%, 21% { translate: -48px 0; }
+  27%, 96% { translate: 0 0; }
+  98%, 100% { translate: -48px 0; }
+}
+
+@keyframes ph-focus {
+  0%, 31% { translate: 6px 0; }
+  35% { translate: -3px 0; }
+  38%, 97% { translate: 0 0; }
+  99%, 100% { translate: 6px 0; }
+}
+
+@keyframes ph-sharpness {
+  0%, 31% { filter: blur(3px); }
+  35% { filter: blur(0.8px); }
+  36% { filter: blur(1.4px); }
+  38%, 97% { filter: blur(0); }
+  99%, 100% { filter: blur(3px); }
+}
+
+@keyframes ph-view {
+  0%, 42% { translate: -19px 9px; }
+  50%, 97% { translate: 0 0; }
+  99%, 100% { translate: -19px 9px; }
+}
+
+@keyframes ph-grid {
+  0%, 40% { opacity: 1; stroke-dashoffset: 1; }
+  44%, 95% { opacity: 1; stroke-dashoffset: 0; }
+  97%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+@keyframes ph-lock {
+  0%, 50% { opacity: 0; }
+  51% { opacity: 1; }
+  52% { opacity: 0.2; }
+  53%, 95% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+
+@keyframes ph-button {
+  0%, 60% { translate: 0 0; }
+  61%, 63% { translate: 0 3px; }
+  64%, 100% { translate: 0 0; }
+}
+
+@keyframes ph-blink {
+  0%, 61.5% { opacity: 0; }
+  62% { opacity: 1; }
+  64%, 100% { opacity: 0; }
+}
+
+@keyframes ph-take {
+  0%, 64% { opacity: 0; scale: 4; translate: -40px -94px; }
+  66% { opacity: 1; scale: 3; translate: -30px -66px; }
+  70%, 96% { opacity: 1; scale: 1; translate: 0 0; }
+  98%, 100% { opacity: 0; scale: 1; translate: 0 0; }
+}
+
+@keyframes ph-playhead {
+  0%, 72% { translate: 0 0; }
+  95%, 97% { translate: 106px 0; }
+  98%, 100% { translate: 0 0; }
+}
+
+@keyframes ph-phase-dark {
+  0%, 1% { opacity: 0; }
+  3%, 21% { opacity: 1; }
+  23%, 100% { opacity: 0; }
+}
+
+@keyframes ph-phase-build {
+  0%, 23% { opacity: 0; }
+  25%, 60% { opacity: 1; }
+  62%, 100% { opacity: 0; }
+}
+
+@keyframes ph-phase-shot {
+  0%, 62% { opacity: 0; }
+  64%, 97% { opacity: 1; }
+  99%, 100% { opacity: 0; }
+}
