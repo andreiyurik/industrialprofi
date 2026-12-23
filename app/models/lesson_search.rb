@@ -72,7 +72,7 @@ class LessonSearch
       exact = search(all_terms(@query))
       return exact if exact.any?
 
-      [ @query.relayouted, @query.corrected, @query.relayouted&.corrected ].compact.each do |guess|
+      [ @query.in_book_words, @query.relayouted, @query.corrected, @query.relayouted&.corrected ].compact.each do |guess|
         found = search(all_terms(guess))
         next if found.empty?
 

@@ -2,5 +2,6 @@ title: "Электрик"
 description: "Розетку поменяет каждый. Собрать щит, проверить и не стать примером в инструктаже — уже профессия. ПУЭ, монтаж, измерения."
 position: 1
 status: published
+icon: lightning-light
 kind: role
 

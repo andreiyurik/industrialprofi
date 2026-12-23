@@ -382,8 +382,22 @@ ins {
   margin-block: 1.25lh 0;
   max-inline-size: 100%;
   overflow-x: auto;
+  /* The page-coloured covers travel with the table, so a shadow stays only at an edge that hides columns. */
+  background:
+    linear-gradient(to right, var(--color-bg) 50%, transparent) left / 3rem 100% no-repeat local,
+    linear-gradient(to left, var(--color-bg) 50%, transparent) right / 3rem 100% no-repeat local,
+    linear-gradient(to right, oklch(var(--lch-black) / 0.25), transparent) left / 1rem 100% no-repeat scroll,
+    linear-gradient(to left, oklch(var(--lch-black) / 0.25), transparent) right / 1rem 100% no-repeat scroll;
 
   > table {
     margin-block: 0;
+  }
+
+  @media (max-width: 640px) {
+    font-size: 0.9em;
+
+    :where(th, td) {
+      padding: 0.3lh 0.75ch;
+    }
   }
 }

@@ -2,6 +2,7 @@ title: "Фотограф-видеограф"
 description: "Хороший кадр рождается не в камере, а в голове фотографа. Свет, оптика и матрица, экспозиция, композиция, монтаж — разбираем физику, а не кнопки."
 position: 20
 status: published
+icon: aperture-light
 kind: role
 field: hobby
 listed: true

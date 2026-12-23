@@ -7,6 +7,12 @@ class SearchQuery
   MIN_CORRECTABLE = 5
   # Russian inflects: a word whose stem is known is a form, not a mistake.
   ENDING = 2
+  # Workshop words the articles don't use, by stem.
+  SLANG = {
+    "аргонк" => "ТИГ", "гребенк" => "коллектор", "движок" => "двигатель", "движк" => "двигатель", "зеркалк" => "зеркальная",
+    "кондер" => "конденсатор", "контрольк" => "указатель напряжения", "мозги" => "ЭБУ", "развоздуш" => "воздух",
+    "сварочник" => "сварочный аппарат", "узошк" => "УЗО", "фотик" => "камера"
+  }.freeze
   MAX_LENGTH = 100
   MAX_CORRECTABLE = 25
 
@@ -26,12 +32,22 @@ class SearchQuery
     self.class.new(typed.tr(LATIN, CYRILLIC))
   end
 
+  def in_book_words
+    words = terms.map { |term| book_word(term) }
+    self.class.new(words.join(" ")) unless words == terms
+  end
+
   def corrected
     words = terms.map { |term| correct(term) }
     self.class.new(words.join(" ")) unless words == terms
   end
 
   private
+    def book_word(term)
+      word = term.downcase.tr("ё", "е")
+      SLANG.find { |stem, _| word.start_with?(stem) }&.last || term
+    end
+
     def correct(term)
       return term unless term.length.between?(MIN_CORRECTABLE, MAX_CORRECTABLE) && !term.match?(/\d/)
 

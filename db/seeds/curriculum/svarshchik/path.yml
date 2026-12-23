@@ -2,6 +2,7 @@ title: "Сварщик"
 description: "Мост, трубопровод, корпус судна держатся на швах. Сварщик учится варить РД, МИГ/МАГ и ТИГ, понимать металл и видеть дефект раньше контролёра."
 position: 3
 status: published
+icon: fire-light
 kind: role
 
 listed: true

@@ -116,6 +116,8 @@
 .icon--cpu-light { --svg: url("icons/cpu-light.svg"); }
 .icon--cube-light { --svg: url("icons/cube-light.svg"); }
 .icon--drop-light { --svg: url("icons/drop-light.svg"); }
+.icon--fire-light { --svg: url("icons/fire-light.svg"); }
+.icon--road-horizon-light { --svg: url("icons/road-horizon-light.svg"); }
 .icon--engine-light { --svg: url("icons/engine-light.svg"); }
 .icon--eye-light { --svg: url("icons/eye-light.svg"); }
 .icon--factory-light { --svg: url("icons/factory-light.svg"); }
