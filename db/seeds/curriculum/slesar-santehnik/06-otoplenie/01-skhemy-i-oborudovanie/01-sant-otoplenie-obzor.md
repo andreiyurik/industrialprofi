@@ -4,17 +4,26 @@ position: 29
 kind: lesson
 resources:
   - title: "СП 60.13330.2020 «Отопление, вентиляция и кондиционирование воздуха» (актуализированная редакция СНиП 41-01-2003)"
+    url: https://protect.gost.ru/sp/details/b00f766e-b861-4cc7-a448-c65906490262
     kind: norm
     required: true
     country_code: RU
   - title: "СП 73.13330.2016 «Внутренние санитарно-технические системы зданий», раздел «Отопление»"
+    url: https://protect.gost.ru/sp/details/59cc2092-1db7-4155-b100-2e4148605f3d
     kind: norm
     required: true
     country_code: RU
   - title: "СП 54.13330.2022 «Здания жилые многоквартирные», раздел «Теплоснабжение и отопление»"
+    url: https://meganorm.ru/mega_doc/norm/nomenklatura/0/sp_54_13330_2022_svod_pravil_zdaniya_zhilye_mnogokvartirnye.html
     kind: norm
     required: false
     country_code: RU
+  - title: "Grundfos Heating Handbook"
+    url: https://ma.grundfos.com/rs/233-GTS-982/images/LUPSL033_Circulator%20Handbook_0423-DigitalV2.pdf
+    note: "Главы о схемах разводки (Piping Strategies) и подборе насоса: картинки схем объясняют отопление без формул"
+    kind: book
+    required: false
+    language: en
 ---
 Разбираешь три схемы разводки отопления и понимаешь, как выбор схемы влияет на монтаж, стоимость и качество обогрева.
 ---

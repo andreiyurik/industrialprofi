@@ -4,12 +4,12 @@ position: 33
 kind: lesson
 resources:
   - title: "ГОСТ 24705-2004 Резьба метрическая. Основные размеры"
-    url: "https://docs.cntd.ru/document/1200034216"
+    url: "https://files.stroyinf.ru/Index2/1/4293855/4293855125.htm"
     kind: norm
     required: true
     country_code: RU
   - title: "ГОСТ 2789-73 Шероховатость поверхности. Параметры и характеристики"
-    url: "https://docs.cntd.ru/document/1200008390"
+    url: "https://files.stroyinf.ru/Index2/1/4294847/4294847701.htm"
     kind: norm
     required: true
     country_code: RU

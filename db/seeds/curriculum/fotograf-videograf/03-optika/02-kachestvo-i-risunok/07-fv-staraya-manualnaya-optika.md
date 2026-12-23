@@ -4,6 +4,7 @@ position: 7
 kind: lesson
 resources:
   - title: "Rudolf Kingslake. «A History of the Photographic Lens»"
+    url: "https://shop.elsevier.com/books/a-history-of-the-photographic-lens/kingslake/978-0-08-050817-7"
     kind: book
     required: false
     language: en

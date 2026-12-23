@@ -10,7 +10,7 @@ resources:
     country_code: RU
     note: "нужны таблицы диапазонов термосопротивлений — по ним сверишь выбор Pt100 в задании"
   - title: "ГОСТ Р 8.585-2001 — ГСИ. Термопары. Номинальные статические характеристики преобразования"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=131096"
+    url: "https://meganorm.ru/Data1/40/40742/index.htm"
     kind: norm
     required: true
     country_code: RU

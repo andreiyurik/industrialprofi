@@ -3,14 +3,16 @@ title: "Живая обратная связь"
 position: 2
 kind: lesson
 resources:
-  - title: "Michael Rabiger. «Directing the Documentary», разделы о показе материала и работе с откликом"
+  - title: "Майкл Рабигер. «Режиссура документального кино», разделы о показе материала и работе с откликом"
+    url: "https://search.rsl.ru/ru/record/01003048606"
+    note: "по-русски — ГИТР, 4-е изд., 2006 (оригинал Directing the Documentary)"
     kind: book
     required: true
-    language: en
-  - title: "Anders Ericsson, Robert Pool. «Peak», главы о роли наставника"
+  - title: "Андерс Эрикссон, Роберт Пул. «Максимум», главы о роли наставника"
+    url: "https://search.rsl.ru/ru/record/01008743322"
+    note: "по-русски — «КоЛибри», 2016 (оригинал Peak)"
     kind: book
     required: false
-    language: en
 ---
 Как получать критику своих работ: где брать живую обратную связь, о чём спрашивать и почему лайки не заменяют одного честного разбора.
 ---

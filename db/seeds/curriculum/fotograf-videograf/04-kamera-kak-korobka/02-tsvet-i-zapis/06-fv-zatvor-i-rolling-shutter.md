@@ -7,6 +7,7 @@ resources:
     kind: doc
     required: true
   - title: "Steven Ascher, Edward Pincus. «The Filmmaker's Handbook», разделы о затворе и о съёмке при искусственном свете"
+    url: "https://www.penguinrandomhouse.com/books/309499/the-filmmakers-handbook-by-steven-ascher/"
     kind: book
     required: false
     language: en

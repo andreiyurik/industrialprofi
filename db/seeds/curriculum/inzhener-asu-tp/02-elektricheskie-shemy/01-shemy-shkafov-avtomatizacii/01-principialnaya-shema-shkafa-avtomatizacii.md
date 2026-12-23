@@ -4,7 +4,7 @@ position: 1
 kind: lesson
 resources:
   - title: "ГОСТ 21.408-2013 — СПДС. Правила выполнения рабочей документации автоматизации технологических процессов"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=186035"
+    url: "https://protect.gost.ru/gost/details/ad7aee01-bcb3-495e-a46f-6393783f864c"
     kind: norm
     required: true
     country_code: RU

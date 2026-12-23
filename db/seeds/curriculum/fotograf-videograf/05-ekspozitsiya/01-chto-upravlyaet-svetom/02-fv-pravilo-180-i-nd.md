@@ -4,10 +4,13 @@ position: 2
 kind: lesson
 resources:
   - title: "Steven Ascher, Edward Pincus. «The Filmmaker's Handbook», разделы о частоте кадров и угле затвора"
+    url: "https://www.penguinrandomhouse.com/books/309499/the-filmmakers-handbook-by-steven-ascher/"
+    note: "книга на английском, русского издания не нашлось"
     kind: book
     required: true
     language: en
   - title: "American Cinematographer Manual (ASC)"
+    url: "https://store.ascmag.com/products/ac-manual-11th-ed-paperback"
     kind: book
     required: false
     language: en

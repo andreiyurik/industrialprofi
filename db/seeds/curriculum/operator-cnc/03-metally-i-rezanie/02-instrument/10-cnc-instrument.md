@@ -2,6 +2,13 @@
 title: "Режущий инструмент — твердосплавные пластины, геометрия, маркировка ISO"
 position: 10
 kind: lesson
+resources:
+  - title: "Sandvik Coromant: How to choose correct turning insert"
+    url: "https://www.sandvik.coromant.com/en-gb/knowledge/general-turning/how-to-choose-correct-turning-insert"
+    kind: doc
+    required: false
+    language: en
+    note: "геометрия, сплав, форма, размер и радиус вершины: порядок выбора пластины"
 terms:
   - term: "ISO"
     full: "Международная организация по стандартизации"

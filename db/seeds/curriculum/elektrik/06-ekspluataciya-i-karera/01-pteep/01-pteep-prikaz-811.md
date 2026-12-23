@@ -13,11 +13,6 @@ resources:
     kind: document
     required: false
     country_code: RU
-  - title: "Что изменилось в ПТЭЭП-2023: разбор ключевых отличий"
-    url: "https://www.elec.ru/articles/pteep-2023-chto-izmenilos/"
-    kind: article
-    required: false
-    country_code: RU
 terms:
   - term: "ПТЭЭП"
     full: "Правила технической эксплуатации электроустановок потребителей"

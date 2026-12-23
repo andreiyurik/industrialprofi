@@ -4,8 +4,9 @@ position: 1
 kind: lesson
 resources:
   - title: "Charles Poynton. «Digital Video and HD: Algorithms and Interfaces»"
+    url: "https://shop.elsevier.com/books/digital-video-and-hd/poynton/978-0-12-391926-7"
     kind: book
-    required: true
+    required: false
     language: en
     note: "Каноническая книга о цифровом сигнальном тракте: гамма, цветовые пространства, субдискретизация"
   - title: "Полное руководство по эксплуатации твоей камеры — раздел о форматах записи"

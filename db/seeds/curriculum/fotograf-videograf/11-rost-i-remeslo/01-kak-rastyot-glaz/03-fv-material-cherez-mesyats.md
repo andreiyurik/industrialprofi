@@ -4,10 +4,11 @@ position: 3
 kind: practice
 difficulty: beginner
 resources:
-  - title: "Michael Rabiger. «Directing the Documentary», разделы об отборе материала"
+  - title: "Майкл Рабигер. «Режиссура документального кино», разделы об отборе материала"
+    url: "https://search.rsl.ru/ru/record/01003048606"
+    note: "по-русски — ГИТР, 4-е изд., 2006 (оригинал Directing the Documentary)"
     kind: book
     required: false
-    language: en
 ---
 Отложенный разбор материала: почему сразу после съёмки ты не видишь своих кадров и что показывает пересмотр через месяц.
 ---

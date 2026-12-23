@@ -4,7 +4,7 @@ position: 1
 kind: lesson
 resources:
   - title: "ПУЭ 7-е изд. Главы 2.4 (воздушные линии) и 7.1 (электроустановки жилых зданий)"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: true
     country_code: RU

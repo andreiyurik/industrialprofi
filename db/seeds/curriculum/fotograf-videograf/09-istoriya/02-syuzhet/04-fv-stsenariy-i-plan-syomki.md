@@ -3,14 +3,15 @@ title: "Сценарий и план съёмки"
 position: 4
 kind: lesson
 resources:
-  - title: "Michael Rabiger. «Directing the Documentary»"
+  - title: "Майкл Рабигер. «Режиссура документального кино»"
+    url: "https://search.rsl.ru/ru/record/01003048606"
     kind: book
     required: true
-    language: en
-    note: "Разделы о подготовке к съёмке: treatment, план съёмочного дня, работа с героем"
+    note: "Разделы о подготовке к съёмке: treatment, план съёмочного дня, работа с героем; по-русски — ГИТР, 4-е изд., 2006 (оригинал Directing the Documentary)"
   - title: "Steven Ascher, Edward Pincus. «The Filmmaker's Handbook», разделы о подготовке и покрытии"
+    url: "https://www.penguinrandomhouse.com/books/309499/the-filmmakers-handbook-by-steven-ascher/"
     kind: book
-    required: true
+    required: false
     language: en
 ---
 План документальной съёмки: чем treatment отличается от сценария, что такое покрытие кадрами и зачем обязательно снимать перебивки.

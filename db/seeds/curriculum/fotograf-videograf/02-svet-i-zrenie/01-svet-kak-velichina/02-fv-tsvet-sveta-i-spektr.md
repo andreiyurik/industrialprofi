@@ -4,11 +4,13 @@ position: 2
 kind: lesson
 resources:
   - title: "CIE 015:2018 — Colorimetry"
+    url: "https://cie.co.at/publications/colorimetry-4th-edition"
     kind: norm
     required: true
     language: en
     note: "Базовый документ колориметрии: как цвет вообще измеряют числами"
   - title: "EBU Tech 3355 — Method for the Assessment of the Colorimetric Properties of Luminaires (TLCI)"
+    url: "https://tech.ebu.ch/publications/tech3355"
     kind: norm
     required: true
     language: en

@@ -4,7 +4,7 @@ position: 1
 kind: lesson
 resources:
   - title: "ГОСТ 26.011-80 — Средства измерений и автоматизации. Сигналы тока и напряжения электрические непрерывные входные и выходные"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=149675"
+    url: "https://meganorm.ru/Index2/1/4294847/4294847585.htm"
     kind: norm
     required: true
     country_code: RU

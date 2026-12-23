@@ -4,7 +4,7 @@ position: 3
 kind: lesson
 resources:
   - title: "Профессиональный стандарт «Специалист по проектированию АСУ ТП» (Приказ Минтруда России № 723н от 12.10.2021)"
-    url: "https://profstandart.rosmintrud.ru/obshchiy-informatsionnyy-blok/natsionalnyy-reestr-professionalnykh-standartov/reestr-professionalnykh-standartov/index.php?ELEMENT_ID=111692"
+    url: "https://www.kontur-extern.ru/info/normativ/document/1/406934-prikaz-mintruda-rf-ot-12-10-2021-n-723n"
     kind: norm
     required: true
     country_code: RU

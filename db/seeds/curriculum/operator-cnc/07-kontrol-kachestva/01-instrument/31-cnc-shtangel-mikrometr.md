@@ -4,12 +4,12 @@ position: 31
 kind: lesson
 resources:
   - title: "ГОСТ 166-89 Штангенциркули. Технические условия"
-    url: "https://docs.cntd.ru/document/1200009510"
+    url: "https://files.stroyinf.ru/Data1/7/7260/index.htm"
     kind: norm
     required: true
     country_code: RU
   - title: "ГОСТ 6507-90 Микрометры с ценой деления 0,01 мм. Технические условия"
-    url: "https://docs.cntd.ru/document/1200009399"
+    url: "https://meganorm.ru/Data2/1/4294846/4294846125.htm"
     kind: norm
     required: true
     country_code: RU

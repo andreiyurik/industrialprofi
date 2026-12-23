@@ -3,15 +3,17 @@ title: "Контраст и аффинность: визуальная стру�
 position: 3
 kind: lesson
 resources:
-  - title: "Bruce Block. «The Visual Story: Creating the Visual Structure of Film, TV, and Digital Media»"
+  - title: "Брюс Блок. «Визуальное повествование»"
+    url: "https://search.rsl.ru/ru/record/01006615281"
     kind: book
     required: true
-    language: en
-    note: "Главная книга по этой теме. Читать целиком: система семи компонентов и принцип контраста и аффинности изложены там подробно"
+    note: "Главная книга по этой теме. Читать целиком: система семи компонентов и принцип контраста и аффинности изложены там подробно; по-русски — ГИТР, 2-е изд., 2012 (оригинал The Visual Story)"
   - title: "Медынский С. Е. «Компонуем кинокадр»"
+    url: "https://search.rsl.ru/ru/record/01001627755"
     kind: book
     required: false
   - title: "Blain Brown. «Cinematography: Theory and Practice»"
+    url: "https://www.taylorfrancis.com/books/mono/10.4324/9781315667829/cinematography-theory-practice-blain-brown"
     kind: book
     required: false
     language: en

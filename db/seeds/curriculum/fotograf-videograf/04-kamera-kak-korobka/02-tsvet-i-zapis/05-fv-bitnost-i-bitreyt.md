@@ -4,13 +4,15 @@ position: 5
 kind: lesson
 resources:
   - title: "Рекомендация МСЭ-R BT.709 — Parameter values for the HDTV standards for production and international programme exchange"
+    url: "https://www.itu.int/rec/R-REC-BT.709"
     kind: norm
     required: true
     language: en
     note: "Откуда берутся 8 и 10 бит и что означает субдискретизация цветности в стандарте"
   - title: "Charles Poynton. «Digital Video and HD: Algorithms and Interfaces», главы о квантовании и субдискретизации"
+    url: "https://shop.elsevier.com/books/digital-video-and-hd/poynton/978-0-12-391926-7"
     kind: book
-    required: true
+    required: false
     language: en
 ---
 Битность, субдискретизация и битрейт: три разные вещи, которые путают, и почему 10 бит важнее любых мегабит в секунду.

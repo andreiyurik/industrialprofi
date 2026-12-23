@@ -5,13 +5,13 @@ kind: practice
 difficulty: beginner
 resources:
   - title: "ГОСТ 3.1118-82 ЕСТД. Формы и правила оформления маршрутных карт"
-    url: "https://docs.cntd.ru/document/1200006440"
+    url: "https://files.stroyinf.ru/Data1/11/11612/index.htm"
     kind: norm
     required: true
     country_code: RU
     note: "штатные формы и графы МК — поможет разобрать маршрутную карту, которую выдаёт технолог"
   - title: "ГОСТ 3.1404-86 ЕСТД. Формы и правила оформления операционных карт"
-    url: "https://docs.cntd.ru/document/1200006467"
+    url: "https://meganorm.ru/Data2/1/4294845/4294845075.htm"
     kind: norm
     required: true
     country_code: RU

@@ -4,13 +4,13 @@ position: 2
 kind: lesson
 resources:
   - title: "ГОСТ 21.408-2013 — СПДС. Правила выполнения рабочей документации автоматизации технологических процессов"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=186035"
+    url: "https://protect.gost.ru/gost/details/ad7aee01-bcb3-495e-a46f-6393783f864c"
     kind: norm
     required: true
     country_code: RU
     note: "раздел про схемы соединений и подключения внешних проводок"
   - title: "ГОСТ 26.011-80 — Средства измерений и автоматизации. Сигналы тока и напряжения электрические непрерывные входные и выходные"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=149675"
+    url: "https://meganorm.ru/Index2/1/4294847/4294847585.htm"
     kind: norm
     required: false
     country_code: RU

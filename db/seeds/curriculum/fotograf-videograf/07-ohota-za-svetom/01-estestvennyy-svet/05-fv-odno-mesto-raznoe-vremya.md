@@ -8,10 +8,11 @@ resources:
     url: "https://www.suncalc.org/"
     kind: tool
     required: true
-  - title: "Fil Hunter, Steven Biver, Paul Fuqua. «Light — Science & Magic»"
+  - title: "Фил Хантер, Стивен Бивер, Пол Фукуа. «Освещение в фотографии. Библия света»"
+    url: "https://search.rsl.ru/ru/record/01006705522"
+    note: "по-русски — «Питер», 2014 (оригинал Light — Science & Magic)"
     kind: book
     required: false
-    language: en
 ---
 Практика возвращения на одну точку: четыре захода в разное время суток показывают, что 80% разницы в кадре — это когда ты там стоял.
 ---

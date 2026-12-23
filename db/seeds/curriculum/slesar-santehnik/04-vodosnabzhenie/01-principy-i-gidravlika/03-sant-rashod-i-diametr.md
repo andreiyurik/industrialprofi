@@ -4,10 +4,12 @@ position: 18
 kind: lesson
 resources:
   - title: "СП 30.13330.2020 Внутренний водопровод и канализация зданий, приложение А (нормы расхода воды)"
+    url: https://protect.gost.ru/sp/details/8cd57a35-8503-4bb8-802a-324b64f3e0e7
     kind: norm
     required: true
     country_code: RU
   - title: "ГОСТ 32415-2013 Трубы напорные из термопластов и соединительные детали к ним"
+    url: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/3/gost_32415-2013_mezhgosudarstvennyy_standart_truby_napornye.html
     kind: norm
     required: false
     country_code: RU

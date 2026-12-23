@@ -5,11 +5,11 @@ kind: practice
 difficulty: advanced
 resources:
   - title: "ГОСТ Р 51321.1-2007 Устройства комплектные низковольтные"
-    url: "https://docs.cntd.ru/document/1200068960"
+    url: "https://meganorm.ru/Index2/1/4293832/4293832817.htm"
     kind: document
     required: true
   - title: "ПУЭ 7-е издание, глава 7.1"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: false
     country_code: RU

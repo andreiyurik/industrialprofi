@@ -4,11 +4,11 @@ position: 2
 kind: lesson
 resources:
   - title: "СО 153-34.21.122-2003. Инструкция по устройству молниезащиты зданий и сооружений"
-    url: "https://docs.cntd.ru/document/1200034299"
+    url: "https://meganorm.ru/mega_doc/norm/instrukciya/0/instruktsiya_po_ustroystvu_molniezashchity_zdaniy.html"
     kind: document
     required: true
   - title: "ПУЭ 7-е изд. Глава 1.7. Заземление и защитные меры"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: false
     country_code: RU

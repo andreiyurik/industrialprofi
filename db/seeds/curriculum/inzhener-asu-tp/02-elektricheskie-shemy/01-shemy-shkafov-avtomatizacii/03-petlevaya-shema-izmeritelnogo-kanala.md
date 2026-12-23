@@ -4,13 +4,12 @@ position: 3
 kind: lesson
 resources:
   - title: "ISA-5.4-1991 — Instrument Loop Diagrams"
-    url: "https://www.isa.org/standards-and-publications/isa-standards/isa-standards-committees/isa5-4"
     kind: norm
     required: true
     language: en
     note: "международная практика оформления петлевой схемы одного измерительного канала — в РФ прямого ГОСТ-аналога нет, см. примечание в уроке"
   - title: "ГОСТ 21.408-2013 — СПДС. Правила выполнения рабочей документации автоматизации технологических процессов"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=186035"
+    url: "https://protect.gost.ru/gost/details/ad7aee01-bcb3-495e-a46f-6393783f864c"
     kind: norm
     required: false
     country_code: RU

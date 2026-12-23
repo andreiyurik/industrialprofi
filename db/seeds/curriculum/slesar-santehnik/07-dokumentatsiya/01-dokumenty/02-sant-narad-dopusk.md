@@ -8,6 +8,7 @@ resources:
     required: true
     country_code: RU
   - title: "Приказ Минтруда России № 412н от 17.06.2019. Профстандарт «Монтажник санитарно-технических систем и оборудования»"
+    url: http://publication.pravo.gov.ru/Document/View/0001201907120022
     kind: doc
     required: true
     country_code: RU

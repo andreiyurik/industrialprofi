@@ -2,6 +2,13 @@
 title: "Коррекции инструмента: длина и радиус"
 position: 20
 kind: lesson
+resources:
+  - title: "Haas Automation: Lathe Programming Workbook"
+    url: "https://web.mae.ufl.edu/designlab/TA/Manuals/Haas%20SL-10%20Programming%20Workbook.pdf"
+    kind: doc
+    required: false
+    language: en
+    note: "раздел Tool Nose Compensation (G40, G41, G42): коррекция радиуса на токарном"
 ---
 Коррекции инструмента — это механизм, который позволяет программе работать с любым инструментом без переписывания координат: ты меняешь резец, вводишь новые значения в таблицу — и программа не трогается.
 ---

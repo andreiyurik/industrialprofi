@@ -11,6 +11,12 @@ resources:
     kind: book
     required: false
     note: "подробнее про архитектуру электронных систем управления и типовые датчики/исполнительные механизмы"
+  - title: "DENSO. Lambda Sensor fault-finding"
+    url: "https://www.denso-am.eu/news/october-2017-lambda-sensor-fault-finding-helps-deliver-outstanding-customer-service"
+    kind: article
+    required: false
+    language: en
+    note: "как производитель лямбда-зондов ищет неисправность датчика по симптомам и осмотру — пример проверки, а не замены наугад"
 ---
 Электронный блок управления (ЭБУ) автомобиля: какие датчики он слушает и какими механизмами командует — база для всей компьютерной диагностики.
 ---

@@ -3,12 +3,13 @@ title: "Движение камеры, у которого есть мотив"
 position: 8
 kind: lesson
 resources:
-  - title: "Bruce Block. «The Visual Story: Creating the Visual Structure of Film, TV, and Digital Media»"
+  - title: "Брюс Блок. «Визуальное повествование»"
+    url: "https://search.rsl.ru/ru/record/01006615281"
     kind: book
     required: true
-    language: en
-    note: "Глава о движении как визуальном компоненте: направление, скорость, продолжительность"
+    note: "Глава о движении как визуальном компоненте: направление, скорость, продолжительность; по-русски — ГИТР, 2-е изд., 2012 (оригинал The Visual Story)"
   - title: "American Cinematographer Manual (ASC)"
+    url: "https://store.ascmag.com/products/ac-manual-11th-ed-paperback"
     kind: book
     required: false
     language: en

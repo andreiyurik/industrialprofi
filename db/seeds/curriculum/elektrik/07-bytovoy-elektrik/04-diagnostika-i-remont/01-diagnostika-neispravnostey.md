@@ -9,7 +9,7 @@ resources:
     required: false
     country_code: RU
   - title: "ПУЭ 7-е изд. Глава 2.1. Электропроводки"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: false
     country_code: RU

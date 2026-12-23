@@ -4,11 +4,13 @@ position: 1
 kind: lesson
 resources:
   - title: "Sidney F. Ray. «Applied Photographic Optics: Lenses and Optical Systems for Photography, Film, Video, Electronic and Digital Imaging»"
+    url: "https://www.routledge.com/Applied-Photographic-Optics/Ray/p/book/9780240515403"
     kind: book
     required: true
     language: en
-    note: "Справочник по фотооптике. Начни с глав о построении изображения и о светосиле"
+    note: "Справочник по фотооптике. Начни с глав о построении изображения и о светосиле; книга на английском, русского издания не нашлось"
   - title: "Rudolf Kingslake. «A History of the Photographic Lens»"
+    url: "https://shop.elsevier.com/books/a-history-of-the-photographic-lens/kingslake/978-0-08-050817-7"
     kind: book
     required: false
     language: en

@@ -3,20 +3,22 @@ title: "Сварка алюминия ТИГ на переменном токе 
 kind: lesson
 resources:
   - title: "ГОСТ 14806-80 — Дуговая сварка алюминия и алюминиевых сплавов в инертных газах. Соединения сварные"
-    url: "https://docs.cntd.ru/document/1200006537"
+    url: "https://protect.gost.ru/gost/details/0f9474a5-efba-4a48-8c77-c0284f4cd9f2"
     kind: norm
     required: true
     country_code: RU
     note: "таблицы соединений алюминия и ориентировочные режимы по толщине — стартовая точка без ПТД"
   - title: "ГОСТ 7871-2019 — Проволока сварочная из алюминия и алюминиевых сплавов"
-    url: "https://docs.cntd.ru/document/1200167264"
+    url: "https://protect.gost.ru/gost/details/3b490198-31ae-40f1-9676-50b45a3be885"
     kind: norm
     required: false
     country_code: RU
-  - title: "Aluminum TIG Welding Guide — Miller Electric"
-    url: "https://www.millerwelds.com/resources/article-library/tig-welding-aluminum-a-beginners-guide"
+  - title: "TIG Weld Aluminum — Miller Electric"
+    url: "https://www.millerwelds.com/en-us/resources/knowledge-hub/aluminum-welding/tig"
+    note: "раздел производителя по ТИГ алюминия: баланс переменного тока, ванна, подача присадки"
     kind: article
     required: false
+    language: en
 ---
 Алюминий без оксидной плёнки варится легко — с ней невозможно: AC-ток разрушает Al₂O₃ в отрицательный полупериод, делая ТИГ единственным ручным процессом, который гарантированно пробивает плёнку.
 ---
@@ -53,7 +55,7 @@ resources:
 > Решение Б: взять WZ-8 диаметром 3,2 мм (диапазон AC 100–220 А) — держит шарик
 > лучше при высоком токе.
 > Если шарик уже «пустил каплю» вольфрама в ванну: в шве вольфрамовое включение —
-> брак по ГОСТ Р ИСО 5817 (группа 403). Вырубай место, переваривай.
+> код 3041 по ИСО 6520-1. Допустимый размер зависит от уровня качества по ГОСТ ISO 5817-2025 (для B: h ≤ 0,2s, не более 2 мм). Больше допуска — вырубай место, переваривай.
 
 ## Подготовка алюминия
 

@@ -3,13 +3,13 @@ title: "Марки кабелей и проводов: ВВГнг-LS, NYM, КВ�
 position: 1
 kind: lesson
 resources:
-  - title: "ГОСТ Р 53315-2009 Кабельные изделия. Требования пожарной безопасности"
-    url: "https://docs.cntd.ru/document/1200073471"
+  - title: "ГОСТ 31565-2012 Кабельные изделия. Требования пожарной безопасности"
+    url: "https://meganorm.ru/Data2/1/4293780/4293780771.htm"
     kind: document
     required: true
-    note: "таблица категорий нг-А…нг-Д и суффиксов LS/HF — по ним читается пожарный класс в марке кабеля"
+    note: "подготовлен на основе ГОСТ Р 53315-2009, на который ссылается текст урока: смотри классификацию по пожарной опасности и индексы исполнения (нг, LS, HF, FR)"
   - title: "ПУЭ 7-е издание, гл. 7.1, п. 7.1.34 (алюминиевые проводники)"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: true
     country_code: RU

@@ -4,14 +4,17 @@ position: 32
 kind: lesson
 resources:
   - title: "СП 73.13330.2016 «Внутренние санитарно-технические системы зданий», раздел «Отопление»"
+    url: https://protect.gost.ru/sp/details/59cc2092-1db7-4155-b100-2e4148605f3d
     kind: norm
     required: true
     country_code: RU
   - title: "СП 60.13330.2020 «Отопление, вентиляция и кондиционирование воздуха», требования к установке отопительных приборов"
+    url: https://protect.gost.ru/sp/details/b00f766e-b861-4cc7-a448-c65906490262
     kind: norm
     required: true
     country_code: RU
-  - title: "ГОСТ 31311-2005 «Приборы отопительные. Общие технические условия»"
+  - title: "ГОСТ 31311-2022 «Приборы отопительные. Общие технические условия»"
+    url: https://protect.gost.ru/gost/details/12059674-975a-4898-8a0f-04357535a682
     kind: norm
     required: false
     country_code: RU

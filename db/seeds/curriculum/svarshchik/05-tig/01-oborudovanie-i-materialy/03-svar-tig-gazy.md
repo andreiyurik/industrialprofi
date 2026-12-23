@@ -3,13 +3,13 @@ title: "Защитные газы для ТИГ: аргон, гелий и см�
 kind: lesson
 resources:
   - title: "ГОСТ 10157-2016 — Аргон газообразный и жидкий. Технические условия"
-    url: "https://docs.cntd.ru/document/1200138273"
+    url: "https://protect.gost.ru/gost/details/c7725e9f-8a28-4b90-afbf-2c18b1521e39"
     kind: norm
     required: true
     country_code: RU
     note: "нужны марки аргона по чистоте — по ним проверяешь сертификат баллона и пишешь заявку поставщику"
   - title: "ГОСТ Р ИСО 14175-2010 — Материалы сварочные. Газы и газовые смеси для сварки плавлением"
-    url: "https://docs.cntd.ru/document/1200082746"
+    url: "https://protect.gost.ru/gost/details/546736ab-6aa6-4c76-ac0a-e831ab5f4496"
     kind: norm
     required: false
     country_code: RU

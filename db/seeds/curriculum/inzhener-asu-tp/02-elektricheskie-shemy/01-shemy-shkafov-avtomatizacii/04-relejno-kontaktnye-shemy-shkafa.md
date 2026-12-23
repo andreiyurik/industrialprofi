@@ -4,13 +4,13 @@ position: 4
 kind: lesson
 resources:
   - title: "ГОСТ 21.408-2013 — СПДС. Правила выполнения рабочей документации автоматизации технологических процессов"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=186035"
+    url: "https://protect.gost.ru/gost/details/ad7aee01-bcb3-495e-a46f-6393783f864c"
     kind: norm
     required: true
     country_code: RU
     note: "раздел про принципиальные электрические схемы — релейная обвязка шкафа оформляется именно в них"
   - title: "ГОСТ 2.755-87 — ЕСКД. Обозначения условные графические в электрических схемах (коммутационные устройства и контактные соединения)"
-    url: "https://docs.cntd.ru/document/1200006513"
+    url: "https://meganorm.ru/Data2/1/4294849/4294849486.htm"
     kind: norm
     required: false
     country_code: RU

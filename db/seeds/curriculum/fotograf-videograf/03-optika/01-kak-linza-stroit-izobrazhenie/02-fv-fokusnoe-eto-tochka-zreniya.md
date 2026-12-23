@@ -4,13 +4,16 @@ position: 2
 kind: lesson
 resources:
   - title: "Sidney F. Ray. «Applied Photographic Optics», разделы об угле поля зрения и форматах"
+    url: "https://www.routledge.com/Applied-Photographic-Optics/Ray/p/book/9780240515403"
+    note: "книга на английском, русского издания не нашлось"
     kind: book
     required: true
     language: en
-  - title: "Michael Freeman. «The Photographer's Eye: Composition and Design for Better Digital Photos»"
+  - title: "Майкл Фриман. «Взгляд фотографа»"
+    url: "https://search.rsl.ru/ru/record/01006566450"
+    note: "по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
     kind: book
     required: false
-    language: en
 ---
 Фокусное расстояние и перспектива: почему телевик не сжимает планы, что на самом деле меняет фокусное и как честно считать кроп-фактор.
 ---

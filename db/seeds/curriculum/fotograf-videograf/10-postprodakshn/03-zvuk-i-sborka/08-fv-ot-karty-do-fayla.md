@@ -9,6 +9,7 @@ resources:
     kind: software
     required: true
   - title: "EBU R 128 — Loudness normalisation and permitted maximum level of audio signals"
+    url: "https://tech.ebu.ch/publications/r128"
     kind: norm
     required: true
     language: en

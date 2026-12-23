@@ -4,11 +4,11 @@ position: 2
 kind: lesson
 resources:
   - title: "ГОСТ Р 51321.1-2007 Устройства комплектные низковольтные"
-    url: "https://docs.cntd.ru/document/1200068960"
+    url: "https://meganorm.ru/Index2/1/4293832/4293832817.htm"
     kind: document
     required: true
   - title: "ПУЭ 7-е издание, глава 7.1"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: false
     country_code: RU
@@ -95,7 +95,6 @@ resources:
 | Вводной автомат однополюсный | При аварии не отключает нейтраль |
 
 > [!ПРОВЕРЬ]
-
-1. Почему шину PE нужно соединять с корпусом щита, а шину N — изолировать от него?
-2. Зачем оставлять запас кабеля 25–30 см внутри щита?
-3. Что будет, если затянуть клемму с моментом вдвое больше нормы для данного сечения?
+> 1. Почему шину PE нужно соединять с корпусом щита, а шину N — изолировать от него?
+> 2. Зачем оставлять запас кабеля 25–30 см внутри щита?
+> 3. Что будет, если затянуть клемму с моментом вдвое больше нормы для данного сечения?

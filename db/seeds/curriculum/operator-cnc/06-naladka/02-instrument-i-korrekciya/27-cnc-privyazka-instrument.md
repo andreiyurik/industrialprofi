@@ -2,6 +2,18 @@
 title: "Привязка инструмента — длина, радиус, износ"
 position: 27
 kind: lesson
+resources:
+  - title: "Set Your Lathe Offsets Manually - Haas Automation Tip of the Day"
+    url: "https://www.youtube.com/watch?v=rd2u2MG6meY"
+    kind: video
+    required: false
+    language: en
+    note: "ручная привязка инструмента и нуля на токарном станке без измерительного щупа"
+  - title: "Помпеев К.П., Николаев А.Д., Нгуен Н.К. «Методика наладки и программирования токарного станка с ЧПУ, оснащенного системой Fanuc», ИТМО, 2021"
+    url: "https://books.ifmo.ru/file/pdf/2765.pdf"
+    kind: book
+    required: false
+    note: "раздел 2.2: измерение данных инструмента и ввод их в стойку"
 ---
 Привязка инструмента — это измерение его реальных размеров и запись в стойку: без этого станок не знает, где кончается инструмент и начинается деталь.
 ---

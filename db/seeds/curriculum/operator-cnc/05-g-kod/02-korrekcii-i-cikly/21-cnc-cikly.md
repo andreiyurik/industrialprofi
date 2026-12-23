@@ -2,6 +2,13 @@
 title: "Стандартные постоянные циклы (Canned Cycles)"
 position: 21
 kind: lesson
+resources:
+  - title: "Haas Automation: Lathe Programming Workbook"
+    url: "https://web.mae.ufl.edu/designlab/TA/Manuals/Haas%20SL-10%20Programming%20Workbook.pdf"
+    kind: doc
+    required: false
+    language: en
+    note: "разделы G71, G70 и G76: параметры токарных циклов с упражнениями"
 ---
 Постоянные циклы сжимают десятки строк повторяющейся обработки в одну команду — от правильного их применения зависит половина твоей производительности.
 ---

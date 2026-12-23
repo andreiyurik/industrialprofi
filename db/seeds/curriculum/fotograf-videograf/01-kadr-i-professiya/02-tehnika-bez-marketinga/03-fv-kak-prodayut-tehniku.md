@@ -4,11 +4,13 @@ position: 3
 kind: lesson
 resources:
   - title: "ISO 12232 — Photography. Digital still cameras. Determination of exposure index, ISO speed ratings, standard output sensitivity and recommended exposure index"
+    url: "https://standards.iteh.ai/catalog/standards/iso/538f7b10-2317-4145-9d3e-7d6fac550149/iso-12232-2019"
     kind: norm
     required: true
     language: en
     note: "Единственное место, где «число ISO» определено строго. Сравни с тем, как его подают в рекламе"
   - title: "ISO 12233 — Photography. Electronic still picture imaging. Resolution and spatial frequency responses"
+    url: "https://standards.iteh.ai/catalog/standards/iso/43e54ae4-437b-425b-907f-6e59dcdde234/iso-12233-2024"
     kind: norm
     required: false
     language: en

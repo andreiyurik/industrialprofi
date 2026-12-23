@@ -5,6 +5,7 @@ kind: practice
 difficulty: intermediate
 resources:
   - title: "ISO 12232 — Photography. Digital still cameras. Determination of exposure index, ISO speed ratings, standard output sensitivity and recommended exposure index"
+    url: "https://standards.iteh.ai/catalog/standards/iso/538f7b10-2317-4145-9d3e-7d6fac550149/iso-12232-2019"
     kind: norm
     required: true
     language: en
@@ -12,7 +13,9 @@ resources:
   - title: "Полное руководство и рекомендации производителя по твоему log-профилю"
     kind: doc
     required: true
-  - title: "Ansel Adams. «The Negative» — размещение тонов по зонам"
+  - title: "Ансель Адамс. «Камера. Негатив. Отпечаток», часть «Негатив» — размещение тонов по зонам"
+    url: "https://search.rsl.ru/ru/record/01011224461"
+    note: "по-русски — МИФ, 2022, один том"
     kind: book
     required: false
 ---

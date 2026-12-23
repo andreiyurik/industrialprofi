@@ -5,10 +5,12 @@ kind: practice
 difficulty: beginner
 resources:
   - title: "ГОСТ 3262-75 — Трубы стальные водогазопроводные. Технические условия"
+    url: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/5/gost_3262-75_gosudarstvennyy_standart_soyuza_ssr_truby.html
     kind: norm
     required: true
     country_code: RU
   - title: "СП 73.13330.2016 — Внутренние санитарно-технические системы зданий (монтаж)"
+    url: https://protect.gost.ru/sp/details/59cc2092-1db7-4155-b100-2e4148605f3d
     kind: norm
     required: false
     country_code: RU

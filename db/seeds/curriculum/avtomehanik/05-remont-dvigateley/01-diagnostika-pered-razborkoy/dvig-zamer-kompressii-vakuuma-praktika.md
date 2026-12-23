@@ -15,6 +15,7 @@ resources:
     country_code: RU
     note: "не обязателен для базового замера, но сильно уточняет диагноз при плавающих оборотах ХХ"
   - title: "Карагодин В.И., Митрохин Н.Н. «Ремонт автомобилей и двигателей» (учебник, 3-е изд.)"
+    url: "https://search.rsl.ru/ru/record/01008760119"
     kind: book
     required: false
     country_code: RU

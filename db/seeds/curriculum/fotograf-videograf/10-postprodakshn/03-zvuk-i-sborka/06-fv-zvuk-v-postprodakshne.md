@@ -4,16 +4,19 @@ position: 6
 kind: lesson
 resources:
   - title: "EBU R 128 — Loudness normalisation and permitted maximum level of audio signals"
+    url: "https://tech.ebu.ch/publications/r128"
     kind: norm
     required: true
     language: en
     note: "Главный документ по громкости. Читать определения LUFS, LRA и True Peak и целевые значения"
   - title: "EBU Tech 3341 — Loudness Metering: EBU Mode metering to supplement EBU R 128"
+    url: "https://tech.ebu.ch/publications/tech3341"
     kind: norm
     required: false
     language: en
     note: "Как именно измеряют громкость: интегральная, кратковременная, мгновенная"
   - title: "Гражданский кодекс РФ, часть четвёртая — исключительные права на произведения"
+    url: "https://rulaws.ru/gk-rf-chast-4/"
     kind: norm
     required: true
     country_code: RU

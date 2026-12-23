@@ -4,7 +4,7 @@ position: 3
 kind: lesson
 resources:
   - title: "ГОСТ Р МЭК 61131-3-2016 — Контроллеры программируемые. Часть 3. Языки программирования"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=203374"
+    url: "https://meganorm.ru/mega_doc/norm/gost-r_gosudarstvennyj-standart/15/gost_r_mek_61131-3-2016_natsionalnyy_standart_rossiyskoy.html"
     kind: norm
     required: true
     country_code: RU

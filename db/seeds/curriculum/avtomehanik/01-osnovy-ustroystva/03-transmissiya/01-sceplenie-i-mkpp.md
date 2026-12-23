@@ -4,6 +4,7 @@ position: 1
 kind: lesson
 resources:
   - title: "Родичев В.А. «Устройство и техническое обслуживание грузовых автомобилей»"
+    url: "https://search.rsl.ru/ru/record/01004990646"
     kind: book
     required: true
     country_code: RU

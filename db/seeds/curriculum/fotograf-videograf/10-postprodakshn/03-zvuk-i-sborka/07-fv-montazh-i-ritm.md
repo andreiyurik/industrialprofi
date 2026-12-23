@@ -3,15 +3,16 @@ title: "Монтаж: ритм и склейка"
 position: 7
 kind: lesson
 resources:
-  - title: "Walter Murch. «In the Blink of an Eye: A Perspective on Film Editing»"
+  - title: "Уолтер Мёрч. «Искусство монтажа»"
+    url: "https://eksmo.ru/book/iskusstvo-montazha-ITD1045928/"
     kind: book
     required: true
-    language: en
-    note: "Канон профессии, тонкая книжка. «Правило шести» — по каким критериям выбирается точка склейки"
-  - title: "Bruce Block. «The Visual Story», главы о движении и ритме"
+    note: "Канон профессии, тонкая книжка. «Правило шести» — по каким критериям выбирается точка склейки; по-русски — «Бомбора», 2020 (оригинал In the Blink of an Eye)"
+  - title: "Брюс Блок. «Визуальное повествование», главы о движении и ритме"
+    url: "https://search.rsl.ru/ru/record/01006615281"
+    note: "по-русски — ГИТР, 2-е изд., 2012 (оригинал The Visual Story)"
     kind: book
     required: true
-    language: en
   - title: "DaVinci Resolve — вкладки Cut и Edit (blackmagicdesign.com)"
     url: "https://www.blackmagicdesign.com/products/davinciresolve"
     kind: software

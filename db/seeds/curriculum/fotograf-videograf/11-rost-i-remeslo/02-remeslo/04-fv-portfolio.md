@@ -3,14 +3,16 @@ title: "Портфолио: двенадцать работ, а не пятьс�
 position: 4
 kind: lesson
 resources:
-  - title: "Michael Freeman. «The Photographer's Eye», разделы об отборе и последовательности"
+  - title: "Майкл Фриман. «Взгляд фотографа», разделы об отборе и последовательности"
+    url: "https://search.rsl.ru/ru/record/01006566450"
+    note: "по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
     kind: book
     required: false
-    language: en
-  - title: "Bruce Block. «The Visual Story», о структуре последовательности"
+  - title: "Брюс Блок. «Визуальное повествование», о структуре последовательности"
+    url: "https://search.rsl.ru/ru/record/01006615281"
+    note: "по-русски — ГИТР, 2-е изд., 2012 (оригинал The Visual Story)"
     kind: book
     required: false
-    language: en
 ---
 Как собрать портфолио фотографа: почему оценивают по худшей работе, сколько кадров показывать и в каком порядке их ставить.
 ---

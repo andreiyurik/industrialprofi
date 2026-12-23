@@ -5,10 +5,11 @@ kind: practice
 difficulty: intermediate
 resources:
   - title: "American Cinematographer Manual (ASC)"
+    url: "https://store.ascmag.com/products/ac-manual-11th-ed-paperback"
     kind: book
     required: true
     language: en
-    note: "Раздел о работе фокус-пуллера: разметка меток, репетиция, скорость перевода"
+    note: "Раздел о работе фокус-пуллера: разметка меток, репетиция, скорость перевода; книга на английском, русского издания не нашлось"
   - title: "Полное руководство к твоему объективу — угол поворота кольца фокуса и наличие шкалы дистанций"
     kind: doc
     required: false

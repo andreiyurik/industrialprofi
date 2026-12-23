@@ -3,15 +3,16 @@ title: "Терпение и длинный статичный план"
 position: 2
 kind: lesson
 resources:
-  - title: "Michael Rabiger. «Directing the Documentary»"
+  - title: "Майкл Рабигер. «Режиссура документального кино»"
+    url: "https://search.rsl.ru/ru/record/01003048606"
     kind: book
     required: true
-    language: en
-    note: "Разделы о наблюдательном методе съёмки: как работать, не вмешиваясь в происходящее"
-  - title: "Bruce Block. «The Visual Story», глава о движении и длительности"
+    note: "Разделы о наблюдательном методе съёмки: как работать, не вмешиваясь в происходящее; по-русски — ГИТР, 4-е изд., 2006 (оригинал Directing the Documentary)"
+  - title: "Брюс Блок. «Визуальное повествование», глава о движении и длительности"
+    url: "https://search.rsl.ru/ru/record/01006615281"
+    note: "по-русски — ГИТР, 2-е изд., 2012 (оригинал The Visual Story)"
     kind: book
     required: false
-    language: en
 ---
 Длинный статичный план: почему поставить камеру и ждать даёт лучшие документальные кадры и сколько на самом деле должен длиться план.
 ---

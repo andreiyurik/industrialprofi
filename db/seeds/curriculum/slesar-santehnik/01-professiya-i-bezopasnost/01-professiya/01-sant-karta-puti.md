@@ -4,10 +4,12 @@ position: 1
 kind: lesson
 resources:
   - title: "Приказ Минтруда № 412н от 17.06.2019 — Профстандарт «Монтажник санитарно-технических систем и оборудования»"
+    url: http://publication.pravo.gov.ru/Document/View/0001201907120022
     kind: norm
     required: true
     country_code: RU
   - title: "Приказ Минтруда № 810н от 17.11.2020 — Профстандарт «Слесарь домовых санитарно-технических систем»"
+    url: http://publication.pravo.gov.ru/Document/View/0001202012230021
     kind: norm
     required: true
     country_code: RU
@@ -16,6 +18,7 @@ resources:
     required: true
     country_code: RU
   - title: "СП 30.13330.2020 — Внутренний водопровод и канализация зданий (актуализированная редакция СНиП 2.04.01-85)"
+    url: https://protect.gost.ru/sp/details/8cd57a35-8503-4bb8-802a-324b64f3e0e7
     kind: norm
     required: false
     country_code: RU

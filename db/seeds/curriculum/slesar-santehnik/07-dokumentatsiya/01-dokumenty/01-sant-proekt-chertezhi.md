@@ -4,14 +4,17 @@ position: 35
 kind: lesson
 resources:
   - title: "ГОСТ 21.601-2011. СПДС. Правила выполнения рабочей документации водоснабжения и канализации (год — проверь актуальность)"
+    url: https://meganorm.ru/Data2/1/4293788/4293788965.htm
     kind: norm
     required: true
     country_code: RU
   - title: "СП 30.13330.2020. Внутренний водопровод и канализация зданий"
+    url: https://protect.gost.ru/sp/details/8cd57a35-8503-4bb8-802a-324b64f3e0e7
     kind: norm
     required: true
     country_code: RU
-  - title: "Приказ Минтруда № 810н от 17.11.2020. Профстандарт «Слесарь домовых систем»"
+  - title: "Приказ Минтруда № 810н от 17.11.2020 — Профстандарт «Слесарь домовых санитарно-технических систем и оборудования»"
+    url: http://publication.pravo.gov.ru/Document/View/0001202012230021
     kind: doc
     required: true
     country_code: RU

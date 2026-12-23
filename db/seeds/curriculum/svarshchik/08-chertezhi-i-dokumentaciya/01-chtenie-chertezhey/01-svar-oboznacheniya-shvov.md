@@ -3,8 +3,8 @@ title: "Условные обозначения сварных швов на ч�
 position: 34
 kind: lesson
 resources:
-  - title: "ГОСТ 2.312-72 — ЕСКД. Условные изображения и обозначения швов сварных соединений (статус: действует, возможны уточнения в последних изданиях)"
-    url: "https://docs.cntd.ru/document/1200003524"
+  - title: "ГОСТ 2.312-72 — ЕСКД. Условные изображения и обозначения швов сварных соединений"
+    url: "https://protect.gost.ru/gost/details/8147a9e3-f05e-4d2e-8b97-cf2b351714b2"
     kind: norm
     required: true
     country_code: RU

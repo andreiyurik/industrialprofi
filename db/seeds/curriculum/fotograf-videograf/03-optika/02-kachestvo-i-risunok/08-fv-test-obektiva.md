@@ -5,6 +5,7 @@ kind: practice
 difficulty: intermediate
 resources:
   - title: "ISO 12233 — Photography. Electronic still picture imaging. Resolution and spatial frequency responses"
+    url: "https://standards.iteh.ai/catalog/standards/iso/43e54ae4-437b-425b-907f-6e59dcdde234/iso-12233-2024"
     kind: norm
     required: true
     language: en

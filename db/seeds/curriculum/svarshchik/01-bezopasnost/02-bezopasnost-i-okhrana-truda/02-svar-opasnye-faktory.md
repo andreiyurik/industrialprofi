@@ -10,7 +10,7 @@ resources:
     country_code: RU
     note: "нормативное закрепление опасных факторов из урока — читай как справочник требований, не подряд"
   - title: "ГОСТ 12.3.003-86 ССБТ — Работы электросварочные. Требования безопасности"
-    url: "https://docs.cntd.ru/document/1200005085"
+    url: "https://protect.gost.ru/gost/details/c3c26996-7106-4f0b-a26e-f87ae173290b"
     kind: norm
     required: true
     country_code: RU

@@ -4,7 +4,7 @@ position: 8
 kind: lesson
 resources:
   - title: "ГОСТ 5264-80 — Ручная дуговая сварка. Соединения сварные. Основные типы, конструктивные элементы и размеры"
-    url: "https://docs.cntd.ru/document/1200004897"
+    url: "https://protect.gost.ru/gost/details/a9790f59-b8a8-4555-946a-6f1906a2c9c5"
     kind: norm
     required: true
     country_code: RU

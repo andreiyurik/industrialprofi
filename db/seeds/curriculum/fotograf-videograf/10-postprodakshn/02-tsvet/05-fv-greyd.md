@@ -3,20 +3,21 @@ title: "Грейд: коррекция и характер"
 position: 5
 kind: lesson
 resources:
-  - title: "Alexis Van Hurkman. «Color Correction Handbook: Professional Techniques for Video and Cinema»"
+  - title: "Алексис ван Хуркман. «Цветокоррекция. Кинопроизводство и видео»"
+    url: "https://search.rsl.ru/ru/record/01010428416"
     kind: book
     required: true
-    language: en
-    note: "Отраслевой справочник по цветокоррекции. Главы о порядке операций и о работе с телесными тонами"
+    note: "Отраслевой справочник по цветокоррекции. Главы о порядке операций и о работе с телесными тонами; по-русски — «ДМК Пресс», 2020 (оригинал Color Correction Handbook)"
   - title: "DaVinci Resolve — вкладка Color (blackmagicdesign.com)"
     url: "https://www.blackmagicdesign.com/products/davinciresolve"
     kind: software
     required: true
     note: "Бесплатная версия содержит полный набор инструментов грейда, включая приборы и вторичную коррекцию по маскам"
-  - title: "Bruce Block. «The Visual Story», глава о цвете"
+  - title: "Брюс Блок. «Визуальное повествование», глава о цвете"
+    url: "https://search.rsl.ru/ru/record/01006615281"
+    note: "по-русски — ГИТР, 2-е изд., 2012 (оригинал The Visual Story)"
     kind: book
     required: false
-    language: en
 ---
 Цветокоррекция по шагам: чем коррекция отличается от look, в каком порядке работать и как проверять кожу по вектроскопу.
 ---

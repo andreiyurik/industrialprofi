@@ -4,19 +4,24 @@ position: 1
 kind: lesson
 resources:
   - title: "ГОСТ 21.408-2013 — СПДС. Правила выполнения рабочей документации автоматизации технологических процессов"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=186035"
+    url: "https://protect.gost.ru/gost/details/ad7aee01-bcb3-495e-a46f-6393783f864c"
     kind: norm
     required: true
     country_code: RU
     note: "состав комплекта и правила оформления рабочей документации — сверь с таблицей документов из урока"
   - title: "ГОСТ 21.208-2013 — СПДС. Обозначения условные приборов и средств автоматизации в схемах"
-    url: "https://protect.gost.ru/document.aspx?control=7&id=186380"
+    url: "https://protect.gost.ru/gost/details/59d18f69-ec1c-464b-8004-0d52d0f3b6e9"
     kind: norm
     required: false
     country_code: RU
   - title: "Статья: «Особенности разработки раздела „Автоматизация технологических процессов“ в рабочей документации»"
     url: "https://nomitech.ru/articles-and-blog/osobennosti_vypolneniya_razrabotki_razdela_avtomatizatsiya_tekhnologicheskikh_protsessov_pri_razrabo/"
     kind: article
+    required: false
+  - title: "Федоров Ю.Н. Справочник инженера по АСУТП: проектирование и разработка, 4-е изд. (Инфра-Инженерия)"
+    url: "https://infra-e.ru/products/978-5-9729-2987-0"
+    note: "страница издателя, книга платная: состав работ и проектной документации от требований до ввода в действие"
+    kind: book
     required: false
 ---
 Рабочая документация АСУ ТП: состав комплекта, кабельный журнал и спецификации по ГОСТ 21.408. По ним монтажники соберут систему, как ты задумал.

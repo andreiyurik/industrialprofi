@@ -4,7 +4,7 @@ position: 19
 kind: lesson
 resources:
   - title: "ГОСТ Р ИСО 14175-2010 — Материалы сварочные. Газы и газовые смеси для дуговой сварки и родственных процессов"
-    url: "https://docs.cntd.ru/document/1200079677"
+    url: "https://protect.gost.ru/gost/details/546736ab-6aa6-4c76-ac0a-e831ab5f4496"
     kind: norm
     required: true
     country_code: RU

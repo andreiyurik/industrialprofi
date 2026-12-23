@@ -9,6 +9,7 @@ resources:
     country_code: RU
     note: "тот же принцип допусков и посадок — применяется и к направляющим втулкам клапанов"
   - title: "Карагодин В.И., Митрохин Н.Н. «Ремонт автомобилей и двигателей» (учебник, 3-е изд.)"
+    url: "https://search.rsl.ru/ru/record/01008760119"
     kind: book
     required: true
     country_code: RU

@@ -4,7 +4,7 @@ position: 3
 kind: lesson
 resources:
   - title: "ПУЭ 7-е издание, гл. 1.7, п. 1.7.82 (уравнивание потенциалов)"
-    url: "https://www.elec.ru/library/direction/pue/contents.html"
+    url: "https://meganorm.ru/mega_doc/PUE/pue/0/spravochnaya_informatsiya_pravila_ustroystva.html"
     kind: document
     required: true
     country_code: RU

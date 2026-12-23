@@ -9,7 +9,7 @@ resources:
     required: true
     country_code: RU
   - title: "ГОСТ Р ИСО 2859-1-2007 Статистический приёмочный контроль по альтернативному признаку"
-    url: "https://docs.cntd.ru/document/1200055370"
+    url: "https://protect.gost.ru/gost/details/36e9e83b-fa22-4dc7-a3cf-c4587a978020"
     kind: norm
     required: false
     country_code: RU

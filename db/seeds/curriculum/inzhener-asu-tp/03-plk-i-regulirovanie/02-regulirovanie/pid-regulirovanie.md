@@ -12,6 +12,18 @@ resources:
     url: "http://we.easyelectronics.ru/Theory/pid-regulyatory--dlya-chaynikov-praktikov.html"
     kind: article
     required: false
+  - title: "Åström K.J., Murray R.M. Feedback Systems: An Introduction for Scientists and Engineers"
+    url: "https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers"
+    note: "свободный учебник на сайте авторов: введение и глава о ПИД — почему контур бывает неустойчивым; нужна математика вуза"
+    kind: book
+    required: false
+    language: en
+  - title: "MIT OpenCourseWare 2.004 Dynamics and Control II"
+    url: "https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/"
+    note: "бесплатный курс MIT по динамике и управлению: лекции про обратную связь и ПИД, для тех, кому нужна теория глубже"
+    kind: course
+    required: false
+    language: en
 terms:
   - term: "ПИД"
     full: "Пропорционально-интегрально-дифференциальный регулятор"

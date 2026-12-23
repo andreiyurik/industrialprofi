@@ -3,19 +3,22 @@ title: "Цвет как инструмент кадра"
 position: 4
 kind: lesson
 resources:
-  - title: "Bruce Block. «The Visual Story», глава о цвете как визуальном компоненте"
+  - title: "Брюс Блок. «Визуальное повествование», глава о цвете как визуальном компоненте"
+    url: "https://search.rsl.ru/ru/record/01006615281"
+    note: "по-русски — ГИТР, 2-е изд., 2012 (оригинал The Visual Story)"
     kind: book
     required: true
-    language: en
   - title: "CIE 015:2018 — Colorimetry"
+    url: "https://cie.co.at/publications/colorimetry-4th-edition"
     kind: norm
     required: false
     language: en
     note: "Строгая база: как цвет описывают числами. Пригодится, когда дойдёшь до цветокоррекции"
-  - title: "Michael Freeman. «The Photographer's Eye», разделы о цвете и цветовых сочетаниях"
+  - title: "Майкл Фриман. «Взгляд фотографа», разделы о цвете и цветовых сочетаниях"
+    url: "https://search.rsl.ru/ru/record/01006566450"
+    note: "по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
     kind: book
     required: false
-    language: en
 ---
 Цвет в композиции: как оттенок, насыщенность и площадь пятна управляют вниманием и почему цвет выбирается на съёмке, а не в редакторе.
 ---

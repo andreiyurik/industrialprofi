@@ -3,14 +3,18 @@ title: "Кадр делают не камерой"
 position: 1
 kind: lesson
 resources:
-  - title: "Ansel Adams. «The Camera» / «The Negative» / «The Print» (The Ansel Adams Photography Series)"
+  - title: "Ансель Адамс. «Камера. Негатив. Отпечаток»"
+    url: "https://search.rsl.ru/ru/record/01011224461"
+    note: "по-русски — МИФ, 2022, все три книги в одном томе"
     kind: book
     required: true
-  - title: "Michael Freeman. «The Photographer's Eye: Composition and Design for Better Digital Photos»"
+  - title: "Майкл Фриман. «Взгляд фотографа»"
+    url: "https://search.rsl.ru/ru/record/01006566450"
+    note: "по-русски — «Добрая книга», 2012 (оригинал The Photographer's Eye)"
     kind: book
     required: false
-    language: en
   - title: "Дыко Л. П. «Основы композиции в фотографии»"
+    url: "https://search.rsl.ru/ru/record/01001425871"
     kind: book
     required: false
 ---

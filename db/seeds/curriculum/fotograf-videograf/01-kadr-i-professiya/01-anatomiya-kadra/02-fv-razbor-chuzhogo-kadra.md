@@ -4,12 +4,13 @@ position: 2
 kind: practice
 difficulty: beginner
 resources:
-  - title: "Bruce Block. «The Visual Story: Creating the Visual Structure of Film, TV, and Digital Media»"
+  - title: "Брюс Блок. «Визуальное повествование»"
+    url: "https://search.rsl.ru/ru/record/01006615281"
     kind: book
     required: true
-    language: en
-    note: "Главы о контрасте и аффинности — язык, которым удобно описывать чужой кадр"
+    note: "Главы о контрасте и аффинности — язык, которым удобно описывать чужой кадр; по-русски — ГИТР, 2-е изд., 2012 (оригинал The Visual Story)"
   - title: "Дыко Л. П. «Основы композиции в фотографии»"
+    url: "https://search.rsl.ru/ru/record/01001425871"
     kind: book
     required: false
 ---

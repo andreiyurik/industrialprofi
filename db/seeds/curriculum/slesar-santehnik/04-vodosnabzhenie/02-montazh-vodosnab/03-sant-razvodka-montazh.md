@@ -3,22 +3,31 @@ title: "Монтаж внутренней разводки ХВС/ГВС"
 position: 21
 kind: lesson
 resources:
-  - title: "СП 73.13330.2016 Внутренние санитарно-технические системы зданий, раздел 4 (монтаж трубопроводов)"
+  - title: "СП 73.13330.2016 Внутренние санитарно-технические системы зданий, раздел 6 (монтажно-сборочные работы)"
+    url: https://protect.gost.ru/sp/details/59cc2092-1db7-4155-b100-2e4148605f3d
     kind: norm
     required: true
     country_code: RU
-  - title: "СП 30.13330.2020 Внутренний водопровод и канализация зданий, раздел 10 (монтаж)"
+  - title: "СП 30.13330.2020 Внутренний водопровод и канализация зданий, раздел 11 (трубопроводы и арматура)"
+    url: https://protect.gost.ru/sp/details/8cd57a35-8503-4bb8-802a-324b64f3e0e7
     kind: norm
     required: true
     country_code: RU
   - title: "ГОСТ 32415-2013 Трубы напорные из термопластов (PPR, PE-X, PB): маркировка и классы давления"
+    url: https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/3/gost_32415-2013_mezhgosudarstvennyy_standart_truby_napornye.html
     kind: norm
     required: false
     country_code: RU
   - title: "СП 2.13130.2020 Системы противопожарной защиты (пожарная герметизация проходок)"
+    url: https://meganorm.ru/Index2/1/4293722/4293722259.htm
     kind: norm
     required: false
     country_code: RU
+  - title: "VALTEC. Пособие по монтажу трубопроводов"
+    url: https://valtec.ru/document/technical/techdoc/Posobie_po_montaju_truboprovodov.pdf
+    note: "Главы про металлополимерные и полипропиленовые трубы: крепления, соединения, опрессовка и типичные ошибки с фото"
+    kind: doc
+    required: false
 ---
 Узнаешь, как правильно прокладывать трубы ХВС/ГВС: правила размещения, крепления, компенсации теплового расширения и прохода через стены.
 ---

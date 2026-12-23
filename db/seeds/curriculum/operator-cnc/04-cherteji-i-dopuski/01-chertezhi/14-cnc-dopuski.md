@@ -4,13 +4,13 @@ position: 14
 kind: lesson
 resources:
   - title: "ГОСТ 25347-2013 ЕСДП. Поля допусков и рекомендуемые посадки"
-    url: "https://docs.cntd.ru/document/1200113316"
+    url: "https://files.stroyinf.ru/Index2/1/4293773/4293773161.htm"
     kind: norm
     required: true
     country_code: RU
     note: "рабочий справочник: в таблицах полей допусков ищи числовые отклонения для своих H7/g6"
   - title: "ГОСТ 25346-2013 ЕСДП. Основные нормы взаимозаменяемости"
-    url: "https://docs.cntd.ru/document/1200113315"
+    url: "https://meganorm.ru/Data2/1/4293773/4293773435.htm"
     kind: norm
     required: true
     country_code: RU
