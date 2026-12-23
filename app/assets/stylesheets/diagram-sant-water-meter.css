@@ -1,0 +1,107 @@
+.diagram.diagram-sant-water-meter {
+  --lap: 15s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .swm-title { font-size: 17px; font-weight: 700; }
+  .swm-note { font-size: 15px; }
+
+
+  .swm-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .swm-pipe--hot { stroke: var(--color-negative); }
+  .swm-pipe--thin { stroke-width: 6; }
+  .swm-dots { animation: 0.9s linear infinite swm-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .swm-dots--hot { stroke: var(--color-negative); }
+  .swm-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .swm-shut { fill: var(--color-ink); }
+  .swm-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+  .swm-wheel { animation: 2.4s linear infinite swm-spin; transform-box: fill-box; transform-origin: center; }
+
+  .swm-say:not(.swm-say--all) { visibility: hidden; }
+
+  .swm-anim { animation: var(--lap) linear infinite; }
+  .swm-item--stop { animation-name: swm-item-stop; }
+  .swm-say--stop { animation-name: swm-say-stop; }
+  .swm-item--filter { animation-name: swm-item-filter; }
+  .swm-say--filter { animation-name: swm-say-filter; }
+  .swm-item--meter { animation-name: swm-item-meter; }
+  .swm-say--meter { animation-name: swm-say-meter; }
+  .swm-item--check { animation-name: swm-item-check; }
+  .swm-say--check { animation-name: swm-say-check; }
+  .swm-item--stop2 { animation-name: swm-item-stop2; }
+  .swm-say--stop2 { animation-name: swm-say-stop2; }
+  .swm-say--all { animation-name: swm-never; }
+}
+
+@keyframes swm-item-stop {
+  0%, 18% { opacity: 1; }
+  20%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes swm-say-stop {
+  0%, 19.9% { visibility: visible; }
+  20%, 100% { visibility: hidden; }
+}
+
+@keyframes swm-item-filter {
+  0%, 18% { opacity: 0.3; }
+  20%, 38% { opacity: 1; }
+  40%, 100% { opacity: 0.3; }
+}
+
+@keyframes swm-say-filter {
+  0%, 19.9% { visibility: hidden; }
+  20%, 39.9% { visibility: visible; }
+  40%, 100% { visibility: hidden; }
+}
+
+@keyframes swm-item-meter {
+  0%, 38% { opacity: 0.3; }
+  40%, 58% { opacity: 1; }
+  60%, 100% { opacity: 0.3; }
+}
+
+@keyframes swm-say-meter {
+  0%, 39.9% { visibility: hidden; }
+  40%, 59.9% { visibility: visible; }
+  60%, 100% { visibility: hidden; }
+}
+
+@keyframes swm-item-check {
+  0%, 58% { opacity: 0.3; }
+  60%, 78% { opacity: 1; }
+  80%, 100% { opacity: 0.3; }
+}
+
+@keyframes swm-say-check {
+  0%, 59.9% { visibility: hidden; }
+  60%, 79.9% { visibility: visible; }
+  80%, 100% { visibility: hidden; }
+}
+
+@keyframes swm-item-stop2 {
+  0%, 78% { opacity: 0.3; }
+  80%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes swm-say-stop2 {
+  0%, 79.9% { visibility: hidden; }
+  80%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes swm-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes swm-flow {
+  to { stroke-dashoffset: -16; }
+}
+
+@keyframes swm-spin {
+  to { rotate: 1turn; }
+}

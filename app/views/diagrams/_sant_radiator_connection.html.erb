@@ -1,0 +1,44 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_radiator_connection" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-radiator-connection", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 160" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="src-item src-item--side src-anim" transform="translate(0 0)">
+        <path class="src-pipe src-pipe--hot" d="M4 44H40" />
+        <path class="src-pipe" d="M40 94H4" />
+        <rect class="src-part" x="34" y="34" width="92" height="70" rx="5" />
+        <path class="art-quiet" d="M49.3333 39V99M64.6667 39V99M80 39V99M95.3333 39V99M110.667 39V99" />
+        <path class="src-dots src-dots--hot" d="M4 44H40" />
+        <path class="src-dots src-dots--hot" d="M40 44H112V94H40" />
+        <path class="src-dots" d="M40 94H4" />
+        <text class="src-title" x="80" y="144" text-anchor="middle"><%= t("side", scope: scope) %></text>
+      </g>
+      <g class="src-item src-item--diagonal src-anim" transform="translate(160 0)">
+        <path class="src-pipe src-pipe--hot" d="M4 44H40" />
+        <path class="src-pipe" d="M120 94H156" />
+        <rect class="src-part" x="34" y="34" width="92" height="70" rx="5" />
+        <path class="art-quiet" d="M49.3333 39V99M64.6667 39V99M80 39V99M95.3333 39V99M110.667 39V99" />
+        <path class="src-dots src-dots--hot" d="M4 44H40" />
+        <path class="src-dots src-dots--hot" d="M40 44H60L104 94H120" />
+        <path class="src-dots" d="M120 94H156" />
+        <text class="src-title" x="80" y="144" text-anchor="middle"><%= t("diagonal", scope: scope) %></text>
+      </g>
+      <g class="src-item src-item--bottom src-anim" transform="translate(320 0)">
+        <path class="src-pipe src-pipe--hot" d="M4 94H40" />
+        <path class="src-pipe" d="M120 94H156" />
+        <rect class="src-part" x="34" y="34" width="92" height="70" rx="5" />
+        <path class="art-quiet" d="M49.3333 39V99M64.6667 39V99M80 39V99M95.3333 39V99M110.667 39V99" />
+        <path class="src-dots src-dots--hot" d="M4 94H40" />
+        <path class="src-dots src-dots--hot" d="M40 94H120" />
+        <path class="src-dots" d="M120 94H156" />
+        <text class="src-title" x="80" y="144" text-anchor="middle"><%= t("bottom", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ side diagonal bottom all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "src-say", "src-say--#{phase}", "src-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

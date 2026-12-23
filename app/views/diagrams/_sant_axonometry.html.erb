@@ -1,0 +1,38 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_axonometry" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-axonometry", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sax-item sax-item--riser sax-anim">
+        <path class="sax-pipe" d="M90 290V24" />
+        <path class="sax-arrow" d="M90 60L90 18M86.2 25.0L90 18L93.8 25.0" />
+        <text class="sax-title" x="104" y="40" text-anchor="start"><%= t("riser", scope: scope) %></text>
+      </g>
+      <path class="art-quiet" d="M90 96H250L300 46H350" />
+      <g class="sax-item sax-item--branch sax-anim">
+        <path class="sax-pipe" d="M90 220H270L330 160H440" />
+        <path class="sax-leader" d="M210 220V250M203 250H217M400 160V190M393 190H407" />
+        <text class="sax-note" x="400" y="212" text-anchor="middle"><%= t("tap", scope: scope) %></text>
+        <text class="sax-note" x="210" y="272" text-anchor="middle"><%= t("tap", scope: scope) %></text>
+      </g>
+      <g class="sax-item sax-item--valve sax-anim">
+        <path class="sax-part" d="M-13 -9V9L13 -9V9Z" transform="translate(140 220)" />
+        <text class="sax-title" x="140" y="250" text-anchor="middle"><%= t("valve", scope: scope) %></text>
+      </g>
+      <g class="sax-item sax-item--size sax-anim">
+        <path class="sax-leader" d="M300 190L282 152H222" />
+        <text class="sax-title" x="252" y="145" text-anchor="middle"><%= t("size", scope: scope) %></text>
+      </g>
+      <g class="sax-item sax-item--level sax-anim">
+        <path class="sax-leader" d="M420 156V126H474M414 146L420 156L426 146" />
+        <text class="sax-title" x="444" y="118" text-anchor="middle"><%= t("mark", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ riser branch valve size level all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sax-say", "sax-say--#{phase}", "sax-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

@@ -1,0 +1,33 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_socket_joint" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-socket-joint", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 240" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="ssj-part ssj-wall" d="M178 62H200V46H234V62H316L334 78H462V88H330L312 72H234V56H200V72H178Z" />
+      <path class="ssj-part ssj-wall" d="M178 158H200V174H234V158H316L334 142H462V132H330L312 148H234V164H200V148H178Z" />
+      <g class="ssj-item ssj-item--pipe ssj-anim">
+        <path class="ssj-pipe1" d="M18 74H296V84H18ZM18 136H296V146H18Z" />
+        <text class="ssj-title" x="90" y="60" text-anchor="middle"><%= t("pipe", scope: scope) %></text>
+      </g>
+      <g class="ssj-item ssj-item--ring ssj-anim">
+        <path class="ssj-ring" d="M202 56H232V73H202ZM202 147H232V164H202Z" />
+        <text class="ssj-title" x="217" y="34" text-anchor="middle"><%= t("ring", scope: scope) %></text>
+      </g>
+      <g class="ssj-item ssj-item--gap ssj-anim">
+        <path class="ssj-dim" d="M297 110H322M303 105L297 110L303 115M316 105L322 110L316 115" />
+        <path class="art-far" d="M296 88V200M323 88V200" />
+        <text class="ssj-title" x="310" y="220" text-anchor="middle"><%= t("gap", scope: scope) %></text>
+      </g>
+      <path class="ssj-arrow" d="M60 110L150 110M143.0 106.2L150 110L143.0 113.8" />
+      <text class="ssj-note" x="105" y="130" text-anchor="middle"><%= t("flow", scope: scope) %></text>
+      <text class="ssj-note" x="400" y="60" text-anchor="middle"><%= t("socket", scope: scope) %></text>
+      <text class="ssj-note" x="400" y="115" text-anchor="middle"><%= t("next", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ pipe ring gap all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "ssj-say", "ssj-say--#{phase}", "ssj-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

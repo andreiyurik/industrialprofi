@@ -1,0 +1,11 @@
+en:
+  diagrams:
+    sant_expansion_loop:
+      alt: "Expansion loop between two fixed supports: the cold pipe is straight, when heated the pipe grows and squeezes the loop"
+      cold: "cold"
+      hot: "heated"
+      loop: "loop"
+      phases:
+        cold: "Cold pipe: the loop stands square between two fixed supports"
+        hot: "Hot pipe is longer: the loop legs move in, the pipe does not bow"
+        all: "The blocks are fixed supports, the pipe needs room between them"

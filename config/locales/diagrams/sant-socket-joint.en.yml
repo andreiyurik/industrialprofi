@@ -1,0 +1,15 @@
+en:
+  diagrams:
+    sant_socket_joint:
+      alt: "Socket joint of drain pipes in section: the plain end is in the socket, a rubber ring sits in the groove, a 10 mm gap is left before the stop"
+      pipe: "plain end"
+      ring: "ring"
+      gap: "10 mm gap"
+      flow: "flow"
+      socket: "socket"
+      next: "pipe"
+      phases:
+        pipe: "The chamfered plain end enters the socket in the direction of flow"
+        ring: "The rubber ring sits in its groove and holds the water"
+        gap: "Push home, then pull back 10 mm: the pipe needs room when it warms"
+        all: "The socket always faces the flow"

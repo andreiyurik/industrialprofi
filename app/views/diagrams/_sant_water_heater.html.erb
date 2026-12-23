@@ -1,0 +1,40 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_water_heater" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-water-heater", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 330" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="swh-part" x="262" y="20" width="130" height="180" rx="16" />
+      <path class="swh-pipe" d="M16 250H292V176" />
+      <path class="swh-dots" d="M16 250H292V176" />
+      <g class="swh-item swh-item--hot swh-anim">
+        <path class="swh-pipe swh-pipe--hot" d="M362 60V250H466" />
+        <path class="swh-dots swh-dots--hot" d="M362 60V250H466" />
+        <text class="swh-title" x="420" y="238" text-anchor="middle"><%= t("hot", scope: scope) %></text>
+      </g>
+      <path class="swh-heater" d="M306 190V128Q312 118 318 128V190" />
+      <path class="swh-anode" d="M338 24V92" />
+      <text class="swh-note" x="327" y="108" text-anchor="middle"><%= t("tank", scope: scope) %></text>
+      <g class="swh-item swh-item--valve swh-anim">
+        <path class="swh-part" d="M-13 -9V9L13 -9V9Z" transform="translate(58 250)" />
+        <text class="swh-title" x="58" y="224" text-anchor="middle"><%= t("valve", scope: scope) %></text>
+      </g>
+      <g class="swh-item swh-item--filter swh-anim">
+        <path class="swh-part" d="M122 240H158V260H150L138 280L128 260H122Z" />
+        <text class="swh-title" x="140" y="224" text-anchor="middle"><%= t("filter", scope: scope) %></text>
+      </g>
+      <g class="swh-item swh-item--relief swh-anim">
+        <circle class="swh-part" cx="226" cy="250" r="13" />
+        <path class="swh-leader" d="M219 243L233 257M233 243L219 257M226 263V288" />
+        <path class="swh-drip" d="M226 292q-5 8 0 11q5 -3 0 -11Z" />
+        <text class="swh-title" x="222" y="224" text-anchor="middle"><%= t("relief", scope: scope) %></text>
+        <text class="swh-note" x="214" y="300" text-anchor="end"><%= t("drain", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ valve filter relief hot all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "swh-say", "swh-say--#{phase}", "swh-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

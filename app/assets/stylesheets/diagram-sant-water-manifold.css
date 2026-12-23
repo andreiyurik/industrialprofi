@@ -1,0 +1,60 @@
+.diagram.diagram-sant-water-manifold {
+  --lap: 8s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .swf-title { font-size: 17px; font-weight: 700; }
+  .swf-note { font-size: 15px; }
+
+
+  .swf-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .swf-pipe--hot { stroke: var(--color-negative); }
+  .swf-pipe--thin { stroke-width: 6; }
+  .swf-dots { animation: 0.9s linear infinite swf-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .swf-dots--hot { stroke: var(--color-negative); }
+  .swf-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .swf-shut { fill: var(--color-ink); }
+  .swf-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+
+  .swf-say:not(.swf-say--all) { visibility: hidden; }
+
+  .swf-anim { animation: var(--lap) linear infinite; }
+  .swf-item--tee { animation-name: swf-item-tee; }
+  .swf-say--tee { animation-name: swf-say-tee; }
+  .swf-item--manifold { animation-name: swf-item-manifold; }
+  .swf-say--manifold { animation-name: swf-say-manifold; }
+  .swf-say--all { animation-name: swf-never; }
+}
+
+@keyframes swf-item-tee {
+  0%, 48% { opacity: 1; }
+  50%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes swf-say-tee {
+  0%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes swf-item-manifold {
+  0%, 48% { opacity: 0.3; }
+  50%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes swf-say-manifold {
+  0%, 49.9% { visibility: hidden; }
+  50%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes swf-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes swf-flow {
+  to { stroke-dashoffset: -16; }
+}

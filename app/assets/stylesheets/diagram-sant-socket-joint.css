@@ -1,0 +1,77 @@
+.diagram.diagram-sant-socket-joint {
+  --lap: 12s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .ssj-title { font-size: 17px; font-weight: 700; }
+  .ssj-note { font-size: 15px; }
+
+  .ssj-arrow { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .ssj-dim { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-width: 2; }
+  .ssj-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .ssj-pipe--hot { stroke: var(--color-negative); }
+  .ssj-pipe--thin { stroke-width: 6; }
+  .ssj-dots { animation: 0.9s linear infinite ssj-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .ssj-dots--hot { stroke: var(--color-negative); }
+  .ssj-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .ssj-shut { fill: var(--color-ink); }
+  .ssj-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+  .ssj-pipe1 { fill: var(--color-link); fill-opacity: 0.35; stroke: var(--color-ink); stroke-width: 1.5; }
+  .ssj-ring { fill: var(--color-negative); }
+
+  .ssj-say:not(.ssj-say--all) { visibility: hidden; }
+
+  .ssj-anim { animation: var(--lap) linear infinite; }
+  .ssj-item--pipe { animation-name: ssj-item-pipe; }
+  .ssj-say--pipe { animation-name: ssj-say-pipe; }
+  .ssj-item--ring { animation-name: ssj-item-ring; }
+  .ssj-say--ring { animation-name: ssj-say-ring; }
+  .ssj-item--gap { animation-name: ssj-item-gap; }
+  .ssj-say--gap { animation-name: ssj-say-gap; }
+  .ssj-say--all { animation-name: ssj-never; }
+}
+
+@keyframes ssj-item-pipe {
+  0%, 31.3% { opacity: 1; }
+  33.3%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes ssj-say-pipe {
+  0%, 33.2% { visibility: visible; }
+  33.3%, 100% { visibility: hidden; }
+}
+
+@keyframes ssj-item-ring {
+  0%, 31.3% { opacity: 0.3; }
+  33.3%, 64.7% { opacity: 1; }
+  66.7%, 100% { opacity: 0.3; }
+}
+
+@keyframes ssj-say-ring {
+  0%, 33.2% { visibility: hidden; }
+  33.3%, 66.6% { visibility: visible; }
+  66.7%, 100% { visibility: hidden; }
+}
+
+@keyframes ssj-item-gap {
+  0%, 64.7% { opacity: 0.3; }
+  66.7%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes ssj-say-gap {
+  0%, 66.6% { visibility: hidden; }
+  66.7%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes ssj-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes ssj-flow {
+  to { stroke-dashoffset: -16; }
+}

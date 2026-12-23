@@ -1,0 +1,16 @@
+en:
+  diagrams:
+    sant_water_meter:
+      alt: "Water meter unit along the flow: valve, strainer, meter, check valve, valve"
+      stop: "valve"
+      filter: "strainer"
+      meter: "meter"
+      check: "check valve"
+      stop2: "valve"
+      phases:
+        stop: "The first valve cuts the flat off from the riser"
+        filter: "The strainer comes before the meter: sand would jam the wheel"
+        meter: "Fit the meter with the arrow on its body along the flow"
+        check: "The check valve stops water running back"
+        stop2: "The second valve lets you take the meter off without draining the flat"
+        all: "The order along the flow must not change"

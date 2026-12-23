@@ -1,0 +1,40 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_water_manifold" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-water-manifold", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 230" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="swf-item swf-item--tee swf-anim" transform="translate(0 0)">
+        <path class="swf-pipe" d="M20 60H210V150" />
+        <path class="swf-dots" d="M20 60H210V150" />
+        <path class="swf-pipe" d="M80 60V150M145 60V150" />
+        <path class="swf-dots" d="M80 60V150M145 60V150" />
+        <path class="swf-leader" d="M72 158H88" />
+        <path class="swf-leader" d="M137 158H153" />
+        <path class="swf-leader" d="M202 158H218" />
+        <text class="swf-title" x="120" y="30" text-anchor="middle"><%= t("tee", scope: scope) %></text>
+        <text class="swf-note" x="145" y="184" text-anchor="middle"><%= t("taps", scope: scope) %></text>
+      </g>
+      <g class="swf-item swf-item--manifold swf-anim" transform="translate(240 0)">
+        <path class="swf-pipe" d="M14 60H40" />
+        <path class="swf-dots" d="M14 60H40" />
+        <path class="swf-pipe" d="M70 72V150M120 72V150M170 72V150" />
+        <path class="swf-dots" d="M70 72V150M120 72V150M170 72V150" />
+        <rect class="swf-part" x="40" y="48" width="160" height="24" rx="4" />
+        <path class="swf-part" d="M-9 -13H9L-9 13H9Z" transform="translate(70 94)" />
+        <path class="swf-part" d="M-9 -13H9L-9 13H9Z" transform="translate(120 94)" />
+        <path class="swf-part" d="M-9 -13H9L-9 13H9Z" transform="translate(170 94)" />
+        <path class="swf-leader" d="M62 158H78" />
+        <path class="swf-leader" d="M112 158H128" />
+        <path class="swf-leader" d="M162 158H178" />
+        <text class="swf-title" x="120" y="30" text-anchor="middle"><%= t("manifold", scope: scope) %></text>
+        <text class="swf-note" x="120" y="184" text-anchor="middle"><%= t("taps", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ tee manifold all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "swf-say", "swf-say--#{phase}", "swf-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

@@ -1,0 +1,37 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_radiator_bypass" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-radiator-bypass", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 250" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="srb-item srb-item--open srb-anim" transform="translate(0 0)">
+        <path class="srb-pipe srb-pipe--hot" d="M60 6V56M60 150V206" />
+        <path class="srb-pipe srb-pipe--hot srb-pipe--thin" d="M60 56V150" />
+        <path class="srb-pipe srb-pipe--hot" d="M60 56H130M60 150H130" />
+        <rect class="srb-part" x="130" y="44" width="90" height="118" rx="5" />
+        <path class="art-quiet" d="M145 49V157M160 49V157M175 49V157M190 49V157M205 49V157" />
+        <path class="srb-dots srb-dots--hot" d="M60 6V206" />
+        <path class="srb-dots srb-dots--hot" d="M60 56H196V150H60" />
+        <path class="srb-part" d="M-13 -9V9L13 -9V9Z" transform="translate(98 56)" />
+        <path class="srb-part" d="M-13 -9V9L13 -9V9Z" transform="translate(98 150)" />
+        <text class="srb-title" x="120" y="236" text-anchor="middle"><%= t("open", scope: scope) %></text>
+      </g>
+      <g class="srb-item srb-item--shut srb-anim" transform="translate(240 0)">
+        <path class="srb-pipe srb-pipe--hot" d="M60 6V56M60 150V206" />
+        <path class="srb-pipe srb-pipe--hot srb-pipe--thin" d="M60 56V150" />
+        <path class="srb-pipe srb-pipe--hot" d="M60 56H130M60 150H130" />
+        <rect class="srb-part" x="130" y="44" width="90" height="118" rx="5" />
+        <path class="art-quiet" d="M145 49V157M160 49V157M175 49V157M190 49V157M205 49V157" />
+        <path class="srb-dots srb-dots--hot" d="M60 6V206" />
+        <path class="srb-part srb-shut" d="M-13 -9V9L13 -9V9Z" transform="translate(98 56)" />
+        <path class="srb-part srb-shut" d="M-13 -9V9L13 -9V9Z" transform="translate(98 150)" />
+        <text class="srb-title" x="120" y="236" text-anchor="middle"><%= t("shut", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ open shut all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "srb-say", "srb-say--#{phase}", "srb-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

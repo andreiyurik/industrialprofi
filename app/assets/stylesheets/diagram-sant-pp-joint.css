@@ -1,0 +1,63 @@
+.diagram.diagram-sant-pp-joint {
+  --lap: 8s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .spj-title { font-size: 17px; font-weight: 700; }
+  .spj-note { font-size: 15px; }
+
+  .spj-arrow { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+  .spj-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .spj-pipe--hot { stroke: var(--color-negative); }
+  .spj-pipe--thin { stroke-width: 6; }
+  .spj-dots { animation: 0.9s linear infinite spj-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .spj-dots--hot { stroke: var(--color-negative); }
+  .spj-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .spj-shut { fill: var(--color-ink); }
+  .spj-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+  .spj-pipe1 { fill: var(--color-link); fill-opacity: 0.3; stroke: var(--color-ink); stroke-width: 1.5; }
+  .spj-bead { fill: var(--metal); }
+  .spj-bad { fill: var(--color-negative); }
+
+  .spj-say:not(.spj-say--all) { visibility: hidden; }
+
+  .spj-anim { animation: var(--lap) linear infinite; }
+  .spj-item--good { animation-name: spj-item-good; }
+  .spj-say--good { animation-name: spj-say-good; }
+  .spj-item--over { animation-name: spj-item-over; }
+  .spj-say--over { animation-name: spj-say-over; }
+  .spj-say--all { animation-name: spj-never; }
+}
+
+@keyframes spj-item-good {
+  0%, 48% { opacity: 1; }
+  50%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes spj-say-good {
+  0%, 49.9% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes spj-item-over {
+  0%, 48% { opacity: 0.3; }
+  50%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes spj-say-over {
+  0%, 49.9% { visibility: hidden; }
+  50%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes spj-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes spj-flow {
+  to { stroke-dashoffset: -16; }
+}
