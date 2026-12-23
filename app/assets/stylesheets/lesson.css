@@ -444,23 +444,30 @@ lexxy-editor.lexxy-content--no-uploads :is(button[name="image"], button[name="fi
 }
 
 .lesson-section-edit {
-  color: var(--color-subtle-dark);
   display: flex;
   flex-wrap: wrap;
-  font-size: 0.85rem;
-  gap: 0.5rem 1.25rem;
+  font-size: 0.8rem;
+  gap: 0 1.25rem;
+  justify-content: flex-end;
   margin-block: var(--block-space) 0;
-
-  .lesson-edit-link .icon {
-    block-size: 0.9rem;
-    inline-size: 0.9rem;
-  }
 }
 
 .lesson-edit-link {
-  align-items: center;
-  display: inline-flex;
-  gap: 0.25rem;
+  color: oklch(var(--lch-gray-mid));
+  padding-block: 0.35rem;
+  text-decoration: none;
+  transition: color 150ms ease;
+
+  &:focus-visible {
+    color: var(--color-ink);
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      color: var(--color-ink);
+      text-decoration: underline;
+    }
+  }
 }
 
 /* Completion toggle on the left, "next lesson" always available on the right — marking done is encouraged, never required. */

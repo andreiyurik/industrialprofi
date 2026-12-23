@@ -288,4 +288,17 @@ end
     assert article
     assert_select "article##{article["@id"].split("#").last}"
   end
+
+  test "every section offers an edit and only the last one offers to report an error" do
+    lesson = lessons(:pteep)
+
+    [ { description: "Коротко", body: "Текст", task: "Задание" }, { description: "Коротко", body: "Текст", task: "" }, { description: "Коротко", body: "", task: "" } ].each do |sections|
+      lesson.update!(sections)
+      get lesson_path(lesson)
+
+      assert_select ".lesson-section-edit a[href*='section=']", sections.values.count(&:present?)
+      assert_equal 1, css_select(".lesson-section-edit").last.css("a[href*='about=error']").size
+      assert_select ".lesson-section-edit a[href*='about=error']", 1
+    end
+  end
 end
