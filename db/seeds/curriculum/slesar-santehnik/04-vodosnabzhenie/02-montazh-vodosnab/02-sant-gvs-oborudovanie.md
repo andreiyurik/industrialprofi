@@ -13,7 +13,7 @@ resources:
     kind: norm
     required: true
     country_code: RU
-  - title: "СанПиН 2.1.3684-21 Санитарно-эпидемиологические требования к воде (температура ГВС)"
+  - title: "СанПиН 2.1.3684-21. Санитарно-эпидемиологические требования к содержанию территорий городских и сельских поселений (раздел о горячей воде)"
     url: http://publication.pravo.gov.ru/Document/View/0001202102050027
     kind: norm
     required: true
