@@ -20,7 +20,7 @@
         </div>
         <div>
           <span class="admin-meta-card__label"><%= t("admin.suggestion_section") %>:</span>
-          <span class="admin-meta-card__value admin-meta-card__value--marker"><%= t("admin.field_#{@suggestion.section}") %></span>
+          <span class="admin-meta-card__value admin-meta-card__value--marker"><%= t("suggestions.section_#{@suggestion.section}") %></span>
         </div>
         <div>
           <span class="admin-meta-card__label"><%= t("admin.suggestion_author") %>:</span>
@@ -65,16 +65,16 @@
       <div class="review-split" data-segmented-target="panel" data-view="side">
         <div class="review-pane">
           <h3 class="review-pane__head review-pane__head--current"><%= t("admin.review.current") %></h3>
-          <div class="review-pane__body prose"><%= safe_prose(current_html) %></div>
+          <div class="review-pane__body prose"><%= review_prose(current_html, @lesson, @suggestion.section) %></div>
         </div>
         <div class="review-pane">
           <h3 class="review-pane__head review-pane__head--proposed"><%= t("admin.review.proposed") %></h3>
-          <div class="review-pane__body prose"><%= safe_prose(proposed_html) %></div>
+          <div class="review-pane__body prose"><%= review_prose(proposed_html, @lesson, @suggestion.section) %></div>
         </div>
       </div>
 
       <div class="review-diff" data-segmented-target="panel" data-view="diff" hidden>
-        <div class="review-pane__body revision-diff prose"><%= inline_diff(current_html, proposed_html) %></div>
+        <div class="review-pane__body revision-diff prose"><%= inline_diff(*[ current_html, proposed_html ].map { editor_prose(it, @lesson, @suggestion.section) }) %></div>
       </div>
     </div>
 

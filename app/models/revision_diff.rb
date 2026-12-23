@@ -80,14 +80,16 @@ class RevisionDiff
       text.scan(/\S+|\s+/)
     end
 
-    # Block boundaries become newlines first so multi-paragraph text keeps structure (rendered pre-wrap).
-    # Single-block content is unaffected (trailing newlines trimmed), so identical? stays correct.
+    BLOCK = %r{\s*</?(?:p|div|ul|ol|li|h[1-6]|blockquote|table|thead|tbody|tr|figure|figcaption|pre|hr|br)\b[^>]*>\s*}i
+    CELL_START = %r{\s*<t[dh]\b[^>]*>\s*(?:<p>\s*)?}i
+    CELL_END = %r{\s*(?:</p>\s*)?</t[dh]>\s*}i
+
+    # Line breaks come from the markup alone: the editor and Markdown space the same text differently.
     def plain_text(html)
       return "" if html.blank?
-      with_breaks = html.to_s
-                        .gsub(%r{<br\s*/?>}i, "\n")
-                        .gsub(%r{</(?:p|div|li|h[1-6]|blockquote|tr)>}i, "\n")
-      text = ActionController::Base.helpers.strip_tags(with_breaks)
-      CGI.unescapeHTML(text).gsub(/[^\S\n]+\n/, "\n").gsub(/\n{3,}/, "\n\n").strip
+
+      lines = html.to_s.gsub(CELL_START, "").gsub(CELL_END, " | ").gsub(BLOCK, "\n")
+      text = CGI.unescapeHTML(ActionController::Base.helpers.strip_tags(lines))
+      text.gsub(/[^\S\n]*\n(?:[^\S\n]*\n)*/, "\n").strip
     end
 end

@@ -9,6 +9,11 @@ module RevisionsHelper
     RevisionDiff.new(before_html, after_html).to_html
   end
 
+  # The reviewer sees the text as readers will, drawings included.
+  def review_prose(html, lesson, section)
+    enrich_prose(safe_prose(editor_prose(html, lesson, section))).html_safe
+  end
+
   def safe_prose(html)
     sanitize(html, tags: PROSE_TAGS, attributes: PROSE_ATTRS)
   end

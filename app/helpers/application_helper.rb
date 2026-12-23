@@ -59,9 +59,16 @@ module ApplicationHelper
 
   def markdown(text, anchor_headings: false, fill_links_for: nil)
     return "" if text.blank?
+    enrich_prose(plain_markdown(text), anchor_headings: anchor_headings, fill_links_for: fill_links_for).html_safe
+  end
+
+  def plain_markdown(text)
     html = Markdown.to_html(text, syntax_highlighter: "rouge", syntax_highlighter_opts: { formatter: RougeFormatter })
-    html = sanitize(Lesson.encode_placeholder_srcs(html), tags: MARKDOWN_TAGS, attributes: MARKDOWN_ATTRS)
-    enrich_prose(html, anchor_headings: anchor_headings, fill_links_for: fill_links_for).html_safe
+    sanitize(Lesson.encode_placeholder_srcs(html), tags: MARKDOWN_TAGS, attributes: MARKDOWN_ATTRS)
+  end
+
+  def editor_prose(html, lesson, field)
+    EditorMarkup.new(html, source: plain_markdown(lesson.send(field).to_s)).to_html
   end
 
   # fill_links_for: only from reader-facing renders — must never leak into content that gets STORED.
@@ -206,7 +213,7 @@ module ApplicationHelper
   end
 
   # Bump when the render pipeline changes — template-digest busting doesn't reach a helper cache.
-  LESSON_CONTENT_RENDER_VERSION = 10
+  LESSON_CONTENT_RENDER_VERSION = 11
 
   def return_to_params
     controller_path == "lessons" ? { return_to: request.path } : {}
@@ -218,7 +225,7 @@ module ApplicationHelper
       Rails.cache.fetch([ lesson.cache_key_with_version, "lesson_content", field, LESSON_CONTENT_RENDER_VERSION, Diagram.version, I18n.locale ]) do
         rich = lesson.send(:"rich_#{field}")
         if rich.present?
-          enrich_prose(rich.to_s, anchor_headings: field == :body, fill_links_for: lesson)
+          enrich_prose(editor_prose(rich.to_s, lesson, field), anchor_headings: field == :body, fill_links_for: lesson)
         else
           markdown(lesson.send(field), anchor_headings: field == :body, fill_links_for: lesson)
         end
