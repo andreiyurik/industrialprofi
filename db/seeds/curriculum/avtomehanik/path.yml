@@ -2,5 +2,6 @@ title: "Автомеханик"
 description: "Сначала диагноз, потом ключ. Автомеханик разбирает устройство машины, тормоза и электрику, читает OBD-II и держит регламент ТО."
 position: 10
 status: published
+icon: engine-light
 kind: role
 listed: true

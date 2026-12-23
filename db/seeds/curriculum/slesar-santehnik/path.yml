@@ -2,6 +2,7 @@ title: "Слесарь-сантехник"
 description: "Слесарь-сантехник отвечает за воду и тепло в доме: трубы и соединения, водоснабжение, канализация, отопление — и ни одной капли мимо."
 position: 9
 status: published
+icon: pipe-wrench-light
 kind: role
 
 listed: true

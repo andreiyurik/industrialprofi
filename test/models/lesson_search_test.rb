@@ -56,6 +56,15 @@ class LessonSearchTest < ActiveSupport::TestCase
     assert_match(/\Aзаземлени/, search.understood_as)
   end
 
+  test "a workshop word finds the article that uses the book word" do
+    lesson = lessons(:pteep)
+    lesson.update!(body: "Проверь указатель напряжения перед работой.")
+
+    search = LessonSearch.new("контролька")
+    assert_includes search.results.map(&:lesson), lesson
+    assert_equal "указатель напряжения", search.understood_as
+  end
+
   test "a clause number matches whole, not digit by digit" do
     lessons(:zazemlenie).update!(body: "Смотри ПУЭ 1.7.79 и таблицу 1 на странице 83")
 
