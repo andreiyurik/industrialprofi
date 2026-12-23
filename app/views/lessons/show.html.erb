@@ -19,9 +19,10 @@
 <% end %>
 
 <%# reading_mode cookie renders the stripped layout server-side, so switching lessons never flashes the chrome. %>
-<div class="lesson-layout<%= " lesson-layout--reading" if cookies[:reading_mode] == "1" %>"
+<div class="lesson-layout<%= " lesson-layout--reading" if cookies[:reading_mode] == "1" %><%= " lesson-layout--sidebar-collapsed" if cookies[:lesson_sidebar] == "collapsed" %>"
      data-controller="lesson-sidebar reading-mode"
      data-lesson-sidebar-open-class="lesson-layout--sidebar-open"
+     data-lesson-sidebar-collapsed-class="lesson-layout--sidebar-collapsed"
      data-reading-mode-active-class="lesson-layout--reading"
      data-action="keydown.esc@window->lesson-sidebar#close keydown.esc@window->reading-mode#exit">
   <%= render "lessons/sidebar", course: @course, current_lesson: @lesson,
@@ -44,7 +45,8 @@
        data-copy-link-copied-class="lesson__copy--copied"
        data-copy-link-goal-value="link_copied">
     <div class="lesson__trail">
-      <button type="button" class="lesson-contents-toggle" data-action="lesson-sidebar#open"
+      <button type="button" class="lesson-contents-toggle"
+              data-lesson-sidebar-target="opener" data-action="lesson-sidebar#open"
               title="<%= t("lessons.sidebar_label") %>">
         <%= icon_tag "list" %>
         <%= t("lessons.contents") %>

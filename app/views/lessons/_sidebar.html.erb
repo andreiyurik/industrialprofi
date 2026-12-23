@@ -16,6 +16,12 @@
               data-action="lesson-sidebar#close" aria-label="<%= t("common.close") %>">
         <%= icon_tag "x" %>
       </button>
+      <button type="button" class="lesson-sidebar__collapse"
+              data-lesson-sidebar-target="collapser" data-action="lesson-sidebar#collapse"
+              title="<%= t("lessons.sidebar_collapse_hint") %>">
+        <%= icon_tag "sidebar-simple" %>
+        <%= t("lessons.sidebar_collapse") %>
+      </button>
     </header>
 
     <nav class="lesson-sidebar__nav">
