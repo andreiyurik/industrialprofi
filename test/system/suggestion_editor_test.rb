@@ -10,7 +10,8 @@ class SuggestionEditorTest < ApplicationSystemTestCase
     assert_selector "lexxy-editor figure"
     assert_no_selector "lexxy-toolbar button[name='image']"
 
-    click_on I18n.t("suggestions.submit")
+    # The button moves down while the editor loads, so on a slow machine a mouse click lands beside it.
+    find_button(I18n.t("suggestions.submit")).execute_script("this.click()")
 
     # The article is rendered here for the first time, which alone can outlast the default wait.
     assert_text I18n.t("flash.suggestion_submitted"), wait: 20
