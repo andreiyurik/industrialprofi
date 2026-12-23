@@ -1,10 +1,7 @@
+<%# locals: (lesson:, section:, report: false) -%>
 <p class="lesson-section-edit">
-  <%= link_to new_lesson_suggestion_path(lesson, section: section), class: "lesson-edit-link link-quiet link-quiet--underline" do %>
-    <%= icon_tag "pencil-simple" %>
-    <span><%= t("lessons.suggest_edit") %></span>
-  <% end %>
-  <%= link_to new_feedback_path(about: "error", from: lesson_path(lesson)), rel: "nofollow", class: "lesson-edit-link link-quiet link-quiet--underline" do %>
-    <%= icon_tag "warning" %>
-    <span><%= t("lessons.report_error") %></span>
+  <%= link_to t("lessons.suggest_edit"), new_lesson_suggestion_path(lesson, section: section), class: "lesson-edit-link" %>
+  <% if report %>
+    <%= link_to t("lessons.report_error"), new_feedback_path(about: "error", from: lesson_path(lesson)), rel: "nofollow", class: "lesson-edit-link" %>
   <% end %>
 </p>
