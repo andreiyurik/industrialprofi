@@ -2,24 +2,27 @@
 <% scope = "diagrams.auto_starter" %>
 <%= render layout: "diagrams/figure", locals: { slug: "auto-starter", caption: caption } do %>
   <div class="diagram__stage">
-    <svg class="diagram__art" viewBox="0 0 480 265" role="img" aria-label="<%= t("alt", scope: scope) %>">
-      <path class="ast-part" d="M34 20H52V32H62V44H52V56H62V68H52V80H62V92H52V104H62V116H52V128H62V140H52V152H62V164H52V176H62V188H52V210H34Z" />
-      <text class="ast-note" x="43" y="234" text-anchor="middle"><%= t("fly", scope: scope) %></text>
+    <svg class="diagram__art" viewBox="0 0 480 245" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="ast-part" d="M60 34H78V108H60Z" />
+      <path class="ast-gear" d="M54 108H84V128H54Z" />
+      <path class="ast-leader" d="M60 128V108M66 128V108M72 128V108M78 128V108" />
+      <text class="ast-note" x="69" y="24" text-anchor="middle"><%= t("fly", scope: scope) %></text>
       <g class="ast-item ast-item--relay ast-anim">
         <rect class="ast-part" x="222" y="34" width="150" height="50" rx="6" />
         <path class="ast-coil" d="M246 46V72M258 46V72M270 46V72M282 46V72M294 46V72M306 46V72" />
-        <path class="ast-rod ast-pull" d="M226 59H178" />
-        <path class="ast-rod ast-fork" d="M178 59L142 138" />
+        <path class="ast-rod ast-pull" d="M236 59H110" />
         <text class="ast-title" x="297" y="24" text-anchor="middle"><%= t("relay", scope: scope) %></text>
       </g>
-      <path class="ast-rod" d="M104 150H226" />
+      <path class="ast-rod ast-shaft" d="M58 150H226" />
       <g class="ast-item ast-item--pinion ast-anim">
         <g class="ast-slide">
-          <path class="ast-gear" d="M86 128H112V172H86Z" />
-          <path class="ast-leader" d="M86 139H112M86 150H112M86 161H112" />
-          <path class="ast-part" d="M114 134H136V166H114Z" />
+          <path class="ast-gear" d="M92 130H118V170H92Z" />
+          <path class="ast-leader" d="M92 138H118M92 146H118M92 154H118M92 162H118" />
+          <path class="ast-part" d="M120 134H142V166H120Z" />
         </g>
-        <text class="ast-title" x="124" y="200" text-anchor="middle"><%= t("pinion", scope: scope) %></text>
+        <path class="ast-rod ast-fork" d="M118 59V146" />
+        <circle class="ast-part" cx="118" cy="88" r="5" />
+        <text class="ast-title" x="118" y="200" text-anchor="middle"><%= t("pinion", scope: scope) %></text>
       </g>
       <g class="ast-item ast-item--motor ast-anim">
         <rect class="ast-part" x="216" y="108" width="196" height="84" rx="8" />

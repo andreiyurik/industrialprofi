@@ -10,6 +10,6 @@ en:
       sensor: "sensor"
       m: "M"
       phases:
-        hyd: "Hydraulic: the engine drives a pump, the fluid pushes the rack"
+        hyd: "Hydraulic: a pump moves the fluid, a valve on the rack sends it to the right side"
         el: "Electric: a sensor feels the hands, a motor helps the rack"
         all: "Hydraulic: look for leaks and air. Electric: start with a scanner"

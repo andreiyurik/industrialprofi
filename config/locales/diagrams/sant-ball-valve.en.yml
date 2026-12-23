@@ -6,5 +6,5 @@ en:
       shut: "shut"
       phases:
         open: "Handle along the pipe: the bore is open to the water"
-        shut: "Handle across the pipe (here it points at you): the ball blocks the way"
+        shut: "Handle across the pipe (here it points at you): the bore has turned away, the ball blocks the way"
         all: "A quarter turn shuts the valve"

@@ -11,7 +11,7 @@ en:
       outlet: "outlet"
       phases:
         branch: "Sink and bath: the DN50 pipe drops 3 cm per metre towards the stack"
-        wc: "Toilet: DN110 pipe, 2 cm per metre, it joins the stack lowest"
+        wc: "Toilet: DN110 pipe, 2 cm per metre"
         riser: "The stack collects from every floor, its top is open to air"
         outlet: "The outlet takes the flow out of the building"
         all: "Water runs by itself, so every stretch has a slope"

@@ -19,7 +19,10 @@
   .ast-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
   .ast-gear { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
   .ast-coil { fill: none; stroke: var(--metal); stroke-width: 5; }
+  .ast-shaft { stroke-width: 7; }
   .ast-slide { animation: var(--lap) linear infinite ast-slide; }
+  .ast-pull { animation: var(--lap) linear infinite ast-pull; }
+  .ast-fork { animation: var(--lap) linear infinite ast-fork; rotate: -15deg; transform-box: view-box; transform-origin: 118px 88px; }
 
   .ast-say:not(.ast-say--all) { visibility: hidden; }
 
@@ -74,6 +77,18 @@
 
 @keyframes ast-slide {
   0%, 25% { translate: 0 0; }
-  32%, 90% { translate: -28px 0; }
+  32%, 90% { translate: -30px 0; }
   98%, 100% { translate: 0 0; }
+}
+
+@keyframes ast-pull {
+  0%, 25% { translate: 0 0; }
+  32%, 90% { translate: 15px 0; }
+  98%, 100% { translate: 0 0; }
+}
+
+@keyframes ast-fork {
+  0%, 25% { rotate: -15deg; }
+  32%, 90% { rotate: 15deg; }
+  98%, 100% { rotate: -15deg; }
 }
