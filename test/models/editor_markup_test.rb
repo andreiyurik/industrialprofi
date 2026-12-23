@@ -59,6 +59,12 @@ class EditorMarkupTest < ActionView::TestCase
     assert_equal html, EditorMarkup.new(html).to_html
   end
 
+  test "a language the author picked stays for the highlighter" do
+    html = '<pre data-language="st">IF ready THEN<br>END_IF</pre>'
+
+    assert_equal html, EditorMarkup.new(html).to_html
+  end
+
   private
     def squeeze(html) = html.gsub(/>\s+/, ">").gsub(/\s+</, "<").gsub(%r{<br ?/?>}, "<br>")
 end

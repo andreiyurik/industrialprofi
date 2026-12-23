@@ -1,5 +1,8 @@
 # Turns what the editor stores into the markup Markdown gives, so an accepted edit looks like the article it changed.
 class EditorMarkup
+  # The editor labels every block with no language of its own this way.
+  UNSET_LANGUAGE = "javascript"
+
   # `source` is the article's own Markdown HTML: the editor drops links in captions and the language of code.
   def initialize(html, source: nil)
     @fragment = Nokogiri::HTML5.fragment(html.to_s)
@@ -74,10 +77,10 @@ class EditorMarkup
 
     def restore_code
       @fragment.css("pre").each do |block|
-        block.css("br").each { it.replace(@fragment.document.create_text_node("\n")) }
         if (original = source_code[code_key(block)])
           block.replace(original.dup)
-        else
+        elsif [ nil, UNSET_LANGUAGE ].include?(block["data-language"])
+          block.css("br").each { it.replace(@fragment.document.create_text_node("\n")) }
           block.keys.each { block.remove_attribute(it) }
           block["class"] = "highlight"
         end
@@ -88,5 +91,9 @@ class EditorMarkup
       @source_code ||= @source.css("pre").to_h { |block| [ code_key(block), block.ancestors("div.highlighter-rouge").last || block ] }
     end
 
-    def code_key(block) = block.text.rstrip
+    def code_key(block)
+      text = block.dup
+      text.css("br").each { it.replace("\n") }
+      text.text.rstrip
+    end
 end
