@@ -1739,8 +1739,6 @@ ru:
     back_to_path: "К карте профессии"
     back_to_course: "К главе"
     sidebar_label: "Содержание главы"
-    sidebar_collapse: "Свернуть"
-    sidebar_collapse_hint: "Свернуть содержание главы"
     sign_in_to_track_html: "Отмечайте прогресс — %{sign_up_link}. Уже есть? %{sign_in_link}."
     previous_lesson: "Предыдущая статья"
     next_lesson: "Следующая статья"
