@@ -40,6 +40,21 @@ class ResourceLibraryTest < ActiveSupport::TestCase
     assert_equal [ [ "СП 99.13330.2016 «Системы зданий»", 3 ], [ "СП 99.13330.2020 «Системы зданий»", 1 ] ], entries.map { [ it.title, it.lesson_count ] }.sort
   end
 
+  test "orders of one number and different dates stay apart, an undated one is not guessed" do
+    titles = [ "Приказ Минтруда № 977н от 17.12.2020 — Правила эксплуатации тепловых установок",
+               "Приказ Минтруда № 977н от 16.11.2020 — Правила работы в замкнутых пространствах",
+               "Приказ Минтруда № 977н — Правила", "Приказ Минтруда № 978н от 15.12.2020 — Правила эксплуатации электроустановок",
+               "Приказ Минтруда № 978н, раздел 2" ]
+    titles.each_with_index do |title, index|
+      courses(:el_basics).lessons.create!(title: "Приказ #{index}", slug: "prikaz-#{index}", stage: "S", kind: "lesson")
+                         .resources.create!(title:, kind: "norm", url: ("https://example.org/978" if index == 4))
+    end
+
+    orders = ResourceLibrary.for(path: paths(:electrician)).select { it.title.match?(/97[78]н/) }
+    assert_equal titles.first(4).sort, orders.map(&:title).sort
+    assert_equal "https://example.org/978", orders.find { it.title.include?("978н") }.url
+  end
+
   test "a title naming two standards is not folded into either" do
     lesson = courses(:el_basics).lessons.create!(title: "Два", slug: "dva", stage: "S", kind: "lesson")
     lesson.resources.create!(title: "ГОСТ 777-80 Швы", kind: "norm")
