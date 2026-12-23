@@ -12,16 +12,6 @@
       <% if signed_in? %>
         <%= render "shared/progress_bar", completed: completed_ids.size, total: course.lessons_count %>
       <% end %>
-      <button type="button" class="lesson-sidebar__close"
-              data-action="lesson-sidebar#close" aria-label="<%= t("common.close") %>">
-        <%= icon_tag "x" %>
-      </button>
-      <button type="button" class="lesson-sidebar__collapse"
-              data-lesson-sidebar-target="collapser" data-action="lesson-sidebar#collapse"
-              title="<%= t("lessons.sidebar_collapse_hint") %>">
-        <%= icon_tag "sidebar-simple" %>
-        <%= t("lessons.sidebar_collapse") %>
-      </button>
     </header>
 
     <nav class="lesson-sidebar__nav">
@@ -49,4 +39,10 @@
       <% end %>
     </nav>
   </div>
+
+  <button type="button" class="lesson-sidebar__close"
+          data-lesson-sidebar-target="close" data-action="lesson-sidebar#close"
+          aria-label="<%= t("common.close") %>">
+    <%= icon_tag "x" %>
+  </button>
 </aside>

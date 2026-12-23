@@ -1689,8 +1689,6 @@ en:
     back_to_path: "To the profession roadmap"
     back_to_course: "To the chapter"
     sidebar_label: "Chapter contents"
-    sidebar_collapse: "Hide"
-    sidebar_collapse_hint: "Hide chapter contents"
     sign_in_to_track_html: "Track your progress — %{sign_up_link}. Already have one? %{sign_in_link}."
     previous_lesson: "Previous article"
     next_lesson: "Next article"

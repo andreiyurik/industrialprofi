@@ -133,7 +133,8 @@
 .header__menu-guest,
 .header__menu-close,
 .brand.header__menu-brand, /* must outgun .brand's display, declared below */
-.header__menu-signup {
+.header__menu-signup,
+.nav__link.header__menu-support {
   display: none;
 }
 
@@ -540,7 +541,7 @@
     align-items: flex-start;
     background: none;
     border: 0;
-    color: var(--color-ink);
+    color: var(--color-always-white);
     cursor: pointer;
     display: flex;
     inline-size: 4rem;
@@ -682,8 +683,21 @@
 
 }
 
-/* True phones: wordmark would crowd the row; profi mark stands alone. Stays LAST to win over the block above. */
+/* True phones: mark, language, search, menu — the rest lives in the sheet. Stays LAST to win over the block above. */
 @media (max-width: 599px) {
+  .header__support,
+  .header__cta {
+    display: none;
+  }
+
+  .header__right {
+    column-gap: 0.75rem;
+  }
+
+  .header__menu-panel .nav__link.header__menu-support {
+    display: flex;
+  }
+
   /* Visually hidden, not aria-hidden — display:none here left the home link with no accessible name. */
   .header__brand .brand__text {
     block-size: 1px;

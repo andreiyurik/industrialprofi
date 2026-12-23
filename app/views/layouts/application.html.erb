@@ -134,6 +134,11 @@
                     aria: { current: ("page" if current_page?(projects_path)) } do %>
                 <%= icon_tag "wrench" %><%= t("nav.projects") %><%= render "shared/nav_underline" %>
               <% end %>
+              <%# Phones only: there the bar has no room for this link. %>
+              <%= link_to support_us_path, class: "nav__link link-quiet header__menu-support",
+                    aria: { current: ("page" if current_page?(support_us_path)) } do %>
+                <%= icon_tag "hand-heart-light" %><%= t("nav.support") %>
+              <% end %>
               <% if in_admin? %>
                 <span class="badge badge--marker header__context-badge">
                   <%= Current.user.can_administer? ? t("nav.admin") : t("nav.editing") %>
@@ -227,7 +232,7 @@
               <%= render "shared/account_links", unseen_outcomes: unseen_outcomes %>
             </div>
           <% else %>
-            <%# The primary CTA stays visible on mobile (not buried in the menu). %>
+            <%# Phones drop it from the bar: it pushed the menu button off the screen; the sheet has the same link. %>
             <%= link_to t("auth.sign_up"), new_signup_path(return_to_params), rel: "nofollow", class: "btn btn--small btn--reversed header__cta" %>
           <% end %>
         </div>

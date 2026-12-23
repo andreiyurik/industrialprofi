@@ -54,6 +54,17 @@
   &::after {
     transform: translate(0.4rem, 0.3rem) rotate(0.5deg);
   }
+
+  /* On a phone the letter is so tall that even half a degree swings a corner past the screen. */
+  @media (max-width: 599px) {
+    &::before {
+      transform: translate(-0.3rem, 0.4rem);
+    }
+
+    &::after {
+      transform: translate(0.3rem, 0.25rem);
+    }
+  }
 }
 
 .about-letter__body {

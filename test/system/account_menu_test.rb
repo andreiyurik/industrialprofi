@@ -27,6 +27,19 @@ class AccountMenuTest < ApplicationSystemTestCase
     assert_equal popover, sheet, "меню аккаунта разъехались между поповером и ящиком"
   end
 
+  test "a guest on the narrowest phone sees the menu button and finds sign-up and support inside" do
+    resize(320)
+    visit root_path
+    toggle_right = evaluate_script("document.querySelector('.header__menu-toggle').getBoundingClientRect().right")
+    assert_operator toggle_right, :<=, evaluate_script("innerWidth")
+
+    find(".header__menu-toggle").click
+    within ".header__menu-panel" do
+      assert_link "Создать аккаунт"
+      assert_link "Поддержать"
+    end
+  end
+
   private
     def resize(width)
       page.driver.browser.manage.window.resize_to(width, 900)
