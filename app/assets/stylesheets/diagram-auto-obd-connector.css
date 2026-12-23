@@ -1,0 +1,77 @@
+.diagram.diagram-auto-obd-connector {
+  --lap: 9s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .aob-title { font-size: 17px; font-weight: 700; }
+  .aob-note { font-size: 15px; }
+
+
+  .aob-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .aob-pipe--hot { stroke: var(--color-negative); }
+  .aob-pipe--thin { stroke-width: 6; }
+  .aob-dots { animation: 0.9s linear infinite aob-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .aob-dots--hot { stroke: var(--color-negative); }
+  .aob-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .aob-shut { fill: var(--color-ink); }
+  .aob-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+  .aob-pin { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 1.5; }
+  .aob-no { font-size: 15px; }
+  .aob-item .aob-pin { fill: var(--metal); fill-opacity: 0.5; }
+
+  .aob-say:not(.aob-say--all) { visibility: hidden; }
+
+  .aob-anim { animation: var(--lap) linear infinite; }
+  .aob-item--power { animation-name: aob-item-power; }
+  .aob-say--power { animation-name: aob-say-power; }
+  .aob-item--ground { animation-name: aob-item-ground; }
+  .aob-say--ground { animation-name: aob-say-ground; }
+  .aob-item--can { animation-name: aob-item-can; }
+  .aob-say--can { animation-name: aob-say-can; }
+  .aob-say--all { animation-name: aob-never; }
+}
+
+@keyframes aob-item-power {
+  0%, 31.3% { opacity: 1; }
+  33.3%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes aob-say-power {
+  0%, 33.2% { visibility: visible; }
+  33.3%, 100% { visibility: hidden; }
+}
+
+@keyframes aob-item-ground {
+  0%, 31.3% { opacity: 0.3; }
+  33.3%, 64.7% { opacity: 1; }
+  66.7%, 100% { opacity: 0.3; }
+}
+
+@keyframes aob-say-ground {
+  0%, 33.2% { visibility: hidden; }
+  33.3%, 66.6% { visibility: visible; }
+  66.7%, 100% { visibility: hidden; }
+}
+
+@keyframes aob-item-can {
+  0%, 64.7% { opacity: 0.3; }
+  66.7%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes aob-say-can {
+  0%, 66.6% { visibility: hidden; }
+  66.7%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes aob-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes aob-flow {
+  to { stroke-dashoffset: -16; }
+}

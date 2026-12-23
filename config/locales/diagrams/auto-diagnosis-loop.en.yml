@@ -1,0 +1,19 @@
+en:
+  diagrams:
+    auto_diagnosis_loop:
+      alt: "Fault-finding order: symptoms, codes, causes, test, repair, recheck; if a cause is not confirmed, go back to the list of causes"
+      ask: "symptoms"
+      codes: "codes"
+      guess: "causes"
+      test: "test"
+      fix: "repair"
+      check: "recheck"
+      miss: "not it"
+      phases:
+        ask: "Ask when it happens and under what conditions"
+        codes: "Read the codes and the freeze frame"
+        guess: "List the possible causes instead of grabbing the first"
+        test: "Test from simple and cheap to complex"
+        fix: "Repair only what the test confirmed"
+        check: "Repeat the conditions and make sure the code stays away"
+        all: "Not confirmed? Go back to the list, do not swap parts at random"

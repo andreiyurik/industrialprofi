@@ -1,0 +1,12 @@
+en:
+  diagrams:
+    auto_obd_connector:
+      alt: "OBD-II connector in the car, front view: sixteen pins in two rows; 16 is power, 4 and 5 are ground, 6 and 14 are the CAN bus"
+      ground: "4, 5 · ground"
+      can: "6, 14 · CAN"
+      power: "16 · +12 V"
+      phases:
+        power: "Pin 16: battery positive, live even with the ignition off"
+        ground: "Pins 4 and 5: chassis ground and signal ground"
+        can: "Pins 6 and 14: the scanner talks to the car through them"
+        all: "The top row is 1 to 8, the bottom row 9 to 16"

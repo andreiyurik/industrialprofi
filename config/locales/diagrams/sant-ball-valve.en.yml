@@ -1,0 +1,10 @@
+en:
+  diagrams:
+    sant_ball_valve:
+      alt: "Ball valve in section: open, the bore of the ball lies along the pipe, shut, it lies across"
+      open: "open"
+      shut: "shut"
+      phases:
+        open: "Handle along the pipe: the bore is open to the water"
+        shut: "Handle across the pipe (here it points at you): the ball blocks the way"
+        all: "A quarter turn shuts the valve"

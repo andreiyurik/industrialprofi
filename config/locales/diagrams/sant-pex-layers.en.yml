@@ -1,0 +1,13 @@
+en:
+  diagrams:
+    sant_pex_layers:
+      alt: "Multilayer pipe seen from the end: an inner layer of cross-linked polyethylene, aluminium and an outer layer of polyethylene"
+      inner: "PEX"
+      foil: "aluminium"
+      outer: "polyethylene"
+      water: "water"
+      phases:
+        inner: "The inner layer touches the water and does not rust"
+        foil: "Aluminium keeps oxygen out and holds the bend"
+        outer: "The outer layer protects the aluminium from scratches and damp"
+        all: "The layers are glued together, the aluminium is drawn thicker than life"

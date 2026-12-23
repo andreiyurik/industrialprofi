@@ -1,0 +1,31 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.sant_air_valve" %>
+<%= render layout: "diagrams/figure", locals: { slug: "sant-air-valve", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 220" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="sav-item sav-item--open sav-anim" transform="translate(0 0)">
+        <path class="sav-part" d="M96 206V100H102V206ZM138 206V100H144V206Z" />
+        <path class="sav-leader" d="M70 128V60Q70 48 82 48H158Q170 48 170 60V128" />
+        <path class="sav-lid" d="M90 78H150" />
+        <path class="sav-arrow" d="M83 140L83 88M79.2 95.0L83 88L86.8 95.0" />
+        <path class="sav-arrow" d="M157 140L157 88M153.2 95.0L157 88L160.8 95.0" />
+        <path class="sav-arrow" d="M120 112L120 170M123.8 163.0L120 170L116.2 163.0" />
+        <text class="sav-title" x="120" y="26" text-anchor="middle"><%= t("open", scope: scope) %></text>
+      </g>
+      <g class="sav-item sav-item--shut sav-anim" transform="translate(240 0)">
+        <path class="sav-part" d="M96 206V100H102V206ZM138 206V100H144V206Z" />
+        <path class="sav-leader" d="M70 128V60Q70 48 82 48H158Q170 48 170 60V128" />
+        <path class="sav-lid" d="M90 97H150" />
+        <path class="sav-gas" d="M112 190L112 112M108.2 119.0L112 112L115.8 119.0" />
+        <path class="sav-gas" d="M128 190L128 112M124.2 119.0L128 112L131.8 119.0" />
+        <text class="sav-title" x="120" y="26" text-anchor="middle"><%= t("shut", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ open shut all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "sav-say", "sav-say--#{phase}", "sav-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

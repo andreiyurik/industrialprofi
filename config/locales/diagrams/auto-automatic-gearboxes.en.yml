@@ -1,0 +1,15 @@
+en:
+  diagrams:
+    auto_automatic_gearboxes:
+      alt: "Three automatic gearboxes: a torque converter with planetary gears, a CVT with a belt on two pulleys and a dual-clutch box with two shafts"
+      at: "automatic"
+      at_n: "planetary"
+      cvt: "CVT"
+      cvt_n: "belt"
+      dct: "dual clutch"
+      dct_n: "two clutches"
+      phases:
+        at: "Automatic: fluid instead of a clutch, planetary gears change the ratio"
+        cvt: "CVT: the pulleys move apart and the belt changes the ratio smoothly"
+        dct: "Dual clutch: while you drive in one gear, the next is ready on the second shaft"
+        all: "The dual clutch box is the closest to a manual"

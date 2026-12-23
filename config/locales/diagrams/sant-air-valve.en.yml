@@ -1,0 +1,10 @@
+en:
+  diagrams:
+    sant_air_valve:
+      alt: "Air admittance valve in section: suction in the pipe lifts the membrane and lets air in, at rest the membrane sits on its seat and holds the gases"
+      open: "water drains"
+      shut: "at rest"
+      phases:
+        open: "The drain pulls air along: the membrane lifts and lets it in from the room"
+        shut: "No flow: the membrane settles and keeps the smell in"
+        all: "It lets air in but never out, so it does not replace the vent of the stack"

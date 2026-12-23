@@ -1,0 +1,15 @@
+en:
+  diagrams:
+    auto_power_steering:
+      alt: "Two kinds of power steering: hydraulic, where a pump sends fluid to a cylinder on the rack, and electric, where a motor on the rack follows a torque sensor on the shaft"
+      hyd: "hydraulic"
+      el: "electric"
+      pump: "pump"
+      cyl: "cylinder"
+      motor: "motor"
+      sensor: "sensor"
+      m: "M"
+      phases:
+        hyd: "Hydraulic: the engine drives a pump, the fluid pushes the rack"
+        el: "Electric: a sensor feels the hands, a motor helps the rack"
+        all: "Hydraulic: look for leaks and air. Electric: start with a scanner"

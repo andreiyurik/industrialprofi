@@ -1,0 +1,81 @@
+.diagram.diagram-auto-automatic-gearboxes {
+  --lap: 9s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .agb-title { font-size: 17px; font-weight: 700; }
+  .agb-note { font-size: 15px; }
+
+
+  .agb-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .agb-pipe--hot { stroke: var(--color-negative); }
+  .agb-pipe--thin { stroke-width: 6; }
+  .agb-dots { animation: 0.9s linear infinite agb-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .agb-dots--hot { stroke: var(--color-negative); }
+  .agb-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .agb-shut { fill: var(--color-ink); }
+  .agb-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+  .agb-gear { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
+  .agb-sun { fill: var(--color-ink); }
+  .agb-ghosted { fill: none; }
+  .agb-spin { animation: 5s linear infinite agb-spin; transform-box: fill-box; transform-origin: center; }
+  .agb-belt { fill: none; stroke: var(--metal); stroke-width: 6; }
+  .agb-c1 { fill: var(--color-link); }
+  .agb-c2 { fill: var(--color-negative); }
+
+  .agb-say:not(.agb-say--all) { visibility: hidden; }
+
+  .agb-anim { animation: var(--lap) linear infinite; }
+  .agb-item--at { animation-name: agb-item-at; }
+  .agb-say--at { animation-name: agb-say-at; }
+  .agb-item--cvt { animation-name: agb-item-cvt; }
+  .agb-say--cvt { animation-name: agb-say-cvt; }
+  .agb-item--dct { animation-name: agb-item-dct; }
+  .agb-say--dct { animation-name: agb-say-dct; }
+  .agb-say--all { animation-name: agb-never; }
+}
+
+@keyframes agb-item-at {
+  0%, 31.3% { opacity: 1; }
+  33.3%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes agb-say-at {
+  0%, 33.2% { visibility: visible; }
+  33.3%, 100% { visibility: hidden; }
+}
+
+@keyframes agb-item-cvt {
+  0%, 31.3% { opacity: 0.3; }
+  33.3%, 64.7% { opacity: 1; }
+  66.7%, 100% { opacity: 0.3; }
+}
+
+@keyframes agb-say-cvt {
+  0%, 33.2% { visibility: hidden; }
+  33.3%, 66.6% { visibility: visible; }
+  66.7%, 100% { visibility: hidden; }
+}
+
+@keyframes agb-item-dct {
+  0%, 64.7% { opacity: 0.3; }
+  66.7%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes agb-say-dct {
+  0%, 66.6% { visibility: hidden; }
+  66.7%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes agb-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes agb-spin {
+  to { rotate: 1turn; }
+}

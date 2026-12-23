@@ -1,0 +1,41 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.auto_ecu" %>
+<%= render layout: "diagrams/figure", locals: { slug: "auto-ecu", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 240" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="aec-item aec-item--in aec-anim">
+        <text class="aec-title" x="66" y="26" text-anchor="middle"><%= t("sensors", scope: scope) %></text>
+        <text class="aec-note" x="128" y="64" text-anchor="end"><%= t("air", scope: scope) %></text>
+        <path class="aec-arrow" d="M136 59L178 59M171.0 55.2L178 59L171.0 62.8" />
+        <text class="aec-note" x="128" y="108" text-anchor="end"><%= t("oxygen", scope: scope) %></text>
+        <path class="aec-arrow" d="M136 103L178 103M171.0 99.2L178 103L171.0 106.8" />
+        <text class="aec-note" x="128" y="152" text-anchor="end"><%= t("speed", scope: scope) %></text>
+        <path class="aec-arrow" d="M136 147L178 147M171.0 143.2L178 147L171.0 150.8" />
+        <text class="aec-note" x="128" y="196" text-anchor="end"><%= t("temp", scope: scope) %></text>
+        <path class="aec-arrow" d="M136 191L178 191M171.0 187.2L178 191L171.0 194.8" />
+      </g>
+      <g class="aec-item aec-item--think aec-anim">
+        <rect class="aec-part" x="186" y="44" width="108" height="164" rx="10" />
+        <text class="aec-title" x="240" y="84" text-anchor="middle"><%= t("ecu", scope: scope) %></text>
+        <rect class="aec-map" x="204" y="112" width="72" height="66" rx="3" />
+        <path class="aec-leader" d="M204 134H276M204 156H276M228 112V178M252 112V178" />
+        <text class="aec-note" x="240" y="200" text-anchor="middle"><%= t("map", scope: scope) %></text>
+      </g>
+      <g class="aec-item aec-item--out aec-anim">
+        <text class="aec-title" x="414" y="26" text-anchor="middle"><%= t("acts", scope: scope) %></text>
+        <text class="aec-note" x="352" y="64" text-anchor="start"><%= t("inj", scope: scope) %></text>
+        <path class="aec-arrow" d="M302 59L344 59M337.0 55.2L344 59L337.0 62.8" />
+        <text class="aec-note" x="352" y="108" text-anchor="start"><%= t("coil", scope: scope) %></text>
+        <path class="aec-arrow" d="M302 103L344 103M337.0 99.2L344 103L337.0 106.8" />
+        <text class="aec-note" x="352" y="152" text-anchor="start"><%= t("idle", scope: scope) %></text>
+        <path class="aec-arrow" d="M302 147L344 147M337.0 143.2L344 147L337.0 150.8" />
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ in think out all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "aec-say", "aec-say--#{phase}", "aec-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

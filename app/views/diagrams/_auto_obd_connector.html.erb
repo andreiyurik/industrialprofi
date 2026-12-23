@@ -1,0 +1,56 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.auto_obd_connector" %>
+<%= render layout: "diagrams/figure", locals: { slug: "auto-obd-connector", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 215" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="aob-part" d="M40 34H440Q452 34 449 46L426 146Q423 156 412 156H68Q57 156 54 146L31 46Q28 34 40 34Z" />
+      <rect class="aob-pin" x="66" y="52" width="28" height="34" rx="3" />
+      <text class="aob-no" x="80" y="75" text-anchor="middle">1</text>
+      <rect class="aob-pin" x="112" y="52" width="28" height="34" rx="3" />
+      <text class="aob-no" x="126" y="75" text-anchor="middle">2</text>
+      <rect class="aob-pin" x="158" y="52" width="28" height="34" rx="3" />
+      <text class="aob-no" x="172" y="75" text-anchor="middle">3</text>
+      <rect class="aob-pin" x="342" y="52" width="28" height="34" rx="3" />
+      <text class="aob-no" x="356" y="75" text-anchor="middle">7</text>
+      <rect class="aob-pin" x="388" y="52" width="28" height="34" rx="3" />
+      <text class="aob-no" x="402" y="75" text-anchor="middle">8</text>
+      <rect class="aob-pin" x="66" y="104" width="28" height="34" rx="3" />
+      <text class="aob-no" x="80" y="127" text-anchor="middle">9</text>
+      <rect class="aob-pin" x="112" y="104" width="28" height="34" rx="3" />
+      <text class="aob-no" x="126" y="127" text-anchor="middle">10</text>
+      <rect class="aob-pin" x="158" y="104" width="28" height="34" rx="3" />
+      <text class="aob-no" x="172" y="127" text-anchor="middle">11</text>
+      <rect class="aob-pin" x="204" y="104" width="28" height="34" rx="3" />
+      <text class="aob-no" x="218" y="127" text-anchor="middle">12</text>
+      <rect class="aob-pin" x="250" y="104" width="28" height="34" rx="3" />
+      <text class="aob-no" x="264" y="127" text-anchor="middle">13</text>
+      <rect class="aob-pin" x="342" y="104" width="28" height="34" rx="3" />
+      <text class="aob-no" x="356" y="127" text-anchor="middle">15</text>
+      <g class="aob-item aob-item--ground aob-anim">
+        <rect class="aob-pin" x="204" y="52" width="28" height="34" rx="3" />
+        <text class="aob-no" x="218" y="75" text-anchor="middle">4</text>
+        <rect class="aob-pin" x="250" y="52" width="28" height="34" rx="3" />
+        <text class="aob-no" x="264" y="75" text-anchor="middle">5</text>
+        <text class="aob-title" x="24" y="196" text-anchor="start"><%= t("ground", scope: scope) %></text>
+      </g>
+      <g class="aob-item aob-item--can aob-anim">
+        <rect class="aob-pin" x="296" y="52" width="28" height="34" rx="3" />
+        <text class="aob-no" x="310" y="75" text-anchor="middle">6</text>
+        <rect class="aob-pin" x="296" y="104" width="28" height="34" rx="3" />
+        <text class="aob-no" x="310" y="127" text-anchor="middle">14</text>
+        <text class="aob-title" x="230" y="196" text-anchor="middle"><%= t("can", scope: scope) %></text>
+      </g>
+      <g class="aob-item aob-item--power aob-anim">
+        <rect class="aob-pin" x="388" y="104" width="28" height="34" rx="3" />
+        <text class="aob-no" x="402" y="127" text-anchor="middle">16</text>
+        <text class="aob-title" x="456" y="196" text-anchor="end"><%= t("power", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ power ground can all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "aob-say", "aob-say--#{phase}", "aob-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

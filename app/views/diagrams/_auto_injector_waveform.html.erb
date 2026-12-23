@@ -1,0 +1,31 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.auto_injector_waveform" %>
+<%= render layout: "diagrams/figure", locals: { slug: "auto-injector-waveform", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 270" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="aiw-leader" d="M44 24V232H462" />
+      <text class="aiw-note" x="36" y="146" text-anchor="end"><%= t("v12", scope: scope) %></text>
+      <text class="aiw-note" x="36" y="224" text-anchor="end"><%= t("v0", scope: scope) %></text>
+      <text class="aiw-note" x="456" y="254" text-anchor="end"><%= t("time", scope: scope) %></text>
+      <path class="aiw-wave" d="M44 140H130V218H250V40Q262 104 306 116L318 112Q330 126 372 136T462 140" />
+      <g class="aiw-item aiw-item--open aiw-anim">
+        <path class="aiw-dim" d="M130 200H250M138 194L130 200L138 206M242 194L250 200L242 206" />
+        <text class="aiw-title" x="190" y="188" text-anchor="middle"><%= t("open", scope: scope) %></text>
+      </g>
+      <g class="aiw-item aiw-item--spike aiw-anim">
+        <circle class="aiw-mark" cx="250" cy="42" r="8" />
+        <text class="aiw-title" x="264" y="48" text-anchor="start"><%= t("spike", scope: scope) %></text>
+      </g>
+      <g class="aiw-item aiw-item--hump aiw-anim">
+        <circle class="aiw-mark" cx="314" cy="114" r="8" />
+        <text class="aiw-title" x="330" y="104" text-anchor="start"><%= t("hump", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ open spike hump all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "aiw-say", "aiw-say--#{phase}", "aiw-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

@@ -1,0 +1,35 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.auto_wheel_alignment" %>
+<%= render layout: "diagrams/figure", locals: { slug: "auto-wheel-alignment", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 215" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="awa-item awa-item--camber awa-anim" transform="translate(0 0)">
+        <path class="awa-leader" d="M16 146H224" />
+        <rect class="awa-part" x="76" y="60" width="88" height="44" rx="8" />
+        <path class="awa-leader" d="M76 110H56M164 110H184" />
+        <rect class="awa-wheel" x="40" y="75" width="20" height="70" rx="6" transform="rotate(9 50 110)" />
+        <rect class="awa-wheel" x="180" y="75" width="20" height="70" rx="6" transform="rotate(-9 190 110)" />
+        <path class="art-quiet awa-ghost" d="M50 62V146" />
+        <path class="art-quiet awa-ghost" d="M190 62V146" />
+        <text class="awa-title" x="120" y="180" text-anchor="middle"><%= t("camber", scope: scope) %></text>
+        <text class="awa-note" x="120" y="202" text-anchor="middle"><%= t("front", scope: scope) %></text>
+      </g>
+      <g class="awa-item awa-item--toe awa-anim" transform="translate(240 0)">
+        <rect class="awa-part" x="80" y="56" width="80" height="94" rx="14" />
+        <rect class="awa-wheel" x="42" y="63" width="20" height="58" rx="6" transform="rotate(7 52 92)" />
+        <rect class="awa-wheel" x="178" y="63" width="20" height="58" rx="6" transform="rotate(-7 188 92)" />
+        <path class="art-quiet awa-ghost" d="M52 54V132" />
+        <path class="art-quiet awa-ghost" d="M188 54V132" />
+        <path class="awa-arrow" d="M120 126L120 72M116.2 79.0L120 72L123.8 79.0" />
+        <text class="awa-title" x="120" y="180" text-anchor="middle"><%= t("toe", scope: scope) %></text>
+        <text class="awa-note" x="120" y="202" text-anchor="middle"><%= t("top", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ camber toe all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "awa-say", "awa-say--#{phase}", "awa-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

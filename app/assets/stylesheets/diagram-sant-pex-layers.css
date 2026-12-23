@@ -1,0 +1,78 @@
+.diagram.diagram-sant-pex-layers {
+  --lap: 9s;
+  --metal: oklch(var(--lch-amber));
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .spx-title { font-size: 17px; font-weight: 700; }
+  .spx-note { font-size: 15px; }
+
+
+  .spx-pipe { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-opacity: 0.35; stroke-width: 9; }
+  .spx-pipe--hot { stroke: var(--color-negative); }
+  .spx-pipe--thin { stroke-width: 6; }
+  .spx-dots { animation: 0.9s linear infinite spx-flow; fill: none; stroke: var(--color-link); stroke-dasharray: 1 15; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .spx-dots--hot { stroke: var(--color-negative); }
+  .spx-part { fill: var(--color-bg); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .spx-shut { fill: var(--color-ink); }
+  .spx-leader { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+  .spx-pex { fill: var(--color-link); fill-opacity: 0.35; stroke: var(--color-ink); stroke-width: 1.5; }
+  .spx-gap, .spx-bore { fill: var(--color-bg); }
+  .spx-bore { stroke: var(--color-ink); stroke-width: 1.5; }
+  .spx-foil { fill: var(--metal); }
+
+  .spx-say:not(.spx-say--all) { visibility: hidden; }
+
+  .spx-anim { animation: var(--lap) linear infinite; }
+  .spx-item--inner { animation-name: spx-item-inner; }
+  .spx-say--inner { animation-name: spx-say-inner; }
+  .spx-item--foil { animation-name: spx-item-foil; }
+  .spx-say--foil { animation-name: spx-say-foil; }
+  .spx-item--outer { animation-name: spx-item-outer; }
+  .spx-say--outer { animation-name: spx-say-outer; }
+  .spx-say--all { animation-name: spx-never; }
+}
+
+@keyframes spx-item-inner {
+  0%, 31.3% { opacity: 1; }
+  33.3%, 98% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes spx-say-inner {
+  0%, 33.2% { visibility: visible; }
+  33.3%, 100% { visibility: hidden; }
+}
+
+@keyframes spx-item-foil {
+  0%, 31.3% { opacity: 0.3; }
+  33.3%, 64.7% { opacity: 1; }
+  66.7%, 100% { opacity: 0.3; }
+}
+
+@keyframes spx-say-foil {
+  0%, 33.2% { visibility: hidden; }
+  33.3%, 66.6% { visibility: visible; }
+  66.7%, 100% { visibility: hidden; }
+}
+
+@keyframes spx-item-outer {
+  0%, 64.7% { opacity: 0.3; }
+  66.7%, 98% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes spx-say-outer {
+  0%, 66.6% { visibility: hidden; }
+  66.7%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
+}
+
+@keyframes spx-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes spx-flow {
+  to { stroke-dashoffset: -16; }
+}

@@ -1,0 +1,42 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.auto_power_steering" %>
+<%= render layout: "diagrams/figure", locals: { slug: "auto-power-steering", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 235" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g class="aps-item aps-item--hyd aps-anim" transform="translate(0 0)">
+        <path class="aps-rod" d="M14 150H226" />
+        <rect class="aps-part" x="56" y="138" width="84" height="24" rx="4" />
+        <path class="aps-rod" d="M98 140V160" />
+        <path class="aps-rod aps-rod--col" d="M172 142L200 62" />
+        <path class="aps-leader" d="M184 52L218 64" />
+        <path class="aps-pipe aps-pipe--thin" d="M52 86V114H70V138" />
+        <path class="aps-dots" d="M52 86V114H70V138" />
+        <path class="aps-pipe aps-pipe--thin" d="M126 138V102H72V88" />
+        <path class="aps-dots" d="M126 138V102H72V88" />
+        <circle class="aps-part" cx="62" cy="68" r="22" />
+        <path class="aps-leader" d="M52 68H72M62 58V78" />
+        <text class="aps-note" x="62" y="34" text-anchor="middle"><%= t("pump", scope: scope) %></text>
+        <text class="aps-note" x="98" y="186" text-anchor="middle"><%= t("cyl", scope: scope) %></text>
+        <text class="aps-title" x="120" y="220" text-anchor="middle"><%= t("hyd", scope: scope) %></text>
+      </g>
+      <g class="aps-item aps-item--el aps-anim" transform="translate(240 0)">
+        <path class="aps-rod" d="M14 150H226" />
+        <path class="aps-rod aps-rod--col" d="M172 142L200 62" />
+        <path class="aps-leader" d="M184 52L218 64" />
+        <circle class="aps-part" cx="70" cy="120" r="24" />
+        <text class="aps-title" x="70" y="126" text-anchor="middle"><%= t("m", scope: scope) %></text>
+        <rect class="aps-map" x="180" y="92" width="16" height="22" rx="3" transform="rotate(20 188 103)" />
+        <path class="aps-wire" d="M178 104H134V120H96" />
+        <text class="aps-note" x="70" y="84" text-anchor="middle"><%= t("motor", scope: scope) %></text>
+        <text class="aps-note" x="136" y="92" text-anchor="middle"><%= t("sensor", scope: scope) %></text>
+        <text class="aps-title" x="120" y="220" text-anchor="middle"><%= t("el", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[ hyd el all ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "aps-say", "aps-say--#{phase}", "aps-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

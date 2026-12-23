@@ -1,0 +1,20 @@
+en:
+  diagrams:
+    auto_ecu:
+      alt: "How the engine control unit works: air, oxygen, speed and temperature sensors, the unit with its tables, commands to the injectors, coils and throttle"
+      sensors: "sensors"
+      air: "air"
+      oxygen: "oxygen"
+      speed: "speed"
+      temp: "temperature"
+      ecu: "ECU"
+      map: "tables"
+      acts: "commands"
+      inj: "injectors"
+      coil: "coils"
+      idle: "throttle"
+      phases:
+        in: "The sensors report: how much air, what speed, what is in the exhaust"
+        think: "The unit finds the right row in its tables"
+        out: "The command: how long to hold the injector open and when to spark"
+        all: "Then back to the sensors, dozens of times a second"
