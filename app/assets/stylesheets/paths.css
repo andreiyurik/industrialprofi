@@ -1,7 +1,7 @@
 .catalog-grid {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   margin-block-start: var(--block-space-double);
 }
 

@@ -40,6 +40,15 @@ class AccountMenuTest < ApplicationSystemTestCase
     end
   end
 
+  test "on a phone the menu button leaves while reading down and returns on the first scroll up" do
+    resize(390)
+    visit about_path
+    execute_script("scrollTo({ top: 900, behavior: 'instant' })")
+    assert_selector ".header--hidden"
+    execute_script("scrollTo({ top: 850, behavior: 'instant' })")
+    assert_no_selector ".header--hidden"
+  end
+
   private
     def resize(width)
       page.driver.browser.manage.window.resize_to(width, 900)

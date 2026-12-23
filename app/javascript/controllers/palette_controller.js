@@ -33,7 +33,7 @@ export default class extends Controller {
     const links = [ ...this.dialogTarget.querySelectorAll("#palette_results a") ]
     const at = links.indexOf(document.activeElement)
     if (event.key === "Enter") {
-      if (at >= 0 || !this.inputTarget.value.trim()) return
+      if (event.target !== this.inputTarget || !this.inputTarget.value.trim()) return
       event.preventDefault()
       this.awaited = this.inputTarget.value.trim()
       this.openAwaited()

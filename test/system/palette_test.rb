@@ -38,4 +38,17 @@ class PaletteTest < ApplicationSystemTestCase
     assert_selector ".palette-result", text: "Закон Ома"
     assert_current_path paths_path
   end
+
+  test "on a phone Enter on the close button closes the search instead of running it" do
+    page.driver.browser.manage.window.resize_to(390, 900)
+    visit paths_path
+    find(".header__search").click
+    find("#palette_q").set("закон ома")
+    find(".palette__close").send_keys(:enter)
+
+    assert_no_selector "#palette[open]"
+    assert_current_path paths_path
+  ensure
+    page.driver.browser.manage.window.resize_to(1400, 1400)
+  end
 end
