@@ -167,6 +167,21 @@
   font-weight: 400;
 }
 
+.calc-field__error {
+  color: var(--color-negative);
+  display: block;
+  font-size: 0.85em;
+  margin-block-start: 0.3rem;
+}
+
+.calc-field__error[hidden] {
+  display: none;
+}
+
+.calc-field__input[aria-invalid="true"] {
+  border-color: var(--color-negative);
+}
+
 /* Block, not inline: an absolutely positioned child needs a real box to measure against. */
 .calc-field__control {
   display: block;

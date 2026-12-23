@@ -1,4 +1,4 @@
-<%# A labelled input. locals: field, label; optional: unit, value, hint, info ("?" popover), text (string input, e.g. an IP),
+<%# A labelled input. locals: field, label; optional: unit, value, hint, positive (zero and below are refused with a message), info ("?" popover), text (string input, e.g. an IP),
     slider ({ min:, max:, step: } — a range that mirrors this input; only the number carries data-field, see calculator_controller),
     presets (array of [value, text] — a "typical values" select that fills this input; likewise never a field of its own) %>
 <label class="calc-field">
@@ -16,12 +16,16 @@
   <% end %>
   <span class="calc-field__control">
     <%= tag.input type: "text", inputmode: local_assigns[:text] ? "text" : "decimal", autocomplete: "off",
-          class: "input calc-field__input", data: { field: field, text: ("" if local_assigns[:text]) },
+          class: "input calc-field__input", data: { field: field, text: ("" if local_assigns[:text]), positive: ("" if local_assigns[:positive]) },
+          "aria-describedby": ("error-#{field}" if local_assigns[:positive]),
           value: calculator_value(local_assigns[:value]) %>
     <% if local_assigns[:unit].present? %>
       <span class="calc-field__unit"><%= unit %></span>
     <% end %>
   </span>
+  <% if local_assigns[:positive] %>
+    <span class="calc-field__error" id="error-<%= field %>" role="status" hidden><%= t("calculators.not_positive") %></span>
+  <% end %>
   <% if local_assigns[:slider].present? %>
     <input type="range" class="calc-field__range" data-range-for="<%= field %>" tabindex="-1"
            min="<%= slider[:min] %>" max="<%= slider[:max] %>" step="<%= slider[:step] %>"

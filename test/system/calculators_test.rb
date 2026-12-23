@@ -18,6 +18,18 @@ class CalculatorsTest < ApplicationSystemTestCase
     assert_selector "[data-figure='section-2']", text: "35"
   end
 
+  test "a negative load gets a message instead of an answer" do
+    visit calculator_path("cable-cross-section")
+
+    find("[data-field='p']").set("-5")
+    assert_text I18n.t("calculators.not_positive")
+    assert_equal "—", find("[data-output='section']").text
+
+    find("[data-field='p']").set("60")
+    assert_no_text I18n.t("calculators.not_positive")
+    assert_selector "[data-step='2'][data-state='pick']"
+  end
+
   test "the Ohm circuit separates what you entered from what it worked out" do
     visit calculator_path("ohms-law")
 
