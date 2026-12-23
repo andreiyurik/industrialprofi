@@ -1,8 +1,8 @@
 <div class="calc__grid">
   <div class="calc__inputs">
     <h2 class="calc__heading"><%= t("calculators.inputs_heading") %></h2>
-    <%= render "calculators/field", field: "i", label: t("calculators.rcd.current"), unit: "А", value: 16 %>
-    <%= render "calculators/field", field: "l", label: t("calculators.rcd.length"), unit: "м", value: 20 %>
+    <%= render "calculators/field", positive: true, field: "i", label: t("calculators.rcd.current"), unit: "А", value: 16 %>
+    <%= render "calculators/field", positive: true, field: "l", label: t("calculators.rcd.length"), unit: "м", value: 20 %>
     <%= render "calculators/select", field: "setting", label: t("calculators.rcd.setting"), selected: "30",
           options: [
             ["10", t("calculators.rcd.setting_10")],

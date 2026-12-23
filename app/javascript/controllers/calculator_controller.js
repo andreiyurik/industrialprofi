@@ -41,9 +41,22 @@ export default class extends Controller {
         data[el.dataset.field] = parseNumber(el.value)
       }
     })
+    this.#refuseNegatives(data)
     this.#followRanges(data)
     this.#followPresets(data)
     return data
+  }
+
+  // One refused number blanks them all: formulas fall back to defaults and would answer for a different input.
+  #refuseNegatives(data) {
+    const fields = [ ...this.element.querySelectorAll("[data-positive]") ]
+    const refused = fields.filter((input) => data[input.dataset.field] != null && data[input.dataset.field] <= 0)
+    fields.forEach((input) => {
+      const wrong = refused.includes(input)
+      input.setAttribute("aria-invalid", wrong)
+      input.closest(".calc-field").querySelector(".calc-field__error").hidden = !wrong
+      if (refused.length) data[input.dataset.field] = null
+    })
   }
 
   // A formula returns a string, or { text, status } where status drives the result

@@ -325,6 +325,7 @@ ru:
     results_heading: "Результат"
     copy: "Скопировать результат"
     what_is_it: "Что это значит?"
+    not_positive: "Введите число больше нуля"
     verdict_idle: "Заполните данные — здесь появится вывод"
     method_heading: "Как считается"
     method_example: "Пример:"
