@@ -55,6 +55,17 @@ class ResourceLibraryTest < ActiveSupport::TestCase
     assert_equal "https://example.org/978", orders.find { it.title.include?("978н") }.url
   end
 
+  test "parts of a standard stay apart, a title without the part joins the only one" do
+    [ "ГОСТ Р ИСО 555-1-2012 Сварка. Часть 1. Плавлением", "ГОСТ Р ИСО 555-1-2012 — классификация дефектов сварки",
+      "ГОСТ 666-90 Трубы. Часть 1", "ГОСТ 666-90 Трубы. Часть 2" ].each_with_index do |title, index|
+      courses(:el_basics).lessons.create!(title: "Часть #{index}", slug: "chast-#{index}", stage: "S", kind: "lesson")
+                         .resources.create!(title:, kind: "norm")
+    end
+
+    counts = ResourceLibrary.for(path: paths(:electrician)).select { it.title.match?(/555-1|666-90/) }.map(&:lesson_count)
+    assert_equal [ 1, 1, 2 ], counts.sort
+  end
+
   test "a title naming two standards is not folded into either" do
     lesson = courses(:el_basics).lessons.create!(title: "Два", slug: "dva", stage: "S", kind: "lesson")
     lesson.resources.create!(title: "ГОСТ 777-80 Швы", kind: "norm")

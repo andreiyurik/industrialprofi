@@ -54,16 +54,16 @@ class ResourceLibrary
   private
     def build
       keyed = rows.group_by { |row| dedup_key(row[1]) }.reject { |key, _group| key.blank? }
-      join_undated_orders(keyed)
+      join_partial_names(keyed)
           .map { |_key, group| merge(group) }
           .sort_by { |entry| [ entry.required? ? 0 : 1, -entry.lesson_count, entry.title.downcase ] }
     end
 
-    # Ministries reuse order numbers, so an order named without its date joins a dated one only when there is no choice.
-    def join_undated_orders(keyed)
-      keyed.keys.grep(/\A№\S*\z/).each do |number|
-        dated = keyed.keys.select { |key| key.start_with?("#{number} ") }
-        keyed[dated.first] += keyed.delete(number) if dated.one?
+    # Ministries reuse order numbers: a title without its date, or a standard without its part, joins only when there is no choice.
+    def join_partial_names(keyed)
+      keyed.keys.grep(/\d\S*\z/).reject { it.include?(" ") }.each do |number|
+        fuller = keyed.keys.select { |key| key.match?(/\A#{Regexp.escape(number)} [\d.]+\z/) }
+        keyed[fuller.first] += keyed.delete(number) if fuller.one?
       end
       keyed
     end
@@ -104,7 +104,7 @@ class ResourceLibrary
     def norm_key(number, title)
       return [ number.gsub(/\s/, "").downcase, title[NORM_DATE, 1] ].compact.join(" ") if number.start_with?("№")
 
-      [ number.downcase.gsub(/[\s–]+/, " "), title[/часть\s+\S+/i]&.downcase ].compact.join(" ")
+      [ number.downcase.gsub(/[\s–]+/, "-"), title[/часть\s+(\d+)/i, 1] ].compact.join(" ")
     end
 
     def rows
