@@ -1,0 +1,18 @@
+en:
+  diagrams:
+    svar_defects:
+      alt: "Four weld defects in section: pores inside the metal, undercut at the edges, a longitudinal crack and lack of penetration at the root"
+      pores: "pores"
+      undercut: "undercut"
+      crack: "crack"
+      lack: "no penetration"
+      pores_sub: "gas bubbles in the metal"
+      undercut_sub: "grooves along the edges"
+      crack_sub: "a break in the weld metal"
+      lack_sub: "bottom of the joint not melted"
+      phases:
+        pores: "Pores: the gas had no time to escape while the metal was liquid"
+        undercut: "Undercut: the arc melted the edge away and no metal filled it"
+        crack: "Crack: it grows under load, never weld over it"
+        lack: "Lack of penetration: the weld looks sound from above, but a gap is left below"
+        all: "Pores and cracks weaken the weld metal, undercut the edge, lack of penetration the root"
