@@ -29,18 +29,23 @@
     </p>
   <% end %>
 
-  <div class="lesson-complete__side">
-    <%# Journaling lives with the practice task's own CTA, not duplicated here. %>
-    <% if (nxt = lesson.next_in_path) %>
-      <%= link_to nxt, class: "btn btn--large lesson-complete__next" do %>
-        <%= t("lessons.go_next") %>
-        <%= icon_tag "arrow-right" %>
-      <% end %>
-    <% else %>
+  <% if (nxt = lesson.next_in_path) %>
+    <%= link_to nxt, class: "panel panel--hover lesson-next" do %>
+      <span class="lesson-next__text">
+        <span class="lesson-next__eyebrow"><%= t("lessons.go_next") %></span>
+        <span class="lesson-next__title"><%= nxt.title %></span>
+        <% if nxt.description.present? %>
+          <span class="lesson-next__description"><%= nxt.description %></span>
+        <% end %>
+      </span>
+      <%= icon_tag "arrow-right" %>
+    <% end %>
+  <% else %>
+    <div class="lesson-complete__side">
       <%= link_to path_path(lesson.path), class: "btn btn--large lesson-complete__next" do %>
         <%= t("lessons.back_to_path") %>
         <%= icon_tag "arrow-right" %>
       <% end %>
-    <% end %>
-  </div>
+    </div>
+  <% end %>
 </div>

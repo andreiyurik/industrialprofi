@@ -17,6 +17,18 @@ class LessonsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".callout a[href=?]", path_path(paths(:electrician))
   end
 
+  test "the page ends with the next lesson's title and description, the last one with the profession" do
+    get lesson_path(lessons(:pteep))
+    assert_select "a.lesson-next[href=?]", lesson_path(lessons(:gruppy_dopuska)) do
+      assert_select ".lesson-next__title", lessons(:gruppy_dopuska).title
+      assert_select ".lesson-next__description", lessons(:gruppy_dopuska).description
+    end
+
+    get lesson_path(lessons(:pteep).path.lessons.ordered.last)
+    assert_select "a.lesson-next", false
+    assert_select "a.lesson-complete__next"
+  end
+
   test "show returns 404 for unknown slug" do
     get lesson_path(slug: "nonexistent")
     assert_response :not_found
