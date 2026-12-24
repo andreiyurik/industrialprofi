@@ -3,12 +3,12 @@ title: "Конструирование печатных плат по IPC-2221: 
 position: 2
 kind: lesson
 resources:
-  - title: "IPC-2221B — Generic Standard on Printed Board Design"
-    url: "https://www.electronics.org/TOC/IPC-2221B.pdf"
+  - title: "IPC-2221C — Generic Standard on Printed Board Design"
+    url: "https://www.electronics.org/TOC/IPC-2221C-TOC.pdf"
     kind: norm
     required: true
     language: en
-    note: "Открыто только оглавление, стандарт платный. Ширина проводников — раздел 6.2, зазоры — 6.3."
+    note: "Открыто только оглавление, стандарт платный. Редакция декабря 2023. Проводники — раздел 6.2, зазоры — 6.3."
   - title: "IPC-2152 — Standard for Determining Current Carrying Capacity in Printed Board Design"
     url: "https://www.electronics.org/TOC/IPC-2152.pdf"
     kind: norm
@@ -28,7 +28,7 @@ resources:
 
 ## Формула
 
-Медная дорожка — это тонкий резистор. Она греется и отдаёт тепло в плату и воздух. **IPC-2221** описывает это эмпирической формулой:
+Медная дорожка — это тонкий резистор. Она греется и отдаёт тепло в плату и воздух. Связь тока, нагрева и сечения дана в **IPC-2221** графиками. Для расчётов пользуются формулой, которая приближает классические графики этого стандарта:
 
 **I = k × ΔT^0,44 × A^0,725**
 

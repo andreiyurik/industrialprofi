@@ -69,9 +69,13 @@ void setup() {
 В Arduino тот же отсчёт времени доступен через `millis()`:
 
 ```cpp
-if (millis() - lastMeasure >= 500) {
-  lastMeasure = millis();
-  measure();
+unsigned long lastMeasure = 0;
+
+void loop() {
+  if (millis() - lastMeasure >= 500) {
+    lastMeasure = millis();
+    measure();
+  }
 }
 ```
 
