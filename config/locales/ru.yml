@@ -1729,6 +1729,8 @@ ru:
     not_completed: "Урок не пройден"
     contents: "Содержание"
     toc_label: "В этой статье"
+    toc_title: "Содержание урока"
+    introduction: "Введение"
     image_pending: "Иллюстрация готовится"
     fill_illustration: "Добавить иллюстрацию"
     suggest_illustration: "Есть подходящее фото? Предложи"
