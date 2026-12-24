@@ -31,7 +31,7 @@ resources:
 | Прозвонка | значок звука | VΩ | щупами к двум точкам | выключено |
 
 ![Мультиметр DT830D: переключатель режимов и три гнезда с подписями 10A, VΩmA и COM](/lesson-images/elektron-multimeter-dt830.webp)
-*Три гнезда: COM для чёрного щупа, VΩmA для напряжения, сопротивления и малых токов, отдельное — на 10 А. Фото: Ranjithkumar Murugesan, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DT830D_DIGITAL_MULTIMETER.jpg).*
+*Три гнезда: COM для чёрного щупа, VΩmA для напряжения, сопротивления и малых токов, отдельное — на 10 А. Фото: Ranjithkumar Murugesan, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DT830D_DIGITAL_MULTIMETER.jpg); кадр обрезан.*
 
 Чёрный щуп всегда в COM. Обозначения гнёзд у разных приборов отличаются: прочитай свои до первого касания. У дешёвых приборов типа DT-830 напряжение, сопротивление и миллиамперы подключают в одно гнездо VΩmA, отдельное есть только на 10 А: режим там задаёт переключатель.
 
