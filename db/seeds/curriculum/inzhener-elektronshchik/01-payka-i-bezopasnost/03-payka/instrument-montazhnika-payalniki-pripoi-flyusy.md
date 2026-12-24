@@ -44,6 +44,9 @@ terms:
 
 Внутри проволочного припоя обычно уже есть жила с флюсом. Он срабатывает один раз: пока ты долго возишь жалом, флюс выгорает, и шов снова становится капризным. Поэтому переделку начинают со свежей порции флюса.
 
+![Торец припойной проволоки крупно: металлическое кольцо и светлая жила флюса внутри](/lesson-images/elektron-solder-core.webp)
+*Срез припойной проволоки: светлая сердцевина — это флюс. Фото: Laserlicht, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:L%C3%B6tzinn_Flussmittelf%C3%BCllung.jpg).*
+
 ## ПОС61 или SAC305
 
 | | ПОС61 | SAC305 |
