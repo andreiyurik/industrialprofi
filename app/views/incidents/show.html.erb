@@ -1,0 +1,44 @@
+<% meta_title(@incident.title) %>
+<% meta_description(@incident.tagline) %>
+<% content_for(:robots, "noindex, follow") %>
+
+<section class="section">
+  <div class="container container--reading incident" data-controller="announcer">
+    <h1 class="incident__title"><%= @incident.title %></h1>
+
+    <div class="panel incident__call">
+      <p><%= @incident.t("call") %></p>
+      <p class="incident__hint">
+        <%= t("incidents.rules", penalty: Incident::PENALTY_MINUTES) %>
+        <% if (passport = @lessons["uchebnaya-nasosnaya-stanciya"]) %>
+          <%= link_to t("incidents.passport"), lesson_path(passport) %>
+        <% end %>
+      </p>
+    </div>
+
+    <p class="for-screen-reader" aria-live="polite" data-announcer-target="status"></p>
+
+    <%= turbo_frame_tag "incident", target: "_top", data: { turbo_action: "advance" } do %>
+      <% if @investigation.entries.any? %>
+        <span hidden data-announcer-target="message">
+          <%= t("incidents.spent", spent: @investigation.minutes_spent, deadline: @incident.deadline) %>
+          <%= t("incidents.outcomes.#{@investigation.outcome}.title") if @investigation.finished? %>
+        </span>
+      <% end %>
+
+      <p class="incident__clock">
+        <%= icon_tag "clock" %>
+        <span><%= t("incidents.spent", spent: @investigation.minutes_spent, deadline: @incident.deadline) %></span>
+        <span class="badge badge--marker"><%= t("incidents.left", left: @investigation.minutes_left) %></span>
+      </p>
+
+      <%= render "incidents/journal", incident: @incident, investigation: @investigation, lessons: @lessons %>
+
+      <% if @investigation.finished? %>
+        <%= render "incidents/debrief", incident: @incident, investigation: @investigation, lessons: @lessons %>
+      <% else %>
+        <%= render "incidents/actions", incident: @incident, investigation: @investigation %>
+      <% end %>
+    <% end %>
+  </div>
+</section>

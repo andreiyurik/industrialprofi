@@ -1,0 +1,123 @@
+.incident {
+  overflow-wrap: break-word;
+}
+
+.incident__title {
+  font-size: clamp(1.55rem, 4vw, 2.1rem);
+  line-height: 1.15;
+  margin-block: 0 var(--block-space);
+  text-wrap: balance;
+}
+
+.incident__call {
+  p {
+    margin-block: 0;
+  }
+
+  p + p {
+    margin-block-start: var(--block-space);
+  }
+}
+
+.incident__hint {
+  color: var(--color-subtle-dark);
+  font-size: 0.9rem;
+}
+
+.incident__clock {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-weight: 600;
+  gap: var(--block-space-half);
+  margin-block: var(--block-space-double) 0;
+}
+
+.incident__heading {
+  font-size: 1.1rem;
+  margin-block: var(--block-space-double) var(--block-space);
+}
+
+.incident__journal,
+.incident__options {
+  display: grid;
+  gap: var(--block-space-half);
+}
+
+.incident-entry {
+  --panel-padding: 1em 1.25em;
+
+  scroll-margin-block: calc(var(--header-height) + var(--block-space));
+}
+
+.incident-entry__title {
+  align-items: baseline;
+  display: flex;
+  font-size: 1rem;
+  gap: var(--block-space);
+  justify-content: space-between;
+  margin: 0;
+}
+
+.incident-entry__text {
+  margin-block: var(--block-space-half) 0;
+}
+
+.incident__option {
+  inline-size: 100%;
+  justify-content: space-between;
+  min-block-size: 2.75rem;
+  text-align: start;
+}
+
+.incident-debrief {
+  margin-block-start: var(--block-space-double);
+
+  h3 {
+    font-size: 1rem;
+    margin-block: var(--block-space-double) var(--block-space-half);
+  }
+
+  p {
+    margin-block: var(--block-space-half);
+  }
+
+  ol,
+  ul {
+    margin-block: 0;
+    padding-inline-start: 1.25rem;
+  }
+
+  .btn {
+    margin-block-start: var(--block-space-double);
+  }
+}
+
+.incident-debrief[data-outcome="solved"] {
+  --panel-border-color: var(--color-positive);
+}
+
+.incident-debrief[data-outcome="dangerous"],
+.incident-debrief[data-outcome="out_of_time"] {
+  --panel-border-color: var(--color-negative);
+}
+
+.incident-debrief__title {
+  font-size: 1.3rem;
+  margin-block: 0;
+  scroll-margin-block: calc(var(--header-height) + var(--block-space-double));
+}
+
+.incident-routes {
+  display: grid;
+  column-gap: var(--block-space-double);
+
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.incident :is(.incident-entry, .incident-debrief__title):focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 4px;
+}

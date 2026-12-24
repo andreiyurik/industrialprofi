@@ -1,0 +1,95 @@
+en:
+  incidents:
+    lesson_section: "Site callout"
+    rules: "Check in any order: every check costs time. You can give a diagnosis at any moment, a wrong one costs %{penalty} minutes."
+    passport: "Station data sheet: signals and terminals"
+    spent: "%{spent} of %{deadline} min gone."
+    left: "%{left} min left"
+    minutes: "%{count} min"
+    checks: "What to check"
+    verdict: "Give a diagnosis"
+    journal: "Callout log"
+    diagnosis: "Diagnosis: %{name}"
+    right: "Correct"
+    wrong: "Wrong, +%{count} min"
+    cause: "Cause"
+    your_route: "Your route: %{minutes} min"
+    expert_route: "Commissioning technician's route: %{minutes} min"
+    next: "What comes next"
+    permit: "On a live site this is done by authorised personnel."
+    further: "Read up"
+    restart: "Start over"
+    outcomes:
+      solved:
+        title: "Cause found"
+        lead: "You did it in %{minutes} min. Now repair and test."
+      dangerous:
+        title: "Callout over: the protection was bypassed"
+        lead: "Water is flowing, but the station has no STOP button. Remove the jumper and find the break."
+      out_of_time:
+        title: "Out of time: the village has no water"
+        lead: "%{minutes} min spent. Let's see where the time went."
+    nasos-stoit:
+      title: "Site callout: the pumps are stopped"
+      tagline: "02:40, the tank is nearly empty, the pumps are stopped, the alarm lamp is off. Find the cause in 40 minutes."
+      call: "02:40. The dispatcher calls: “The elevated tank is at 0.2 metres, both pumps are stopped, the Alarm lamp (HL1) is off. The operator on duty pressed START and nothing changed.” The village loses water in 40 minutes."
+      guess: "The diagnosis is right, but so far it is a guess. Two measurements prove it: 0 V at terminal X1:8 and 24 V on both SB2 contacts."
+      cause: "The wire from the STOP button (SB2) to terminal X1:8 is broken. STOP is normally closed: while all is well it feeds 24 V to input DI0.3. To the program a break looks like a pressed button: stop_btn = FALSE, auto mode is dropped, the pump gets no command."
+      silence_title: "Why the lamp stayed off"
+      silence: "To the program this is not a fault. A fault means no water, a failed sensor or an open emergency stop circuit. STOP simply drops auto mode."
+      expert:
+        inputs: "DI0.3 is off — the search narrows to the STOP circuit."
+        terminal: "0 V at the terminal, so the module is not to blame."
+        button: "24 V on both sides of the button, so the break is between it and the terminal."
+      repair:
+        - "Isolate the circuit and prove with a meter that it is dead."
+        - "Restore the wire: find the break, replace the conductor or re-crimp the ferrule, check the marking."
+        - "Restore power, start the pump and press STOP while it runs. The pump stops — the site can be handed over."
+      checks:
+        inputs:
+          label: "Look at the controller's input indicators"
+          reading: "DI0.0 lights up when START is pressed. DI0.3 is off. DI0.4 and DI0.5 are on."
+        lt1:
+          label: "Measure the current of level sensor LT1"
+          reading: "5.1 mA — that is about 0.2 m."
+        output:
+          label: "Look at output indicator DO0.0 and start relay KL1"
+          reading: "The DO0.0 indicator is off, relay KL1 is not pulled in."
+        coil:
+          label: "Measure the voltage on the coil of motor starter KM1"
+          reading: "0 V."
+        terminal:
+          label: "Measure the voltage at terminal X1:8 against the 0 V common"
+          reading: "0 V. Nobody is pressing STOP."
+        button:
+          label: "Measure the voltage on both contacts of the STOP button (SB2)"
+          reading: "Against the 0 V common: 24 V on the incoming contact, 24 V on the outgoing one too."
+        module:
+          label: "Replace the digital input module"
+          reading: "The module is replaced. Nothing changed: DI0.3 is still off."
+        jumper:
+          label: "Jumper 24 V to terminal X1:8 and start the pump"
+          reading: "You pressed START and the pump ran. But the STOP button no longer works: neither the operator nor anyone caught near the shaft can stop the pump with it."
+      diagnoses:
+        level_sensor:
+          label: "Level sensor LT1 has failed"
+          why: "The dispatcher sees 0.2 m, and at that level the pump should run. Had the sensor current left its range, the program would have lit HL1."
+        dry_run:
+          label: "Dry-run protection has tripped"
+          why: "That is a fault: lamp HL1 would light and stay on until the reset button. The lamp is off."
+        stuck_stop:
+          label: "The STOP button is stuck"
+          why: "Not proven yet. A stuck contact stays open: there would be 24 V on the way into the button and nothing on the way out. Check it at the button itself."
+          after:
+            button: "24 V on both SB2 contacts: the contact is closed and passes the voltage on."
+        broken_wire:
+          label: "The wire from the STOP button to terminal X1:8 is broken"
+        input_module:
+          label: "The digital input module has failed"
+          why: "The module is to blame only if there is voltage at the terminal and the input does not see it. That is not checked yet: measure the voltage at X1:8."
+          after:
+            terminal: "0 V at X1:8: the voltage never reaches the terminal, the module has nothing to show."
+            module: "The module is already replaced and DI0.3 is still off."
+        coil_km1:
+          label: "The coil of starter KM1 has burnt out"
+          why: "Coil KM1 switches only pump 1. Both pumps are stopped, and the standby one has its own coil."

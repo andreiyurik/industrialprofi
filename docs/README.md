@@ -65,6 +65,7 @@ Settled — don't re-propose without the listed trigger.
 - [2026-11-28 Lesson diagrams are code](decisions/2026-11-28-lesson-diagrams-are-code.md) — animated schemes ship by pull request.
 - [2026-11-30 Interactive figures are prebuilt pages](decisions/2026-11-30-interactive-figures-are-prebuilt-pages.md) — isometric device figures are static pages in a frame, used sparingly.
 - [2026-12-22 Many professions listed](decisions/2026-12-22-many-professions-listed.md) — the two-profession limit is lifted; calculators in the header stay.
+- [2026-12-24 Incidents pilot](decisions/2026-12-24-incidents-pilot.md) — one troubleshooting scenario as a trial; continues only if engineers ask for more.
 
 ## Operations
 
