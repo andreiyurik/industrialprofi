@@ -30,7 +30,27 @@ class LessonSidebarTest < ApplicationSystemTestCase
     assert_no_selector ".lesson-sidebar"
   end
 
+  test "below the docked width the lesson bar leaves on the way down and returns on the way up" do
+    lessons(:pteep).update!(body: "Текст урока.\n\n" * 120)
+    resize(800)
+    visit lesson_path(lessons(:pteep))
+
+    scroll_to_y(1500)
+    assert_selector(".lesson__topbar") { |bar| bar_top(bar) <= -48 }
+
+    scroll_to_y(1300)
+    assert_selector(".lesson__topbar") { |bar| bar_top(bar) == 64 }
+  end
+
   private
+    def scroll_to_y(y)
+      execute_script("window.scrollTo({ top: arguments[0], behavior: 'instant' })", y)
+    end
+
+    def bar_top(bar)
+      bar.evaluate_script("Math.round(this.getBoundingClientRect().top)")
+    end
+
     def title_left
       evaluate_script("document.querySelector('.lesson__title').getBoundingClientRect().left")
     end
