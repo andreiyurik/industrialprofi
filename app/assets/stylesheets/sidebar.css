@@ -399,12 +399,6 @@
   }
 }
 
-.lesson-toc__title {
-  color: var(--color-ink);
-  font-size: 1rem;
-  padding-block-end: 1rem;
-}
-
 .lesson-toc__list {
   list-style: none;
   margin-block: 0;

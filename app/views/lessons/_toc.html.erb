@@ -1,7 +1,6 @@
 <%# locals: (lesson:) -%>
 <aside class="lesson-toc" data-controller="lesson-toc" aria-label="<%= t("lessons.toc_label") %>">
   <nav>
-    <div class="lesson-toc__title"><%= t("lessons.toc_title") %></div>
     <ul class="lesson-toc__list" role="list">
       <% lesson_toc(lesson).each do |item| %>
         <li><%= link_to item[:title], "##{item[:anchor]}", class: "lesson-toc__link",
