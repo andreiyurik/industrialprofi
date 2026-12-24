@@ -178,7 +178,7 @@
     <%= render "lessons/incidents", lesson: @lesson %>
 
     <% if @lesson.has_task? %>
-      <section id="task" class="lesson__section">
+      <section id="task" class="lesson__section lesson__section--plain">
         <h2 class="lesson__heading lesson__heading--task">
           <%= icon_tag "wrench" %>
           <span><%= t("lessons.task_section") %></span>
