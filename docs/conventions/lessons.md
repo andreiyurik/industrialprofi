@@ -6,8 +6,9 @@ paths:
 
 # Lesson format
 
-The full Russian authoring canon is `tools/AUTHOR_PROFESSION.md`; this page is the
-short contract every lesson follows.
+The full Russian authoring canon is `tools/AUTHOR_PROFESSION.md`; voice, before/after pairs
+and the acceptance rubric are in `tools/LESSON_STYLE.md`. This page is the short contract
+every lesson follows.
 
 1. **WHY** — the `description` field, also `<meta name="description">`. One
    self-contained sentence ≤155 chars that honestly answers "why spend time on this"
@@ -20,7 +21,8 @@ short contract every lesson follows.
    - where no standard exists, best practice honestly labelled as such.
    - Each link may carry a one-line `note` (chapter, sections, minutes).
 3. **Close by usefulness, not a template** — a theory lesson ends with thoughtful
-   self-check questions in a `> [!ПРОВЕРЬ]` callout; a practical task, diagram or
+   self-check questions in a `> [!ПРОВЕРЬ]` callout and short answers under
+   `### Ответы`; a practical task, diagram or
    infographic only where it genuinely adds value.
 
 ## Practice lessons (`kind: practice`)
