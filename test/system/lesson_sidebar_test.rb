@@ -25,7 +25,7 @@ class LessonSidebarTest < ApplicationSystemTestCase
 
     resize(390)
     click_button TOGGLE
-    assert_selector ".lesson-layout--sidebar-open .lesson-sidebar"
+    assert_selector(".lesson-layout--sidebar-open .lesson-sidebar") { |panel| slid_in?(panel) }
     find(".lesson-sidebar__close").click
     assert_no_selector ".lesson-sidebar"
   end
@@ -33,6 +33,10 @@ class LessonSidebarTest < ApplicationSystemTestCase
   private
     def title_left
       evaluate_script("document.querySelector('.lesson__title').getBoundingClientRect().left")
+    end
+
+    def slid_in?(panel)
+      panel.evaluate_script("this.getBoundingClientRect().left === 0")
     end
 
     def resize(width)
