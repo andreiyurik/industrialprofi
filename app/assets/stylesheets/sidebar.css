@@ -460,6 +460,10 @@ body:has(.lesson-layout--reading) :is(.header, .support-cta, .footer) {
 
   .lesson__topbar {
     position: static;
+
+    &::after {
+      content: none;
+    }
   }
 
   /* The tool cluster hides too, or its row floats against the fixed corner exit on a different axis and reads as a bug. */
