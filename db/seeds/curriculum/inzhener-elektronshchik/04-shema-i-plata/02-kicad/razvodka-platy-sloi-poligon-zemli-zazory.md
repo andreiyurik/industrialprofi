@@ -38,6 +38,9 @@ resources:
 
 У двухслойной платы один слой по возможности отдают земле почти целиком, а дорожки ведут по другому. Слои соединяют **переходными отверстиями**.
 
+![Плата крупно: микросхема, кварц, мелкие конденсаторы, дорожки и переходные отверстия под зелёной маской](/lesson-images/elektron-pcb-macro.webp)
+*Дорожки идут под зелёной маской, мелкие точки — переходные отверстия, золотистые площадки открыты под пайку. Это Raspberry Pi Pico 2. Фото: Profpcde, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Macro_photograph_of_the_RP2350_microcontroller_on_a_Raspberry_Pi_Pico_2_board.jpg).*
+
 ## Сначала расстановка, потом дорожки
 
 1. Расставь разъёмы: где кабель USB, куда смотрит экран.

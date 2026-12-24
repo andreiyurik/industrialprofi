@@ -44,6 +44,9 @@ Arduino для начинающих: что внутри платы, как ус
 
 Третья часть и даёт быстрый результат: не нужно знать, в какой регистр (ячейку настройки микроконтроллера) какой бит записать.
 
+![Плата Arduino Uno R3 сверху: разъём USB, микросхема ATmega328P в панельке, ряды выводов с подписями](/lesson-images/elektron-arduino-uno.webp)
+*Uno R3: USB слева вверху, большая микросхема — ATmega328P, по краям гнёзда с подписями; знак ~ отмечает выводы с ШИМ. Фото: MakeMagazinDE, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Arduino_uno_r3.jpg).*
+
 ## Первая программа
 
 ```cpp

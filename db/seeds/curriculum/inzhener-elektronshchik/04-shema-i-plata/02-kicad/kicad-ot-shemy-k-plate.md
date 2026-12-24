@@ -36,8 +36,11 @@ KiCad для начинающих: как из принципиальной сх
 
 Связывает их список соединений. Команда **Update PCB from Schematic** (клавиша F8) переносит в плату (PCB, printed circuit board) детали и связи. Ещё не проведённые связи видны тонкими линиями — их называют **ratsnest**, «крысиное гнездо».
 
-![Два окна KiCad одного проекта: слева редактор схем с фрагментом Термосторожа и обозначениями, справа редактор плат, где те же детали показаны корпусами, а тонкие линии обозначают ещё не проведённые соединения](TODO-elektronshchik-kicad-schematic-i-pcb.png)
-*Рис. 1. Схема и плата одного проекта.*
+![Редактор схем KiCad со схемой открытого проекта Glasgow](/lesson-images/elektron-kicad-sch.webp)
+*Редактор схем KiCad 6 с открытым проектом Glasgow: символы, связи и метки цепей. Снимок: Jon Neal, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KiCad_V6_SCH.png).*
+
+![Редактор плат KiCad с разведённой платой проекта Glasgow](/lesson-images/elektron-kicad-pcb.webp)
+*Та же плата в редакторе плат: посадочные места и дорожки, слои разными цветами. Всё уже разведено, поэтому тонких линий ratsnest здесь нет. Снимок: Jon Neal, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KiCad_V6_PCB_Full_View.png).*
 
 ## У детали есть символ и посадочное место
 
