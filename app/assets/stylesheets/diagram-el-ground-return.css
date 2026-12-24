@@ -1,14 +1,13 @@
 .diagram.diagram-el-ground-return {
   .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
 
-  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
-  .gr-title { font-size: 16px; font-weight: 700; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .gr-title { font-size: 17px; font-weight: 700; }
   .gr-small { fill: var(--color-subtle-dark); }
-  .gr-note { font-size: 15px; font-weight: 700; }
-  .gr-alarm { fill: var(--color-negative); font-size: 15px; font-weight: 700; }
+  .gr-note { font-size: 16px; font-weight: 700; }
+  .gr-alarm { fill: var(--color-negative); font-size: 16px; font-weight: 700; }
   .gr-plane { fill: color-mix(in oklch, var(--color-ink) 12%, var(--color-bg)); }
   .gr-slot { fill: var(--color-bg); stroke: var(--color-subtle-dark); stroke-dasharray: 4 3; }
-  .gr-other { fill: none; stroke: var(--color-subtle-dark); stroke-width: 6; }
   .gr-trace { fill: none; stroke: var(--color-ink); stroke-width: 7; }
   .gr-return { fill: none; stroke: var(--color-link); stroke-dasharray: 8 5; stroke-width: 3; }
   .gr-head { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }

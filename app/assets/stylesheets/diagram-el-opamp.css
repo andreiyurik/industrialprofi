@@ -1,4 +1,5 @@
 .diagram.diagram-el-opamp {
+  .diagram__pause { display: none; }
   .diagram__art { margin-inline: auto; max-inline-size: 34rem; }
 
   .art-tag { font-size: 16px; }

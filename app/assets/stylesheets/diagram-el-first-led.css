@@ -5,7 +5,7 @@
 
   text { fill: var(--color-ink); font-family: var(--font-technical); }
 
-  text { font-size: 14px; }
+  text { font-size: 16px; }
   .elfl-over { paint-order: stroke; stroke: var(--color-bg); stroke-linejoin: round; stroke-width: 5; }
   .elfl-head { fill: var(--color-subtle-dark); }
   .elfl-sign { font-size: 17px; font-weight: 700; }
@@ -13,8 +13,10 @@
   .elfl-hole { fill: var(--color-bg); stroke: var(--color-subtle-dark); stroke-width: 1; }
   .elfl-canal { stroke: var(--color-subtle); stroke-width: 12; }
   .elfl-lead { fill: none; stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2.5; }
-  .elfl-led { fill: var(--color-negative); stroke: var(--color-ink); stroke-width: 1.5; }
-  .elfl-mark text { font-size: 13px; font-weight: 700; }
+  .elfl-led { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 2.5; }
+  .elfl-mark text { font-size: 16px; font-weight: 700; }
+  .elfl-ring { r: 16px; }
+  .elfl-disc { r: 11px; }
   .elfl-disc { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
   .elfl-ring { fill: none; stroke: var(--color-highlight); stroke-width: 5; visibility: hidden; }
 

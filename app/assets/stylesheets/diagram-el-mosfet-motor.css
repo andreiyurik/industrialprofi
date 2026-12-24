@@ -6,7 +6,7 @@
   .art-tag { font-size: 16px; }
   .emm-name { fill: var(--color-ink); font-weight: 700; }
   .emm-motor { font-size: 20px; }
-  .emm-path { fill: none; stroke: var(--color-link); stroke-dasharray: 3 5; stroke-width: 6; opacity: 0.55; }
+  .emm-path { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-width: 14; opacity: 0.22; }
   .emm-loop, .emm-low, .emm-say--closed, .emm-say--decay { visibility: hidden; }
   .emm-anim { animation-duration: var(--lap); animation-iteration-count: infinite; animation-timing-function: linear; }
   .emm-open { animation-name: emm-on, scene-march; animation-duration: var(--lap), 0.7s; }

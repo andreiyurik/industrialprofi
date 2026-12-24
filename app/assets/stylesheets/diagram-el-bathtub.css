@@ -1,9 +1,10 @@
 .diagram.diagram-el-bathtub {
   .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+  .diagram__pause { display: none; }
 
-  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
 
-  .ebt-title { font-size: 16px; font-weight: 700; }
+  .ebt-title { font-size: 17px; font-weight: 700; }
   .ebt-strong { font-weight: 700; }
   .ebt-dim { fill: var(--color-subtle-dark); }
 

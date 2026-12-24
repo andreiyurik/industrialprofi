@@ -1,10 +1,11 @@
 .diagram.diagram-el-device-block {
+  .diagram__pause { display: none; }
   .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
 
   text { fill: var(--color-ink); font-family: var(--font-technical); }
 
-  text { font-size: 14px; }
-  .elb-name { font-size: 15px; font-weight: 700; }
+  text { font-size: 16px; }
+  .elb-name { font-size: 16px; font-weight: 700; }
   .elb-note { fill: var(--color-subtle-dark); }
   .elb-v5, .elb-v3, .elb-signal { fill: none; stroke-linejoin: round; }
   .elb-v5 { stroke: var(--color-ink); stroke-width: 4; }

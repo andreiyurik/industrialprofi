@@ -1,9 +1,9 @@
 .diagram.diagram-el-buses {
   .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
 
-  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
 
-  .ebu-title { font-size: 16px; font-weight: 700; }
+  .ebu-title { font-size: 17px; font-weight: 700; }
   .ebu-strong { font-weight: 700; }
   .ebu-dim { fill: var(--color-subtle-dark); }
 

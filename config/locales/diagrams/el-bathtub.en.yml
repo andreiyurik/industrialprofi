@@ -15,5 +15,6 @@ en:
       late:
         name: "end"
         cause: "wear-out:"
-        cause_more: "joints, caps"
+        cause_more: "joints,"
+        cause_last: "capacitors"
       note: "A schematic curve without numbers: it describes a batch, not one unit"
