@@ -469,7 +469,7 @@ body:has(.lesson-layout--reading) :is(.header, .support-cta, .footer) {
   .lesson-toc,
   .breadcrumbs,
   .lesson__tool:not(.lesson-reading-toggle),
-  .lesson-section-edit {
+  .lesson-feedback {
     display: none;
   }
 }

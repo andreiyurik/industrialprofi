@@ -1,0 +1,7 @@
+<%# locals: (lesson:) -%>
+<ul class="lesson-feedback" role="list">
+  <li><%= link_to t("lessons.suggest_edit"), new_lesson_suggestion_path(lesson), rel: "nofollow" %></li>
+  <li><%= link_to t("lessons.report_error"), new_feedback_path(about: "error", from: lesson_path(lesson)), rel: "nofollow" %></li>
+  <li><%= link_to t("lessons.write_to_author"), site_config.telegram_url, target: "_blank", rel: "noopener" %></li>
+  <li><%= link_to t("revisions.history"), lesson_revisions_path(lesson) %></li>
+</ul>

@@ -17,16 +17,17 @@ class LessonsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".callout a[href=?]", path_path(paths(:electrician))
   end
 
-  test "the page ends with the next lesson's title and description, the last one with the profession" do
+  test "the lesson bar leads back, to tracking and forward, the last lesson to the profession" do
+    get lesson_path(lessons(:gruppy_dopuska))
+    assert_select "a.lesson-complete__previous[href=?]", lesson_path(lessons(:pteep))
+    assert_select "a.lesson-complete__toggle[href*='signup']", I18n.t("lessons.track_progress")
+    assert_select "a.lesson-complete__next[href=?]", lesson_path(lessons(:zazemlenie))
+
     get lesson_path(lessons(:pteep))
-    assert_select "a.lesson-next[href=?]", lesson_path(lessons(:gruppy_dopuska)) do
-      assert_select ".lesson-next__title", lessons(:gruppy_dopuska).title
-      assert_select ".lesson-next__description", lessons(:gruppy_dopuska).description
-    end
+    assert_select "a.lesson-complete__previous", false
 
     get lesson_path(lessons(:pteep).path.lessons.ordered.last)
-    assert_select "a.lesson-next", false
-    assert_select "a.lesson-complete__next"
+    assert_select "a.lesson-complete__next[href=?]", path_path(paths(:electrician))
   end
 
   test "show returns 404 for unknown slug" do
@@ -315,16 +316,14 @@ end
     assert_select "article##{article["@id"].split("#").last}"
   end
 
-  test "every section offers an edit and only the last one offers to report an error" do
-    lesson = lessons(:pteep)
+  test "feedback links sit once at the end of the lesson" do
+    get lesson_path(lessons(:pteep))
 
-    [ { description: "Коротко", body: "Текст", task: "Задание" }, { description: "Коротко", body: "Текст", task: "" }, { description: "Коротко", body: "", task: "" } ].each do |sections|
-      lesson.update!(sections)
-      get lesson_path(lesson)
-
-      assert_select ".lesson-section-edit a[href*='section=']", sections.values.count(&:present?)
-      assert_equal 1, css_select(".lesson-section-edit").last.css("a[href*='about=error']").size
-      assert_select ".lesson-section-edit a[href*='about=error']", 1
+    assert_select ".lesson-feedback", 1 do
+      assert_select "a[href=?]", new_lesson_suggestion_path(lessons(:pteep))
+      assert_select "a[href*='about=error']"
+      assert_select "a[href=?]", Rails.application.config.x.site.telegram_url
+      assert_select "a[href=?]", lesson_revisions_path(lessons(:pteep))
     end
   end
 end

@@ -113,7 +113,6 @@
     <% if @lesson.has_description? %>
       <section class="lesson__intro">
         <div class="prose"><%= lesson_content(@lesson, :description) %></div>
-        <%= render "lessons/edit_link", lesson: @lesson, section: "description", report: !@lesson.has_body? && !@lesson.has_task? %>
       </section>
     <% end %>
 
@@ -121,7 +120,6 @@
       <%# No heading here — lesson bodies open with their own ##; the id stays for the sidebar TOC anchor. %>
       <section id="study" class="lesson__section">
         <div class="prose"><%= lesson_content(@lesson, :body) %></div>
-        <%= render "lessons/edit_link", lesson: @lesson, section: "body", report: !@lesson.has_task? %>
       </section>
     <% end %>
 
@@ -206,10 +204,10 @@
             <% end %>
           <% end %>
         </div>
-        <%= render "lessons/edit_link", lesson: @lesson, section: "task", report: true %>
       </section>
     <% end %>
 
+    <%= render "lessons/feedback_links", lesson: @lesson %>
     <%= render "lessons/completion", lesson: @lesson, completed: @completed_ids.include?(@lesson.id) %>
     <%= render "lessons/attribution", lesson: @lesson %>
   </article>
