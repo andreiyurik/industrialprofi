@@ -493,6 +493,43 @@ lexxy-editor.lexxy-content--no-uploads :is(button[name="image"], button[name="fi
   }
 }
 
+.panel.lesson-next {
+  align-items: center;
+  color: var(--color-ink);
+  display: flex;
+  flex: 1 0 100%;
+  gap: var(--block-space);
+  justify-content: space-between;
+  text-decoration: none;
+
+  .icon {
+    block-size: 1.25rem;
+    flex-shrink: 0;
+    inline-size: 1.25rem;
+  }
+}
+
+.lesson-next__text {
+  display: grid;
+  gap: 0.3rem;
+  min-inline-size: 0;
+}
+
+.lesson-next__eyebrow {
+  color: var(--color-subtle-dark);
+  font-size: 0.9rem;
+}
+
+.lesson-next__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.lesson-next__description {
+  color: var(--color-subtle-dark);
+  line-height: 1.5;
+}
+
 /* Turbo Stream replaces this button fresh, so @starting-style below is what makes grey→green a transition, not a snap.
    min-inline-size pins both labels to one footprint so the swap never reflows the row. */
 .lesson-complete__toggle {
