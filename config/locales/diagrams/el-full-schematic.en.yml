@@ -1,28 +1,240 @@
 en:
   diagrams:
     el_full_schematic:
-      alt: "Thermoguard schematic drawn in blocks. 1. USB-C receptacle XS1: VBUS goes through the 500 mA resettable fuse FU1 to +5 V; CC1 and CC2 go to GND through R1 and R2, 5.1k each. 2. Regulator DA1 MCP1700-3302: pin 3 input +5 V, pin 2 output +3.3 V, pin 1 GND; C1 and C2 are 1 µF. 3. Microcontroller DD1 STM32G030F6P6: 4 VDD/VDDA with C3 100n and C4 4.7 µF, 5 VSS, 6 NRST with C5 100n, 7 PA0, 8 PA1, 9 PA2, 11 PA4, 13 PA6, 18 PA13 SWDIO, 19 PA14 SWCLK, 20 PB6 SCL, 1 PB7 SDA. 4. Sensor: NTC thermistor RK1 10k on connector XP1 between +3.3 V and PA0; R3 10k 1% and C6 100n from PA0 to GND. 5. Button SB1 from PA1 to GND; PA4 through R4 330 and LED HL1 to GND. 6. Switch: PA6 through R5 330 to the gate of VT1 AO3400A (1 gate, 2 source, 3 drain), R6 100k to GND; load connector XP2 between +5 V and the drain, diode VD1 1N5819 with cathode to +5 V, C7 4.7 µF between +5 V and GND. 7. Connectors: XP3 OLED (VCC 3.3 V, GND, SCL, SDA), XP4 SWD (3.3 V, SWDIO, SWCLK, NRST, GND), XP5 PA2 for UART. 8. Test points +5 V, +3.3 V and GND"
+      choose: "Schematic block"
+      all: "Whole schematic"
+      note: "A net label (→ PA0, SCL, +3.3 V) stands for a wire: identical labels in different blocks are connected"
       blocks:
         usb: "USB input"
-        power: "3.3 V regulator"
+        power: "3.3 V regulator"
         mcu: "Microcontroller"
         sensor: "Temperature sensor"
         button: "Button and LED"
         switch: "Load switch"
-        links: "Display and debug connectors"
+        links: "Connectors"
         points: "Test points"
-      v5: "+5 V"
-      v33: "+3.3 V"
-      fuse: "500 mA"
-      resettable: "resettable"
-      u1: "1 µF"
-      u47: "4.7 µF"
+      map:
+        usb:
+          name: "USB input"
+          net: "gives 5 V"
+        power:
+          name: "Regu­lator"
+          net: "5 → 3.3 V"
+        mcu:
+          name: "Micro­controller"
+          net: "in charge"
+        sensor:
+          name: "Sensor"
+          net: "→ PA0"
+        button:
+          name: "Button and LED"
+          net: "PA1, PA4"
+        switch:
+          name: "Load switch"
+          net: "PA6, 5 V"
+        links:
+          name: "Connec­tors"
+          net: "screen, SWD"
+        points:
+          name: "Test points"
+          net: "probing"
+      to:
+        blocks_2_6: "to 2, 6"
+        from_usb: "from USB"
+        to_blocks: "to 3, 4, 7"
+        from_2: "from block 2"
+        swd: "to SWD"
+        sensor: "to sensor"
+        button: "to button"
+        uart: "to UART"
+        screen: "to screen"
+        led: "to HL1"
+        switch: "to switch"
+        mcu: "to MCU"
+        common: "common"
+      volt: "V"
+      v5: "+5 V"
+      v33: "+3.3 V"
+      fuse: "500 mA"
+      u1: "1 µF"
+      u47_short: "4.7u"
       unused: "other pins are not connected"
       load: "load"
       order_one: "The VCC and GND order on XP3"
-      order_two: "follows the labels on your module"
+      order_two: "follows your module's labels"
       uart: "UART, optional"
       test_point: "TP"
-      note: "Identical net labels in different blocks are connected: PA0, SCL, NRST, +3.3 V, GND"
+      links_note: "Labels lead to block 3 and supply"
       r1: "R1 5.1k"
       r2: "R2 5.1k"
+      about:
+        usb:
+          alt: "USB-C receptacle XS1: VBUS (A9, B9) goes through the 500 mA resettable fuse FU1 to +5 V; CC1 (A5) and CC2 (B5) go to GND through R1 and R2, 5.1k each; GND is A12, B12"
+          does: "Takes 5 V from the USB-C receptacle and cuts the board off on overload."
+          parts:
+            p1:
+              name: "XS1, USB Type-C"
+              why: "the power socket, the board sends no data over it"
+            p2:
+              name: "FU1, 500 mA"
+              why: "resettable fuse: on overload it nearly breaks the circuit and conducts again once it cools"
+            p3:
+              name: "R1 and R2, 5.1 kΩ each"
+              why: "tell the source that a consumer is on the cable"
+          remove: "If you remove R1 and R2:"
+          without: "a USB-C source will not supply 5 V, and the board will not power up from a C–C cable."
+          terms:
+            t1:
+              word: "VBUS"
+              means: "the +5 V power wire in USB"
+            t2:
+              word: "CC1, CC2"
+              means: "configuration pins the source uses to detect a connection. There are two because the plug goes in either way"
+        power:
+          alt: "Regulator DA1 MCP1700-3302: pin 3 is the +5 V input, pin 2 the +3.3 V output, pin 1 GND; C1 at the input and C2 at the output are 1 µF"
+          does: "Turns 5 V into a steady 3.3 V for the microcontroller, sensor and screen."
+          parts:
+            p1:
+              name: "DA1, MCP1700-3302"
+              why: "regulator: 3 is input, 2 is output, 1 is ground"
+            p2:
+              name: "C1, 1 µF"
+              why: "charge reserve at the input"
+            p3:
+              name: "C2, 1 µF"
+              why: "keeps the output from oscillating"
+          remove: "If you remove C1 and C2:"
+          without: "the regulator may oscillate: instead of a steady 3.3 V you get ripple, while a multimeter still shows something plausible."
+        mcu:
+          alt: "Microcontroller DD1 STM32G030F6P6, TSSOP-20: 4 VDD/VDDA with C3 100n and C4 4.7 µF, 5 VSS, 6 NRST with C5 100n, 7 PA0, 8 PA1, 9 PA2, 11 PA4, 13 PA6, 18 PA13 SWDIO, 19 PA14 SWCLK, 20 PB6 SCL, 1 PB7 SDA"
+          does: "Reads the sensor and button, drives the LED and switch, shows the temperature on the screen."
+          parts:
+            p1:
+              name: "DD1, STM32G030F6P6"
+              why: "the microcontroller: the figures at the pins are their package numbers"
+            p2:
+              name: "C3, 100 nF"
+              why: "fast current reserve right at the supply pin"
+            p3:
+              name: "C4, 4.7 µF"
+              why: "a larger reserve by the same pin"
+            p4:
+              name: "C5, 100 nF"
+              why: "absorbs noise on the reset pin"
+          remove: "If you remove C5:"
+          without: "noise on the reset pin, for example from a touch, may restart the program unexpectedly."
+          terms:
+            t1:
+              word: "VDD, VSS"
+              means: "the chip's supply and ground"
+            t2:
+              word: "NRST"
+              means: "reset: a low level on this pin restarts the program"
+            t3:
+              word: "SWDIO, SWCLK"
+              means: "the two SWD wires for flashing and debugging: data and clock"
+            t4:
+              word: "SCL, SDA"
+              means: "clock and data of the I2C bus the screen is on"
+        sensor:
+          alt: "Sensor: NTC thermistor RK1 10k on connector XP1 between +3.3 V (contact 1) and PA0 (contact 2); R3 10k 1% and C6 100n from PA0 to GND"
+          does: "Turns temperature into a voltage on input PA0."
+          parts:
+            p1:
+              name: "RK1, NTC 10 kΩ"
+              why: "thermistor: the warmer it is, the lower its resistance"
+            p2:
+              name: "R3, 10 kΩ 1 %"
+              why: "lower half of the voltage divider"
+            p3:
+              name: "C6, 100 nF"
+              why: "smooths noise on input PA0"
+            p4:
+              name: "XP1"
+              why: "connector: the thermistor goes where you measure"
+          remove: "If you remove R3:"
+          without: "PA0 stays near 3.3 V at any temperature: the lesson's firmware shows SENSOR ERR and raises the alarm."
+          terms:
+            t1:
+              word: "−t°"
+              means: "resistance falls as temperature rises"
+        button:
+          alt: "Button SB1 from PA1 to GND; from PA4 through R4 330 and LED HL1 to GND"
+          does: "Takes a press and lights the LED."
+          parts:
+            p1:
+              name: "SB1, button"
+              why: "connects PA1 to ground when pressed"
+            p2:
+              name: "R4, 330 Ω"
+              why: "limits the LED current to about 4 mA"
+            p3:
+              name: "HL1, LED"
+              why: "shows the device state"
+          remove: "If you replace R4 with a wire:"
+          without: "the LED current may exceed 15 mA, the pin's absolute maximum, damaging both."
+          terms:
+            t1:
+              word: "Pull-up"
+              means: "a resistor that holds PA1 at 3.3 V while the button is released. It is inside the chip, so the schematic has none"
+        switch:
+          alt: "Switch: PA6 through R5 330 to the gate of VT1 AO3400A (1 gate, 2 source, 3 drain), R6 100k from the gate to GND; load connector XP2 between +5 V and the drain, diode VD1 1N5819 with cathode to +5 V, C7 4.7 µF between +5 V and GND"
+          does: "Uses a 3.3 V signal to switch a 5 V buzzer or fan."
+          parts:
+            p1:
+              name: "VT1, AO3400A"
+              why: "switching transistor: 1 gate, 2 source, 3 drain"
+            p2:
+              name: "R5, 330 Ω"
+              why: "limits the current surge into the gate"
+            p3:
+              name: "R6, 100 kΩ"
+              why: "holds the gate at ground while there is no signal"
+            p4:
+              name: "VD1, 1N5819"
+              why: "gives the coil current a path when the switch opens"
+            p5:
+              name: "C7, 4.7 µF"
+              why: "current reserve next to the load"
+            p6:
+              name: "XP2"
+              why: "buzzer or fan connector"
+          remove: "If you remove R6:"
+          without: "until PA6 is configured the gate floats, and the load may switch on by itself at startup or while flashing."
+        links:
+          alt: "Connectors: XP3 OLED (VCC 3.3 V, GND, SCL, SDA), XP4 SWD (3.3 V, SWDIO, SWCLK, NRST, GND), XP5 is pin PA2 for UART"
+          does: "Brings out the screen, flashing and a spare link."
+          parts:
+            p1:
+              name: "XP3, OLED"
+              why: "screen: supply, ground, clock SCL and data SDA"
+            p2:
+              name: "XP4, SWD"
+              why: "the ST-LINK programmer plugs in here"
+            p3:
+              name: "XP5, PA2"
+              why: "optional: messages to a computer over UART"
+          remove: "If you remove XP4:"
+          without: "there is nowhere to plug the ST-LINK: you cannot flash or debug the chip on the finished board."
+          terms:
+            t1:
+              word: "I2C"
+              means: "a two-wire bus for the screen. Its pull-up resistors are usually on the module"
+            t2:
+              word: "UART"
+              means: "a serial port, handy for reading the program's messages"
+        points:
+          alt: "Test points: TP1 on +5 V, TP2 on +3.3 V, TP3 on GND"
+          does: "Let you touch supply and ground with a probe to check the board."
+          parts:
+            p1:
+              name: "TP1, +5 V"
+              why: "USB power after the fuse"
+            p2:
+              name: "TP2, +3.3 V"
+              why: "regulator output"
+            p3:
+              name: "TP3, GND"
+              why: "the multimeter's black probe goes here"
+          remove: "If you remove them:"
+          without: "you have to measure on chip pins, where a probe easily shorts neighbouring contacts."

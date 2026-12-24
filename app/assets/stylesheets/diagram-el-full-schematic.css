@@ -1,11 +1,209 @@
 .diagram.diagram-el-full-schematic {
   .diagram__pause { display: none; }
-  .diagram__art { margin-inline: auto; max-inline-size: 32rem; }
-  .diagram__stage { padding-inline: var(--inline-space-half); }
+  .diagram__stage { padding-inline: 0.25rem; }
+  .diagram__art { margin-inline: auto; max-inline-size: 28rem; }
 
   .art-tag { font-size: 16px; }
   .efs-name { fill: var(--color-ink); font-weight: 700; }
   .efs-title { fill: var(--color-ink); font-size: 18px; font-weight: 700; }
   .efs-net { fill: var(--color-link); font-weight: 700; }
   .efs-pin { fill: var(--color-ink); font-size: 15px; }
+  .efs-sub { font-size: 15px; }
+
+  .efs-map {
+    border: 0;
+    display: grid;
+    gap: 0.9rem 0.9rem;
+    grid-template-areas:
+      "usb power points"
+      "sensor mcu switch"
+      "button mcu links"
+      "all all all";
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+  }
+
+  .efs-card {
+    align-content: center;
+    background: var(--color-bg);
+    border: 2px solid var(--color-border-interactive);
+    border-radius: 0.6rem;
+    cursor: pointer;
+    display: grid;
+    justify-items: center;
+    line-height: 1.2;
+    min-block-size: 3.5rem;
+    padding: 0.35rem 0.25rem;
+    position: relative;
+    text-align: center;
+
+    input {
+      appearance: none;
+      margin: 0;
+      opacity: 0;
+      position: absolute;
+    }
+
+    &:has(:checked) {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-ink-reversed);
+    }
+
+    &:has(:focus-visible) { outline: 3px solid var(--color-link); outline-offset: 3px; }
+  }
+
+  .efs-card__name { font-size: 0.85rem; font-weight: 700; hyphens: manual; }
+  .efs-card__number { font-variant-numeric: tabular-nums; opacity: 0.7; }
+  .efs-card__net { font-size: 0.75rem; }
+  .efs-card--all { min-block-size: 2.75rem; }
+
+  .efs-card:is(.efs-card--usb, .efs-card--sensor)::after,
+  .efs-card:is(.efs-card--switch)::before,
+  .efs-card--power::after,
+  .efs-card--button::after,
+  .efs-card--links::before {
+    color: var(--color-subtle-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+    position: absolute;
+  }
+
+  .efs-card:is(.efs-card--usb, .efs-card--sensor)::after { content: "→" / ""; inset-inline-start: calc(100% + 2px); }
+  .efs-card--switch::before { content: "→" / ""; inset-inline-end: calc(100% + 2px); }
+  .efs-card--power::after { content: "↓" / ""; inset-block-start: calc(100% + 2px); }
+  .efs-card--button::after { content: "↔" / ""; inset-inline-start: calc(100% + 1px); }
+  .efs-card--links::before { content: "↔" / ""; inset-inline-end: calc(100% + 1px); }
+
+  .efs-card--usb { grid-area: usb; }
+  .efs-card--power { grid-area: power; }
+  .efs-card--mcu { grid-area: mcu; }
+  .efs-card--sensor { grid-area: sensor; }
+  .efs-card--button { grid-area: button; }
+  .efs-card--switch { grid-area: switch; }
+  .efs-card--links { grid-area: links; }
+  .efs-card--points { grid-area: points; }
+  .efs-card--all { grid-area: all; }
+
+  .efs-note {
+    color: var(--color-subtle-dark);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-block: var(--block-space-half);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .efs-panels { container-type: inline-size; display: grid; }
+
+  .efs-panel {
+    align-content: start;
+    display: none;
+    gap: var(--block-space-half);
+    min-inline-size: 0;
+  }
+
+  @container (min-width: 38rem) {
+    .efs-panel {
+      align-items: start;
+      gap: var(--inline-space);
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+  }
+
+  &:has(.efs-pick--usb:checked) .efs-panel--usb,
+  &:has(.efs-pick--power:checked) .efs-panel--power,
+  &:has(.efs-pick--mcu:checked) .efs-panel--mcu,
+  &:has(.efs-pick--sensor:checked) .efs-panel--sensor,
+  &:has(.efs-pick--button:checked) .efs-panel--button,
+  &:has(.efs-pick--switch:checked) .efs-panel--switch,
+  &:has(.efs-pick--links:checked) .efs-panel--links,
+  &:has(.efs-pick--points:checked) .efs-panel--points { display: grid; }
+
+  &:has(.efs-pick--all:checked) {
+    .efs-panel { display: block; }
+    .efs-panels { gap: var(--block-space-half); }
+    .efs-about { display: none; }
+  }
+
+  .efs-about {
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    p { margin: 0 0 var(--block-space-half); }
+  }
+
+  .efs-does { font-weight: 700; }
+
+  .efs-rows {
+    display: grid;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0 0 var(--block-space-half);
+    padding: 0;
+  }
+
+  .efs-row {
+    border-inline-start: 4px solid var(--color-subtle);
+    cursor: pointer;
+    margin: 0;
+    min-block-size: 2.75rem;
+    padding: 0.3rem 0.5rem;
+  }
+
+  .efs-row:focus-visible { outline: 2px solid var(--color-link); outline-offset: 1px; }
+
+  .efs-without {
+    background: var(--color-subtle-light);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .efs-terms {
+    color: var(--color-subtle-dark);
+    font-size: 0.85rem;
+    margin: 0;
+
+    div { margin-block-end: 0.25rem; }
+    dt { color: var(--color-ink); display: inline; font-weight: 700; }
+    dd { display: inline; margin: 0; }
+    dd::before { content: "— "; }
+  }
+
+  .efs-hit {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 2.5;
+  }
+
+  .efs-panel:has(.efs-row[data-chip="p1"]:is(:hover, :focus), .efs-part[data-part="p1"]:hover) .efs-row[data-chip="p1"],
+  .efs-panel:has(.efs-row[data-chip="p2"]:is(:hover, :focus), .efs-part[data-part="p2"]:hover) .efs-row[data-chip="p2"],
+  .efs-panel:has(.efs-row[data-chip="p3"]:is(:hover, :focus), .efs-part[data-part="p3"]:hover) .efs-row[data-chip="p3"],
+  .efs-panel:has(.efs-row[data-chip="p4"]:is(:hover, :focus), .efs-part[data-part="p4"]:hover) .efs-row[data-chip="p4"],
+  .efs-panel:has(.efs-row[data-chip="p5"]:is(:hover, :focus), .efs-part[data-part="p5"]:hover) .efs-row[data-chip="p5"],
+  .efs-panel:has(.efs-row[data-chip="p6"]:is(:hover, :focus), .efs-part[data-part="p6"]:hover) .efs-row[data-chip="p6"] {
+    background: var(--color-subtle-light);
+    border-inline-start-color: var(--color-link);
+    border-inline-start-width: 8px;
+  }
+
+  .efs-panel:has(.efs-row[data-chip="p1"]:is(:hover, :focus), .efs-part[data-part="p1"]:hover) .efs-part[data-part="p1"] .efs-hit,
+  .efs-panel:has(.efs-row[data-chip="p2"]:is(:hover, :focus), .efs-part[data-part="p2"]:hover) .efs-part[data-part="p2"] .efs-hit,
+  .efs-panel:has(.efs-row[data-chip="p3"]:is(:hover, :focus), .efs-part[data-part="p3"]:hover) .efs-part[data-part="p3"] .efs-hit,
+  .efs-panel:has(.efs-row[data-chip="p4"]:is(:hover, :focus), .efs-part[data-part="p4"]:hover) .efs-part[data-part="p4"] .efs-hit,
+  .efs-panel:has(.efs-row[data-chip="p5"]:is(:hover, :focus), .efs-part[data-part="p5"]:hover) .efs-part[data-part="p5"] .efs-hit,
+  .efs-panel:has(.efs-row[data-chip="p6"]:is(:hover, :focus), .efs-part[data-part="p6"]:hover) .efs-part[data-part="p6"] .efs-hit {
+    stroke: var(--color-link);
+  }
+
+  .efs-panel:has(.efs-row[data-chip="p1"]:is(:hover, :focus), .efs-part[data-part="p1"]:hover) .efs-part[data-part="p1"] .art-ink,
+  .efs-panel:has(.efs-row[data-chip="p2"]:is(:hover, :focus), .efs-part[data-part="p2"]:hover) .efs-part[data-part="p2"] .art-ink,
+  .efs-panel:has(.efs-row[data-chip="p3"]:is(:hover, :focus), .efs-part[data-part="p3"]:hover) .efs-part[data-part="p3"] .art-ink,
+  .efs-panel:has(.efs-row[data-chip="p4"]:is(:hover, :focus), .efs-part[data-part="p4"]:hover) .efs-part[data-part="p4"] .art-ink,
+  .efs-panel:has(.efs-row[data-chip="p5"]:is(:hover, :focus), .efs-part[data-part="p5"]:hover) .efs-part[data-part="p5"] .art-ink,
+  .efs-panel:has(.efs-row[data-chip="p6"]:is(:hover, :focus), .efs-part[data-part="p6"]:hover) .efs-part[data-part="p6"] .art-ink {
+    stroke-width: 3;
+  }
 }

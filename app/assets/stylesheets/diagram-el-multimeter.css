@@ -11,6 +11,5 @@
   .elm-node { fill: var(--color-ink); }
   .elm-jumper { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 3.5; }
   .elm-probe { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 3; }
-  .elm-probe--red { stroke-width: 6; }
-  .elm-core { fill: none; stroke: var(--color-bg); stroke-linecap: round; stroke-width: 2.5; }
+  .elm-probe--red { stroke: var(--color-negative); stroke-width: 4; }
 }

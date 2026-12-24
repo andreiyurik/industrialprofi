@@ -54,7 +54,6 @@
 @use "diagram-dor-frost-heave";
 @use "diagram-dor-pavement-layers";
 @use "diagram-dor-roller-passes";
-@use "diagram-fault-loop";
 @use "diagram-el-bathtub";
 @use "diagram-el-breadboard";
 @use "diagram-el-buses";
@@ -77,6 +76,7 @@
 @use "diagram-el-thermal-cycles";
 @use "diagram-el-trace-width";
 @use "diagram-el-transistor-switch";
+@use "diagram-fault-loop";
 @use "diagram-foto-depth-of-field";
 @use "diagram-foto-equal-exposure";
 @use "diagram-foto-rolling-shutter";

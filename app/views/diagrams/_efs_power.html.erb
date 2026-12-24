@@ -1,0 +1,39 @@
+<%# locals: (scope:) -%>
+<svg class="diagram__art efs-art" viewBox="0 0 390 196" role="img" aria-label="<%= t("about.power.alt", scope: scope) %>">
+  <text class="art-tag efs-title" x="4" y="22">2. <%= t("blocks.power", scope: scope) %></text>
+  <path class="art-wire" d="M40 72V96H135M92 96V106M255 96H340V72M298 96V106M195 150V172"></path>
+  <%= render "diagrams/el_glyph", kind: :rail, x: 40, y: 72 %>
+  <text class="art-tag efs-net" x="40" y="62" text-anchor="middle"><%= t("v5", scope: scope) %></text>
+  <text class="art-tag efs-sub" x="40" y="44" text-anchor="middle"><%= t("to.from_usb", scope: scope) %></text>
+  <%= render "diagrams/el_glyph", kind: :rail, x: 340, y: 72 %>
+  <text class="art-tag efs-net" x="340" y="62" text-anchor="middle"><%= t("v33", scope: scope) %></text>
+  <text class="art-tag efs-sub" x="340" y="44" text-anchor="middle"><%= t("to.to_blocks", scope: scope) %></text>
+  <%= render "diagrams/el_glyph", kind: :dot, x: 92, y: 96 %>
+  <%= render "diagrams/el_glyph", kind: :dot, x: 298, y: 96 %>
+  <%= render "diagrams/el_glyph", kind: :gnd, x: 195, y: 172 %>
+  <g class="efs-part" data-part="p1">
+    <rect class="efs-hit" x="118" y="42" width="154" height="116" rx="8"></rect>
+    <rect class="art-ink art-body" x="135" y="70" width="120" height="80" rx="3"></rect>
+    <text class="art-tag efs-name" x="195" y="60" text-anchor="middle">DA1 MCP1700-3302</text>
+    <text class="art-tag" x="143" y="101">IN</text>
+    <text class="art-tag" x="247" y="101" text-anchor="end">OUT</text>
+    <text class="art-tag" x="195" y="142" text-anchor="middle">GND</text>
+    <text class="art-tag efs-pin" x="130" y="90" text-anchor="end">3</text>
+    <text class="art-tag efs-pin" x="260" y="90">2</text>
+    <text class="art-tag efs-pin" x="202" y="165">1</text>
+  </g>
+  <g class="efs-part" data-part="p2">
+    <rect class="efs-hit" x="22" y="104" width="88" height="64" rx="8"></rect>
+    <%= render "diagrams/el_glyph", kind: :cap, x: 92, y: 126 %>
+    <%= render "diagrams/el_glyph", kind: :gnd, x: 92, y: 146 %>
+    <text class="art-tag efs-name" x="76" y="124" text-anchor="end">C1</text>
+    <text class="art-tag" x="76" y="143" text-anchor="end"><%= t("u1", scope: scope) %></text>
+  </g>
+  <g class="efs-part" data-part="p3">
+    <rect class="efs-hit" x="282" y="104" width="90" height="64" rx="8"></rect>
+    <%= render "diagrams/el_glyph", kind: :cap, x: 298, y: 126 %>
+    <%= render "diagrams/el_glyph", kind: :gnd, x: 298, y: 146 %>
+    <text class="art-tag efs-name" x="314" y="124">C2</text>
+    <text class="art-tag" x="314" y="143"><%= t("u1", scope: scope) %></text>
+  </g>
+</svg>
