@@ -17,7 +17,7 @@ resources:
 Такие отказы ищут испытаниями, но начинают не с камеры: сначала записывают, где прибор будет работать, и уже по этому выбирают воздействия и их жёсткость.
 
 ![Климатическая камера с приоткрытой дверью с окном и панелью управления](/lesson-images/elektron-climate-chamber.webp)
-*Климатическая камера держит заданные температуру и влажность; за изделием следят через окно в двери. Фото: Karel De Vlieger 007, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CTS_klimaatkast.jpg).*
+*Климатическая камера держит заданные температуру и влажность; за изделием следят через окно в двери. Фото: Karel De Vlieger 007, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CTS_klimaatkast.jpg); кадр обрезан.*
 
 ## Холод, жара, влага и удар ломают по-разному
 
