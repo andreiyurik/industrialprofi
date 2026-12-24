@@ -117,19 +117,41 @@
     display: none;
   }
 
-  /* Slides under the site header like the rest of the page, so only one bar shows at a time. */
   .lesson__topbar {
+    --topbar-height: 3rem;
+
     background-color: var(--color-bg);
-    border-block-end: 1px solid transparent;
-    inset-block-start: 0;
-    min-block-size: 3rem;
+    inset-block-start: var(--header-height);
+    min-block-size: var(--topbar-height);
     position: sticky;
-    transition: border-color 150ms ease;
+    transition: inset-block-start 250ms ease;
     z-index: 20;
 
     body:has(.header--hidden) & {
-      border-color: var(--color-subtle);
+      inset-block-start: calc(-1 * var(--topbar-height) - 1rem);
     }
+
+    body:has(.header--hidden) &:has(:focus-visible) {
+      inset-block-start: 0;
+    }
+
+    &::after {
+      background-image: linear-gradient(var(--color-bg), transparent);
+      block-size: 0.75rem;
+      content: "";
+      inset-block-start: 100%;
+      inset-inline: 0;
+      pointer-events: none;
+      position: absolute;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .lesson :is(section[id], h2[id]) {
+    scroll-margin-block-start: calc(var(--header-height) + 4rem);
   }
 
   /* Lines the glyph, not its padding, up with the text edge. */

@@ -1,10 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 import { rafThrottle } from "helpers/timing_helpers"
 
-const COMPACT = "(max-width: 1023px)"
+const COMPACT = "(max-width: 1279.98px)"
 
-// Hides past its own height. Wide screens show it again at the top of the page; compact ones
-// on any scroll up, because the menu button is the only navigation there.
 export default class extends Controller {
   static classes = ["hidden"]
 
