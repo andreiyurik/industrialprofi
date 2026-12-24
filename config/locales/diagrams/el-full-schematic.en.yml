@@ -1,0 +1,28 @@
+en:
+  diagrams:
+    el_full_schematic:
+      alt: "Thermoguard schematic drawn in blocks. 1. USB-C receptacle XS1: VBUS goes through the 500 mA resettable fuse FU1 to +5 V; CC1 and CC2 go to GND through R1 and R2, 5.1k each. 2. Regulator DA1 MCP1700-3302: pin 3 input +5 V, pin 2 output +3.3 V, pin 1 GND; C1 and C2 are 1 µF. 3. Microcontroller DD1 STM32G030F6P6: 4 VDD/VDDA with C3 100n and C4 4.7 µF, 5 VSS, 6 NRST with C5 100n, 7 PA0, 8 PA1, 9 PA2, 11 PA4, 13 PA6, 18 PA13 SWDIO, 19 PA14 SWCLK, 20 PB6 SCL, 1 PB7 SDA. 4. Sensor: NTC thermistor RK1 10k on connector XP1 between +3.3 V and PA0; R3 10k 1% and C6 100n from PA0 to GND. 5. Button SB1 from PA1 to GND; PA4 through R4 330 and LED HL1 to GND. 6. Switch: PA6 through R5 330 to the gate of VT1 AO3400A (1 gate, 2 source, 3 drain), R6 100k to GND; load connector XP2 between +5 V and the drain, diode VD1 1N5819 with cathode to +5 V, C7 4.7 µF between +5 V and GND. 7. Connectors: XP3 OLED (VCC 3.3 V, GND, SCL, SDA), XP4 SWD (3.3 V, SWDIO, SWCLK, NRST, GND), XP5 PA2 for UART. 8. Test points +5 V, +3.3 V and GND"
+      blocks:
+        usb: "USB input"
+        power: "3.3 V regulator"
+        mcu: "Microcontroller"
+        sensor: "Temperature sensor"
+        button: "Button and LED"
+        switch: "Load switch"
+        links: "Display and debug connectors"
+        points: "Test points"
+      v5: "+5 V"
+      v33: "+3.3 V"
+      fuse: "500 mA"
+      resettable: "resettable"
+      u1: "1 µF"
+      u47: "4.7 µF"
+      unused: "other pins are not connected"
+      load: "load"
+      order_one: "The VCC and GND order on XP3"
+      order_two: "follows the labels on your module"
+      uart: "UART, optional"
+      test_point: "TP"
+      note: "Identical net labels in different blocks are connected: PA0, SCL, NRST, +3.3 V, GND"
+      r1: "R1 5.1k"
+      r2: "R2 5.1k"

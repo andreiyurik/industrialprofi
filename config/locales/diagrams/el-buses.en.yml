@@ -1,0 +1,13 @@
+en:
+  diagrams:
+    el_buses:
+      alt: "Three topologies. UART: two devices, the TX of each goes to the RX of the other so the wires cross, plus a shared GND. SPI: a controller and three devices share MOSI, MISO and SCK, and each device has its own select wire CS1, CS2, CS3. I2C: a controller and three devices share SDA and SCL, each line pulled up to 3.3 V by its own resistor, R1 and R2."
+      uart: "UART: two wires, crossed"
+      spi: "SPI: shared lines, one select each"
+      i2c: "I2C: two lines and two pull-ups"
+      device_a: "device A"
+      device_b: "device B"
+      controller: "controller"
+      device: "dev. %{number}"
+      supply: "+3.3 V"
+      note: "Every bus also needs a shared GND wire; it is not drawn for SPI and I2C"

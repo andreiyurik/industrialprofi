@@ -1,0 +1,52 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_opamp" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-opamp", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 570" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="art-tag eoa-title" x="240" y="22" text-anchor="middle"><%= t("non_inverting", scope: scope) %></text>
+      <path class="art-wire" d="M74 75H200M290 100H406M340 100V180H285M200 125H160V180H225M160 235V240" />
+      <path class="art-ink art-body" d="M200 50V150L290 100Z" />
+      <%= render "diagrams/el_glyph", kind: :res, x: 255, y: 180, rot: 90 %>
+      <%= render "diagrams/el_glyph", kind: :res, x: 160, y: 210 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 160, y: 240 %>
+      <%= render "diagrams/el_glyph", kind: :dot, x: 160, y: 180 %>
+      <%= render "diagrams/el_glyph", kind: :dot, x: 340, y: 100 %>
+      <%= render "diagrams/el_glyph", kind: :pin, x: 70, y: 75 %>
+      <%= render "diagrams/el_glyph", kind: :pin, x: 410, y: 100 %>
+      <text class="art-tag eoa-sign" x="212" y="81">+</text>
+      <text class="art-tag eoa-sign" x="212" y="131">−</text>
+      <text class="art-tag eoa-name" x="60" y="80" text-anchor="end"><%= t("in", scope: scope) %></text>
+      <text class="art-tag eoa-name" x="420" y="105"><%= t("out", scope: scope) %></text>
+      <text class="art-tag eoa-name" x="255" y="207" text-anchor="middle"><%= t("rf_value", scope: scope) %></text>
+      <text class="art-tag eoa-name" x="142" y="207" text-anchor="end"><%= t("rg", scope: scope) %></text>
+      <text class="art-tag" x="142" y="227" text-anchor="end"><%= t("rg_value", scope: scope) %></text>
+      <text class="art-tag eoa-formula" x="240" y="284" text-anchor="middle"><%= t("gain_non_inverting", scope: scope) %></text>
+
+      <path class="art-far" d="M16 304H464" />
+
+      <g transform="translate(0 310)">
+        <text class="art-tag eoa-title" x="240" y="22" text-anchor="middle"><%= t("inverting", scope: scope) %></text>
+        <path class="art-wire" d="M64 100H90M150 100H200M290 125H406M160 100V58H225M285 58H340V125M200 150H94" />
+        <path class="art-ink art-body" d="M200 75V175L290 125Z" />
+        <%= render "diagrams/el_glyph", kind: :res, x: 120, y: 100, rot: 90 %>
+        <%= render "diagrams/el_glyph", kind: :res, x: 255, y: 58, rot: 90 %>
+        <%= render "diagrams/el_glyph", kind: :dot, x: 160, y: 100 %>
+        <%= render "diagrams/el_glyph", kind: :dot, x: 340, y: 125 %>
+        <%= render "diagrams/el_glyph", kind: :pin, x: 60, y: 100 %>
+        <%= render "diagrams/el_glyph", kind: :pin, x: 90, y: 150 %>
+        <%= render "diagrams/el_glyph", kind: :pin, x: 410, y: 125 %>
+        <text class="art-tag eoa-sign" x="212" y="106">−</text>
+        <text class="art-tag eoa-sign" x="212" y="156">+</text>
+        <text class="art-tag eoa-name" x="50" y="105" text-anchor="end"><%= t("in", scope: scope) %></text>
+        <text class="art-tag eoa-name" x="80" y="155" text-anchor="end"><%= t("ref", scope: scope) %></text>
+        <text class="art-tag eoa-name" x="420" y="130"><%= t("out", scope: scope) %></text>
+        <text class="art-tag eoa-name" x="120" y="84" text-anchor="middle"><%= t("ri", scope: scope) %></text>
+        <text class="art-tag eoa-name" x="255" y="42" text-anchor="middle"><%= t("rf", scope: scope) %></text>
+        <text class="art-tag eoa-formula" x="240" y="218" text-anchor="middle"><%= t("gain_inverting", scope: scope) %></text>
+        <text class="art-tag" x="240" y="244" text-anchor="middle"><%= t("relative", scope: scope) %></text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+<% end %>

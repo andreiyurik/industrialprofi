@@ -1,0 +1,44 @@
+.diagram.diagram-el-breadboard {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+
+  text { font-size: 15px; }
+  .elbb-sign { font-size: 17px; font-weight: 700; }
+  .elbb-strip { fill: var(--color-subtle-dark); opacity: 0.45; }
+  .elbb-hole { fill: var(--color-bg); stroke: var(--color-subtle-dark); stroke-width: 1; }
+  .elbb-lit { fill: var(--color-link); }
+  .elbb-lit--other { fill: var(--color-highlight); }
+  .elbb-cross { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 2.5; }
+  .elbb-canal { stroke: var(--color-subtle); stroke-width: 14; }
+  .elbb-mark { fill: none; stroke: var(--color-subtle-dark); stroke-width: 1.5; }
+  .elbb-tag { fill: var(--color-bg); }
+
+  .elbb-anim { animation: var(--lap) step-end infinite; }
+  .elbb-b, .elbb-c, .elbb-x, .elbb-say:not(.elbb-say--all) { visibility: hidden; }
+  .elbb-a, .elbb-say--a { animation-name: elbb-first; }
+  .elbb-b, .elbb-x, .elbb-say--b { animation-name: elbb-second; }
+  .elbb-c, .elbb-say--c { animation-name: elbb-third; }
+  .elbb-say--all { animation-name: elbb-never; }
+}
+
+@keyframes elbb-first {
+  0% { visibility: visible; }
+  33.333%, 100% { visibility: hidden; }
+}
+
+@keyframes elbb-second {
+  0%, 66.667%, 100% { visibility: hidden; }
+  33.333% { visibility: visible; }
+}
+
+@keyframes elbb-third {
+  0%, 100% { visibility: hidden; }
+  66.667% { visibility: visible; }
+}
+
+@keyframes elbb-never {
+  0%, 100% { visibility: hidden; }
+}

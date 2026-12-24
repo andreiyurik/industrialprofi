@@ -1,0 +1,10 @@
+.diagram.diagram-el-full-schematic {
+  .diagram__art { margin-inline: auto; max-inline-size: 32rem; }
+  .diagram__stage { padding-inline: var(--inline-space-half); }
+
+  .art-tag { font-size: 16px; }
+  .efs-name { fill: var(--color-ink); font-weight: 700; }
+  .efs-title { fill: var(--color-ink); font-size: 18px; font-weight: 700; }
+  .efs-net { fill: var(--color-link); font-weight: 700; }
+  .efs-pin { fill: var(--color-ink); font-size: 14px; }
+}

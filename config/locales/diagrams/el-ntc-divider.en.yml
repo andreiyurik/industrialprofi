@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    el_ntc_divider:
+      alt: "Sensor circuit: NTC thermistor RK1 10 kΩ from the positive supply to the midpoint, resistor R3 10 kΩ 1 % from the midpoint to ground, the midpoint voltage goes to an ADC input or a multimeter. Below is a graph of the output voltage. At 0, 25, 40 and 60 °C: from 5 V it is 1.15, 2.50, 3.27, 4.00 V, from 3.3 V it is 0.76, 1.65, 2.16, 2.64 V. The voltage rises as it gets warmer"
+      supply: "+5 V or +3.3 V"
+      ntc: "NTC 10 kΩ"
+      r3: "10 kΩ 1 %"
+      out: "Vout"
+      to: "ADC or multimeter"
+      axis_voltage: "Vout, V"
+      axis_temperature: "temperature, °C"
+      five: "5 V"
+      three: "3.3 V"
+      note: "Warmer means lower thermistor resistance and a higher midpoint voltage"

@@ -1,0 +1,13 @@
+en:
+  diagrams:
+    el_breadboard:
+      alt: "A breadboard with its hidden metal strips. On each side of the centre channel are separate groups of five holes; nothing connects across the channel. Power rails marked − and + run along the top and bottom edges, each broken in the middle"
+      rails: "power rails along the edges"
+      gap: "break"
+      canal: "channel"
+      group: "five holes are one point"
+      phases:
+        all: "Under the holes are metal strips: whatever sits on one strip is connected"
+        a: "The five holes of a short row share one strip: they are one point"
+        b: "Nothing crosses the channel: the two sides are different points"
+        c: "The rail is broken in the middle: add a jumper if both halves need power"

@@ -1,0 +1,15 @@
+.diagram.diagram-el-buses {
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+
+  .ebu-title { font-size: 16px; font-weight: 700; }
+  .ebu-strong { font-weight: 700; }
+  .ebu-dim { fill: var(--color-subtle-dark); }
+
+  :is(.ebu-data, .ebu-select) { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+  .ebu-data { stroke: var(--color-subtle-dark); }
+  .ebu-select { stroke: var(--color-ink); }
+  .ebu-flow { stroke-width: 4; }
+  .ebu-dot { fill: var(--color-ink); }
+}

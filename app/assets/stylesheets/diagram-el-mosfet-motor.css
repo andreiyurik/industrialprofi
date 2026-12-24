@@ -1,0 +1,46 @@
+.diagram.diagram-el-mosfet-motor {
+  --lap: 10s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  .art-tag { font-size: 16px; }
+  .emm-name { fill: var(--color-ink); font-weight: 700; }
+  .emm-motor { font-size: 20px; }
+  .emm-path { fill: none; stroke: var(--color-link); stroke-dasharray: 3 5; stroke-width: 6; opacity: 0.55; }
+  .emm-loop, .emm-low, .emm-say--closed, .emm-say--decay { visibility: hidden; }
+  .emm-anim { animation-duration: var(--lap); animation-iteration-count: infinite; animation-timing-function: linear; }
+  .emm-open { animation-name: emm-on, scene-march; animation-duration: var(--lap), 0.7s; }
+  .emm-loop { animation-name: emm-loop, scene-march; animation-duration: var(--lap), 0.7s; }
+  .emm-high, .emm-say--open { animation-name: emm-on; }
+  .emm-low { animation-name: emm-off; }
+  .emm-say--closed { animation-name: emm-closed; }
+  .emm-say--decay { animation-name: emm-decay; }
+}
+
+@keyframes emm-on {
+  0%, 44.9% { visibility: visible; }
+  45%, 100% { visibility: hidden; }
+}
+
+@keyframes emm-off {
+  0%, 44.9% { visibility: hidden; }
+  45%, 100% { visibility: visible; }
+}
+
+@keyframes emm-closed {
+  0%, 44.9% { visibility: hidden; }
+  45%, 71.9% { visibility: visible; }
+  72%, 100% { visibility: hidden; }
+}
+
+@keyframes emm-decay {
+  0%, 71.9% { visibility: hidden; }
+  72%, 100% { visibility: visible; }
+}
+
+@keyframes emm-loop {
+  0%, 44.9% { visibility: hidden; opacity: 1; }
+  45%, 65% { visibility: visible; opacity: 1; }
+  90% { visibility: visible; opacity: 0; }
+  100% { visibility: hidden; opacity: 0; }
+}

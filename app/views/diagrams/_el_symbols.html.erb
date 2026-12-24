@@ -1,0 +1,85 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_symbols" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-symbols", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 610" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-wire" d="M120 34V40M120 100V115M120 105H232M120 175V190M200 105V125M200 165V182H120" />
+      <%= render "diagrams/el_glyph", kind: :rail, x: 120, y: 34 %>
+      <%= render "diagrams/el_glyph", kind: :ntc, x: 120, y: 70 %>
+      <%= render "diagrams/el_glyph", kind: :res, x: 120, y: 145 %>
+      <%= render "diagrams/el_glyph", kind: :cap, x: 200, y: 145 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 120, y: 190 %>
+      <% [ [ 120, 105 ], [ 200, 105 ], [ 120, 182 ] ].each do |x, y| %>
+        <%= render "diagrams/el_glyph", kind: :dot, x: x, y: y %>
+      <% end %>
+      <text class="art-tag esy-name" x="120" y="22" text-anchor="middle"><%= t("v33", scope: scope) %></text>
+      <text class="art-tag esy-name" x="92" y="62" text-anchor="end">RK1</text>
+      <text class="art-tag" x="92" y="81" text-anchor="end">NTC 10k</text>
+      <text class="art-tag" x="134" y="56">−t°</text>
+      <text class="art-tag esy-name" x="102" y="141" text-anchor="end">R3</text>
+      <text class="art-tag" x="102" y="160" text-anchor="end">10k 1%</text>
+      <text class="art-tag esy-name" x="220" y="141">C6</text>
+      <text class="art-tag" x="220" y="160">100n</text>
+      <text class="art-tag esy-net" x="238" y="110">PA0</text>
+
+      <path class="art-wire" d="M360 34V40M360 100V108M360 152V170M440 34V60M440 104V170" />
+      <%= render "diagrams/el_glyph", kind: :res, x: 360, y: 70 %>
+      <%= render "diagrams/el_glyph", kind: :led, x: 360, y: 130 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 360, y: 170 %>
+      <%= render "diagrams/el_glyph", kind: :button, x: 440, y: 82 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 440, y: 170 %>
+      <%= render "diagrams/el_glyph", kind: :pin, x: 360, y: 34 %>
+      <%= render "diagrams/el_glyph", kind: :pin, x: 440, y: 34 %>
+      <text class="art-tag esy-net" x="360" y="22" text-anchor="middle">PA4</text>
+      <text class="art-tag esy-net" x="440" y="22" text-anchor="middle">PA1</text>
+      <text class="art-tag esy-name" x="342" y="66" text-anchor="end">R4</text>
+      <text class="art-tag" x="342" y="85" text-anchor="end">330</text>
+      <text class="art-tag esy-name" x="342" y="134" text-anchor="end">HL1</text>
+      <text class="art-tag esy-name" x="440" y="210" text-anchor="middle">SB1</text>
+      <text class="art-tag" x="440" y="229" text-anchor="middle"><%= t("button", scope: scope) %></text>
+
+      <path class="art-far" d="M16 244H464" />
+
+      <path class="art-wire" d="M150 272V290H410M250 290V300M250 344V390M250 366H310M310 290V298M310 328V366M410 290V300M410 340V350M250 450V462M164 420H220M76 420H104M190 420V425M190 485V495" />
+      <%= render "diagrams/el_glyph", kind: :rail, x: 150, y: 272 %>
+      <%= render "diagrams/el_glyph", kind: :schottky, x: 250, y: 322, rot: 180 %>
+      <%= render "diagrams/el_glyph", kind: :pin, x: 310, y: 302 %>
+      <%= render "diagrams/el_glyph", kind: :pin, x: 310, y: 324 %>
+      <%= render "diagrams/el_glyph", kind: :cap, x: 410, y: 320 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 410, y: 350 %>
+      <%= render "diagrams/el_glyph", kind: :nmos, x: 238, y: 420 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 250, y: 462 %>
+      <%= render "diagrams/el_glyph", kind: :res, x: 134, y: 420, rot: 90 %>
+      <%= render "diagrams/el_glyph", kind: :res, x: 190, y: 455 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 190, y: 495 %>
+      <% [ [ 250, 290 ], [ 310, 290 ], [ 250, 366 ], [ 190, 420 ] ].each do |x, y| %>
+        <%= render "diagrams/el_glyph", kind: :dot, x: x, y: y %>
+      <% end %>
+      <%= render "diagrams/el_glyph", kind: :pin, x: 72, y: 420 %>
+      <text class="art-tag esy-name" x="150" y="262" text-anchor="middle"><%= t("v5", scope: scope) %></text>
+      <text class="art-tag esy-name" x="232" y="318" text-anchor="end">VD1</text>
+      <text class="art-tag" x="232" y="337" text-anchor="end">1N5819</text>
+      <text class="art-tag" x="322" y="318"><%= t("load", scope: scope) %></text>
+      <text class="art-tag esy-name" x="428" y="316">C7</text>
+      <text class="art-tag" x="428" y="335"><%= t("c7", scope: scope) %></text>
+      <text class="art-tag esy-name" x="272" y="416">VT1</text>
+      <text class="art-tag" x="272" y="435">AO3400A</text>
+      <text class="art-tag esy-name" x="134" y="402" text-anchor="middle">R5</text>
+      <text class="art-tag" x="134" y="446" text-anchor="middle">330</text>
+      <text class="art-tag esy-name" x="172" y="466" text-anchor="end">R6</text>
+      <text class="art-tag" x="172" y="485" text-anchor="end">100k</text>
+      <text class="art-tag esy-net" x="72" y="404" text-anchor="middle">PA6</text>
+
+      <path class="art-far" d="M16 530H464" />
+      <%= render "diagrams/el_glyph", kind: :rail, x: 50, y: 562 %>
+      <path class="art-wire" d="M50 562V578M200 562V578M350 562V570" />
+      <%= render "diagrams/el_glyph", kind: :rail, x: 200, y: 562 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 350, y: 570 %>
+      <text class="art-tag esy-name" x="50" y="601" text-anchor="middle"><%= t("v5", scope: scope) %></text>
+      <text class="art-tag esy-name" x="200" y="601" text-anchor="middle"><%= t("v33", scope: scope) %></text>
+      <text class="art-tag esy-name" x="386" y="582">GND</text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+<% end %>

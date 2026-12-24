@@ -1,0 +1,9 @@
+en:
+  diagrams:
+    el_i2c_capture:
+      alt: "Schematic I2C timing diagram, SCL and SDA lines, two transfers. Both have a start, the seven address bits of 0x3C (0111100), write bit 0 and then the ninth clock. In the first SDA is low on the ninth clock, an ACK, and data bytes follow. In the second SDA stays high, a NACK, then a stop. SDA changes while SCL is low, except for start and stop."
+      ack_title: "The device answers"
+      nack_title: "Nobody answers"
+      address: "address 0x3C"
+      data: "data"
+      note: "S is start, W is write, P is stop. Ninth clock: SDA low is ACK, high is NACK"

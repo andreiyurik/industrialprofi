@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    el_ground_return:
+      alt: "Board seen from above, two cases. Solid ground pour: the signal goes from the source to the load along the track and the return current flows back through the pour right under it, so the loop is narrow. A split in the pour under the track: the return current goes around it, the loop becomes large, its area is shaded and radiates interference"
+      solid: "Solid pour"
+      cut: "Split in the pour"
+      source: "source"
+      load: "load"
+      signal: "signal"
+      under: "return current under the track"
+      plane: "ground pour on the bottom layer"
+      slot: "split"
+      radiates: "large loop area — it radiates"
+      phrase: "The solid line with dots is the signal, the blue dashes are the fast return current. Under the track it is drawn slightly lower so you can see it."

@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    el_transistor_switch:
+      alt: "Schematic of a transistor switch. A 3.3 V signal from a microcontroller pin goes through resistor R1 2.4 kΩ to the base of the NPN transistor VT1 BC547, whose emitter is grounded. The collector is connected to +5 V through LED HL1 and resistor R2 150 Ω. About 1.1 mA of base current opens the transistor, and about 20 mA flows in the collector circuit"
+      supply: "+5 V"
+      r1: "2.4 kΩ"
+      r2: "150 Ω"
+      led: "LED"
+      pin: "MCU pin"
+      high: "3.3 V"
+      low: "0 V"
+      base_current: "base current 1.1 mA"
+      collector_current: "≈ 20 mA"
+      phases:
+        "off": "The pin is at 0 V: no base current, the transistor is off and the LED is dark"
+        base: "The pin is at 3.3 V: about 1.1 mA flows through R1 into the base"
+        "on": "The small base current opens the transistor: about 20 mA flows from +5 V through the LED to ground"

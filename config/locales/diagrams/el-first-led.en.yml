@@ -1,0 +1,20 @@
+en:
+  diagrams:
+    el_first_led:
+      alt: "On the left the schematic: +5 V, a 330 Ω resistor R, a red LED, ground. On the right the same circuit on a breadboard: the resistor goes from the top + rail into a short row, the LED anode sits in that row, the cathode in another, and a jumper runs from it to the bottom − rail. Points 1–4 mark the same connections on both; current flows round a single loop"
+      schematic: "Schematic"
+      board: "Same circuit on a breadboard"
+      supply: "+5 V"
+      r: "R"
+      r_value: "330 Ω"
+      led: "red"
+      ground: "ground"
+      anode: "anode +"
+      cathode: "cathode −"
+      jumper: "jumper"
+      phases:
+        all: "There is one current path: plus → resistor → LED → jumper → minus"
+        p1: "Point 1: plus 5 V is the top rail, where the resistor starts"
+        p2: "Point 2: the resistor's end and the LED anode share a row"
+        p3: "Point 3: the LED cathode and the jumper share another row"
+        p4: "Point 4: the jumper lands on the − rail, which is ground"

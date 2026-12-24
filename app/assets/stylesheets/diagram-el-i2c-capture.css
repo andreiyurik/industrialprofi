@@ -1,0 +1,21 @@
+.diagram.diagram-el-i2c-capture {
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+
+  .eic-title { font-size: 15px; font-weight: 700; }
+  .eic-strong { font-weight: 700; }
+  .eic-dim { fill: var(--color-subtle-dark); font-size: 13px; }
+  .eic-good { fill: var(--color-positive); font-weight: 700; }
+  .eic-bad { fill: var(--color-negative); font-weight: 700; }
+
+  :is(.eic-clock, .eic-data, .eic-ack, .eic-nack, .eic-mark) { fill: none; stroke-linejoin: round; stroke-width: 2; }
+  .eic-clock { stroke: var(--color-subtle-dark); }
+  .eic-data { stroke: var(--color-link); stroke-width: 2.5; }
+  .eic-ack { stroke: var(--color-positive); stroke-width: 4; }
+  .eic-nack { stroke: var(--color-negative); stroke-width: 4; }
+  .eic-mark { stroke: var(--color-subtle-dark); stroke-width: 1; }
+  .eic-ninth { opacity: 0.14; }
+  .eic-ninth--ack { fill: var(--color-positive); }
+  .eic-ninth--nack { fill: var(--color-negative); }
+}

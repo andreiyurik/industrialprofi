@@ -1,0 +1,24 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_bathtub" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-bathtub", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 280" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-quiet" d="M50 40V250H466" />
+      <path class="art-quiet" d="M44 46 50 36 56 46M460 244 470 250 460 256" />
+      <text class="ebt-strong" x="8" y="20"><%= t("rate", scope: scope) %></text>
+      <text class="ebt-strong" x="466" y="272" text-anchor="end"><%= t("time", scope: scope) %></text>
+      <path class="ebt-split" d="M168 34V250M336 34V250" />
+      <path class="ebt-curve" d="M62 48C72 140 104 172 168 174H336C390 174 428 146 458 62" />
+      <text class="ebt-title" x="108" y="50" text-anchor="middle"><%= t("early.name", scope: scope) %></text>
+      <text class="ebt-title" x="252" y="50" text-anchor="middle"><%= t("middle.name", scope: scope) %></text>
+      <text class="ebt-title" x="398" y="50" text-anchor="middle"><%= t("late.name", scope: scope) %></text>
+      <text class="ebt-dim" x="110" y="208" text-anchor="middle"><%= t("early.cause", scope: scope) %></text>
+      <text class="ebt-dim" x="110" y="226" text-anchor="middle"><%= t("early.cause_more", scope: scope) %></text>
+      <text class="ebt-dim" x="252" y="208" text-anchor="middle"><%= t("middle.cause", scope: scope) %></text>
+      <text class="ebt-dim" x="252" y="226" text-anchor="middle"><%= t("middle.cause_more", scope: scope) %></text>
+      <text class="ebt-dim" x="398" y="208" text-anchor="middle"><%= t("late.cause", scope: scope) %></text>
+      <text class="ebt-dim" x="398" y="226" text-anchor="middle"><%= t("late.cause_more", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases ebt-note"><%= t("note", scope: scope) %></p>
+<% end %>

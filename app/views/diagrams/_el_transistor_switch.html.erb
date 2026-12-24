@@ -1,0 +1,44 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_transistor_switch" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-transistor-switch", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 300" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-wire" d="M330 26V40M330 100V108M330 152V170M330 230V244M64 200H190M250 200H290" />
+      <%= render "diagrams/el_glyph", kind: :rail, x: 330, y: 26 %>
+      <%= render "diagrams/el_glyph", kind: :res, x: 330, y: 70 %>
+      <%= render "diagrams/el_glyph", kind: :led, x: 330, y: 130 %>
+      <%= render "diagrams/el_glyph", kind: :npn, x: 320, y: 200 %>
+      <%= render "diagrams/el_glyph", kind: :res, x: 220, y: 200, rot: 90 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 330, y: 244 %>
+      <%= render "diagrams/el_glyph", kind: :pin, x: 60, y: 200 %>
+
+      <path class="art-dots ets-base ets-anim" d="M64 200H312V205L330 217V250" />
+      <path class="art-dots ets-collector ets-anim" d="M330 26V183L312 195V205L330 217V250" />
+
+      <text class="art-tag ets-name" x="330" y="17" text-anchor="middle"><%= t("supply", scope: scope) %></text>
+      <text class="art-tag ets-name" x="312" y="66" text-anchor="end">R2</text>
+      <text class="art-tag" x="312" y="85" text-anchor="end"><%= t("r2", scope: scope) %></text>
+      <text class="art-tag ets-name" x="312" y="126" text-anchor="end">HL1</text>
+      <text class="art-tag" x="312" y="145" text-anchor="end"><%= t("led", scope: scope) %></text>
+      <text class="art-tag ets-name" x="360" y="197">VT1</text>
+      <text class="art-tag" x="360" y="216">BC547</text>
+      <text class="art-tag" x="336" y="166">C</text>
+      <text class="art-tag" x="288" y="191" text-anchor="end">B</text>
+      <text class="art-tag" x="338" y="240">E</text>
+      <text class="art-tag ets-name" x="220" y="182" text-anchor="middle">R1</text>
+      <text class="art-tag" x="220" y="226" text-anchor="middle"><%= t("r1", scope: scope) %></text>
+      <text class="art-tag" x="20" y="232"><%= t("pin", scope: scope) %></text>
+      <text class="art-tag ets-name ets-high ets-anim" x="20" y="184"><%= t("high", scope: scope) %></text>
+      <text class="art-tag ets-name ets-low ets-anim" x="20" y="184"><%= t("low", scope: scope) %></text>
+
+      <text class="art-tag ets-current ets-base-label ets-anim" x="150" y="262" text-anchor="middle"><%= t("base_current", scope: scope) %></text>
+      <text class="art-tag ets-current ets-collector-label ets-anim" x="356" y="108"><%= t("collector_current", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[off base on].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "ets-say", "ets-say--#{phase}", "ets-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

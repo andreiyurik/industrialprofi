@@ -1,0 +1,34 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_esd_bench" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-esd-bench", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 362" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<path class="art-ink" d="M20 214H336M48 214V300M308 214V300" />
+<rect class="art-ink ele-mat" x="96" y="198" width="228" height="16" rx="3" />
+<rect class="art-quiet art-body" x="200" y="186" width="78" height="12" rx="2" /><rect class="art-ink art-body" x="222" y="178" width="30" height="8" rx="1" />
+<path class="art-ink art-body" d="M8 96L112 136C128 140 142 146 156 160L178 180C184 188 176 194 168 188L150 176L154 190C154 200 142 198 138 190L126 172L8 140" />
+<path class="ele-band" d="M97 126L82 168" />
+<path class="art-wire" d="M94 126V58H190M250 58H366V262M324 206H340V262H366M366 262H420" />
+<rect class="art-ink art-body" x="190" y="49" width="60" height="18" />
+<rect class="art-ink art-body" x="440" y="232" width="32" height="60" rx="6" /><rect class="art-ink art-body" x="420" y="248" width="20" height="28" rx="3" />
+<path class="art-ink" d="M456 292V308M444 308H468M448 314H464M453 320H459" /><circle class="art-quiet" cx="456" cy="313" r="16" />
+<path class="art-dots ele-charge" d="M94 126V58H366V262H440M456 292V308" /><path class="art-dots ele-charge" d="M324 206H340V262H366" />
+<circle class="ele-node" cx="366" cy="262" r="6" />
+<circle class="ele-q" cx="34" cy="122" r="7" /><path class="ele-minus" d="M30 122h8" />
+<circle class="ele-q" cx="62" cy="134" r="7" /><path class="ele-minus" d="M58 134h8" />
+<circle class="ele-q" cx="40" cy="142" r="7" /><path class="ele-minus" d="M36 142h8" />
+<text x="94" y="188" text-anchor="end"><%= t("wrist", scope: scope) %></text>
+<text x="220" y="40" text-anchor="middle"><%= t("resistor", scope: scope) %></text>
+<text x="180" y="234" text-anchor="middle"><%= t("mat", scope: scope) %></text>
+<text x="239" y="170" text-anchor="middle"><%= t("board", scope: scope) %></text>
+<text x="372" y="292" text-anchor="middle"><%= t("point", scope: scope) %></text>
+<text x="398" y="230" text-anchor="middle"><%= t("cord", scope: scope) %></text>
+<text x="398" y="246" text-anchor="middle"><%= t("cord_ready", scope: scope) %></text>
+<text x="434" y="350" text-anchor="end"><%= t("earth", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

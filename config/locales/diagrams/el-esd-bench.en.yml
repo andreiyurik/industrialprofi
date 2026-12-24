@@ -1,0 +1,13 @@
+en:
+  diagrams:
+    el_esd_bench:
+      alt: "A simplified workbench diagram. A wrist strap is wired through a 1 MΩ resistor to a common point. The antistatic mat on the table, with a board on it, is wired to the same point. From the common point a ready-made grounding cord runs to the protective earth of a socket. Dots show the charge from the body and the mat draining to earth"
+      wrist: "wrist strap"
+      resistor: "1 MΩ"
+      mat: "antistatic mat"
+      board: "board"
+      point: "common point"
+      cord: "ready"
+      cord_ready: "cord"
+      earth: "socket protective earth"
+      note: "Charge from the body and the mat drains to one point, so they share a potential. Only a ready-made cord or adapter goes into the socket"

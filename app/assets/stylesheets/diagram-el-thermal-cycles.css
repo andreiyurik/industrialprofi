@@ -1,0 +1,14 @@
+.diagram.diagram-el-thermal-cycles {
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+
+  .eth-strong { font-weight: 700; }
+  .eth-dim { fill: var(--color-subtle-dark); }
+
+  :is(.eth-profile, .eth-level, .eth-zero) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .eth-profile { stroke: var(--color-link); stroke-width: 3.5; }
+  .eth-profile--more { stroke-dasharray: 2 7; }
+  .eth-level { stroke: var(--color-subtle-dark); stroke-dasharray: 3 5; stroke-width: 1; }
+  .eth-zero { stroke: var(--color-subtle-dark); stroke-width: 0.5; }
+}

@@ -1,0 +1,10 @@
+en:
+  diagrams:
+    el_symbols:
+      alt: "A fragment of the Thermoguard schematic with reference designators. Sensor: NTC thermistor RK1 10k from +3.3 V to net PA0, resistor R3 10k 1% and capacitor C6 100n from it to GND. PA4: resistor R4 330 and LED HL1 to GND. PA1: push button SB1 to GND. Switch: PA6 through R5 330 to the gate of transistor VT1 AO3400A, R6 100k from the gate to GND; the load is between +5 V and the drain with diode VD1 1N5819 across it, cathode to +5 V; capacitor C7 4.7u between +5 V and GND. The +5 V, +3.3 V and GND net symbols are shown separately"
+      v5: "+5 V"
+      v33: "+3.3 V"
+      button: "button"
+      load: "load"
+      note: "The letters name the kind of part, the value is written next to it. PA0, PA1, PA4, PA6 are net labels leading to the microcontroller"
+      c7: "4.7u"

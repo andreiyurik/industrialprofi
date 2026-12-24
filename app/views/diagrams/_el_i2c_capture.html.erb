@@ -1,0 +1,58 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_i2c_capture" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-i2c-capture", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 320" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="eic-title" x="8" y="16"><%= t("ack_title", scope: scope) %></text>
+      <text class="eic-strong" x="8" y="73">SCL</text>
+      <text class="eic-strong" x="8" y="113">SDA</text>
+      <rect class="eic-ninth eic-ninth--ack" x="376" y="50" width="38" height="76" />
+      <path class="eic-clock" d="M46 56H72V80H86V56H104V80H124V56H142V80H162V56H180V80H200V56H218V80H238V56H256V80H276V56H294V80H314V56H332V80H352V56H370V80H390V56H408V80H414" />
+      <path class="eic-data" d="M46 96H60V120H115V96H267V120H414" />
+      <path class="eic-ack" d="M381 120H414" />
+      <text class="eic-strong" x="424" y="84">…</text>
+      <text class="eic-dim" x="444" y="113" text-anchor="middle"><%= t("data", scope: scope) %></text>
+      <path class="eic-mark" d="M60 44V92" />
+      <text class="eic-strong" x="60" y="40" text-anchor="middle">S</text>
+      <path class="eic-mark" d="M86 46V42H332V46M296 42V46" />
+      <text class="eic-strong" x="190" y="36" text-anchor="middle"><%= t("address", scope: scope) %></text>
+      <text class="eic-strong" x="323" y="36" text-anchor="middle">W</text>
+      <text class="eic-good" x="395" y="36" text-anchor="middle">ACK</text>
+      <text class="eic-strong" x="95" y="142" text-anchor="middle">0</text>
+      <text class="eic-strong" x="133" y="142" text-anchor="middle">1</text>
+      <text class="eic-strong" x="171" y="142" text-anchor="middle">1</text>
+      <text class="eic-strong" x="209" y="142" text-anchor="middle">1</text>
+      <text class="eic-strong" x="247" y="142" text-anchor="middle">1</text>
+      <text class="eic-strong" x="285" y="142" text-anchor="middle">0</text>
+      <text class="eic-strong" x="323" y="142" text-anchor="middle">0</text>
+      <text class="eic-strong" x="361" y="142" text-anchor="middle">0</text>
+      <text class="eic-good" x="399" y="142" text-anchor="middle">0</text>
+      <path class="art-far" d="M8 160H472" />
+      <text class="eic-title" x="8" y="186"><%= t("nack_title", scope: scope) %></text>
+      <text class="eic-strong" x="8" y="243">SCL</text>
+      <text class="eic-strong" x="8" y="283">SDA</text>
+      <rect class="eic-ninth eic-ninth--nack" x="376" y="220" width="38" height="76" />
+      <path class="eic-clock" d="M46 226H72V250H86V226H104V250H124V226H142V250H162V226H180V250H200V226H218V250H238V226H256V250H276V226H294V250H314V226H332V250H352V226H370V250H390V226H408V250H428V226H466" />
+      <path class="eic-data" d="M46 266H60V290H115V266H267V290H381V266H418V290H442V266H466" />
+      <path class="eic-nack" d="M381 266H414" />
+      <path class="eic-mark" d="M60 214V262" />
+      <text class="eic-strong" x="60" y="210" text-anchor="middle">S</text>
+      <path class="eic-mark" d="M442 214V262" />
+      <text class="eic-strong" x="442" y="210" text-anchor="middle">P</text>
+      <path class="eic-mark" d="M86 216V212H332V216M296 212V216" />
+      <text class="eic-strong" x="190" y="206" text-anchor="middle"><%= t("address", scope: scope) %></text>
+      <text class="eic-strong" x="323" y="206" text-anchor="middle">W</text>
+      <text class="eic-bad" x="395" y="206" text-anchor="middle">NACK</text>
+      <text class="eic-strong" x="95" y="312" text-anchor="middle">0</text>
+      <text class="eic-strong" x="133" y="312" text-anchor="middle">1</text>
+      <text class="eic-strong" x="171" y="312" text-anchor="middle">1</text>
+      <text class="eic-strong" x="209" y="312" text-anchor="middle">1</text>
+      <text class="eic-strong" x="247" y="312" text-anchor="middle">1</text>
+      <text class="eic-strong" x="285" y="312" text-anchor="middle">0</text>
+      <text class="eic-strong" x="323" y="312" text-anchor="middle">0</text>
+      <text class="eic-strong" x="361" y="312" text-anchor="middle">0</text>
+      <text class="eic-bad" x="399" y="312" text-anchor="middle">1</text>
+    </svg>
+  </div>
+  <p class="diagram__phases eic-note"><%= t("note", scope: scope) %></p>
+<% end %>

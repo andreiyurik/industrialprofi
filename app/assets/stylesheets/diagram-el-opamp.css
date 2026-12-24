@@ -1,0 +1,9 @@
+.diagram.diagram-el-opamp {
+  .diagram__art { margin-inline: auto; max-inline-size: 34rem; }
+
+  .art-tag { font-size: 16px; }
+  .eoa-name { fill: var(--color-ink); font-weight: 700; }
+  .eoa-title { fill: var(--color-ink); font-size: 18px; font-weight: 700; }
+  .eoa-sign { fill: var(--color-ink); font-size: 20px; font-weight: 700; }
+  .eoa-formula { fill: var(--color-ink); font-size: 19px; font-weight: 700; }
+}

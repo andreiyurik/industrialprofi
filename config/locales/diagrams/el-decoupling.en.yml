@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    el_decoupling:
+      alt: "Board seen from above: an STM32G030F6P6 microcontroller powered through pins 4 (VDD) and 5 (VSS). In the first case the 100 nF capacitor sits right at these pins, the current loop is tiny and the supply dips by about 0.02 V. In the second the same capacitor is in a far corner on long thin tracks, the loop is large and the dip is about 0.2 V"
+      near: "Capacitor right at the pins"
+      far: "Same capacitor far away"
+      supply: "3.3 V"
+      ground: "to ground"
+      cap: "100 nF"
+      near_path: "path ≈ 2 mm, ≈ 2 nH"
+      near_drop: "dip ≈ 0.02 V"
+      far_path: "path ≈ 20 mm, ≈ 20 nH"
+      far_drop: "dip ≈ 0.2 V"
+      phrase: "The current jumps by 20 mA in 2 ns: the longer the loop, the deeper the supply dips at the chip. Not to scale."

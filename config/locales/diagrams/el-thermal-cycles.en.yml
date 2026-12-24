@@ -1,0 +1,9 @@
+en:
+  diagrams:
+    el_thermal_cycles:
+      alt: "Thermal cycling graph: temperature over time repeats a trapezoid: dwell at −20 °C, heating, dwell at +60 °C, cooling. Several cycles follow one another."
+      temperature: "temperature, °C"
+      time: "time"
+      dwell: "dwell"
+      cycle: "one cycle"
+      note: "Dwell times and ramp rates on the graph are illustrative"

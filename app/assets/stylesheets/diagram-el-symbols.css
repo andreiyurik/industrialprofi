@@ -1,0 +1,7 @@
+.diagram.diagram-el-symbols {
+  .diagram__art { margin-inline: auto; max-inline-size: 34rem; }
+
+  .art-tag { font-size: 16px; }
+  .esy-name { fill: var(--color-ink); font-weight: 700; }
+  .esy-net { fill: var(--color-link); font-weight: 700; }
+}

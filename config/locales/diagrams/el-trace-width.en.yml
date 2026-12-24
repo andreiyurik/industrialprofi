@@ -1,0 +1,10 @@
+en:
+  diagrams:
+    el_trace_width:
+      alt: "Chart of the IPC-2221 formula for 35 µm copper and a 10 °C rise: allowed current from 0 to 6 A against track width from 0 to 3 mm. The outer layer curve runs twice as high as the inner layer one. For 2 A an outer track needs 0.8 mm and an inner one 2.0 mm"
+      y: "current, A"
+      x: "track width, mm"
+      outer: "outer layer"
+      inner: "inner layer"
+      width: "%{value} mm"
+      phrase: "35 µm copper, 10 °C rise. The same 2 A needs a track 2.5 times wider inside the board than outside."

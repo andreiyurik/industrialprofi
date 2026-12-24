@@ -1,0 +1,45 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_polling_interrupt" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-polling-interrupt", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 302" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="epi-title" x="8" y="18"><%= t("polling", scope: scope) %></text>
+      <text class="epi-title" x="8" y="164"><%= t("interrupt", scope: scope) %></text>
+      <path class="epi-check-line" d="M100 34V108M250 34V108M400 34V108M100 178V270M250 178V270M400 178V270" />
+      <text class="epi-dim" x="8" y="53">HIGH</text>
+      <text class="epi-dim" x="8" y="79">LOW</text>
+      <path class="epi-signal" d="M56 48H295V74H334V48H466" />
+      <text class="epi-dim" x="8" y="199">HIGH</text>
+      <text class="epi-dim" x="8" y="225">LOW</text>
+      <path class="epi-signal" d="M56 194H295V220H334V194H466" />
+      <text class="epi-strong" x="315" y="40" text-anchor="middle"><%= t("press", scope: scope) %></text>
+      <rect class="art-far art-body" x="103" y="84" width="144" height="22" rx="4" />
+      <text class="epi-dim" x="175" y="100" text-anchor="middle">delay(500)</text>
+      <rect class="art-far art-body" x="253" y="84" width="144" height="22" rx="4" />
+      <text class="epi-dim" x="325" y="100" text-anchor="middle">delay(500)</text>
+      <circle class="epi-read epi-anim epi-read--0" cx="100" cy="48" r="5" />
+      <text class="epi-dim" x="100" y="124" text-anchor="middle"><%= t("check", scope: scope) %></text>
+      <circle class="epi-read epi-anim epi-read--1" cx="250" cy="48" r="5" />
+      <text class="epi-dim" x="250" y="124" text-anchor="middle"><%= t("check", scope: scope) %></text>
+      <circle class="epi-read epi-anim epi-read--2" cx="400" cy="48" r="5" />
+      <text class="epi-dim" x="400" y="124" text-anchor="middle"><%= t("check", scope: scope) %></text>
+      <text class="epi-missed epi-anim" x="315" y="144" text-anchor="middle"><%= t("missed", scope: scope) %></text>
+      <g class="epi-edge epi-anim">
+      <path class="epi-arrow" d="M295 174V188M290 182 295 190 300 182" />
+      <text class="epi-strong" x="288" y="188" text-anchor="end">FALLING</text>
+      </g>
+      <path class="epi-flag-base" d="M56 270H466" />
+      <path class="epi-flag epi-anim" d="M295 270V248H400V270" />
+      <text class="epi-dim" x="8" y="254"><%= t("flag", scope: scope) %></text>
+      <text class="epi-dim" x="8" y="270">pressed</text>
+      <text class="epi-strong epi-anim epi-edge" x="347" y="265" text-anchor="middle">true</text>
+      <text class="epi-caught epi-anim" x="400" y="292" text-anchor="middle"><%= t("caught", scope: scope) %></text>
+      <path class="epi-cursor epi-anim" d="M56 30V128M56 176V276" />
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[ wait press read both ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "epi-say", "epi-say--#{phase}", "epi-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

@@ -1,0 +1,41 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_ground_return" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-ground-return", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 408" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="gr-title" x="16" y="20"><%= t("solid", scope: scope) %></text>
+      <rect class="gr-plane" x="16" y="30" width="448" height="140" rx="8" />
+      <path class="gr-loop" d="M80 75H400V89H80Z" />
+      <path class="gr-trace" d="M80 75H400" />
+      <path class="art-dots" d="M80 75H400" />
+      <path class="gr-return" d="M400 89H80" />
+      <path class="art-dots gr-back" d="M400 89H80" />
+      <path class="gr-head" d="M250 69 262 75 250 81M230 83 218 89 230 95" />
+      <rect class="art-ink art-body" x="34" y="62" width="46" height="40" rx="5" />
+      <rect class="art-ink art-body" x="400" y="62" width="46" height="40" rx="5" />
+      <text class="gr-small" x="57" y="120" text-anchor="middle"><%= t("source", scope: scope) %></text>
+      <text class="gr-small" x="423" y="120" text-anchor="middle"><%= t("load", scope: scope) %></text>
+      <text class="gr-small" x="150" y="60" text-anchor="middle"><%= t("signal", scope: scope) %></text>
+      <text class="gr-note" x="240" y="120" text-anchor="middle"><%= t("under", scope: scope) %></text>
+      <text class="gr-small" x="240" y="155" text-anchor="middle"><%= t("plane", scope: scope) %></text>
+      <text class="gr-title" x="16" y="200"><%= t("cut", scope: scope) %></text>
+      <rect class="gr-plane" x="16" y="210" width="448" height="190" rx="8" />
+      <rect class="gr-slot" x="227" y="210" width="26" height="125" />
+      <path class="gr-other" d="M240 210V329" />
+      <path class="gr-area" d="M140 255H340V269L270 355H210L140 269Z" />
+      <path class="gr-trace" d="M80 255H400" />
+      <path class="art-dots" d="M80 255H400" />
+      <path class="gr-return" d="M400 269H340L270 355H210L140 269H80" />
+      <path class="art-dots gr-back" d="M400 269H340L270 355H210L140 269H80" />
+      <path class="gr-head" d="M300 249 312 255 300 261M246 349 234 355 246 361" />
+      <path class="gr-wave" d="M148 300q-8 6 0 12t0 12t0 12M130 294q-9 8 0 16t0 16t0 16M332 300q8 6 0 12t0 12t0 12M350 294q9 8 0 16t0 16t0 16" />
+      <rect class="art-ink art-body" x="34" y="242" width="46" height="40" rx="5" />
+      <rect class="art-ink art-body" x="400" y="242" width="46" height="40" rx="5" />
+      <text class="gr-small" x="57" y="300" text-anchor="middle"><%= t("source", scope: scope) %></text>
+      <text class="gr-small" x="423" y="300" text-anchor="middle"><%= t("load", scope: scope) %></text>
+      <text class="gr-small" x="264" y="232"><%= t("slot", scope: scope) %></text>
+      <text class="gr-alarm" x="240" y="388" text-anchor="middle"><%= t("radiates", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("phrase", scope: scope) %></p>
+<% end %>
