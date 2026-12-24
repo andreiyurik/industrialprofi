@@ -4,7 +4,7 @@ position: 2
 kind: lesson
 resources:
   - title: "AO3400A — даташит Alpha & Omega Semiconductor"
-    url: "https://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+    url: "https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf"
     kind: doc
     required: true
     language: en
