@@ -23,14 +23,14 @@ resources:
     note: "Скачивается с сайта ST вместе с отдельной программой STM32CubeMX. Установи обе заранее."
   - title: "UM1075 — ST-LINK/V2 user manual"
     url: "https://www.st.com/resource/en/user_manual/um1075-stlinkv2-incircuit-debuggerprogrammer-for-stm8-and-stm32-stmicroelectronics.pdf"
-    kind: tool
+    kind: doc
     required: true
     language: en
     note: "Программатор-отладчик: сигналы разъёма SWD. На платах Nucleo он уже встроен."
 ---
 Первая прошивка STM32 на HAL: настрой выводы в CubeMX, прошей по SWD и перенеси тревогу по температуре на чип Термосторожа.
 ---
-Здесь прошивка переезжает на тот же микроконтроллер, что встанет на твою плату. Выводы назначай сразу так, как они пойдут в схему:
+Здесь прошивка переезжает на [тот же микроконтроллер](/ru/lessons/zachem-uhodit-s-arduino-na-stm32), что встанет на твою плату. Выводы назначай сразу так, как они пойдут в схему:
 
 | Вывод STM32G030F6P6 | Ножка корпуса | Что на нём |
 |---|---|---|
