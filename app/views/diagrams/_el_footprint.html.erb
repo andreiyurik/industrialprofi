@@ -10,15 +10,15 @@
         <% end %>
         <rect class="fp-pad" x="79" y="<%= cy - 75 + top %>" width="22" height="28" rx="2" />
         <path class="fp-lead" d="M61.5 <%= cy + 20 %>v17M118.5 <%= cy + 20 %>v17M90 <%= cy - 20 %>v-17" />
-        <rect class="art-ink art-body" x="47" y="<%= cy - 20 %>" width="86" height="40" rx="3" />
+        <rect class="art-ink art-body" x="42" y="<%= cy - 20 %>" width="96" height="40" rx="3" />
         <text x="90" y="<%= cy - 4 %>" text-anchor="middle">VIN</text>
         <text x="66" y="<%= cy + 15 %>" text-anchor="middle">GND</text>
-        <text x="113" y="<%= cy + 15 %>" text-anchor="middle">VOUT</text>
+        <text x="112" y="<%= cy + 15 %>" text-anchor="middle">VOUT</text>
         <% labels = [ 1, 2, 3 ].map.with_index { |number, index| nets ? "#{number}: #{t("nets.#{nets[index]}", scope: scope)}" : number.to_s } %>
-        <text class="fp-net" x="56" y="<%= cy + 66 %>" text-anchor="middle"><%= labels[0] %></text>
-        <text class="fp-net<%= " fp-net--wrong" if key == "swap" %>" x="124" y="<%= cy + 66 %>" text-anchor="middle"><%= labels[1] %></text>
-        <text class="fp-net<%= " fp-net--wrong" if key == "swap" %>" x="107" y="<%= cy - 36 %>"><%= labels[2] %></text>
-        <text class="fp-title fp-title--<%= key %>" x="196" y="<%= cy - 20 %>"><%= t("#{key}.title", scope: scope) %></text>
+        <text class="fp-net" x="<%= nets ? 56 : pads.first %>" y="<%= cy + 68 %>" text-anchor="middle"><%= labels[0] %></text>
+        <text class="<%= class_names("fp-net", "fp-net--wrong": key == "swap") %>" x="<%= nets ? 124 : pads.last %>" y="<%= cy + 68 %>" text-anchor="middle"><%= labels[1] %></text>
+        <text class="<%= class_names("fp-net", "fp-net--wrong": key == "swap") %>" x="107" y="<%= cy - (nets ? 36 : 50) %>"><%= labels[2] %></text>
+        <text class="<%= class_names("fp-title", "fp-title--#{key}") %>" x="196" y="<%= cy - 20 %>"><%= t("#{key}.title", scope: scope) %></text>
         <text class="fp-note" x="196" y="<%= cy + 6 %>"><%= t("#{key}.first", scope: scope) %></text>
         <text class="fp-note" x="196" y="<%= cy + 28 %>"><%= t("#{key}.second", scope: scope) %></text>
       <% end %>

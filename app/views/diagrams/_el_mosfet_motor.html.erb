@@ -2,7 +2,7 @@
 <% scope = "diagrams.el_mosfet_motor" %>
 <%= render layout: "diagrams/figure", locals: { slug: "el-mosfet-motor", caption: caption } do %>
   <div class="diagram__stage">
-    <svg class="diagram__art" viewBox="0 0 480 320" role="img" aria-label="<%= t("alt", scope: scope) %>">
+    <svg class="diagram__art" viewBox="0 0 480 344" role="img" aria-label="<%= t("alt", scope: scope) %>">
       <path class="emm-path" d="M320 140H396V40H320V68M320 112V140" />
 
       <path class="art-wire" d="M320 26V68M320 112V180M320 40H396V68M320 140H396V112M320 240V252M84 210H160M220 210H278M250 210V215M250 275V280" />
@@ -41,8 +41,8 @@
       <text class="art-tag emm-name emm-high emm-anim" x="36" y="194"><%= t("high", scope: scope) %></text>
       <text class="art-tag emm-name emm-low emm-anim" x="36" y="194"><%= t("low", scope: scope) %></text>
 
-      <path class="emm-path" d="M16 306H56" />
-      <text class="art-tag" x="64" y="311"><%= t("legend", scope: scope) %></text>
+      <path class="emm-path" d="M20 330H52" />
+      <text class="art-tag" x="64" y="335"><%= t("legend", scope: scope) %></text>
     </svg>
   </div>
 

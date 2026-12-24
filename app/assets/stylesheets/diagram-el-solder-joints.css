@@ -1,7 +1,8 @@
 .diagram.diagram-el-solder-joints {
   .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+  .diagram__pause { display: none; }
 
-  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
   .sj-board { fill: color-mix(in oklch, var(--color-ink) 14%, var(--color-bg)); stroke: var(--color-subtle-dark); }
   .sj-pad { fill: var(--color-ink); }
   .sj-lead { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
@@ -9,7 +10,7 @@
   .sj-hidden { fill: none; stroke: var(--color-ink); stroke-dasharray: 4 4; stroke-width: 1.5; }
   .sj-grain { fill: var(--color-ink); }
   .sj-mark { fill: none; stroke: var(--color-negative); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
-  .sj-title { font-size: 17px; font-weight: 700; }
+  .sj-title { font-size: 18px; font-weight: 700; }
   .sj-title--good { fill: var(--color-positive); }
   .sj-title--cold, .sj-title--dry, .sj-title--bridge { fill: var(--color-negative); }
   .sj-note { fill: var(--color-subtle-dark); }

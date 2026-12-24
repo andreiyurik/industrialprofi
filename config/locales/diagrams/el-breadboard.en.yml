@@ -10,4 +10,4 @@ en:
         all: "Under the holes are metal strips: whatever sits on one strip is connected"
         a: "The five holes of a short row share one strip: they are one point"
         b: "Nothing crosses the channel: the two sides are different points"
-        c: "The rail is broken in the middle: add a jumper if both halves need power"
+        c: "Many boards break the rail in the middle: if both halves need power, add a jumper"

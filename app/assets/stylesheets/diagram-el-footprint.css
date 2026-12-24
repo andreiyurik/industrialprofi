@@ -1,13 +1,14 @@
 .diagram.diagram-el-footprint {
   .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+  .diagram__pause { display: none; }
 
-  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
   .fp-pad { fill: color-mix(in oklch, var(--color-ink) 28%, var(--color-bg)); stroke: var(--color-subtle-dark); }
   .fp-lead { stroke: var(--color-ink); stroke-width: 12; }
   .fp-net { fill: var(--color-subtle-dark); }
   .fp-net--wrong { fill: var(--color-negative); font-weight: 700; }
-  .fp-title { font-size: 17px; font-weight: 700; }
+  .fp-title { font-size: 18px; font-weight: 700; }
   .fp-title--good { fill: var(--color-positive); }
   .fp-title--pitch, .fp-title--swap { fill: var(--color-negative); }
-  .fp-note { font-size: 15px; }
+  .fp-note { font-size: 16px; }
 }

@@ -3,13 +3,13 @@
 
   .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
 
-  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
 
-  .epi-title { font-size: 16px; font-weight: 700; }
+  .epi-title { font-size: 17px; font-weight: 700; }
   .epi-strong { font-weight: 700; }
-  .epi-dim { fill: var(--color-subtle-dark); font-size: 13px; }
-  .epi-missed { fill: var(--color-negative); font-size: 15px; font-weight: 700; }
-  .epi-caught { fill: var(--color-positive); font-size: 15px; font-weight: 700; }
+  .epi-dim { fill: var(--color-subtle-dark); }
+  .epi-missed { fill: var(--color-negative); font-size: 16px; font-weight: 700; }
+  .epi-caught { fill: var(--color-positive); font-size: 16px; font-weight: 700; }
 
   :is(.epi-signal, .epi-check-line, .epi-arrow, .epi-flag, .epi-flag-base, .epi-cursor) { fill: none; stroke-linejoin: round; }
   .epi-signal { stroke: var(--color-link); stroke-width: 2.5; }
@@ -39,10 +39,10 @@
 
 @keyframes epi-cursor {
   0% { opacity: 1; translate: 0; }
-  30%, 45% { opacity: 1; translate: 239px; }
-  58%, 76% { opacity: 1; translate: 344px; }
-  84%, 94% { opacity: 1; translate: 410px; }
-  97%, 100% { opacity: 0; translate: 410px; }
+  30%, 45% { opacity: 1; translate: 229px; }
+  58%, 76% { opacity: 1; translate: 334px; }
+  84%, 94% { opacity: 1; translate: 400px; }
+  97%, 100% { opacity: 0; translate: 400px; }
 }
 
 @keyframes epi-never {

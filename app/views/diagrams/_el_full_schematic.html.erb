@@ -2,9 +2,10 @@
 <% scope = "diagrams.el_full_schematic" %>
 <%= render layout: "diagrams/figure", locals: { slug: "el-full-schematic", caption: caption } do %>
   <div class="diagram__stage">
-    <svg class="diagram__art" viewBox="0 0 480 2188" role="img" aria-label="<%= t("alt", scope: scope) %>">
+    <svg class="diagram__art" viewBox="6 0 456 2300" role="img" aria-label="<%= t("alt", scope: scope) %>">
       <g transform="translate(0 0)">
         <text class="art-tag efs-title" x="14" y="24">1. <%= t("blocks.usb", scope: scope) %></text>
+        <g transform="translate(0 14)">
         <rect class="art-ink art-body" x="30" y="50" width="100" height="180" rx="3" />
         <text class="art-tag efs-name" x="30" y="42">XS1 USB-C</text>
         <text class="art-tag" x="122" y="85" text-anchor="end">VBUS</text>
@@ -28,10 +29,12 @@
         <text class="art-tag efs-name" x="230" y="107" text-anchor="middle"><%= t("r1", scope: scope) %></text>
         <text class="art-tag efs-name" x="230" y="147" text-anchor="middle"><%= t("r2", scope: scope) %></text>
         <text class="art-tag" x="30" y="246">FU1 — <%= t("resettable", scope: scope) %></text>
+        </g>
       </g>
-      <g transform="translate(0 250)">
-        <path class="art-far" d="M12 0H468" />
+      <g transform="translate(0 264)">
+        <path class="art-far" d="M12 0H456" />
         <text class="art-tag efs-title" x="14" y="24">2. <%= t("blocks.power", scope: scope) %></text>
+        <g transform="translate(0 14)">
         <rect class="art-ink art-body" x="180" y="56" width="130" height="80" rx="3" />
         <text class="art-tag efs-name" x="245" y="46" text-anchor="middle">DA1 MCP1700-3302</text>
         <text class="art-tag" x="188" y="86">IN</text>
@@ -56,10 +59,12 @@
         <text class="art-tag" x="102" y="127" text-anchor="end"><%= t("u1", scope: scope) %></text>
         <text class="art-tag efs-name" x="388" y="108">C2</text>
         <text class="art-tag" x="388" y="127"><%= t("u1", scope: scope) %></text>
+        </g>
       </g>
-      <g transform="translate(0 446)">
-        <path class="art-far" d="M12 0H468" />
+      <g transform="translate(0 474)">
+        <path class="art-far" d="M12 0H456" />
         <text class="art-tag efs-title" x="14" y="24">3. <%= t("blocks.mcu", scope: scope) %></text>
+        <g transform="translate(0 14)">
         <rect class="art-ink art-body" x="170" y="150" width="140" height="350" rx="3" />
         <%= render "diagrams/el_glyph", kind: :rail, x: 240, y: 48 %>
         <text class="art-tag efs-name" x="240" y="39" text-anchor="middle"><%= t("v33", scope: scope) %></text>
@@ -129,15 +134,17 @@
         <text class="art-tag efs-name" x="92" y="223" text-anchor="end">C5</text>
         <text class="art-tag" x="92" y="242" text-anchor="end">100n</text>
         <text class="art-tag" x="240" y="554" text-anchor="middle"><%= t("unused", scope: scope) %></text>
+        </g>
       </g>
-      <g transform="translate(0 1012)">
-        <path class="art-far" d="M12 0H468" />
+      <g transform="translate(0 1054)">
+        <path class="art-far" d="M12 0H456" />
         <text class="art-tag efs-title" x="14" y="24">4. <%= t("blocks.sensor", scope: scope) %></text>
+        <g transform="translate(0 14)">
         <rect class="art-ink art-body" x="200" y="66" width="44" height="90" rx="3" />
         <text class="art-tag efs-name" x="222" y="58" text-anchor="middle">XP1</text>
         <text class="art-tag" x="222" y="91" text-anchor="middle">1</text>
         <text class="art-tag" x="222" y="141" text-anchor="middle">2</text>
-        <path class="art-wire" d="M200 86H150V66H110V74M200 136H150V152H110V134M244 86H300V54M244 136H390M300 136V150M370 136V160M370 200V210" />
+        <path class="art-wire" d="M200 86H166V66H110V74M200 136H166V152H110V134M244 86H300V54M244 136H390M300 136V150M370 136V160M370 200V210" />
         <%= render "diagrams/el_glyph", kind: :rail, x: 300, y: 54 %>
         <text class="art-tag efs-name" x="300" y="45" text-anchor="middle"><%= t("v33", scope: scope) %></text>
         <%= render "diagrams/el_glyph", kind: :ntc, x: 110, y: 104 %>
@@ -149,16 +156,18 @@
         <%= render "diagrams/el_glyph", kind: :dot, x: 370, y: 136 %>
         <text class="art-tag efs-name" x="86" y="100" text-anchor="end">RK1</text>
         <text class="art-tag" x="86" y="119" text-anchor="end">NTC 10k</text>
-        <text class="art-tag" x="124" y="86">−t°</text>
+        <text class="art-tag" x="130" y="83">−t°</text>
         <text class="art-tag efs-name" x="282" y="178" text-anchor="end">R3</text>
         <text class="art-tag" x="282" y="197" text-anchor="end">10k 1%</text>
         <text class="art-tag efs-name" x="388" y="178">C6</text>
         <text class="art-tag" x="388" y="197">100n</text>
         <text class="art-tag efs-net" x="396" y="141">PA0</text>
+        </g>
       </g>
-      <g transform="translate(0 1252)">
-        <path class="art-far" d="M12 0H468" />
+      <g transform="translate(0 1308)">
+        <path class="art-far" d="M12 0H456" />
         <text class="art-tag efs-title" x="14" y="24">5. <%= t("blocks.button", scope: scope) %></text>
+        <g transform="translate(0 14)">
         <text class="art-tag efs-net" x="52" y="71" text-anchor="end">PA1</text>
         <path class="art-wire" d="M58 66H128M172 66H340" />
         <%= render "diagrams/el_glyph", kind: :button, x: 150, y: 66, rot: -90 %>
@@ -171,10 +180,12 @@
         <%= render "diagrams/el_glyph", kind: :gnd, x: 340, y: 146 %>
         <text class="art-tag efs-name" x="130" y="130" text-anchor="middle">R4 330</text>
         <text class="art-tag efs-name" x="240" y="118" text-anchor="middle">HL1</text>
+        </g>
       </g>
-      <g transform="translate(0 1432)">
-        <path class="art-far" d="M12 0H468" />
+      <g transform="translate(0 1502)">
+        <path class="art-far" d="M12 0H456" />
         <text class="art-tag efs-title" x="14" y="24">6. <%= t("blocks.switch", scope: scope) %></text>
+        <g transform="translate(0 14)">
         <%= render "diagrams/el_glyph", kind: :rail, x: 60, y: 56 %>
         <text class="art-tag efs-name" x="60" y="47" text-anchor="middle"><%= t("v5", scope: scope) %></text>
         <path class="art-wire" d="M60 56V72H420V90M200 72V98M360 72V102H310M270 142H240V172H200M200 142V202M200 262V276M130 232H158M58 232H70M145 232V237" />
@@ -208,10 +219,12 @@
         <text class="art-tag efs-name" x="127" y="264" text-anchor="end">R6</text>
         <text class="art-tag" x="127" y="283" text-anchor="end">100k</text>
         <text class="art-tag efs-net" x="52" y="237" text-anchor="end">PA6</text>
+        </g>
       </g>
-      <g transform="translate(0 1762)">
-        <path class="art-far" d="M12 0H468" />
+      <g transform="translate(0 1846)">
+        <path class="art-far" d="M12 0H456" />
         <text class="art-tag efs-title" x="14" y="24">7. <%= t("blocks.links", scope: scope) %></text>
+        <g transform="translate(0 14)">
         <rect class="art-ink art-body" x="92" y="56" width="76" height="132" rx="3" />
         <text class="art-tag efs-name" x="130" y="48" text-anchor="middle">XP3 OLED</text>
         <path class="art-wire" d="M76 78H92" />
@@ -249,10 +262,12 @@
         <path class="art-wire" d="M76 270H110" />
         <%= render "diagrams/el_glyph", kind: :pin, x: 114, y: 270 %>
         <text class="art-tag efs-name" x="128" y="275">XP5 <%= t("uart", scope: scope) %></text>
+        </g>
       </g>
-      <g transform="translate(0 2058)">
-        <path class="art-far" d="M12 0H468" />
+      <g transform="translate(0 2156)">
+        <path class="art-far" d="M12 0H456" />
         <text class="art-tag efs-title" x="14" y="24">8. <%= t("blocks.points", scope: scope) %></text>
+        <g transform="translate(0 14)">
         <%= render "diagrams/el_glyph", kind: :pin, x: 80, y: 58 %>
         <text class="art-tag efs-name" x="80" y="46" text-anchor="middle"><%= t("test_point", scope: scope) %>1</text>
         <path class="art-wire" d="M80 62V90" />
@@ -268,6 +283,7 @@
         <path class="art-wire" d="M380 62V78" />
         <%= render "diagrams/el_glyph", kind: :gnd, x: 380, y: 78 %>
         <text class="art-tag efs-net" x="380" y="116" text-anchor="middle">GND</text>
+        </g>
       </g>
     </svg>
   </div>

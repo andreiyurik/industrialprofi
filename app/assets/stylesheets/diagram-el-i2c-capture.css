@@ -1,11 +1,12 @@
 .diagram.diagram-el-i2c-capture {
   .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+  .diagram__pause { display: none; }
 
-  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
 
-  .eic-title { font-size: 15px; font-weight: 700; }
+  .eic-title { font-size: 17px; font-weight: 700; }
   .eic-strong { font-weight: 700; }
-  .eic-dim { fill: var(--color-subtle-dark); font-size: 13px; }
+  .eic-dim { fill: var(--color-subtle-dark); }
   .eic-good { fill: var(--color-positive); font-weight: 700; }
   .eic-bad { fill: var(--color-negative); font-weight: 700; }
 

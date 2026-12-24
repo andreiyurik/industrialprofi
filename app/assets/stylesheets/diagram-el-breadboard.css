@@ -5,8 +5,8 @@
 
   text { fill: var(--color-ink); font-family: var(--font-technical); }
 
-  text { font-size: 15px; }
-  .elbb-sign { font-size: 17px; font-weight: 700; }
+  text { font-size: 16px; }
+  .elbb-sign { font-size: 18px; font-weight: 700; }
   .elbb-strip { fill: var(--color-subtle-dark); opacity: 0.45; }
   .elbb-hole { fill: var(--color-bg); stroke: var(--color-subtle-dark); stroke-width: 1; }
   .elbb-lit { fill: var(--color-link); }

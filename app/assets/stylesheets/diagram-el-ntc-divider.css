@@ -1,4 +1,5 @@
 .diagram.diagram-el-ntc-divider {
+  .diagram__pause { display: none; }
   .diagram__art { margin-inline: auto; max-inline-size: 34rem; }
 
   .art-tag { font-size: 16px; }
@@ -7,7 +8,7 @@
   .end-curve {
     polyline { fill: none; stroke: var(--color-ink); stroke-width: 2.5; }
     circle { fill: var(--color-ink); }
-    text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 15px; font-weight: 700; }
+    text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; font-weight: 700; paint-order: stroke; stroke: var(--color-subtle-light); stroke-linejoin: round; stroke-width: 5; }
   }
 
   .end-curve--five {

@@ -3,13 +3,14 @@
 
   text { fill: var(--color-ink); font-family: var(--font-technical); }
 
-  text { font-size: 14px; }
-  .elm-title { font-size: 16px; font-weight: 700; }
+  text { font-size: 16px; }
+  .elm-title { font-size: 18px; font-weight: 700; }
   .elm-note { fill: var(--color-subtle-dark); }
   .elm-value { font-size: 21px; font-weight: 700; }
   .elm-mode { font-size: 19px; font-weight: 700; }
   .elm-node { fill: var(--color-ink); }
   .elm-jumper { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 3.5; }
   .elm-probe { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 3; }
-  .elm-probe--black { stroke: var(--color-subtle-dark); }
+  .elm-probe--red { stroke-width: 6; }
+  .elm-core { fill: none; stroke: var(--color-bg); stroke-linecap: round; stroke-width: 2.5; }
 }

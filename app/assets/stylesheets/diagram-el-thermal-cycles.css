@@ -1,7 +1,8 @@
 .diagram.diagram-el-thermal-cycles {
   .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+  .diagram__pause { display: none; }
 
-  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
 
   .eth-strong { font-weight: 700; }
   .eth-dim { fill: var(--color-subtle-dark); }

@@ -1,10 +1,10 @@
 .diagram.diagram-el-decoupling {
   .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
 
-  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
-  .dc-title { font-size: 16px; font-weight: 700; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .dc-title { font-size: 17px; font-weight: 700; }
   .dc-small { fill: var(--color-subtle-dark); }
-  .dc-note { font-size: 15px; font-weight: 700; }
+  .dc-note { font-size: 16px; font-weight: 700; }
   .dc-alarm { fill: var(--color-negative); font-size: 16px; font-weight: 700; }
   .dc-dot { fill: var(--color-subtle-dark); }
   .dc-pin { fill: var(--color-subtle-dark); }
