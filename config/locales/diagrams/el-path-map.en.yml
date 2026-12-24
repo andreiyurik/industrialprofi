@@ -1,0 +1,19 @@
+en:
+  diagrams:
+    el_path_map:
+      alt: "The six chapters of the path in order, each showing what the thermal watchdog has become: 1 From zero — an LED on a breadboard; 2 Circuit design — switch parts and a buzzer added; 3 Microcontroller — a microcontroller and a display on the breadboard; 4 Schematic and board — your own printed circuit board; 5 To product — the board is tested; 6 Specialisations — the chapter is still in preparation"
+      chapters:
+        c1: "From zero"
+        c2: "Circuits"
+        c3: "Microcontroller"
+        c4: "Board design"
+        c5: "To product"
+        c6: "Specialising"
+      stages:
+        c1: "one LED"
+        c2: "switch, buzzer"
+        c3: "brain, display"
+        c4: "your own PCB"
+        c5: "tested"
+        c6: "coming later"
+      note: "One device across the whole path: from an LED on a breadboard to a tested board"

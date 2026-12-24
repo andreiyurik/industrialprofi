@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    el_solder_joints:
+      alt: "Four simplified cross-sections of through-hole solder joints. Good: the solder has flowed over the pad at a sharp angle and risen in a concave cone, the lead outline shows. Cold joint: a lumpy blob with steep edges that did not flow. Non-wetting: solder on only one side of the lead, a ball and a bare pad on the other. Bridge: solder has joined two neighbouring pads"
+      good:
+        title: "Good"
+        note: "concave cone, sharp angle"
+      cold:
+        title: "Cold"
+        note: "a lump, did not flow"
+      dry:
+        title: "Non-wetting"
+        note: "lead not wetted all round"
+      bridge:
+        title: "Bridge"
+        note: "two pads joined"
+      phrase: "Cross-section: the board, a lead in the hole, copper pads at its sides, solder on top. Dashes show the lead under the solder."

@@ -1,0 +1,25 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_thermal_cycles" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-thermal-cycles", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 284" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-quiet" d="M64 26V236H466" />
+      <path class="art-quiet" d="M58 34 64 22 70 34M460 230 470 236 460 242" />
+      <text class="eth-strong" x="78" y="26"><%= t("temperature", scope: scope) %></text>
+      <text class="eth-strong" x="466" y="262" text-anchor="end"><%= t("time", scope: scope) %></text>
+      <path class="eth-level" d="M64 60H450M64 204H450" />
+      <path class="eth-zero" d="M64 164H450" />
+      <text class="eth-strong" x="56" y="65" text-anchor="end">+60</text>
+      <text class="eth-dim" x="56" y="169" text-anchor="end">0</text>
+      <text class="eth-strong" x="56" y="209" text-anchor="end">−20</text>
+      <path class="eth-profile" d="M64 204H100L144 60H188L232 204H276L320 60H364L408 204H436" />
+      <path class="eth-profile eth-profile--more" d="M436 204 450 158" />
+      <text class="eth-dim" x="166" y="48" text-anchor="middle"><%= t("dwell", scope: scope) %></text>
+      <text class="eth-dim" x="342" y="48" text-anchor="middle"><%= t("dwell", scope: scope) %></text>
+      <text class="eth-dim" x="254" y="224" text-anchor="middle"><%= t("dwell", scope: scope) %></text>
+      <path class="art-quiet" d="M100 244V256M276 244V256M100 250H276" />
+      <text class="eth-strong" x="188" y="272" text-anchor="middle"><%= t("cycle", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases eth-note"><%= t("note", scope: scope) %></p>
+<% end %>

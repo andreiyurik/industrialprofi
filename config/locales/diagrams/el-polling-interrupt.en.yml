@@ -1,0 +1,16 @@
+en:
+  diagrams:
+    el_polling_interrupt:
+      alt: "Two timing lanes sharing the same moments. Polling: the program checks the button between delay(500) pauses; a short press starts and ends inside a pause, every check reads HIGH and the press is lost. Interrupt: on the falling edge (FALLING) the handler sets the pressed flag to true at once, and at the next check loop() sees it and clears it."
+      polling: "Polling: one button read per loop"
+      interrupt: "Interrupt: hardware catches the edge"
+      press: "press"
+      check: "check"
+      flag: "flag"
+      missed: "press lost"
+      caught: "flag read"
+      phases:
+        wait: "The program reads the button and goes into delay(500)"
+        press: "Pressed and released inside delay: polling cannot see it, the interrupt has set the flag"
+        read: "At the check polling reads HIGH again, while the flag reveals the press"
+        both: "Polling loses a short press inside delay; an interrupt keeps it in a flag"

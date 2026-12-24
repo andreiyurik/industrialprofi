@@ -1,0 +1,17 @@
+.diagram.diagram-el-path-map {
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+
+  .elp-num { fill: var(--color-ink); }
+  .elp-digit { fill: var(--color-ink-reversed); font-size: 17px; font-weight: 700; }
+  .elp-name { font-size: 15.5px; font-weight: 700; }
+  .elp-stage { fill: var(--color-subtle-dark); font-size: 16px; }
+  .elp-temp { font-size: 15px; }
+  .elp-dots { fill: var(--color-subtle-dark); font-size: 28px; }
+  .elp-holes { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 0.1 12; stroke-linecap: round; stroke-width: 3; }
+  .elp-pcb { fill: var(--color-subtle-light); }
+  .elp-led { fill: var(--color-highlight); stroke: var(--color-ink); stroke-width: 1.5; }
+  .elp-ok { fill: var(--color-positive); }
+  .elp-tick { fill: none; stroke: var(--color-bg); stroke-linecap: round; stroke-width: 3; }
+}

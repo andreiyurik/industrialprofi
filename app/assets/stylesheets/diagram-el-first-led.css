@@ -1,0 +1,52 @@
+.diagram.diagram-el-first-led {
+  --lap: 10s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+
+  text { font-size: 14px; }
+  .elfl-over { paint-order: stroke; stroke: var(--color-bg); stroke-linejoin: round; stroke-width: 5; }
+  .elfl-head { fill: var(--color-subtle-dark); }
+  .elfl-sign { font-size: 17px; font-weight: 700; }
+  .elfl-strip { fill: var(--color-subtle-dark); opacity: 0.25; }
+  .elfl-hole { fill: var(--color-bg); stroke: var(--color-subtle-dark); stroke-width: 1; }
+  .elfl-canal { stroke: var(--color-subtle); stroke-width: 12; }
+  .elfl-lead { fill: none; stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2.5; }
+  .elfl-led { fill: var(--color-negative); stroke: var(--color-ink); stroke-width: 1.5; }
+  .elfl-mark text { font-size: 13px; font-weight: 700; }
+  .elfl-disc { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+  .elfl-ring { fill: none; stroke: var(--color-highlight); stroke-width: 5; visibility: hidden; }
+
+  .elfl-anim { animation: var(--lap) step-end infinite; }
+  .elfl-say:not(.elfl-say--all) { visibility: hidden; }
+  .elfl-say--all { animation-name: elfl-never; }
+  .elfl-ring--1, .elfl-say--p1 { animation-name: elfl-p1; }
+  .elfl-ring--2, .elfl-say--p2 { animation-name: elfl-p2; }
+  .elfl-ring--3, .elfl-say--p3 { animation-name: elfl-p3; }
+  .elfl-ring--4, .elfl-say--p4 { animation-name: elfl-p4; }
+}
+
+@keyframes elfl-p1 {
+  0% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}
+
+@keyframes elfl-p2 {
+  0%, 50%, 100% { visibility: hidden; }
+  25% { visibility: visible; }
+}
+
+@keyframes elfl-p3 {
+  0%, 75%, 100% { visibility: hidden; }
+  50% { visibility: visible; }
+}
+
+@keyframes elfl-p4 {
+  0%, 100% { visibility: hidden; }
+  75% { visibility: visible; }
+}
+
+@keyframes elfl-never {
+  0%, 100% { visibility: hidden; }
+}

@@ -1,0 +1,108 @@
+.diagram.diagram-el-polling-interrupt {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+
+  .epi-title { font-size: 16px; font-weight: 700; }
+  .epi-strong { font-weight: 700; }
+  .epi-dim { fill: var(--color-subtle-dark); font-size: 13px; }
+  .epi-missed { fill: var(--color-negative); font-size: 15px; font-weight: 700; }
+  .epi-caught { fill: var(--color-positive); font-size: 15px; font-weight: 700; }
+
+  :is(.epi-signal, .epi-check-line, .epi-arrow, .epi-flag, .epi-flag-base, .epi-cursor) { fill: none; stroke-linejoin: round; }
+  .epi-signal { stroke: var(--color-link); stroke-width: 2.5; }
+  .epi-check-line { stroke: var(--color-subtle-dark); stroke-dasharray: 3 4; stroke-width: 1; }
+  .epi-arrow { stroke: var(--color-ink); stroke-width: 2; }
+  .epi-flag-base { stroke: var(--color-subtle-dark); stroke-width: 1.5; }
+  .epi-flag { stroke: oklch(var(--lch-amber)); stroke-width: 3.5; }
+  .epi-read { fill: var(--color-ink); }
+  .epi-cursor { opacity: 0; stroke: var(--color-ink); stroke-width: 1.5; }
+
+  .epi-say:not(.epi-say--both) { visibility: hidden; }
+
+  .epi-anim { animation: var(--lap) linear infinite; }
+  .epi-cursor { animation-name: epi-cursor; }
+  .epi-read--0 { animation-name: epi-read-0; }
+  .epi-read--1 { animation-name: epi-read-1; }
+  .epi-read--2 { animation-name: epi-read-2; }
+  .epi-edge { animation-name: epi-edge; }
+  .epi-flag { animation-name: epi-flag; }
+  .epi-missed { animation-name: epi-missed; }
+  .epi-caught { animation-name: epi-caught; }
+  .epi-say--both { animation-name: epi-never; }
+  .epi-say--wait { animation-name: epi-say-wait; }
+  .epi-say--press { animation-name: epi-say-press; }
+  .epi-say--read { animation-name: epi-say-read; }
+}
+
+@keyframes epi-cursor {
+  0% { opacity: 1; translate: 0; }
+  30%, 45% { opacity: 1; translate: 239px; }
+  58%, 76% { opacity: 1; translate: 344px; }
+  84%, 94% { opacity: 1; translate: 410px; }
+  97%, 100% { opacity: 0; translate: 410px; }
+}
+
+@keyframes epi-never {
+  0%, 100% { visibility: hidden; }
+}
+
+@keyframes epi-read-0 {
+  0%, 5.0% { opacity: 0.12; }
+  7.0%, 95% { opacity: 1; }
+  100% { opacity: 0.12; }
+}
+
+@keyframes epi-read-1 {
+  0%, 23.9% { opacity: 0.12; }
+  25.9%, 95% { opacity: 1; }
+  100% { opacity: 0.12; }
+}
+
+@keyframes epi-read-2 {
+  0%, 57.5% { opacity: 0.12; }
+  59.5%, 95% { opacity: 1; }
+  100% { opacity: 0.12; }
+}
+
+@keyframes epi-edge {
+  0%, 29.5% { opacity: 0.12; }
+  31.5%, 95% { opacity: 1; }
+  100% { opacity: 0.12; }
+}
+
+@keyframes epi-missed {
+  0%, 57.5% { opacity: 0.12; }
+  59.5%, 95% { opacity: 1; }
+  100% { opacity: 0.12; }
+}
+
+@keyframes epi-caught {
+  0%, 57.5% { opacity: 0.12; }
+  59.5%, 95% { opacity: 1; }
+  100% { opacity: 0.12; }
+}
+
+@keyframes epi-flag {
+  0%, 29.5% { opacity: 0.12; }
+  31.5%, 95% { opacity: 1; }
+  100% { opacity: 0.12; }
+}
+
+@keyframes epi-say-wait {
+  0%, 30% { visibility: visible; }
+  30.1%, 100% { visibility: hidden; }
+}
+
+@keyframes epi-say-press {
+  0%, 30% { visibility: hidden; }
+  30.1%, 58% { visibility: visible; }
+  58.1%, 100% { visibility: hidden; }
+}
+
+@keyframes epi-say-read {
+  0%, 58% { visibility: hidden; }
+  58.1%, 100% { visibility: visible; }
+}

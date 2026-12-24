@@ -1,0 +1,13 @@
+.diagram.diagram-el-trace-width {
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+  .tw-tick, .tw-axis { fill: var(--color-subtle-dark); }
+  .tw-label { font-size: 15px; font-weight: 700; }
+  .tw-value { font-size: 15px; font-weight: 700; }
+  .tw-grid { stroke: var(--color-subtle); stroke-width: 1; }
+  .tw-curve { fill: none; stroke: var(--color-link); stroke-width: 3; }
+  .tw-curve--inner { stroke-dasharray: 9 5; }
+  .tw-guide { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 3 4; }
+  .tw-point { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 2.5; }
+}

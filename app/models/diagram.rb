@@ -32,6 +32,28 @@ class Diagram
     dor-frost-heave
     dor-pavement-layers
     dor-roller-passes
+    el-bathtub
+    el-breadboard
+    el-buses
+    el-decoupling
+    el-device-block
+    el-esd-bench
+    el-first-led
+    el-footprint
+    el-full-schematic
+    el-ground-return
+    el-i2c-capture
+    el-mosfet-motor
+    el-multimeter
+    el-ntc-divider
+    el-opamp
+    el-path-map
+    el-polling-interrupt
+    el-solder-joints
+    el-symbols
+    el-thermal-cycles
+    el-trace-width
+    el-transistor-switch
     foto-depth-of-field
     foto-equal-exposure
     foto-rolling-shutter
@@ -90,6 +112,28 @@ class Diagram
     dor-frost-heave
     dor-pavement-layers
     dor-roller-passes
+    el-bathtub
+    el-breadboard
+    el-buses
+    el-decoupling
+    el-device-block
+    el-esd-bench
+    el-first-led
+    el-footprint
+    el-full-schematic
+    el-ground-return
+    el-i2c-capture
+    el-mosfet-motor
+    el-multimeter
+    el-ntc-divider
+    el-opamp
+    el-path-map
+    el-polling-interrupt
+    el-solder-joints
+    el-symbols
+    el-thermal-cycles
+    el-trace-width
+    el-transistor-switch
     rs485-modbus
     sant-air-valve
     sant-axonometry

@@ -1,0 +1,50 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_ntc_divider" %>
+<% temperatures = [ 0, 25, 40, 60 ] %>
+<% px = ->(celsius) { 70 + celsius * 5.5 } %>
+<% py = ->(volts) { 520 - volts * 50 } %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-ntc-divider", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 580" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-wire" d="M150 30V40M150 100V120M150 110H276M150 180V190" />
+      <%= render "diagrams/el_glyph", kind: :rail, x: 150, y: 30 %>
+      <%= render "diagrams/el_glyph", kind: :ntc, x: 150, y: 70 %>
+      <%= render "diagrams/el_glyph", kind: :res, x: 150, y: 150 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 150, y: 190 %>
+      <%= render "diagrams/el_glyph", kind: :dot, x: 150, y: 110 %>
+      <%= render "diagrams/el_glyph", kind: :pin, x: 280, y: 110 %>
+      <text class="art-tag end-name" x="166" y="24"><%= t("supply", scope: scope) %></text>
+      <text class="art-tag end-name" x="120" y="62" text-anchor="end">RK1</text>
+      <text class="art-tag" x="120" y="81" text-anchor="end"><%= t("ntc", scope: scope) %></text>
+      <text class="art-tag" x="164" y="56">−t°</text>
+      <text class="art-tag end-name" x="132" y="146" text-anchor="end">R3</text>
+      <text class="art-tag" x="132" y="165" text-anchor="end"><%= t("r3", scope: scope) %></text>
+      <text class="art-tag end-name" x="290" y="106"><%= t("out", scope: scope) %></text>
+      <text class="art-tag" x="290" y="125"><%= t("to", scope: scope) %></text>
+
+      <path class="art-far" d="<%= (1..5).map { "M70 #{py.(it)}H412" }.join %><%= temperatures.map { "M#{px.(it)} 520V262" }.join %>" />
+      <path class="art-quiet" d="M70 252V520H412" />
+      <text class="art-tag" x="80" y="250"><%= t("axis_voltage", scope: scope) %></text>
+      <text class="art-tag" x="412" y="562" text-anchor="end"><%= t("axis_temperature", scope: scope) %></text>
+      <% (0..5).each do |volts| %>
+        <text class="art-tag" x="60" y="<%= py.(volts) + 5 %>" text-anchor="end"><%= volts %></text>
+      <% end %>
+      <% temperatures.each do |celsius| %>
+        <text class="art-tag" x="<%= px.(celsius) %>" y="540" text-anchor="middle"><%= celsius %></text>
+      <% end %>
+
+      <% [ [ "five", [ 1.15, 2.50, 3.27, 4.00 ], -12 ], [ "three", [ 0.76, 1.65, 2.16, 2.64 ], 24 ] ].each do |supply, voltages, shift| %>
+        <g class="<%= class_names("end-curve", "end-curve--five": supply == "five") %>">
+          <polyline points="<%= temperatures.zip(voltages).map { |celsius, volts| "#{px.(celsius)},#{py.(volts)}" }.join(" ") %>" />
+          <% temperatures.zip(voltages).each do |celsius, volts| %>
+            <circle cx="<%= px.(celsius) %>" cy="<%= py.(volts) %>" r="4.5" />
+            <text x="<%= px.(celsius) + (celsius.zero? ? 6 : 0) %>" y="<%= py.(volts) + (celsius.zero? && supply == "five" ? -30 : shift) %>" text-anchor="<%= celsius.zero? ? "start" : "middle" %>"><%= number_with_precision(volts, precision: 2) %></text>
+          <% end %>
+          <text class="end-legend" x="420" y="<%= py.(voltages.last) + 5 %>" text-anchor="start"><%= t(supply, scope: scope) %></text>
+        </g>
+      <% end %>
+    </svg>
+  </div>
+
+  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+<% end %>

@@ -1,0 +1,29 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_footprint" %>
+<% rows = [ [ "good", 75, [ 61.5, 118.5 ], 25, %w[gnd out in] ], [ "pitch", 225, [ 38, 142 ], 5, nil ], [ "swap", 375, [ 61.5, 118.5 ], 25, %w[gnd in out] ] ] %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-footprint", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 450" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <% rows.each do |key, cy, pads, top, nets| %>
+        <% pads.each do |x| %>
+          <rect class="fp-pad" x="<%= x - 11 %>" y="<%= cy + 22 %>" width="22" height="28" rx="2" />
+        <% end %>
+        <rect class="fp-pad" x="79" y="<%= cy - 75 + top %>" width="22" height="28" rx="2" />
+        <path class="fp-lead" d="M61.5 <%= cy + 20 %>v17M118.5 <%= cy + 20 %>v17M90 <%= cy - 20 %>v-17" />
+        <rect class="art-ink art-body" x="47" y="<%= cy - 20 %>" width="86" height="40" rx="3" />
+        <text x="90" y="<%= cy - 4 %>" text-anchor="middle">VIN</text>
+        <text x="66" y="<%= cy + 15 %>" text-anchor="middle">GND</text>
+        <text x="113" y="<%= cy + 15 %>" text-anchor="middle">VOUT</text>
+        <% labels = [ 1, 2, 3 ].map.with_index { |number, index| nets ? "#{number}: #{t("nets.#{nets[index]}", scope: scope)}" : number.to_s } %>
+        <text class="fp-net" x="56" y="<%= cy + 66 %>" text-anchor="middle"><%= labels[0] %></text>
+        <text class="fp-net<%= " fp-net--wrong" if key == "swap" %>" x="124" y="<%= cy + 66 %>" text-anchor="middle"><%= labels[1] %></text>
+        <text class="fp-net<%= " fp-net--wrong" if key == "swap" %>" x="107" y="<%= cy - 36 %>"><%= labels[2] %></text>
+        <text class="fp-title fp-title--<%= key %>" x="196" y="<%= cy - 20 %>"><%= t("#{key}.title", scope: scope) %></text>
+        <text class="fp-note" x="196" y="<%= cy + 6 %>"><%= t("#{key}.first", scope: scope) %></text>
+        <text class="fp-note" x="196" y="<%= cy + 28 %>"><%= t("#{key}.second", scope: scope) %></text>
+      <% end %>
+      <path class="art-far" d="M16 150H464M16 300H464" />
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("phrase", scope: scope) %></p>
+<% end %>

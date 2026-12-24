@@ -1,0 +1,19 @@
+en:
+  diagrams:
+    el_bathtub:
+      alt: "Bathtub-shaped curve of failure rate over time. Early life: high and quickly falling, from defective parts and assembly. Middle: low and nearly constant, random failures. End: rising, wear-out."
+      rate: "failure rate"
+      time: "time in service"
+      early:
+        name: "early life"
+        cause: "bad parts"
+        cause_more: "and assembly"
+      middle:
+        name: "middle"
+        cause: "random"
+        cause_more: "failures"
+      late:
+        name: "end"
+        cause: "wear-out:"
+        cause_more: "joints, caps"
+      note: "A schematic curve without numbers: it describes a batch, not one unit"

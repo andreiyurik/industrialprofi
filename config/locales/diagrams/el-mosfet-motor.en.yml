@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    el_mosfet_motor:
+      alt: "Schematic of a MOSFET switch for a 12 V, 3 A motor. A 3.3 V microcontroller pin connects through R5 330 Ω to the gate of VT1 AO3400A, R6 100 kΩ goes from the gate to ground, the source is grounded, the drain goes to the motor, and the other motor lead goes to +12 V. Schottky diode VD1 1N5822 is in parallel with the motor, cathode to the positive rail. Switch on: current flows from +12 V through the motor and the transistor to ground. Switch off: the motor current circulates through the diode and dies away"
+      supply: "+12 V"
+      motor: "motor"
+      motor_current: "3 A"
+      r5: "330 Ω"
+      r6: "100 kΩ"
+      pin: "MCU pin"
+      high: "3.3 V"
+      low: "0 V"
+      legend: "current path after the switch opens"
+      phases:
+        open: "Switch on: current flows from +12 V through the motor and the transistor to ground"
+        closed: "Switch off: the coil current cannot stop at once and circulates through the diode"
+        decay: "The coil's energy is used up and the circulating current falls to zero"

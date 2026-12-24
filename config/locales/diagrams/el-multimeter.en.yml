@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    el_multimeter:
+      alt: "Two ways to connect a multimeter to the circuit +5 V — 330 Ω resistor — LED — jumper — ground. Voltage: V⎓ mode, the red probe from the VΩmA jack and the black one from COM touch both ends of the resistor, the circuit stays closed, the meter reads about 3 V. Current: mA⎓ mode, the jumper is removed and the meter fills the gap — the red probe from the same VΩmA jack on the LED side, the black one from COM on the ground side; current flows through the meter, about 9 mA"
+      supply: "+5 V"
+      r: "330 Ω"
+      jumper: "jumper"
+      removed: "removed"
+      red: "red"
+      black: "black"
+      voltage:
+        title: "Voltage: in parallel, circuit intact"
+        value: "≈ 3 V"
+      current:
+        title: "Current: in series, through the meter"
+        value: "≈ 9 mA"
+      note: "VΩmA is a shared jack: the selector sets the mode. With a separate mA jack, move the red probe there for current"

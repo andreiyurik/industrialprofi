@@ -1,0 +1,56 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_multimeter" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-multimeter", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 520" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<text class="elm-title" x="240" y="20" text-anchor="middle"><%= t("voltage.title", scope: scope) %></text>
+<path class="art-ink" d="M44 70H110M160 70H236M262 70H310M400 70H446V100M432 100H460M437 106H455M442 112H450" />
+<circle class="art-ink art-body" cx="40" cy="70" r="4" /><rect class="art-ink art-body" x="110" y="62" width="50" height="16" />
+<path class="art-ink art-body" d="M236 58V82L260 70Z" /><path class="art-ink" d="M262 58V82M246 56l8-12m-6 0l6 0l0 6M258 58l8-12m-6 0l6 0l0 6" />
+<path class="elm-jumper" d="M310 70C325 44 385 44 400 70" />
+<circle class="elm-node" cx="310" cy="70" r="4" /><circle class="elm-node" cx="400" cy="70" r="4" />
+<text x="30" y="56" text-anchor="middle"><%= t("supply", scope: scope) %></text>
+<text x="135" y="56" text-anchor="middle"><%= t("r", scope: scope) %></text>
+<text x="355" y="44" text-anchor="middle"><%= t("jumper", scope: scope) %></text>
+<circle class="elm-node" cx="84" cy="70" r="4" /><circle class="elm-node" cx="196" cy="70" r="4" />
+<rect class="art-ink art-body" x="60" y="130" width="240" height="110" rx="10" />
+<circle class="art-ink art-body" cx="90" cy="148" r="7" /><text x="90" y="173" text-anchor="middle">10A</text>
+<circle class="art-ink art-body" cx="154" cy="148" r="7" /><text x="154" y="173" text-anchor="middle">VΩmA</text>
+<circle class="art-ink art-body" cx="232" cy="148" r="7" /><text x="232" y="173" text-anchor="middle">COM</text>
+<rect class="art-quiet" x="76" y="188" width="132" height="38" rx="4" />
+<text class="elm-value" x="142" y="214" text-anchor="middle"><%= t("voltage.value", scope: scope) %></text>
+<text class="elm-mode" x="254" y="214" text-anchor="middle">V⎓</text>
+<path class="elm-probe" d="M154 148L84 70" /><path class="elm-probe elm-probe--black" d="M232 148L196 70" />
+<path class="art-dots" d="M44 70H310C325 44 385 44 400 70H446V96" />
+<text class="elm-note" x="108" y="118" text-anchor="end"><%= t("red", scope: scope) %></text>
+<text class="elm-note" x="226" y="112" text-anchor="start"><%= t("black", scope: scope) %></text>
+<path class="art-far" d="M12 258H468" />
+<g transform="translate(0 270)">
+<text class="elm-title" x="240" y="20" text-anchor="middle"><%= t("current.title", scope: scope) %></text>
+<path class="art-ink" d="M44 70H110M160 70H236M262 70H310M400 70H446V100M432 100H460M437 106H455M442 112H450" />
+<circle class="art-ink art-body" cx="40" cy="70" r="4" /><rect class="art-ink art-body" x="110" y="62" width="50" height="16" />
+<path class="art-ink art-body" d="M236 58V82L260 70Z" /><path class="art-ink" d="M262 58V82M246 56l8-12m-6 0l6 0l0 6M258 58l8-12m-6 0l6 0l0 6" />
+<path class="art-quiet art-wire--dashed" d="M310 70C325 44 385 44 400 70" />
+<circle class="elm-node" cx="310" cy="70" r="4" /><circle class="elm-node" cx="400" cy="70" r="4" />
+<text x="30" y="56" text-anchor="middle"><%= t("supply", scope: scope) %></text>
+<text x="135" y="56" text-anchor="middle"><%= t("r", scope: scope) %></text>
+<text x="355" y="44" text-anchor="middle"><%= t("removed", scope: scope) %></text>
+<rect class="art-ink art-body" x="206" y="130" width="240" height="110" rx="10" />
+<circle class="art-ink art-body" cx="236" cy="148" r="7" /><text x="236" y="173" text-anchor="middle">10A</text>
+<circle class="art-ink art-body" cx="300" cy="148" r="7" /><text x="300" y="173" text-anchor="middle">VΩmA</text>
+<circle class="art-ink art-body" cx="378" cy="148" r="7" /><text x="378" y="173" text-anchor="middle">COM</text>
+<rect class="art-quiet" x="222" y="188" width="132" height="38" rx="4" />
+<text class="elm-value" x="288" y="214" text-anchor="middle"><%= t("current.value", scope: scope) %></text>
+<text class="elm-mode" x="400" y="214" text-anchor="middle">mA⎓</text>
+<path class="elm-probe" d="M300 148L310 70" /><path class="elm-probe elm-probe--black" d="M378 148L400 70" />
+<path class="art-dots" d="M44 70H310L300 148C312 134 366 134 378 148L400 70H446V96" />
+<text class="elm-note" x="294" y="116" text-anchor="end"><%= t("red", scope: scope) %></text>
+<text class="elm-note" x="396" y="127" text-anchor="start"><%= t("black", scope: scope) %></text>
+</g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

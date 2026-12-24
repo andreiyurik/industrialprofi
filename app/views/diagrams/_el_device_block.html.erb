@@ -1,0 +1,50 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_device_block" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-device-block", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 410" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<path class="elb-v5" d="M128 46H176M152 46V14H474V224H466" />
+<circle class="elb-node" cx="152" cy="46" r="4" />
+<path class="elb-v3" d="M244 68V100M76 100H403M76 100V126M244 100V126M403 100V126" />
+<circle class="elb-node" cx="244" cy="100" r="4" />
+<path class="elb-signal" d="M148 154H168M322 154H334M172 232H152M148 292H168M316 310H336" />
+<path class="elb-head" d="M172 154l-9-5v10zM340 154l-9-5v10zM316 154l9-5v10zM148 232l9-5v10zM172 292l-9-5v10zM340 310l-9-5v10z" />
+<path class="art-ink" d="M403 250V288M403 332V346M389 346H417M394 352H412M399 358H407" />
+<rect class="art-ink art-body" x="16" y="24" width="112" height="44" rx="7" />
+<rect class="art-ink art-body" x="176" y="24" width="128" height="44" rx="7" />
+<rect class="art-ink art-body" x="4" y="126" width="144" height="56" rx="7" />
+<rect class="art-ink art-body" x="172" y="126" width="144" height="206" rx="7" />
+<rect class="art-ink art-body" x="340" y="126" width="126" height="56" rx="7" />
+<rect class="art-ink art-body" x="4" y="212" width="144" height="40" rx="7" />
+<rect class="art-ink art-body" x="4" y="272" width="144" height="40" rx="7" />
+<rect class="art-ink art-body" x="340" y="198" width="126" height="52" rx="7" />
+<rect class="art-ink art-body" x="340" y="288" width="126" height="44" rx="7" />
+<text class="elb-name" x="72" y="51" text-anchor="middle"><%= t("usb", scope: scope) %></text>
+<text class="elb-name" x="240" y="43" text-anchor="middle"><%= t("regulator", scope: scope) %></text>
+<text class="elb-note" x="240" y="61" text-anchor="middle"><%= t("regulator_out", scope: scope) %></text>
+<text class="elb-name" x="76" y="150" text-anchor="middle"><%= t("divider", scope: scope) %></text>
+<text class="elb-note" x="76" y="170" text-anchor="middle"><%= t("thermistor", scope: scope) %></text>
+<text class="elb-name" x="244" y="220" text-anchor="middle"><%= t("mcu", scope: scope) %></text>
+<text class="elb-note" x="244" y="240" text-anchor="middle"><%= t("mcu_part", scope: scope) %></text>
+<text class="elb-name" x="403" y="150" text-anchor="middle"><%= t("screen", scope: scope) %></text>
+<text class="elb-note" x="403" y="170" text-anchor="middle"><%= t("screen_bus", scope: scope) %></text>
+<text class="elb-name" x="76" y="237" text-anchor="middle"><%= t("led", scope: scope) %></text>
+<text class="elb-name" x="76" y="297" text-anchor="middle"><%= t("button", scope: scope) %></text>
+<text class="elb-name" x="403" y="220" text-anchor="middle"><%= t("load", scope: scope) %></text>
+<text class="elb-note" x="403" y="239" text-anchor="middle"><%= t("load_kind", scope: scope) %></text>
+<text class="elb-name" x="403" y="307" text-anchor="middle"><%= t("switch", scope: scope) %></text>
+<text class="elb-note" x="403" y="324" text-anchor="middle"><%= t("switch_part", scope: scope) %></text>
+<path class="elb-v5" d="M20 392H62" />
+<text x="72" y="397" text-anchor="start"><%= t("legend.v5", scope: scope) %></text>
+<path class="elb-v3" d="M170 392H212" />
+<text x="220" y="397" text-anchor="start"><%= t("legend.v3", scope: scope) %></text>
+<path class="elb-signal" d="M344 392H372" />
+<path class="elb-head" d="M380 392l-9-5v10z" />
+<text x="388" y="397" text-anchor="start"><%= t("legend.signal", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

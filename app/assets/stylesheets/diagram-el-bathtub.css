@@ -1,0 +1,13 @@
+.diagram.diagram-el-bathtub {
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+
+  .ebt-title { font-size: 16px; font-weight: 700; }
+  .ebt-strong { font-weight: 700; }
+  .ebt-dim { fill: var(--color-subtle-dark); }
+
+  :is(.ebt-curve, .ebt-split) { fill: none; stroke-linecap: round; }
+  .ebt-curve { stroke: var(--color-negative); stroke-width: 3.5; }
+  .ebt-split { stroke: var(--color-subtle-dark); stroke-dasharray: 3 5; stroke-width: 1; }
+}

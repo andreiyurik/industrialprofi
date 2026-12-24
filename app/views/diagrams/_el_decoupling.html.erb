@@ -1,0 +1,66 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_decoupling" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-decoupling", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 424" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="dc-title" x="16" y="20"><%= t("near", scope: scope) %></text>
+      <path class="dc-area" d="M294 80H304L312 86H322V100H312L304 106H294Z" />
+      <path class="dc-thick" d="M322 86H312L304 80H294M322 100H312L304 106H294M294 74V52H250M294 106V142" />
+      <circle class="dc-via" cx="294" cy="148" r="6" />
+      <rect class="art-ink art-body" x="340" y="34" width="96" height="146" rx="6" />
+      <circle class="dc-dot" cx="352" cy="46" r="3.5" />
+      <rect class="dc-pin" x="322" y="41" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="55" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="69" width="18" height="8" />
+      <rect class="dc-pin dc-pin--power" x="322" y="83" width="18" height="8" />
+      <rect class="dc-pin dc-pin--power" x="322" y="97" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="111" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="125" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="139" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="153" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="167" width="18" height="8" />
+      <text x="345" y="89">4 VDD</text>
+      <text x="345" y="105">5 VSS</text>
+      <text class="dc-small" x="388" y="150" text-anchor="middle">STM32G030</text>
+      <rect class="dc-pad" x="284" y="72" width="20" height="14" />
+      <rect class="dc-pad" x="284" y="100" width="20" height="14" />
+      <rect class="art-ink art-body" x="286" y="80" width="16" height="26" rx="2" />
+      <path class="art-dots" d="M294 80H304L312 86H322M322 100H312L304 106H294" />
+      <text class="dc-small" x="244" y="57" text-anchor="end"><%= t("supply", scope: scope) %></text>
+      <text class="dc-small" x="280" y="153" text-anchor="end"><%= t("ground", scope: scope) %></text>
+      <text class="dc-small" x="278" y="98" text-anchor="end"><%= t("cap", scope: scope) %></text>
+      <text class="dc-small" x="16" y="80"><%= t("near_path", scope: scope) %></text>
+      <text class="dc-note" x="16" y="102"><%= t("near_drop", scope: scope) %></text>
+      <path class="art-far" d="M16 192H464" />
+      <text class="dc-title" x="16" y="218"><%= t("far", scope: scope) %></text>
+      <path class="dc-area dc-area--far" d="M56 296H322V310H300V382H56Z" />
+      <path class="dc-thin" d="M322 296H56V346M322 310H300V382H56M56 346H26V322M56 382V402" />
+      <circle class="dc-via" cx="56" cy="408" r="6" />
+      <rect class="art-ink art-body" x="340" y="244" width="96" height="146" rx="6" />
+      <circle class="dc-dot" cx="352" cy="256" r="3.5" />
+      <rect class="dc-pin" x="322" y="251" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="265" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="279" width="18" height="8" />
+      <rect class="dc-pin dc-pin--power" x="322" y="293" width="18" height="8" />
+      <rect class="dc-pin dc-pin--power" x="322" y="307" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="321" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="335" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="349" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="363" width="18" height="8" />
+      <rect class="dc-pin" x="322" y="377" width="18" height="8" />
+      <text x="345" y="299">4 VDD</text>
+      <text x="345" y="315">5 VSS</text>
+      <text class="dc-small" x="388" y="360" text-anchor="middle">STM32G030</text>
+      <rect class="dc-pad" x="46" y="344" width="20" height="14" />
+      <rect class="dc-pad" x="46" y="372" width="20" height="14" />
+      <rect class="art-ink art-body" x="48" y="352" width="16" height="26" rx="2" />
+      <path class="art-dots" d="M56 346V296H322M322 310H300V382H56" />
+      <text class="dc-small" x="4" y="316"><%= t("supply", scope: scope) %></text>
+      <text class="dc-small" x="70" y="414"><%= t("ground", scope: scope) %></text>
+      <text class="dc-small" x="70" y="368"><%= t("cap", scope: scope) %></text>
+      <text class="dc-small" x="190" y="336" text-anchor="middle"><%= t("far_path", scope: scope) %></text>
+      <text class="dc-alarm" x="190" y="360" text-anchor="middle"><%= t("far_drop", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("phrase", scope: scope) %></p>
+<% end %>

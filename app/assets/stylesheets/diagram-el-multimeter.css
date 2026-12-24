@@ -1,0 +1,15 @@
+.diagram.diagram-el-multimeter {
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+
+  text { font-size: 14px; }
+  .elm-title { font-size: 16px; font-weight: 700; }
+  .elm-note { fill: var(--color-subtle-dark); }
+  .elm-value { font-size: 21px; font-weight: 700; }
+  .elm-mode { font-size: 19px; font-weight: 700; }
+  .elm-node { fill: var(--color-ink); }
+  .elm-jumper { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 3.5; }
+  .elm-probe { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 3; }
+  .elm-probe--black { stroke: var(--color-subtle-dark); }
+}

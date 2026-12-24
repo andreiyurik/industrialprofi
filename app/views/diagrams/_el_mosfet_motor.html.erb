@@ -1,0 +1,54 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_mosfet_motor" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-mosfet-motor", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 320" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="emm-path" d="M320 140H396V40H320V68M320 112V140" />
+
+      <path class="art-wire" d="M320 26V68M320 112V180M320 40H396V68M320 140H396V112M320 240V252M84 210H160M220 210H278M250 210V215M250 275V280" />
+      <%= render "diagrams/el_glyph", kind: :rail, x: 320, y: 26 %>
+      <%= render "diagrams/el_glyph", kind: :schottky, x: 396, y: 90, rot: 180 %>
+      <%= render "diagrams/el_glyph", kind: :nmos, x: 308, y: 210 %>
+      <%= render "diagrams/el_glyph", kind: :res, x: 190, y: 210, rot: 90 %>
+      <%= render "diagrams/el_glyph", kind: :res, x: 250, y: 245 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 320, y: 252 %>
+      <%= render "diagrams/el_glyph", kind: :gnd, x: 250, y: 280 %>
+      <% [ [ 320, 40 ], [ 320, 140 ], [ 250, 210 ] ].each do |x, y| %>
+        <%= render "diagrams/el_glyph", kind: :dot, x: x, y: y %>
+      <% end %>
+      <%= render "diagrams/el_glyph", kind: :pin, x: 80, y: 210 %>
+
+      <path class="art-dots emm-open emm-anim" d="M320 26V199H305V221H320V258" />
+      <path class="art-dots emm-loop emm-anim" d="M320 140H396V40H320V140" />
+      <circle class="art-ink art-body" cx="320" cy="90" r="22" />
+      <text class="art-tag emm-name emm-motor" x="320" y="96" text-anchor="middle">M</text>
+
+      <text class="art-tag emm-name" x="320" y="17" text-anchor="middle"><%= t("supply", scope: scope) %></text>
+      <text class="art-tag emm-name" x="290" y="86" text-anchor="end"><%= t("motor", scope: scope) %></text>
+      <text class="art-tag" x="290" y="105" text-anchor="end"><%= t("motor_current", scope: scope) %></text>
+      <text class="art-tag emm-name" x="412" y="86">VD1</text>
+      <text class="art-tag" x="410" y="105">1N5822</text>
+      <text class="art-tag emm-name" x="342" y="206">VT1</text>
+      <text class="art-tag" x="342" y="225">AO3400A</text>
+      <text class="art-tag" x="326" y="176">D</text>
+      <text class="art-tag" x="326" y="248">S</text>
+      <text class="art-tag" x="278" y="201" text-anchor="end">G</text>
+      <text class="art-tag emm-name" x="190" y="192" text-anchor="middle">R5</text>
+      <text class="art-tag" x="190" y="236" text-anchor="middle"><%= t("r5", scope: scope) %></text>
+      <text class="art-tag emm-name" x="236" y="256" text-anchor="end">R6</text>
+      <text class="art-tag" x="236" y="275" text-anchor="end"><%= t("r6", scope: scope) %></text>
+      <text class="art-tag" x="36" y="240"><%= t("pin", scope: scope) %></text>
+      <text class="art-tag emm-name emm-high emm-anim" x="36" y="194"><%= t("high", scope: scope) %></text>
+      <text class="art-tag emm-name emm-low emm-anim" x="36" y="194"><%= t("low", scope: scope) %></text>
+
+      <path class="emm-path" d="M16 306H56" />
+      <text class="art-tag" x="64" y="311"><%= t("legend", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% %w[open closed decay].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "emm-say", "emm-say--#{phase}", "emm-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

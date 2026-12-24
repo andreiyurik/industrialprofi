@@ -1,0 +1,24 @@
+en:
+  diagrams:
+    el_device_block:
+      alt: "Block diagram of the thermal watchdog. USB 5 V feeds the MCP1700 regulator and the buzzer or fan. The regulator's 3.3 V powers the divider with a 10 kΩ thermistor, the STM32G030F6P6 microcontroller and the OLED display. Signals: the divider hands a voltage to the microcontroller, the display talks to it over I2C, the microcontroller lights the LED, reads the button and turns on the AO3400A transistor, which switches the buzzer or fan"
+      usb: "USB · 5 V"
+      regulator: "MCP1700"
+      regulator_out: "makes 3.3 V"
+      divider: "Divider"
+      thermistor: "10 kΩ thermistor"
+      mcu: "Microcontroller"
+      mcu_part: "STM32G030F6P6"
+      screen: "OLED display"
+      screen_bus: "over I2C"
+      led: "LED"
+      button: "Button"
+      load: "Buzzer"
+      load_kind: "or fan"
+      switch: "Switch"
+      switch_part: "AO3400A"
+      legend:
+        v5: "5 V power"
+        v3: "3.3 V power"
+        signal: "signal"
+      note: "5 V feeds the regulator and the load, everything else runs on 3.3 V. All share one ground"

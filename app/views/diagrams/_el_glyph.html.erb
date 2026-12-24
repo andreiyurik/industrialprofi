@@ -1,0 +1,36 @@
+<%# locals: (kind:, x:, y:, rot: 0) -%>
+<g transform="translate(<%= x %> <%= y %>)<%= " rotate(#{rot})" unless rot.zero? %>">
+  <% case kind %>
+  <% when :res %>
+    <path class="art-ink" d="M0 -30V-18M0 18V30M-7 -18H7V18H-7Z"></path>
+  <% when :ntc %>
+    <path class="art-ink" d="M0 -30V-18M0 18V30M-7 -18H7V18H-7ZM-21 18H-13L13 -18"></path>
+  <% when :cap %>
+    <path class="art-ink" d="M0 -20V-4M0 4V20M-12 -4H12M-12 4H12"></path>
+  <% when :diode %>
+    <path class="art-ink" d="M0 -22V-8M0 8V22M-9 -8H9L0 8ZM-9 8H9"></path>
+  <% when :schottky %>
+    <path class="art-ink" d="M0 -22V-8M0 8V22M-9 -8H9L0 8ZM-9 13V8H9V3"></path>
+  <% when :led %>
+    <path class="art-ink" d="M0 -22V-8M0 8V22M-9 -8H9L0 8ZM-9 8H9M11 -5L21 5M16 4L21 5L20 0M11 -15L21 -5M16 -6L21 -5L20 -10"></path>
+  <% when :button %>
+    <path class="art-ink" d="M0 -22V-10M0 10V22M0 10L-11 -8M-5 1H-20M-20 -6V8"></path>
+  <% when :fuse %>
+    <path class="art-ink" d="M0 -30V30M-7 -18H7V18H-7Z"></path>
+  <% when :gnd %>
+    <path class="art-ink" d="M0 0V8M-11 8H11M-7 13H7M-3 18H3"></path>
+  <% when :npn %>
+    <circle class="art-ink" cx="1" cy="0" r="22"></circle>
+    <path class="art-ink" d="M-30 0H-8M-8 -13V13M-8 -5L10 -17V-30M-8 5L10 17V30M7.5 15.3L0 14.5M7.5 15.3L3.8 8.8"></path>
+  <% when :nmos %>
+    <circle class="art-ink" cx="2" cy="0" r="23"></circle>
+    <path class="art-ink" d="M-30 0H-10M-10 -13V13M-3 -15V-7M-3 -4V4M-3 7V15M-3 -11H12V-30M-3 11H12V30M-3 0H12V11M-2 0L5 -4M-2 0L5 4"></path>
+    <circle cx="12" cy="11" r="2.5" fill="currentColor"></circle>
+  <% when :dot %>
+    <circle r="3.5" fill="currentColor"></circle>
+  <% when :pin %>
+    <circle class="art-ink art-body" r="4"></circle>
+  <% when :rail %>
+    <path class="art-ink" d="M-11 0H11"></path>
+  <% end %>
+</g>

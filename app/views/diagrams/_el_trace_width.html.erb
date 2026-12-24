@@ -1,0 +1,40 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_trace_width" %>
+<% left, right, bottom, high = 62, 452, 280, 40 %>
+<% px = ->(mm) { (left + (right - left) * mm / 3.0).round(1) } %>
+<% py = ->(amps) { (bottom - (bottom - high) * amps / 6.0).round(1) } %>
+<% amps = ->(k, mm) { k * 10**0.44 * (mm / 0.0254 * 35 / 25.4)**0.725 } %>
+<% width = ->(k, current) { (current / (k * 10**0.44))**(1 / 0.725) / (35 / 25.4) * 0.0254 } %>
+<% curve = ->(k) { "M" + (0..60).map { |step| "#{px.(step * 0.05)} #{py.(amps.(k, step * 0.05))}" }.join("L") } %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-trace-width", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 334" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <% (1..6).each do |current| %>
+        <path class="tw-grid" d="M<%= left %> <%= py.(current) %>H<%= right %>" />
+      <% end %>
+      <% (1..6).each do |step| %>
+        <path class="tw-grid" d="M<%= px.(step * 0.5) %> <%= high %>V<%= bottom %>" />
+      <% end %>
+      <% (0..6).each do |current| %>
+        <text class="tw-tick" x="<%= left - 10 %>" y="<%= py.(current) + 5 %>" text-anchor="end"><%= current %></text>
+      <% end %>
+      <% (0..6).each do |step| %>
+        <text class="tw-tick" x="<%= px.(step * 0.5) %>" y="<%= bottom + 20 %>" text-anchor="middle"><%= number_with_precision(step * 0.5, precision: 1, strip_insignificant_zeros: true) %></text>
+      <% end %>
+      <path class="art-ink" d="M<%= left %> <%= high %>V<%= bottom %>H<%= right %>" />
+      <path class="tw-curve" d="<%= curve.(0.048) %>" />
+      <path class="tw-curve tw-curve--inner" d="<%= curve.(0.024) %>" />
+      <path class="tw-guide" d="M<%= left %> <%= py.(2) %>H<%= px.(width.(0.024, 2)) %>M<%= px.(width.(0.048, 2)) %> <%= py.(2) %>V<%= bottom %>M<%= px.(width.(0.024, 2)) %> <%= py.(2) %>V<%= bottom %>" />
+      <% [ 0.048, 0.024 ].each do |k| %>
+        <circle class="tw-point" cx="<%= px.(width.(k, 2)) %>" cy="<%= py.(2) %>" r="5.5" />
+      <% end %>
+      <text class="tw-value" x="<%= px.(width.(0.048, 2)) - 8 %>" y="<%= py.(2) - 10 %>" text-anchor="end"><%= t("width", scope: scope, value: number_with_precision(width.(0.048, 2), precision: 1)) %></text>
+      <text class="tw-value" x="<%= px.(width.(0.024, 2)) + 8 %>" y="<%= py.(2) + 20 %>"><%= t("width", scope: scope, value: number_with_precision(width.(0.024, 2), precision: 1)) %></text>
+      <text class="tw-label" x="<%= px.(1.45) %>" y="<%= py.(4.1) %>"><%= t("outer", scope: scope) %></text>
+      <text class="tw-label" x="<%= right + 14 %>" y="<%= py.(0.6) %>" text-anchor="end"><%= t("inner", scope: scope) %></text>
+      <text class="tw-axis" x="16" y="22"><%= t("y", scope: scope) %></text>
+      <text class="tw-axis" x="452" y="326" text-anchor="end"><%= t("x", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("phrase", scope: scope) %></p>
+<% end %>

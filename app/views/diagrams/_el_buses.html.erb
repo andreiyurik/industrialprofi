@@ -1,0 +1,108 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.el_buses" %>
+<%= render layout: "diagrams/figure", locals: { slug: "el-buses", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 744" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="ebu-title" x="8" y="18"><%= t("uart", scope: scope) %></text>
+      <rect class="art-ink art-body" x="16" y="30" width="128" height="108" rx="6" />
+      <rect class="art-ink art-body" x="336" y="30" width="128" height="108" rx="6" />
+      <text class="ebu-dim" x="80" y="50" text-anchor="middle"><%= t("device_a", scope: scope) %></text>
+      <text class="ebu-dim" x="400" y="50" text-anchor="middle"><%= t("device_b", scope: scope) %></text>
+      <text x="136" y="79" text-anchor="end">TX</text>
+      <text x="344" y="79">TX</text>
+      <text x="136" y="105" text-anchor="end">RX</text>
+      <text x="344" y="105">RX</text>
+      <text x="136" y="129" text-anchor="end">GND</text>
+      <text x="344" y="129">GND</text>
+      <path class="art-wire" d="M144 124H336" />
+      <path class="ebu-data" d="M144 74H190L290 100H336" />
+      <path class="ebu-data" d="M336 74H290L190 100H144" />
+      <path class="art-dots ebu-flow" d="M144 74H190L290 100H336" />
+      <path class="art-dots ebu-flow" d="M336 74H290L190 100H144" />
+      <path class="art-far" d="M8 154H472" />
+      <text class="ebu-title" x="8" y="180"><%= t("spi", scope: scope) %></text>
+      <rect class="art-ink art-body" x="16" y="196" width="100" height="148" rx="6" />
+      <text class="ebu-dim" x="66" y="364" text-anchor="middle"><%= t("controller", scope: scope) %></text>
+      <text x="108" y="223" text-anchor="end">MOSI</text>
+      <text x="108" y="242" text-anchor="end">MISO</text>
+      <text x="108" y="261" text-anchor="end">SCK</text>
+      <text x="108" y="280" text-anchor="end">CS1</text>
+      <text x="108" y="303" text-anchor="end">CS2</text>
+      <text x="108" y="325" text-anchor="end">CS3</text>
+      <rect class="art-ink art-body" x="346" y="201" width="118" height="84" rx="6" />
+      <text x="354" y="223">MOSI</text>
+      <text x="354" y="242">MISO</text>
+      <text x="354" y="261">SCK</text>
+      <text x="354" y="280">CS</text>
+      <text class="ebu-dim" x="456" y="242" text-anchor="end"><%= t("device", scope: scope, number: 1) %></text>
+      <rect class="art-ink art-body" x="346" y="293" width="118" height="84" rx="6" />
+      <text x="354" y="315">MOSI</text>
+      <text x="354" y="334">MISO</text>
+      <text x="354" y="353">SCK</text>
+      <text x="354" y="372">CS</text>
+      <text class="ebu-dim" x="456" y="334" text-anchor="end"><%= t("device", scope: scope, number: 2) %></text>
+      <rect class="art-ink art-body" x="346" y="385" width="118" height="84" rx="6" />
+      <text x="354" y="407">MOSI</text>
+      <text x="354" y="426">MISO</text>
+      <text x="354" y="445">SCK</text>
+      <text x="354" y="464">CS</text>
+      <text class="ebu-dim" x="456" y="426" text-anchor="end"><%= t("device", scope: scope, number: 3) %></text>
+      <path class="art-wire" d="M116 218H346M146 218V402H346M146 310H346" />
+      <circle class="ebu-dot" cx="146" cy="218" r="4" />
+      <circle class="ebu-dot" cx="146" cy="310" r="4" />
+      <path class="art-wire" d="M116 237H346M170 237V421H346M170 329H346" />
+      <circle class="ebu-dot" cx="170" cy="237" r="4" />
+      <circle class="ebu-dot" cx="170" cy="329" r="4" />
+      <path class="art-wire" d="M116 256H346M194 256V440H346M194 348H346" />
+      <circle class="ebu-dot" cx="194" cy="256" r="4" />
+      <circle class="ebu-dot" cx="194" cy="348" r="4" />
+      <path class="ebu-select" d="M116 275H346" />
+      <path class="ebu-select" d="M116 298H274V367H346" />
+      <path class="ebu-select" d="M116 320H236V459H346" />
+      <path class="art-far" d="M8 488H472" />
+      <text class="ebu-title" x="8" y="514"><%= t("i2c", scope: scope) %></text>
+      <path class="art-wire" d="M40 538H120" />
+      <text class="ebu-strong" x="128" y="543"><%= t("supply", scope: scope) %></text>
+      <path class="art-wire" d="M56 538V550M56 590V624" />
+      <rect class="art-ink art-body" x="49" y="550" width="14" height="40" />
+      <text x="69" y="575">R1</text>
+      <path class="art-wire" d="M104 538V550M104 590V648" />
+      <rect class="art-ink art-body" x="97" y="550" width="14" height="40" />
+      <text x="117" y="575">R2</text>
+      <path class="art-wire" d="M24 624H440M24 648H464" />
+      <text class="ebu-strong" x="472" y="619" text-anchor="end">SDA</text>
+      <text class="ebu-strong" x="472" y="643" text-anchor="end">SCL</text>
+      <circle class="ebu-dot" cx="56" cy="624" r="4" />
+      <circle class="ebu-dot" cx="104" cy="648" r="4" />
+      <path class="art-wire" d="M38 624V678M85 648V678" />
+      <circle class="ebu-dot" cx="38" cy="624" r="4" />
+      <circle class="ebu-dot" cx="85" cy="648" r="4" />
+      <rect class="art-ink art-body" x="8" y="678" width="107" height="58" rx="6" />
+      <text x="38" y="696" text-anchor="middle">SDA</text>
+      <text x="85" y="696" text-anchor="middle">SCL</text>
+      <text class="ebu-dim" x="61" y="724" text-anchor="middle"><%= t("controller", scope: scope) %></text>
+      <path class="art-wire" d="M157 624V678M204 648V678" />
+      <circle class="ebu-dot" cx="157" cy="624" r="4" />
+      <circle class="ebu-dot" cx="204" cy="648" r="4" />
+      <rect class="art-ink art-body" x="127" y="678" width="107" height="58" rx="6" />
+      <text x="157" y="696" text-anchor="middle">SDA</text>
+      <text x="204" y="696" text-anchor="middle">SCL</text>
+      <text class="ebu-dim" x="180" y="724" text-anchor="middle"><%= t("device", scope: scope, number: 1) %></text>
+      <path class="art-wire" d="M276 624V678M323 648V678" />
+      <circle class="ebu-dot" cx="276" cy="624" r="4" />
+      <circle class="ebu-dot" cx="323" cy="648" r="4" />
+      <rect class="art-ink art-body" x="246" y="678" width="107" height="58" rx="6" />
+      <text x="276" y="696" text-anchor="middle">SDA</text>
+      <text x="323" y="696" text-anchor="middle">SCL</text>
+      <text class="ebu-dim" x="299" y="724" text-anchor="middle"><%= t("device", scope: scope, number: 2) %></text>
+      <path class="art-wire" d="M395 624V678M442 648V678" />
+      <circle class="ebu-dot" cx="395" cy="624" r="4" />
+      <circle class="ebu-dot" cx="442" cy="648" r="4" />
+      <rect class="art-ink art-body" x="365" y="678" width="107" height="58" rx="6" />
+      <text x="395" y="696" text-anchor="middle">SDA</text>
+      <text x="442" y="696" text-anchor="middle">SCL</text>
+      <text class="ebu-dim" x="418" y="724" text-anchor="middle"><%= t("device", scope: scope, number: 3) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases ebu-note"><%= t("note", scope: scope) %></p>
+<% end %>

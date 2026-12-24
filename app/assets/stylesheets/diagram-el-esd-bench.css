@@ -1,0 +1,13 @@
+.diagram.diagram-el-esd-bench {
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+
+  text { font-size: 15px; }
+  .ele-mat { fill: var(--color-subtle); }
+  .ele-band { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 8; }
+  .ele-node { fill: var(--color-ink); }
+  .ele-q { fill: var(--color-bg); stroke: var(--color-link); stroke-width: 1.5; }
+  .ele-minus { stroke: var(--color-link); stroke-width: 2; }
+  .ele-charge { animation-duration: 1.6s; }
+}

@@ -1,0 +1,20 @@
+.diagram.diagram-el-decoupling {
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 14px; }
+  .dc-title { font-size: 16px; font-weight: 700; }
+  .dc-small { fill: var(--color-subtle-dark); }
+  .dc-note { font-size: 15px; font-weight: 700; }
+  .dc-alarm { fill: var(--color-negative); font-size: 16px; font-weight: 700; }
+  .dc-dot { fill: var(--color-subtle-dark); }
+  .dc-pin { fill: var(--color-subtle-dark); }
+  .dc-pin--power { fill: var(--color-ink); }
+  .dc-pad { fill: var(--color-subtle-dark); }
+  .dc-via { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 3; }
+  .dc-thick, .dc-thin { fill: none; stroke: var(--color-ink); stroke-linejoin: round; }
+  .dc-thick { stroke-width: 5; }
+  .dc-thin { stroke-width: 2.5; }
+  .dc-area { fill: var(--color-link); opacity: 0.3; }
+  .dc-area--far { fill: var(--color-negative); opacity: 0.2; }
+  .art-dots { stroke: var(--color-link); stroke-width: 5; }
+}

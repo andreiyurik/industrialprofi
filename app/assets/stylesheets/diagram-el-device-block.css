@@ -1,0 +1,15 @@
+.diagram.diagram-el-device-block {
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+
+  text { font-size: 14px; }
+  .elb-name { font-size: 15px; font-weight: 700; }
+  .elb-note { fill: var(--color-subtle-dark); }
+  .elb-v5, .elb-v3, .elb-signal { fill: none; stroke-linejoin: round; }
+  .elb-v5 { stroke: var(--color-ink); stroke-width: 4; }
+  .elb-v3 { stroke: var(--color-ink); stroke-dasharray: 8 4; stroke-width: 2.5; }
+  .elb-signal { stroke: var(--color-link); stroke-width: 1.5; }
+  .elb-head { fill: var(--color-link); }
+  .elb-node { fill: var(--color-ink); }
+}

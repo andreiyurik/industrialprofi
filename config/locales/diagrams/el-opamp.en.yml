@@ -1,0 +1,18 @@
+en:
+  diagrams:
+    el_opamp:
+      alt: "Two op-amp circuits. Non-inverting: the signal Vin goes to the + input, a divider of Rf 39 kΩ and Rg 10 kΩ runs from the output to ground and its midpoint is connected to the − input; gain G = 1 + Rf / Rg = 4.9. Inverting: the signal goes through Rin to the − input, Rf connects the output to the − input, and the + input is held at a reference voltage; gain G = −Rf / Rin"
+      non_inverting: "Non-inverting"
+      inverting: "Inverting"
+      in: "Vin"
+      out: "Vout"
+      ref: "Vref"
+      rf: "Rf"
+      ri: "Rin"
+      rg: "Rg"
+      rf_value: "Rf 39 kΩ"
+      rg_value: "10 kΩ"
+      gain_non_inverting: "G = 1 + Rf / Rg = 1 + 39/10 = 4.9"
+      gain_inverting: "G = −Rf / Rin"
+      relative: "for signal changes around Vref"
+      note: "In both circuits part of the output is fed back to the − input. Op-amp supply pins are not shown"

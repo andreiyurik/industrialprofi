@@ -1,0 +1,21 @@
+en:
+  diagrams:
+    el_footprint:
+      alt: "Three footprints for an MCP1700 regulator in SOT-23, seen from above. Correct: the leads rest on the pads with some allowance, pad 1 is GND, 2 is 3.3 V, 3 is 5 V. Wrong pitch: the pads are spread wider than the leads, so the leads do not reach them. Swapped numbers: the geometry is right but the numbering comes from TO-92, so 5 V lands on the output VOUT and 3.3 V on the input VIN"
+      nets:
+        gnd: "GND"
+        in: "5 V"
+        out: "3.3 V"
+      good:
+        title: "Correct"
+        first: "the leads rest on the pads"
+        second: "with some allowance"
+      pitch:
+        title: "Wrong pitch"
+        first: "the pads are spread wider:"
+        second: "the leads miss them"
+      swap:
+        title: "Swapped numbers"
+        first: "order taken from TO-92:"
+        second: "input and output traded"
+      phrase: "MCP1700 in SOT-23: pin 1 is GND, 2 is VOUT, 3 is VIN. Labels at the pads are board nets, labels on the package are the part’s pins."
