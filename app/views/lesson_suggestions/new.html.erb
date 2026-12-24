@@ -33,7 +33,14 @@
 
       <div class="admin-form__field">
         <label><%= t("suggestions.field_section") %></label>
-        <p class="suggestion-section"><%= t("suggestions.section_#{@section}") %></p>
+        <ul class="suggestion-sections" role="list">
+          <% %w[description body task].select { @lesson.public_send(:"has_#{it}?") || it == @section }.each do |section| %>
+            <li>
+              <%= link_to t("suggestions.section_#{section}"), new_lesson_suggestion_path(@lesson, section: section),
+                    class: "btn btn--small", aria: { current: ("true" if section == @section) } %>
+            </li>
+          <% end %>
+        </ul>
       </div>
 
       <div class="admin-form__field admin-form__field--lg">

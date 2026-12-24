@@ -1,9 +1,16 @@
 <%# locals: (lesson:, completed:, popped: false) -%>
 <div id="<%= dom_id(lesson, :completion) %>" class="lesson-complete">
+  <% if (previous = lesson.prev_in_path) %>
+    <%= link_to previous, class: "btn lesson-complete__previous", title: previous.title do %>
+      <%= icon_tag "arrow-left" %>
+      <%= t("lessons.go_back") %>
+    <% end %>
+  <% end %>
+
   <% if signed_in? %>
     <% if completed %>
       <%= button_to lesson_completion_path(lesson), method: :delete,
-            class: "btn btn--large btn--positive lesson-complete__toggle",
+            class: "btn btn--positive lesson-complete__toggle",
             form_class: "lesson-complete__form",
             title: t("lessons.uncomplete") do %>
         <span class="lesson-complete__check<%= " lesson-complete__check--pop" if popped %>">
@@ -13,7 +20,7 @@
       <% end %>
     <% else %>
       <%= button_to lesson_completion_path(lesson), method: :post,
-            class: "btn btn--large btn--reversed lesson-complete__toggle",
+            class: "btn btn--reversed lesson-complete__toggle",
             form_class: "lesson-complete__form" do %>
         <span class="lesson-complete__check">
           <%= icon_tag "check" %>
@@ -22,30 +29,19 @@
       <% end %>
     <% end %>
   <% else %>
-    <p class="lesson-complete__signin">
-      <%= t("lessons.sign_in_to_track_html",
-            sign_up_link: link_to(t("auth.sign_up_action"), new_signup_path(return_to: lesson_path(lesson)), rel: "nofollow"),
-            sign_in_link: link_to(t("auth.sign_in_action"), new_session_path(return_to: lesson_path(lesson)), rel: "nofollow")) %>
-    </p>
+    <%= link_to t("lessons.track_progress"), new_signup_path(return_to: lesson_path(lesson)),
+          class: "btn btn--reversed lesson-complete__toggle", rel: "nofollow" %>
   <% end %>
 
-  <% if (nxt = lesson.next_in_path) %>
-    <%= link_to nxt, class: "panel panel--hover lesson-next" do %>
-      <span class="lesson-next__text">
-        <span class="lesson-next__eyebrow"><%= t("lessons.go_next") %></span>
-        <span class="lesson-next__title"><%= nxt.title %></span>
-        <% if nxt.description.present? %>
-          <span class="lesson-next__description"><%= nxt.description %></span>
-        <% end %>
-      </span>
+  <% if (upcoming = lesson.next_in_path) %>
+    <%= link_to upcoming, class: "btn lesson-complete__next", title: upcoming.title do %>
+      <%= t("lessons.go_next") %>
       <%= icon_tag "arrow-right" %>
     <% end %>
   <% else %>
-    <div class="lesson-complete__side">
-      <%= link_to path_path(lesson.path), class: "btn btn--large lesson-complete__next" do %>
-        <%= t("lessons.back_to_path") %>
-        <%= icon_tag "arrow-right" %>
-      <% end %>
-    </div>
+    <%= link_to path_path(lesson.path), class: "btn lesson-complete__next" do %>
+      <%= t("lessons.back_to_path") %>
+      <%= icon_tag "arrow-right" %>
+    <% end %>
   <% end %>
 </div>

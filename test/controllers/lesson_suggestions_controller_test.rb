@@ -9,6 +9,16 @@ class LessonSuggestionsControllerTest < ActionDispatch::IntegrationTest
     assert_match lessons(:pteep).title, response.body
   end
 
+  test "new lets the author switch between the sections the lesson has" do
+    lesson = lessons(:pteep)
+    lesson.update!(description: "Коротко", body: "Текст", task: "")
+    get new_lesson_suggestion_path(lesson)
+
+    assert_select ".suggestion-sections a", 2
+    assert_select ".suggestion-sections a[aria-current]", I18n.t("suggestions.section_body")
+    assert_select ".suggestion-sections a[href*='section=description']"
+  end
+
   test "new hands a Markdown placeholder to the editor as an attachment, not the reader's pending box" do
     lesson = lessons(:pteep)
     lesson.update!(body: "![Схема](TODO-shema.png)")

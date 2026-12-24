@@ -417,11 +417,18 @@
 }
 
 /* Read-only section context on the suggestion form. */
-.suggestion-section {
-  color: var(--color-ink);
-  font-size: 0.95rem;
-  font-weight: 600;
+.suggestion-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--inline-space);
+  list-style: none;
   margin-block: 0;
+  padding: 0;
+
+  [aria-current] {
+    --btn-background: var(--color-subtle);
+    --btn-border-color: var(--color-ink);
+  }
 }
 
 .admin-alert {
