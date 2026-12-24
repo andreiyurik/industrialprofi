@@ -316,6 +316,18 @@ end
     assert_select "article##{article["@id"].split("#").last}"
   end
 
+  test "the description stays in the meta tag and shows on the page only without a body" do
+    lesson = lessons(:pteep)
+    lesson.update!(description: "Коротко о главном", body: "Текст урока")
+    get lesson_path(lesson)
+    assert_select "meta[name=description][content=?]", "Коротко о главном"
+    assert_select ".lesson__intro", false
+
+    lesson.update!(body: "")
+    get lesson_path(lesson)
+    assert_select ".lesson__intro", /Коротко о главном/
+  end
+
   test "feedback links sit once at the end of the lesson" do
     get lesson_path(lessons(:pteep))
 

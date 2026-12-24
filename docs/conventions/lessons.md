@@ -10,7 +10,8 @@ The full Russian authoring canon is `tools/AUTHOR_PROFESSION.md`; voice, before/
 and the acceptance rubric are in `tools/LESSON_STYLE.md`. This page is the short contract
 every lesson follows.
 
-1. **WHY** — the `description` field, also `<meta name="description">`. One
+1. **WHY** — the `description` field, used as `<meta name="description">` and in JSON-LD; the page
+   shows it only when the lesson has no body, so the body opens with its own first screen. One
    self-contained sentence ≤155 chars that honestly answers "why spend time on this"
    and opens with the topic in natural search phrasing. No keyword stuffing.
 2. **Further-study links** — curated and ranked into required vs recommended (plain

@@ -110,7 +110,7 @@
   <%= render "paths/unlisted_notice", path: @path %>
 
   <article id="<%= SeoHelper::LESSON_ARTICLE_ID %>" data-controller="lightbox">
-    <% if @lesson.has_description? %>
+    <% if @lesson.has_description? && !@lesson.has_body? %>
       <section class="lesson__intro">
         <div class="prose"><%= lesson_content(@lesson, :description) %></div>
       </section>
