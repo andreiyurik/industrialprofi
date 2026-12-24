@@ -99,10 +99,11 @@ END_CASE;
 ```iecst
 allow_run := estop_ok AND door_closed AND NOT overheat AND air_pressure_ok;
 
-running := (start_btn OR running) AND stop_btn AND allow_run;
+start_trig(CLK := start_btn);      // start_trig : R_TRIG
+running := (start_trig.Q OR running) AND stop_btn AND allow_run;
 ```
 
-Одна строка показывает всё, что мешает пуску. Она же и останавливает: пропало любое условие — `running` стал FALSE. Когда условие вернётся, механизм сам не поедет, нужен новый ПУСК.
+Одна строка показывает всё, что мешает пуску. Она же и останавливает: пропало любое условие — `running` стал FALSE. Когда условие вернётся, механизм сам не поедет, нужен новый ПУСК. За это отвечает `R_TRIG`: он ловит момент нажатия, поэтому удержанная или залипшая кнопка механизм не запустит.
 
 `estop_ok` и `stop_btn` равны TRUE, пока цепь цела, поэтому обрыв провода тоже останавливает.
 
