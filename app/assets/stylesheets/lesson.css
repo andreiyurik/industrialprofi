@@ -212,6 +212,12 @@
   padding-block-start: 2.5rem;
 }
 
+.lesson article > .lesson__section:first-child {
+  border-block-start: 0;
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+
 /* Section is its own card (e.g. resources panel) — the panel is the boundary, so drop the divider and padding. */
 .lesson__section--plain {
   border-block-start: 0;
