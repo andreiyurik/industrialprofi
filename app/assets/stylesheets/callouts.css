@@ -40,3 +40,40 @@
 .callout--tip       { --callout-accent: oklch(var(--lch-blue)); }
 .callout--example   { --callout-accent: oklch(var(--lch-gray-dark)); }
 .callout--check     { --callout-accent: oklch(var(--lch-green)); }
+
+.answers {
+  margin-block: 1lh;
+}
+
+.answers > summary {
+  align-items: center;
+  border: 1px solid var(--color-subtle-dark);
+  border-radius: 0.6rem;
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 600;
+  gap: 0.8ch;
+  list-style: none;
+  padding: 0.5em 1em;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    border-block-end: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    block-size: 0.45em;
+    content: "";
+    inline-size: 0.45em;
+    rotate: -45deg;
+  }
+}
+
+.answers[open] > summary {
+  margin-block-end: 0.75lh;
+
+  &::before {
+    rotate: 45deg;
+  }
+}

@@ -213,6 +213,19 @@ class ApplicationHelperTest < ActionView::TestCase
     assert_not_includes result, "callout"
   end
 
+  test "answers fold under a closed toggle up to the next heading" do
+    page = Nokogiri::HTML5.fragment(markdown("Вопрос\n\n### Ответы\n\n1. Обрыв\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n## Дальше\n\nТекст\n"))
+    answers = page.at_css("details.answers")
+
+    assert_nil answers["open"]
+    assert_equal I18n.t("lessons.show_answers"), answers.at_css("summary").text
+    assert_equal "Обрыв", answers.at_css("li").text.strip
+    assert answers.at_css(".prose-table table")
+    assert_not_includes answers.text, "Дальше"
+    assert_not_includes answers.text, "Вопрос"
+    assert_empty page.css("h3")
+  end
+
   test "markdown returns empty string for nil" do
     assert_equal "", markdown(nil)
   end
