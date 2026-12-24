@@ -1,6 +1,6 @@
-title: "Микроконтроллер: от Arduino к bare-metal"
+title: "Микроконтроллер: от Arduino к STM32"
 slug: "elektronshchik-mikrokontroller"
-description: "От первой мигающей платы на Arduino до предсказуемого STM32 без Arduino-обвязки."
+description: "Прошивка Термосторожа: от первой мигающей платы на Arduino до STM32 без Arduino-обвязки."
 position: 3
 status: draft
 icon: cpu-light
