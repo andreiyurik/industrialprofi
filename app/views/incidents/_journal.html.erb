@@ -1,0 +1,32 @@
+<% if investigation.entries.any? %>
+  <h2 class="incident__heading"><%= t("incidents.journal") %></h2>
+  <ol class="incident__journal" role="list">
+    <% investigation.entries.each do |entry| %>
+      <% latest = entry == investigation.entries.last && !investigation.finished? %>
+      <%= tag.li class: "panel incident-entry", tabindex: (-1 if latest), autofocus: latest do %>
+        <% if entry.is_a?(Incident::Check) %>
+          <h3 class="incident-entry__title">
+            <span><%= incident.t("checks.#{entry.key}.label") %></span>
+            <span class="badge badge--marker"><%= t("incidents.minutes", count: entry.minutes) %></span>
+          </h3>
+          <p class="incident-entry__text"><%= incident.t("checks.#{entry.key}.reading") %></p>
+        <% elsif investigation.correct?(entry) %>
+          <h3 class="incident-entry__title">
+            <span><%= t("incidents.diagnosis", name: incident.t("diagnoses.#{entry.key}.label")) %></span>
+            <span class="badge badge--done"><%= t("incidents.right") %></span>
+          </h3>
+        <% else %>
+          <% proof = entry.proofs.find { investigation.checked?(it) } %>
+          <h3 class="incident-entry__title">
+            <span><%= t("incidents.diagnosis", name: incident.t("diagnoses.#{entry.key}.label")) %></span>
+            <span class="badge badge--norm"><%= t("incidents.wrong", count: Incident::PENALTY_MINUTES) %></span>
+          </h3>
+          <p class="incident-entry__text"><%= incident.t("diagnoses.#{entry.key}.#{proof ? "after.#{proof}" : "why"}") %></p>
+          <% if (lesson = lessons[entry.lesson_slug]) %>
+            <p class="incident-entry__text"><%= link_to lesson.title, lesson_path(lesson) %></p>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  </ol>
+<% end %>

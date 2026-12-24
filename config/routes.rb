@@ -63,6 +63,7 @@ Rails.application.routes.draw do
     get "resources" => "resources#index"
     get "calculators/power-current", to: redirect("/calculators/cable-cross-section", status: 301)
     resources :calculators, only: [ :index, :show ], param: :slug
+    resources :incidents, only: :show, param: :slug
     resource :glossary, only: [ :show ], controller: "glossaries"
     resources :journal_entries, path: "journal", except: [ :show ]
     resource :map, only: [ :create, :edit, :update, :destroy ]

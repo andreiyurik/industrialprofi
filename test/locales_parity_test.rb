@@ -25,6 +25,16 @@ class LocalesParityTest < ActiveSupport::TestCase
     end
   end
 
+  test "every incident speaks both languages" do
+    Incident.all.each do |incident|
+      ru, en = %w[ru en].map do |locale|
+        leaf_keys(YAML.load_file(Rails.root.join("config/locales/incidents/#{incident.slug}.#{locale}.yml")).fetch(locale))
+      end
+
+      assert_equal ru.sort, en.sort, incident.slug
+    end
+  end
+
   private
     def load_locale(locale)
       YAML.load_file(Rails.root.join("config/locales/#{locale}.yml")).fetch(locale)

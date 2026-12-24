@@ -177,6 +177,7 @@
     </section>
 
     <%= render "lessons/calculators", lesson: @lesson %>
+    <%= render "lessons/incidents", lesson: @lesson %>
 
     <% if @lesson.has_task? %>
       <section id="task" class="lesson__section">
