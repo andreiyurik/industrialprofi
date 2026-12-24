@@ -1744,6 +1744,7 @@ ru:
     next_lesson: "Следующая статья"
     found_error_question: "Нашли ошибку?"
     suggest_edit: "Предложить правку"
+    show_answers: "Показать ответы"
     report_error: "Сообщить об ошибке"
 
   about:

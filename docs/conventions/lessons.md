@@ -22,7 +22,8 @@ every lesson follows.
    - Each link may carry a one-line `note` (chapter, sections, minutes).
 3. **Close by usefulness, not a template** — a theory lesson ends with thoughtful
    self-check questions in a `> [!ПРОВЕРЬ]` callout and short answers under
-   `### Ответы`; a practical task, diagram or
+   `### Ответы`, which renders as a closed «Показать ответы» toggle up to the next
+   heading; a practical task, diagram or
    infographic only where it genuinely adds value.
 
 ## Practice lessons (`kind: practice`)

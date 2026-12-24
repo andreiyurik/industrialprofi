@@ -72,7 +72,11 @@ module ApplicationHelper
   end
 
   # fill_links_for: only from reader-facing renders — must never leak into content that gets STORED.
+  ANSWERS = /(?:Ответы|Answers)/
+  ANSWERS_HEADING = %r{<h3[^>]*>\s*#{ANSWERS}\s*</h3>}
+
   def enrich_prose(html, anchor_headings: false, fill_links_for: nil)
+    html = fold_answers(html)
     html = render_callouts(html)
     html = wrap_prose_tables(html)
     html = wrap_code_blocks(html)
@@ -105,6 +109,18 @@ module ApplicationHelper
       base = heading_anchor(heading.text)
       count = (used[base] += 1)
       heading["id"] = count > 1 ? "#{base}-#{count}" : base
+    end
+    doc.to_html
+  end
+
+  def fold_answers(html)
+    return html unless html.match?(ANSWERS_HEADING)
+
+    doc = Nokogiri::HTML5.fragment(html)
+    doc.css("h3").select { it.text.strip.match?(/\A#{ANSWERS}\z/) }.each do |heading|
+      answers = heading.xpath("following-sibling::node()").take_while { !it.name.match?(/\Ah[1-3]\z/) }
+      details = heading.replace(tag.details(tag.summary(t("lessons.show_answers")), class: "answers")).first
+      answers.each { details.add_child(it) }
     end
     doc.to_html
   end
@@ -213,7 +229,7 @@ module ApplicationHelper
   end
 
   # Bump when the render pipeline changes — template-digest busting doesn't reach a helper cache.
-  LESSON_CONTENT_RENDER_VERSION = 11
+  LESSON_CONTENT_RENDER_VERSION = 12
 
   def return_to_params
     controller_path == "lessons" ? { return_to: request.path } : {}
