@@ -13,7 +13,6 @@ resources:
     url: "https://docs.kicad.org/10.0/ru/pcbnew/pcbnew.html"
     kind: doc
     required: false
-    language: ru
     note: "Русский перевод того же руководства, может отставать от английского."
   - title: "Texas Instruments SZZA009 — PCB Design Guidelines For Reduced EMI"
     url: "https://www.ti.com/lit/an/szza009/szza009.pdf"

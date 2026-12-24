@@ -7,7 +7,6 @@ resources:
     url: "https://docs.kicad.org/10.0/ru/getting_started_in_kicad/getting_started_in_kicad.html"
     kind: doc
     required: true
-    language: ru
     note: "Официальный вводный урок на русском: сквозной проект от схемы до платы."
   - title: "KiCad EDA"
     url: "https://www.kicad.org/"

@@ -8,7 +8,6 @@ resources:
     url: "https://docs.kicad.org/10.0/ru/getting_started_in_kicad/getting_started_in_kicad.html"
     kind: doc
     required: true
-    language: ru
     note: "Если вводный урок ещё не пройден, сначала он."
   - title: "STM32G030x6/x8 — даташит STMicroelectronics"
     url: "https://www.st.com/resource/en/datasheet/stm32g030f6.pdf"
