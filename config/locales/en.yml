@@ -1679,6 +1679,8 @@ en:
     not_completed: "Lesson not completed"
     contents: "Contents"
     toc_label: "In this article"
+    toc_title: "Lesson contents"
+    introduction: "Introduction"
     image_pending: "Illustration coming soon"
     fill_illustration: "Add an illustration"
     suggest_illustration: "Have a fitting photo? Suggest it"

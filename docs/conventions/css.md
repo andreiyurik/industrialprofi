@@ -54,8 +54,7 @@ domain files. Reference: `tmp/references/writebook/app/assets/stylesheets/`.
 - One family, Golos Text (400/600/700/800, latin + cyrillic subsets): `--font-sans` for
   body/UI and `--font-display`, its alias for headings, declared in `base.css`. Largest
   titles: `font-weight: 800` + uppercase.
-- Two scoped exceptions, not precedents: GOST type B for normative table/diagram
-  labels; IBM Plex Mono for the lesson table-of-contents rail.
+- One scoped exception, not a precedent: GOST type B for normative table/diagram labels.
 
 ## Naming and components
 

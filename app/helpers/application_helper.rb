@@ -249,9 +249,18 @@ module ApplicationHelper
   end
 
   def lesson_toc(lesson)
-    return [] unless lesson.has_body?
-    Nokogiri::HTML5.fragment(lesson_content(lesson, :body).to_s).css("h2[id]")
-      .map { |heading| { title: heading.text, anchor: heading["id"] } }
+    items = lesson.has_body? ? body_toc(lesson) : []
+    items << { title: t("lessons.resources_section"), anchor: "resources" } if lesson.has_resources?
+    items << { title: t("lessons.task_section"), anchor: "task" } if lesson.has_task?
+    items
+  end
+
+  def body_toc(lesson)
+    headings = Nokogiri::HTML5.fragment(lesson_content(lesson, :body).to_s).css("h2[id]")
+    items = headings.map { |heading| { title: heading.text, anchor: heading["id"] } }
+    return items if headings.any? && headings.first.xpath("preceding::text()").text.blank?
+
+    [ { title: t(items.any? ? "lessons.introduction" : "lessons.study_section"), anchor: "study" }, *items ]
   end
 
   def stage_label(stage)

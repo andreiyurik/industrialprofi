@@ -139,12 +139,25 @@ class LessonsControllerTest < ActionDispatch::IntegrationTest
     assert_select "div.prose"
   end
 
+  test "the lesson toc is one flat list, with an introduction only when text precedes the first heading" do
+    get lesson_path(lessons(:pteep))
+    assert_select ".lesson-toc__link[href='#study']", I18n.t("lessons.introduction")
+
+    lessons(:pteep).update!(body: "## Порядок допуска\n\nТекст")
+    get lesson_path(lessons(:pteep))
+    assert_select ".lesson-toc__link[href='#study']", false
+
+    lessons(:pteep).update!(body: "Текст без заголовков")
+    get lesson_path(lessons(:pteep))
+    assert_select ".lesson-toc__link[href='#study']", I18n.t("lessons.study_section")
+  end
+
   test "show renders the lesson toc with anchored body headings" do
     get lesson_path(lessons(:pteep))
     assert_select "aside.lesson-toc" do
       assert_select ".lesson-toc__link[href='#study']"
       # anchors are transliterated to ASCII (Turbo can't scroll to Cyrillic fragments)
-      assert_select ".lesson-toc__link--sub[href='#poryadok-dopuska-k-rabotam']", text: "Порядок допуска к работам"
+      assert_select ".lesson-toc__link[href='#poryadok-dopuska-k-rabotam']", text: "Порядок допуска к работам"
     end
     # the in-body heading itself carries the matching anchor
     assert_select "h2#poryadok-dopuska-k-rabotam"

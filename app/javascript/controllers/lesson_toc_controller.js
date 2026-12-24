@@ -1,8 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 import { rafThrottle } from "helpers/timing_helpers"
 
-// Marks the entry at the 30% reading line while scrolling; on click, glides and
-// updates the URL hash with replaceState so Back leaves the page in one step.
+const READING_LINE = 96
+
 export default class extends Controller {
   static targets = ["link"]
 
@@ -62,10 +62,9 @@ export default class extends Controller {
       return
     }
 
-    const line = window.innerHeight * 0.3
     let current = entries[0][1]
     for (const [anchor, link] of entries) {
-      if (anchor.getBoundingClientRect().top <= line) current = link
+      if (anchor.getBoundingClientRect().top <= READING_LINE) current = link
     }
     this.mark(current)
   }
@@ -78,6 +77,23 @@ export default class extends Controller {
         link.removeAttribute("aria-current")
       }
     })
+    this.reveal(current)
+  }
+
+  reveal(link) {
+    if (link === this.linkTargets[0]) {
+      this.element.scrollTop = 0
+      return
+    }
+
+    const rail = this.element.getBoundingClientRect()
+    const entry = link.getBoundingClientRect()
+
+    if (entry.top < rail.top) {
+      this.element.scrollTop -= rail.top - entry.top
+    } else if (entry.bottom > rail.bottom) {
+      this.element.scrollTop += entry.bottom - rail.bottom
+    }
   }
 
   anchorFor(link) {
