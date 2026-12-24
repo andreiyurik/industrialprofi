@@ -44,7 +44,7 @@ en:
       repair:
         - "Isolate the circuit and prove with a meter that it is dead."
         - "Restore the wire: find the break, replace the conductor or re-crimp the ferrule, check the marking."
-        - "Restore power, start the pump and press STOP while it runs. The pump stops — the site can be handed over."
+        - "Restore power, press START and test STOP while the pump runs: the pump must stop. Press START again and leave only once you see the tank level rising."
       checks:
         inputs:
           label: "Look at the controller's input indicators"
@@ -79,7 +79,7 @@ en:
           why: "That is a fault: lamp HL1 would light and stay on until the reset button. The lamp is off."
         stuck_stop:
           label: "The STOP button is stuck"
-          why: "Not proven yet. A stuck contact stays open: there would be 24 V on the way into the button and nothing on the way out. Check it at the button itself."
+          why: "Not proven yet. A button stuck in the pressed position holds its contact open: there would be 24 V on the way into the button and nothing on the way out. Check it at the button itself."
           after:
             button: "24 V on both SB2 contacts: the contact is closed and passes the voltage on."
         broken_wire:
