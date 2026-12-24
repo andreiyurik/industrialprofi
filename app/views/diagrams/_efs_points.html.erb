@@ -1,0 +1,31 @@
+<%# locals: (scope:) -%>
+<svg class="diagram__art efs-art" viewBox="0 0 390 156" role="img" aria-label="<%= t("about.points.alt", scope: scope) %>">
+  <text class="art-tag efs-title" x="4" y="22">8. <%= t("blocks.points", scope: scope) %></text>
+  <g class="efs-part" data-part="p1">
+    <rect class="efs-hit" x="17" y="34" width="96" height="116" rx="8"></rect>
+    <%= render "diagrams/el_glyph", kind: :pin, x: 65, y: 66 %>
+    <text class="art-tag efs-name" x="65" y="52" text-anchor="middle"><%= t("test_point", scope: scope) %>1</text>
+    <path class="art-wire" d="M65 70V98"></path>
+    <%= render "diagrams/el_glyph", kind: :rail, x: 65, y: 98 %>
+    <text class="art-tag efs-net" x="65" y="124" text-anchor="middle"><%= t("v5", scope: scope) %></text>
+    <text class="art-tag efs-sub" x="65" y="143" text-anchor="middle"><%= t("to.from_usb", scope: scope) %></text>
+  </g>
+  <g class="efs-part" data-part="p2">
+    <rect class="efs-hit" x="147" y="34" width="96" height="116" rx="8"></rect>
+    <%= render "diagrams/el_glyph", kind: :pin, x: 195, y: 66 %>
+    <text class="art-tag efs-name" x="195" y="52" text-anchor="middle"><%= t("test_point", scope: scope) %>2</text>
+    <path class="art-wire" d="M195 70V98"></path>
+    <%= render "diagrams/el_glyph", kind: :rail, x: 195, y: 98 %>
+    <text class="art-tag efs-net" x="195" y="124" text-anchor="middle"><%= t("v33", scope: scope) %></text>
+    <text class="art-tag efs-sub" x="195" y="143" text-anchor="middle"><%= t("to.from_2", scope: scope) %></text>
+  </g>
+  <g class="efs-part" data-part="p3">
+    <rect class="efs-hit" x="277" y="34" width="96" height="116" rx="8"></rect>
+    <%= render "diagrams/el_glyph", kind: :pin, x: 325, y: 66 %>
+    <text class="art-tag efs-name" x="325" y="52" text-anchor="middle"><%= t("test_point", scope: scope) %>3</text>
+    <path class="art-wire" d="M325 70V86"></path>
+    <%= render "diagrams/el_glyph", kind: :gnd, x: 325, y: 86 %>
+    <text class="art-tag efs-net" x="325" y="124" text-anchor="middle">GND</text>
+    <text class="art-tag efs-sub" x="325" y="143" text-anchor="middle"><%= t("to.common", scope: scope) %></text>
+  </g>
+</svg>

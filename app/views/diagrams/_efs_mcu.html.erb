@@ -1,0 +1,97 @@
+<%# locals: (scope:) -%>
+<svg class="diagram__art efs-art" viewBox="0 0 390 550" role="img" aria-label="<%= t("about.mcu.alt", scope: scope) %>">
+  <text class="art-tag efs-title" x="4" y="22">3. <%= t("blocks.mcu", scope: scope) %></text>
+  <path class="art-wire" d="M195 82V180M195 102H335V108M275 102V108M195 480V498"></path>
+  <%= render "diagrams/el_glyph", kind: :rail, x: 195, y: 82 %>
+  <text class="art-tag efs-net" x="195" y="72" text-anchor="middle"><%= t("v33", scope: scope) %></text>
+  <text class="art-tag efs-sub" x="195" y="54" text-anchor="middle"><%= t("to.from_2", scope: scope) %></text>
+  <%= render "diagrams/el_glyph", kind: :dot, x: 195, y: 102 %>
+  <%= render "diagrams/el_glyph", kind: :dot, x: 275, y: 102 %>
+  <%= render "diagrams/el_glyph", kind: :gnd, x: 195, y: 498 %>
+  <path class="art-wire" d="M94 240H130"></path>
+  <text class="art-tag efs-net" x="90" y="245" text-anchor="end">→ NRST</text>
+  <text class="art-tag efs-sub" x="90" y="228" text-anchor="end"><%= t("to.swd", scope: scope) %></text>
+  <path class="art-wire" d="M94 326H130"></path>
+  <text class="art-tag efs-net" x="90" y="331" text-anchor="end">→ PA0</text>
+  <text class="art-tag efs-sub" x="90" y="349" text-anchor="end"><%= t("to.sensor", scope: scope) %></text>
+  <path class="art-wire" d="M94 374H130"></path>
+  <text class="art-tag efs-net" x="90" y="379" text-anchor="end">→ PA1</text>
+  <text class="art-tag efs-sub" x="90" y="397" text-anchor="end"><%= t("to.button", scope: scope) %></text>
+  <path class="art-wire" d="M94 422H130"></path>
+  <text class="art-tag efs-net" x="90" y="427" text-anchor="end">→ PA2</text>
+  <text class="art-tag efs-sub" x="90" y="445" text-anchor="end"><%= t("to.uart", scope: scope) %></text>
+  <path class="art-wire" d="M260 230H296"></path>
+  <text class="art-tag efs-net" x="300" y="235" text-anchor="start">→ SCL</text>
+  <text class="art-tag efs-sub" x="300" y="253" text-anchor="start"><%= t("to.screen", scope: scope) %></text>
+  <path class="art-wire" d="M260 274H296"></path>
+  <text class="art-tag efs-net" x="300" y="279" text-anchor="start">→ SDA</text>
+  <text class="art-tag efs-sub" x="300" y="297" text-anchor="start"><%= t("to.screen", scope: scope) %></text>
+  <path class="art-wire" d="M260 318H296"></path>
+  <text class="art-tag efs-net" x="300" y="323" text-anchor="start">→ PA4</text>
+  <text class="art-tag efs-sub" x="300" y="341" text-anchor="start"><%= t("to.led", scope: scope) %></text>
+  <path class="art-wire" d="M260 362H296"></path>
+  <text class="art-tag efs-net" x="300" y="367" text-anchor="start">→ PA6</text>
+  <text class="art-tag efs-sub" x="300" y="385" text-anchor="start"><%= t("to.switch", scope: scope) %></text>
+  <path class="art-wire" d="M260 406H296"></path>
+  <text class="art-tag efs-net" x="300" y="411" text-anchor="start">→ SWDIO</text>
+  <text class="art-tag efs-sub" x="300" y="429" text-anchor="start"><%= t("to.swd", scope: scope) %></text>
+  <path class="art-wire" d="M260 450H296"></path>
+  <text class="art-tag efs-net" x="300" y="455" text-anchor="start">→ SWCLK</text>
+  <text class="art-tag efs-sub" x="300" y="473" text-anchor="start"><%= t("to.swd", scope: scope) %></text>
+  <path class="art-wire" d="M112 240V246"></path>
+  <%= render "diagrams/el_glyph", kind: :dot, x: 112, y: 240 %>
+  <g class="efs-part" data-part="p1">
+    <rect class="efs-hit" x="130" y="180" width="130" height="300" rx="8"></rect>
+    <rect class="efs-hit" x="0" y="94" width="130" height="60" rx="8"></rect>
+    <rect class="art-ink art-body" x="130" y="180" width="130" height="300" rx="3"></rect>
+    <text class="art-tag efs-name" x="4" y="110">DD1</text>
+    <text class="art-tag efs-name" x="4" y="129">STM32G030F6P6</text>
+    <text class="art-tag" x="4" y="148">TSSOP-20</text>
+    <text class="art-tag efs-pin" x="201" y="174">4</text>
+    <text class="art-tag efs-pin" x="201" y="496">5</text>
+    <text class="art-tag" x="195" y="200" text-anchor="middle">VDD/VDDA</text>
+    <text class="art-tag" x="195" y="470" text-anchor="middle">VSS/VSSA</text>
+    <text class="art-tag" x="138" y="245">NRST</text>
+    <text class="art-tag efs-pin" x="126" y="234" text-anchor="end">6</text>
+    <text class="art-tag" x="138" y="331">PA0</text>
+    <text class="art-tag efs-pin" x="126" y="320" text-anchor="end">7</text>
+    <text class="art-tag" x="138" y="379">PA1</text>
+    <text class="art-tag efs-pin" x="126" y="368" text-anchor="end">8</text>
+    <text class="art-tag" x="138" y="427">PA2</text>
+    <text class="art-tag efs-pin" x="126" y="416" text-anchor="end">9</text>
+    <text class="art-tag" x="252" y="235" text-anchor="end">PB6</text>
+    <text class="art-tag efs-pin" x="266" y="224">20</text>
+    <text class="art-tag" x="252" y="279" text-anchor="end">PB7</text>
+    <text class="art-tag efs-pin" x="266" y="268">1</text>
+    <text class="art-tag" x="252" y="323" text-anchor="end">PA4</text>
+    <text class="art-tag efs-pin" x="266" y="312">11</text>
+    <text class="art-tag" x="252" y="367" text-anchor="end">PA6</text>
+    <text class="art-tag efs-pin" x="266" y="356">13</text>
+    <text class="art-tag" x="252" y="411" text-anchor="end">PA13</text>
+    <text class="art-tag efs-pin" x="266" y="400">18</text>
+    <text class="art-tag" x="252" y="455" text-anchor="end">PA14</text>
+    <text class="art-tag efs-pin" x="266" y="444">19</text>
+  </g>
+  <g class="efs-part" data-part="p2">
+    <rect class="efs-hit" x="218" y="108" width="70" height="62" rx="8"></rect>
+    <%= render "diagrams/el_glyph", kind: :cap, x: 275, y: 128 %>
+    <%= render "diagrams/el_glyph", kind: :gnd, x: 275, y: 148 %>
+    <text class="art-tag efs-name" x="259" y="126" text-anchor="end">C3</text>
+    <text class="art-tag" x="259" y="145" text-anchor="end">100n</text>
+  </g>
+  <g class="efs-part" data-part="p3">
+    <rect class="efs-hit" x="320" y="108" width="70" height="62" rx="8"></rect>
+    <%= render "diagrams/el_glyph", kind: :cap, x: 335, y: 128 %>
+    <%= render "diagrams/el_glyph", kind: :gnd, x: 335, y: 148 %>
+    <text class="art-tag efs-name" x="351" y="126">C4</text>
+    <text class="art-tag" x="351" y="145"><%= t("u47_short", scope: scope) %></text>
+  </g>
+  <g class="efs-part" data-part="p4">
+    <rect class="efs-hit" x="56" y="250" width="72" height="58" rx="8"></rect>
+    <%= render "diagrams/el_glyph", kind: :cap, x: 112, y: 266 %>
+    <%= render "diagrams/el_glyph", kind: :gnd, x: 112, y: 286 %>
+    <text class="art-tag efs-name" x="96" y="268" text-anchor="end">C5</text>
+    <text class="art-tag" x="96" y="286" text-anchor="end">100n</text>
+  </g>
+  <text class="art-tag" x="195" y="540" text-anchor="middle"><%= t("unused", scope: scope) %></text>
+</svg>

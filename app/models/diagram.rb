@@ -120,7 +120,6 @@ class Diagram
     el-esd-bench
     el-first-led
     el-footprint
-    el-full-schematic
     el-ground-return
     el-i2c-capture
     el-mosfet-motor

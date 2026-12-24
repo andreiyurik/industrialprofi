@@ -1,0 +1,26 @@
+<%# locals: (scope:) -%>
+<svg class="diagram__art efs-art" viewBox="0 0 390 200" role="img" aria-label="<%= t("about.button.alt", scope: scope) %>">
+  <text class="art-tag efs-title" x="4" y="22">5. <%= t("blocks.button", scope: scope) %></text>
+  <path class="art-wire" d="M66 80H128M172 80H300M66 160H100M160 160H208M252 160H300"></path>
+  <%= render "diagrams/el_glyph", kind: :gnd, x: 300, y: 80 %>
+  <%= render "diagrams/el_glyph", kind: :gnd, x: 300, y: 160 %>
+  <text class="art-tag efs-net" x="62" y="85" text-anchor="end">→ PA1</text>
+  <text class="art-tag efs-sub" x="62" y="103" text-anchor="end"><%= t("to.mcu", scope: scope) %></text>
+  <text class="art-tag efs-net" x="62" y="165" text-anchor="end">→ PA4</text>
+  <text class="art-tag efs-sub" x="62" y="183" text-anchor="end"><%= t("to.mcu", scope: scope) %></text>
+  <g class="efs-part" data-part="p1">
+    <rect class="efs-hit" x="108" y="42" width="84" height="66" rx="8"></rect>
+    <%= render "diagrams/el_glyph", kind: :button, x: 150, y: 80, rot: -90 %>
+    <text class="art-tag efs-name" x="150" y="60" text-anchor="middle">SB1</text>
+  </g>
+  <g class="efs-part" data-part="p2">
+    <rect class="efs-hit" x="96" y="130" width="68" height="46" rx="8"></rect>
+    <%= render "diagrams/el_glyph", kind: :res, x: 130, y: 160, rot: 90 %>
+    <text class="art-tag efs-name" x="130" y="145" text-anchor="middle">R4 330</text>
+  </g>
+  <g class="efs-part" data-part="p3">
+    <rect class="efs-hit" x="204" y="116" width="52" height="60" rx="8"></rect>
+    <%= render "diagrams/el_glyph", kind: :led, x: 230, y: 160, rot: -90 %>
+    <text class="art-tag efs-name" x="230" y="132" text-anchor="middle">HL1</text>
+  </g>
+</svg>
