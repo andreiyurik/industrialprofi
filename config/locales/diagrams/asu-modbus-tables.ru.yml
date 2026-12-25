@@ -1,0 +1,19 @@
+ru:
+  diagrams:
+    asu_modbus_tables:
+      alt: "Четыре типа данных Modbus с кодами функций. Coils: бит, чтение 01, запись 05 и 15. Discrete Inputs: бит, только чтение 02. Input Registers: 16 бит, только чтение 04. Holding Registers: 16 бит, чтение 03, запись 06 и 16."
+      read: "читать"
+      write: "писать"
+      readonly: "только чтение"
+      coils: "Coils"
+      coils_size: "1 бит"
+      coils_ex: "выходы: включить насос, открыть клапан"
+      inputs: "Discrete Inputs"
+      inputs_size: "1 бит"
+      inputs_ex: "входы: кнопка, концевик, авария"
+      iregs: "Input Registers"
+      iregs_size: "16 бит"
+      iregs_ex: "измерения: ток, давление, температура"
+      hregs: "Holding Registers"
+      hregs_size: "16 бит"
+      hregs_ex: "уставки и параметры: задание частоты"

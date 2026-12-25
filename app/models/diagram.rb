@@ -7,6 +7,7 @@ class Diagram
     asu-hot-standby
     asu-fbd-rs
     asu-modbus-poll
+    asu-modbus-tables
     asu-opcua-architecture
     asu-opcua-browser
     asu-fsa-station
@@ -124,7 +125,6 @@ class Diagram
     asu-terminal-diagram
     asu-hot-standby
     asu-fbd-rs
-    asu-modbus-poll
     asu-opcua-architecture
     asu-opcua-browser
     asu-fsa-station
@@ -169,6 +169,7 @@ class Diagram
     el-transistor-switch
     rs485-modbus
     asu-alarm-journal
+    asu-modbus-tables
     asu-gray-hmi
     foto-frame-anatomy
     foto-light-hardness

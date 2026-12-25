@@ -1,35 +1,188 @@
-<%# locals: (caption: nil) -%>
+<%# locals: (caption: nil, uid: "d") -%>
 <% scope = "diagrams.asu_modbus_poll" %>
 <%= render layout: "diagrams/figure", locals: { slug: "asu-modbus-poll", caption: caption } do %>
   <div class="diagram__stage">
-    <svg class="diagram__art" viewBox="0 0 480 340" role="img" aria-label="<%= t("alt", scope: scope) %>">
-      <rect class="art-ink art-body" x="8" y="8" width="464" height="324" rx="6" />
-      <path class="art-quiet" d="M8 44H472" />
-      <text class="asum-strong" x="20" y="31"><%= t("title", scope: scope) %></text>
-      <text x="20" y="72"><%= t("slave", scope: scope) %></text>
-      <text class="asum-strong" x="460" y="72" text-anchor="end">1</text>
-      <text x="20" y="98"><%= t("function", scope: scope) %></text>
-      <text class="asum-strong" x="460" y="98" text-anchor="end">03 · Holding</text>
-      <text x="20" y="124"><%= t("start", scope: scope) %></text>
-      <text class="asum-strong" x="460" y="124" text-anchor="end">19</text>
-      <text x="20" y="150"><%= t("count", scope: scope) %></text>
-      <text class="asum-strong" x="460" y="150" text-anchor="end">2</text>
-      <rect class="art-quiet" x="20" y="168" width="440" height="108" rx="4" />
-      <path class="art-quiet" d="M20 204H460M20 240H460M114 168V276M196 168V276M306 168V276" />
-      <text class="asum-dim" x="67" y="192" text-anchor="middle"><%= t("number", scope: scope) %></text>
-      <text class="asum-dim" x="155" y="192" text-anchor="middle"><%= t("address", scope: scope) %></text>
-      <text class="asum-dim" x="251" y="192" text-anchor="middle"><%= t("value", scope: scope) %></text>
-      <text class="asum-dim" x="383" y="192" text-anchor="middle"><%= t("meaning", scope: scope) %></text>
-      <text x="67" y="228" text-anchor="middle">40020</text>
-      <text class="asum-strong" x="155" y="228" text-anchor="middle">19</text>
-      <text class="asum-value" x="251" y="228" text-anchor="middle">50</text>
-      <text x="383" y="228" text-anchor="middle"><%= t("freq", scope: scope) %></text>
-      <text x="67" y="264" text-anchor="middle">40021</text>
-      <text class="asum-strong" x="155" y="264" text-anchor="middle">20</text>
-      <text class="asum-value" x="251" y="264" text-anchor="middle">1450</text>
-      <text x="383" y="264" text-anchor="middle"><%= t("speed", scope: scope) %></text>
-      <text class="asum-strong" x="240" y="312" text-anchor="middle">40020 − 40001 = 19</text>
+    <svg class="diagram__art" viewBox="0 0 480 556" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="art-ink art-body" x="8" y="8" width="190" height="64" rx="8" />
+      <text class="asum-strong" x="103" y="35" text-anchor="middle"><%= t("master", scope: scope) %></text>
+      <text class="asum-dim" x="103" y="58" text-anchor="middle"><%= t("master_does", scope: scope) %></text>
+      <rect class="art-ink art-body" x="282" y="8" width="190" height="64" rx="8" />
+      <text class="asum-strong" x="377" y="35" text-anchor="middle"><%= t("slave", scope: scope) %></text>
+      <text class="asum-dim" x="377" y="58" text-anchor="middle"><%= t("slave_does", scope: scope) %></text>
+      <path class="art-wire" d="M198 40H282" />
+      <g class="asum-v asum-v--ask"><path class="art-dots" d="M198 40H282" /><path class="asum-arrow" d="M270 32L282 40L270 48Z" /></g>
+      <g class="asum-v asum-v--reply"><path class="art-dots" d="M282 40H198" /><path class="asum-arrow" d="M210 32L198 40L210 48Z" /></g>
+      <g class="asum-v asum-v--shift"><path class="art-dots" d="M282 40H198" /><path class="asum-arrow" d="M210 32L198 40L210 48Z" /></g>
+      <g class="asum-v asum-v--error"><path class="art-dots" d="M282 40H198" /><path class="asum-arrow" d="M210 32L198 40L210 48Z" /></g>
+      <g class="asum-v asum-v--ask">
+      <text class="asum-strong" x="8" y="104"><%= t("h_ask", scope: scope) %></text>
+      <rect class="asum-byte asum-dev" x="9.5" y="116" width="55.0" height="42" rx="4" />
+      <text class="asum-hex" x="37.0" y="143" text-anchor="middle">01</text>
+      <rect class="asum-byte asum-fn" x="67.5" y="116" width="55.0" height="42" rx="4" />
+      <text class="asum-hex" x="95.0" y="143" text-anchor="middle">03</text>
+      <rect class="asum-byte asum-data" x="125.5" y="116" width="55.0" height="42" rx="4" />
+      <text class="asum-hex" x="153.0" y="143" text-anchor="middle">00</text>
+      <rect class="asum-byte asum-data" x="183.5" y="116" width="55.0" height="42" rx="4" />
+      <text class="asum-hex" x="211.0" y="143" text-anchor="middle">13</text>
+      <rect class="asum-byte asum-data" x="241.5" y="116" width="55.0" height="42" rx="4" />
+      <text class="asum-hex" x="269.0" y="143" text-anchor="middle">00</text>
+      <rect class="asum-byte asum-data" x="299.5" y="116" width="55.0" height="42" rx="4" />
+      <text class="asum-hex" x="327.0" y="143" text-anchor="middle">02</text>
+      <rect class="asum-byte asum-crc" x="357.5" y="116" width="55.0" height="42" rx="4" />
+      <text class="asum-hex" x="385.0" y="143" text-anchor="middle">35</text>
+      <rect class="asum-byte asum-crc" x="415.5" y="116" width="55.0" height="42" rx="4" />
+      <text class="asum-hex" x="443.0" y="143" text-anchor="middle">CE</text>
+      <rect class="asum-byte asum-dev" x="8" y="170" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="186" text-anchor="middle">01</text>
+      <text x="80" y="186"><%= t("ask_1", scope: scope) %></text>
+      <rect class="asum-byte asum-fn" x="8" y="198" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="214" text-anchor="middle">03</text>
+      <text x="80" y="214"><%= t("ask_2", scope: scope) %></text>
+      <rect class="asum-byte asum-data" x="8" y="226" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="242" text-anchor="middle">00 13</text>
+      <text x="80" y="242"><%= t("ask_3", scope: scope) %></text>
+      <rect class="asum-byte asum-data" x="8" y="254" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="270" text-anchor="middle">00 02</text>
+      <text x="80" y="270"><%= t("ask_4", scope: scope) %></text>
+      <rect class="asum-byte asum-crc" x="8" y="282" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="298" text-anchor="middle">35 CE</text>
+      <text x="80" y="298"><%= t("ask_5", scope: scope) %></text>
+      </g>
+      <g class="asum-v asum-v--reply">
+      <text class="asum-strong" x="8" y="104"><%= t("h_reply", scope: scope) %></text>
+      <rect class="asum-byte asum-dev" x="9.5" y="116" width="48.6" height="42" rx="4" />
+      <text class="asum-hex" x="33.8" y="143" text-anchor="middle">01</text>
+      <rect class="asum-byte asum-fn" x="61.1" y="116" width="48.6" height="42" rx="4" />
+      <text class="asum-hex" x="85.3" y="143" text-anchor="middle">03</text>
+      <rect class="asum-byte asum-len" x="112.6" y="116" width="48.6" height="42" rx="4" />
+      <text class="asum-hex" x="136.9" y="143" text-anchor="middle">04</text>
+      <rect class="asum-byte asum-data" x="164.2" y="116" width="48.6" height="42" rx="4" />
+      <text class="asum-hex" x="188.4" y="143" text-anchor="middle">00</text>
+      <rect class="asum-byte asum-data" x="215.7" y="116" width="48.6" height="42" rx="4" />
+      <text class="asum-hex" x="240.0" y="143" text-anchor="middle">32</text>
+      <rect class="asum-byte asum-data2" x="267.3" y="116" width="48.6" height="42" rx="4" />
+      <text class="asum-hex" x="291.6" y="143" text-anchor="middle">05</text>
+      <rect class="asum-byte asum-data2" x="318.8" y="116" width="48.6" height="42" rx="4" />
+      <text class="asum-hex" x="343.1" y="143" text-anchor="middle">AA</text>
+      <rect class="asum-byte asum-crc" x="370.4" y="116" width="48.6" height="42" rx="4" />
+      <text class="asum-hex" x="394.7" y="143" text-anchor="middle">D8</text>
+      <rect class="asum-byte asum-crc" x="421.9" y="116" width="48.6" height="42" rx="4" />
+      <text class="asum-hex" x="446.2" y="143" text-anchor="middle">D3</text>
+      <rect class="asum-byte asum-dev" x="8" y="170" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="186" text-anchor="middle">01</text>
+      <text x="80" y="186"><%= t("reply_1", scope: scope) %></text>
+      <rect class="asum-byte asum-fn" x="8" y="198" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="214" text-anchor="middle">03</text>
+      <text x="80" y="214"><%= t("reply_2", scope: scope) %></text>
+      <rect class="asum-byte asum-len" x="8" y="226" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="242" text-anchor="middle">04</text>
+      <text x="80" y="242"><%= t("reply_3", scope: scope) %></text>
+      <rect class="asum-byte asum-data" x="8" y="254" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="270" text-anchor="middle">00 32</text>
+      <text x="80" y="270"><%= t("reply_4", scope: scope) %></text>
+      <rect class="asum-byte asum-data2" x="8" y="282" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="298" text-anchor="middle">05 AA</text>
+      <text x="80" y="298"><%= t("reply_5", scope: scope) %></text>
+      </g>
+      <g class="asum-v asum-v--shift">
+      <text class="asum-strong" x="8" y="104"><%= t("h_shift", scope: scope) %></text>
+      <rect class="asum-byte asum-dev" x="9.5" y="116" width="63.3" height="42" rx="4" />
+      <text class="asum-hex" x="41.1" y="143" text-anchor="middle">01</text>
+      <rect class="asum-byte asum-fn" x="75.8" y="116" width="63.3" height="42" rx="4" />
+      <text class="asum-hex" x="107.4" y="143" text-anchor="middle">03</text>
+      <rect class="asum-byte asum-len" x="142.1" y="116" width="63.3" height="42" rx="4" />
+      <text class="asum-hex" x="173.7" y="143" text-anchor="middle">02</text>
+      <rect class="asum-byte asum-data2" x="208.4" y="116" width="63.3" height="42" rx="4" />
+      <text class="asum-hex" x="240.0" y="143" text-anchor="middle">05</text>
+      <rect class="asum-byte asum-data2" x="274.6" y="116" width="63.3" height="42" rx="4" />
+      <text class="asum-hex" x="306.3" y="143" text-anchor="middle">AA</text>
+      <rect class="asum-byte asum-crc" x="340.9" y="116" width="63.3" height="42" rx="4" />
+      <text class="asum-hex" x="372.6" y="143" text-anchor="middle">3B</text>
+      <rect class="asum-byte asum-crc" x="407.2" y="116" width="63.3" height="42" rx="4" />
+      <text class="asum-hex" x="438.9" y="143" text-anchor="middle">6B</text>
+      <rect class="asum-byte asum-dev" x="8" y="170" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="186" text-anchor="middle">01</text>
+      <text x="80" y="186"><%= t("shift_1", scope: scope) %></text>
+      <rect class="asum-byte asum-fn" x="8" y="198" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="214" text-anchor="middle">03</text>
+      <text x="80" y="214"><%= t("shift_2", scope: scope) %></text>
+      <rect class="asum-byte asum-len" x="8" y="226" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="242" text-anchor="middle">02</text>
+      <text x="80" y="242"><%= t("shift_3", scope: scope) %></text>
+      <rect class="asum-byte asum-data2" x="8" y="254" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="270" text-anchor="middle">05 AA</text>
+      <text x="80" y="270"><%= t("shift_4", scope: scope) %></text>
+      <rect class="asum-byte asum-crc" x="8" y="282" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="298" text-anchor="middle">3B 6B</text>
+      <text x="80" y="298"><%= t("shift_5", scope: scope) %></text>
+      </g>
+      <g class="asum-v asum-v--error">
+      <text class="asum-strong" x="8" y="104"><%= t("h_error", scope: scope) %></text>
+      <rect class="asum-byte asum-dev" x="9.5" y="116" width="89.8" height="42" rx="4" />
+      <text class="asum-hex" x="54.4" y="143" text-anchor="middle">01</text>
+      <rect class="asum-byte asum-err" x="102.3" y="116" width="89.8" height="42" rx="4" />
+      <text class="asum-hex" x="147.2" y="143" text-anchor="middle">83</text>
+      <rect class="asum-byte asum-err" x="195.1" y="116" width="89.8" height="42" rx="4" />
+      <text class="asum-hex" x="240.0" y="143" text-anchor="middle">02</text>
+      <rect class="asum-byte asum-crc" x="287.9" y="116" width="89.8" height="42" rx="4" />
+      <text class="asum-hex" x="332.8" y="143" text-anchor="middle">C0</text>
+      <rect class="asum-byte asum-crc" x="380.7" y="116" width="89.8" height="42" rx="4" />
+      <text class="asum-hex" x="425.6" y="143" text-anchor="middle">F1</text>
+      <rect class="asum-byte asum-dev" x="8" y="170" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="186" text-anchor="middle">01</text>
+      <text x="80" y="186"><%= t("error_1", scope: scope) %></text>
+      <rect class="asum-byte asum-err" x="8" y="198" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="214" text-anchor="middle">83</text>
+      <text x="80" y="214"><%= t("error_2", scope: scope) %></text>
+      <rect class="asum-byte asum-err" x="8" y="226" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="242" text-anchor="middle">02</text>
+      <text x="80" y="242"><%= t("error_3", scope: scope) %></text>
+      <rect class="asum-byte asum-crc" x="8" y="254" width="62" height="22" rx="4" />
+      <text class="asum-small" x="39" y="270" text-anchor="middle">C0 F1</text>
+      <text x="80" y="270"><%= t("error_4", scope: scope) %></text>
+      </g>
+      <text class="asum-strong" x="8" y="344"><%= t("map", scope: scope) %></text>
+      <text class="asum-dim" x="60" y="372" text-anchor="middle"><%= t("number", scope: scope) %></text>
+      <text class="asum-dim" x="150" y="372" text-anchor="middle"><%= t("address", scope: scope) %></text>
+      <text class="asum-dim" x="250" y="372" text-anchor="middle"><%= t("value", scope: scope) %></text>
+      <text class="asum-dim" x="380" y="372" text-anchor="middle"><%= t("meaning", scope: scope) %></text>
+      <rect class="asum-cell asum-reg17" x="8" y="384" width="464" height="30" rx="4" />
+      <text x="60" y="405" text-anchor="middle">40018</text>
+      <text class="asum-strong" x="150" y="405" text-anchor="middle">17</text>
+      <text class="asum-strong" x="250" y="405" text-anchor="middle">0</text>
+      <text class="asum-dim" x="380" y="405" text-anchor="middle"><%= t("other", scope: scope) %></text>
+      <rect class="asum-cell asum-reg18" x="8" y="418" width="464" height="30" rx="4" />
+      <text x="60" y="439" text-anchor="middle">40019</text>
+      <text class="asum-strong" x="150" y="439" text-anchor="middle">18</text>
+      <text class="asum-strong" x="250" y="439" text-anchor="middle">0</text>
+      <text class="asum-dim" x="380" y="439" text-anchor="middle"><%= t("other", scope: scope) %></text>
+      <rect class="asum-cell asum-reg19" x="8" y="452" width="464" height="30" rx="4" />
+      <text x="60" y="473" text-anchor="middle">40020</text>
+      <text class="asum-strong" x="150" y="473" text-anchor="middle">19</text>
+      <text class="asum-strong" x="250" y="473" text-anchor="middle">50</text>
+      <text x="380" y="473" text-anchor="middle"><%= t("freq", scope: scope) %></text>
+      <rect class="asum-cell asum-reg20" x="8" y="486" width="464" height="30" rx="4" />
+      <text x="60" y="507" text-anchor="middle">40021</text>
+      <text class="asum-strong" x="150" y="507" text-anchor="middle">20</text>
+      <text class="asum-strong" x="250" y="507" text-anchor="middle">1450</text>
+      <text x="380" y="507" text-anchor="middle"><%= t("speed", scope: scope) %></text>
+      <rect class="asum-cell asum-reg21" x="8" y="520" width="464" height="30" rx="4" />
+      <text x="60" y="541" text-anchor="middle">40022</text>
+      <text class="asum-strong" x="150" y="541" text-anchor="middle">21</text>
+      <text class="asum-strong" x="250" y="541" text-anchor="middle">0</text>
+      <text class="asum-dim" x="380" y="541" text-anchor="middle"><%= t("other", scope: scope) %></text>
     </svg>
   </div>
-  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("pick", scope: scope) %>">
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asum-ask" name="<%= uid %>-asum" class="asum-pick-ask" checked> <%= t("pick_ask", scope: scope) %></label>
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asum-reply" name="<%= uid %>-asum" class="asum-pick-reply"> <%= t("pick_reply", scope: scope) %></label>
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asum-shift" name="<%= uid %>-asum" class="asum-pick-shift"> <%= t("pick_shift", scope: scope) %></label>
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asum-error" name="<%= uid %>-asum" class="asum-pick-error"> <%= t("pick_error", scope: scope) %></label>
+  </div>
+  <p class="diagram__phases">
+    <span class="art-phase asum-v asum-v--ask"><%= t("say_ask", scope: scope) %></span>
+    <span class="art-phase asum-v asum-v--reply"><%= t("say_reply", scope: scope) %></span>
+    <span class="art-phase asum-v asum-v--shift"><%= t("say_shift", scope: scope) %></span>
+    <span class="art-phase asum-v asum-v--error"><%= t("say_error", scope: scope) %></span>
+  </p>
 <% end %>

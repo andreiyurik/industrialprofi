@@ -1,0 +1,44 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_modbus_tables" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-modbus-tables", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 500" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="art-ink art-body" x="6" y="6" width="468" height="112" rx="10" />
+      <text class="asumm-strong" x="20" y="34"><%= t("coils", scope: scope) %></text>
+      <text class="asumm-dim" x="460" y="34" text-anchor="end"><%= t("coils_size", scope: scope) %></text>
+      <text class="asumm-dim" x="20" y="58"><%= t("coils_ex", scope: scope) %></text>
+      <rect class="asumm-read" x="20" y="72" width="150" height="34" rx="6" />
+      <text class="asumm-strong" x="95" y="94" text-anchor="middle"><%= t("read", scope: scope) %> 01</text>
+      <rect class="asumm-write" x="180" y="72" width="160" height="34" rx="6" />
+      <text class="asumm-strong" x="260" y="94" text-anchor="middle"><%= t("write", scope: scope) %> 05 / 15</text>
+      <text class="asumm-strong" x="460" y="94" text-anchor="end">0xxxx</text>
+      <rect class="art-ink art-body" x="6" y="130" width="468" height="112" rx="10" />
+      <text class="asumm-strong" x="20" y="158"><%= t("inputs", scope: scope) %></text>
+      <text class="asumm-dim" x="460" y="158" text-anchor="end"><%= t("inputs_size", scope: scope) %></text>
+      <text class="asumm-dim" x="20" y="182"><%= t("inputs_ex", scope: scope) %></text>
+      <rect class="asumm-read" x="20" y="196" width="150" height="34" rx="6" />
+      <text class="asumm-strong" x="95" y="218" text-anchor="middle"><%= t("read", scope: scope) %> 02</text>
+      <rect class="asumm-none" x="180" y="196" width="160" height="34" rx="6" />
+      <text class="asumm-dim" x="260" y="218" text-anchor="middle"><%= t("readonly", scope: scope) %></text>
+      <text class="asumm-strong" x="460" y="218" text-anchor="end">1xxxx</text>
+      <rect class="art-ink art-body" x="6" y="254" width="468" height="112" rx="10" />
+      <text class="asumm-strong" x="20" y="282"><%= t("iregs", scope: scope) %></text>
+      <text class="asumm-dim" x="460" y="282" text-anchor="end"><%= t("iregs_size", scope: scope) %></text>
+      <text class="asumm-dim" x="20" y="306"><%= t("iregs_ex", scope: scope) %></text>
+      <rect class="asumm-read" x="20" y="320" width="150" height="34" rx="6" />
+      <text class="asumm-strong" x="95" y="342" text-anchor="middle"><%= t("read", scope: scope) %> 04</text>
+      <rect class="asumm-none" x="180" y="320" width="160" height="34" rx="6" />
+      <text class="asumm-dim" x="260" y="342" text-anchor="middle"><%= t("readonly", scope: scope) %></text>
+      <text class="asumm-strong" x="460" y="342" text-anchor="end">3xxxx</text>
+      <rect class="art-ink art-body" x="6" y="378" width="468" height="112" rx="10" />
+      <text class="asumm-strong" x="20" y="406"><%= t("hregs", scope: scope) %></text>
+      <text class="asumm-dim" x="460" y="406" text-anchor="end"><%= t("hregs_size", scope: scope) %></text>
+      <text class="asumm-dim" x="20" y="430"><%= t("hregs_ex", scope: scope) %></text>
+      <rect class="asumm-read" x="20" y="444" width="150" height="34" rx="6" />
+      <text class="asumm-strong" x="95" y="466" text-anchor="middle"><%= t("read", scope: scope) %> 03</text>
+      <rect class="asumm-write" x="180" y="444" width="160" height="34" rx="6" />
+      <text class="asumm-strong" x="260" y="466" text-anchor="middle"><%= t("write", scope: scope) %> 06 / 16</text>
+      <text class="asumm-strong" x="460" y="466" text-anchor="end">4xxxx</text>
+    </svg>
+  </div>
+<% end %>

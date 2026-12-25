@@ -1,10 +1,40 @@
 .diagram.diagram-asu-modbus-poll {
-  .diagram__pause { display: none; }
   .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
 
   text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
 
   .asum-strong { font-weight: 700; }
-  .asum-dim { fill: var(--color-subtle-dark); }
-  .asum-value { fill: var(--color-link); font-weight: 700; }
+  .asum-dim { fill: var(--color-subtle-dark); font-size: 14px; }
+  .asum-small { font-size: 14px; font-weight: 700; }
+  .asum-hex { font-size: 18px; font-weight: 700; }
+  .asum-arrow { fill: var(--color-link); }
+  .asum-byte { fill: var(--color-bg); stroke: var(--color-subtle-dark); stroke-width: 2; }
+  .asum-dev { stroke: var(--color-ink); }
+  .asum-fn { stroke: var(--color-positive); }
+  .asum-len { stroke: var(--color-subtle-dark); stroke-dasharray: 4 3; }
+  .asum-data { fill: var(--color-selected); stroke: var(--color-link); }
+  .asum-data2 { fill: var(--color-highlight); stroke: var(--color-signal); }
+  .asum-crc { stroke: var(--color-disabled); }
+  .asum-err { stroke: var(--color-negative); }
+  .asum-cell { fill: var(--color-bg); stroke: var(--color-subtle-dark); }
+  .asum-v { visibility: hidden; }
+
+  &:has(.asum-pick-ask:checked) {
+    .asum-v--ask { visibility: visible; }
+    :is(.asum-reg19, .asum-reg20) { fill: var(--color-highlight); stroke: var(--color-link); stroke-width: 2; }
+  }
+
+  &:has(.asum-pick-reply:checked) {
+    .asum-v--reply { visibility: visible; }
+    :is(.asum-reg19, .asum-reg20) { fill: var(--color-highlight); stroke: var(--color-link); stroke-width: 2; }
+  }
+
+  &:has(.asum-pick-shift:checked) {
+    .asum-v--shift { visibility: visible; }
+    :is(.asum-reg20) { fill: var(--color-highlight); stroke: var(--color-negative); stroke-width: 2; }
+  }
+
+  &:has(.asum-pick-error:checked) {
+    .asum-v--error { visibility: visible; }
+  }
 }

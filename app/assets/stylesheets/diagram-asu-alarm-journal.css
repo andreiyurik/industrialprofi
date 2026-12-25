@@ -1,5 +1,4 @@
 .diagram.diagram-asu-alarm-journal {
-  .diagram__pause { display: none; }
   .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
 
   text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
@@ -11,6 +10,12 @@
   .aaj-crit { stroke: var(--color-negative); stroke-width: 3; }
   .aaj-warn { stroke: var(--color-signal); stroke-width: 2; }
   .aaj-critmark { fill: var(--color-negative); }
-  .aaj-warnmark { fill: var(--color-signal); }
+  .aaj-warnmark { fill: var(--color-highlight); stroke: var(--color-signal); stroke-width: 2; }
   .aaj-old { fill: var(--color-disabled); }
+  .aaj-code { fill: var(--color-subtle-dark); font-size: 13px; }
+  .aaj-blink { animation: asu-alarm-journal-blink 0.6s steps(1) infinite; }
+}
+
+@keyframes asu-alarm-journal-blink {
+  50% { opacity: 0.15; }
 }
