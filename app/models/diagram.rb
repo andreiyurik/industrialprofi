@@ -170,7 +170,6 @@ class Diagram
     rs485-modbus
     asu-alarm-journal
     asu-gray-hmi
-    asu-protection-layers
     foto-frame-anatomy
     foto-light-hardness
     foto-signal-path
