@@ -9,12 +9,12 @@ en:
         evening: "Evening: passed"
         morning: "Morning: cracked"
       guess: "You named the right cause, but for now it's a guess. Two things prove it: what steel the part is and how it was heated."
-      cause: "This is a cold crack. The part is 30 mm of 40Kh steel (about 0.4% C with chromium), which hardens: carbon equivalent about 0.70. The Seferian formula calls for preheating to about 225 °C, but they only drove the frost off. The metal beside the weld cooled fast and turned hard and brittle. Over a few hours hydrogen from the arc and from moisture gathered where the stress was, and the metal cracked."
+      cause: "This is a cold crack. The part is 30 mm of 40Kh steel (about 0.4% C with chromium), which hardens strongly. By calculation it needed preheating to about 225 °C, but they only drove the frost off. The metal beside the weld cooled fast and turned hard and brittle. Any arc puts a little hydrogen into the metal, even with dry electrodes. Over a few hours it gathered where the stress was, and the metal cracked."
       silence_title: "Why the weld was sound in the evening"
       silence: "Hydrogen needs time to build up. A crack like this can appear hours or even two or three days later, so an inspection right after welding misses it."
       expert:
         crack: "The crack is not in the weld but in the plate along its edge. It wasn't there in the evening."
-        certificate: "This isn't mild steel, it's 40Kh, and 30 mm at that. You don't weld it without preheat."
+        certificate: "This is 40Kh, and 30 mm at that. You don't weld it without preheat."
         preheat: "They heated it until the frost was gone. Nowhere near the temperature it needs."
       repair:
         - "Don't weld over it and don't hand the part out. Tell the foreman the steel grade: the repair follows the welding engineer's procedure, with preheat, the chosen electrodes and tempering after welding."
@@ -39,7 +39,7 @@ en:
               toe: "In the plate at the edge of the weld"
             notes:
               middle: "Down the middle is where a hot crack usually opens, while the weld is still cooling. Here the middle is sound."
-              toe: "Yes, it's beside the weld, in the zone the arc heated."
+              toe: "It ran beside the weld, in metal the arc had heated."
         certificate:
           label: "Pull the certificates for the plate and the lug"
           tag: "40Kh, 30 mm"
@@ -69,7 +69,7 @@ en:
         hardness:
           label: "Measure hardness beside the weld and away from it"
           tag: "520 HV"
-          reading: "520 HV in a narrow strip beside the weld, 230 HV farther out on the plate."
+          reading: "520 HV in a narrow strip beside the weld, 230 HV farther out on the plate. The higher the number, the harder the metal."
           predict:
             question: "The arc heated the strip beside the weld, then it cooled. How hard is it now?"
             options:
@@ -111,4 +111,4 @@ en:
           after:
             crack: "No dents, no gouges. The crack follows the edge of the weld exactly."
         cold_crack:
-          label: "Cold crack: a hardenable steel welded without enough preheat"
+          label: "Cold crack: the metal beside the weld hardened and cracked later"

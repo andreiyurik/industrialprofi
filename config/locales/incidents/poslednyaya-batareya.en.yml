@@ -3,12 +3,12 @@ en:
     poslednyaya-batareya:
       title: "The last radiator"
       tagline: "The first radiators are hot, the last is barely warm. The owner wants a stronger pump."
-      call: "The radiator in the far bedroom is barely warm, but the ones by the boiler are too hot to touch. I have bled it already, so fit a stronger pump: I leave in an hour."
+      call: "The radiator in the far bedroom is barely warm, but the ones by the boiler are too hot to touch. I have bled it already, so fit a stronger pump. I leave in an hour, at least tell me what is wrong."
       goal: "Why is the last radiator not heating?"
       guess: "You named the right cause, but so far it is a guess: you have not checked what happens to the last radiator with the near ones shut."
       cause: "The system is not balanced. The valves on all radiators are equally open, and the path through the near ones is shorter and easier. That is where most of the water goes. The first radiator cools the water by only 7 °C, the last by 18 °C: several times less water flows through it."
       silence_title: "Why a stronger pump does not fix it"
-      silence: "A stronger pump pushes more water through every branch, but it splits almost the same way. On speed three the last radiator gained just a couple of degrees. You get more noise and a bigger power bill, and the imbalance stays."
+      silence: "A stronger pump pushes more water through every branch, but it splits almost the same way. On speed three the last radiator gains just a couple of degrees. You get more noise and a bigger power bill, and the imbalance stays."
       expert:
         first: "Hot, and the water hardly cools: plenty flows through it."
         last: "The water arrives cooled and cools a lot more. It looks like little gets here."
@@ -94,7 +94,7 @@ en:
             close: "With the near ones shut the radiator reached 62/52 °C. Trapped air would have prevented that."
         pump:
           label: "The pump is too weak"
-          why: "Not proven yet. See what changes at a higher speed, or when the same pump heats only the far radiators."
+          why: "Not proven yet. See what changes at a higher speed."
           after:
             speed: "Speed three added just a couple of degrees. Power is not the problem."
             close: "The same pump at the same speed heated the last radiator to 62/52 °C. It has head enough."

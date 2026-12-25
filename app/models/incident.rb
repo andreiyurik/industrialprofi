@@ -274,13 +274,13 @@ class Incident
       ],
       answer: "amplifier",
       evidence: %w[extrafuse rem],
-      expert_route: %w[tester current fuses extrafuse rem],
+      expert_route: %w[tester current extrafuse rem],
       further_lessons: %w[03-multimetr-v-bortovoy-seti-praktika 02-generator-i-starter]),
     new("polosy-na-video",
       icon: "video-camera",
       mode: "together",
       lesson: "06-fv-zatvor-i-rolling-shutter",
-      deadline: 20,
+      deadline: 15,
       checks: [
         check("settings", 1, place: "camera"),
         check("window", 5, place: "window", options: %w[stay gone], expected: "gone"),
@@ -321,6 +321,7 @@ class Incident
 
   def to_param = slug
   def places = checks.filter_map(&:place).uniq
+  def place_name(place) = t?("places.#{place}") ? t("places.#{place}") : I18n.t("incidents.places.#{place}")
   def watch? = mode == "watch"
   def following = following_slug && self.class.find(following_slug)
   def title = t("title")

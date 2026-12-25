@@ -109,4 +109,4 @@ en:
             socket: "In the socket blue is on a socket contact and green-yellow on the earth contact. All in place."
             neutral: "In the board green-yellow sits on the PE bar and blue on a neutral bar. N and PE are not swapped."
         bypass_neutral:
-          label: "The new line's neutral bypasses this RCD"
+          label: "The new line is connected wrongly in the board"

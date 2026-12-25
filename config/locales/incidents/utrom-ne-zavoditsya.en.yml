@@ -12,7 +12,6 @@ en:
       expert:
         tester: "The battery is good but discharged. No point replacing it, I need to find where the charge goes."
         current: "1.4 A on a sleeping car. That is many times the usual few tens of milliamps."
-        fuses: "This current is not in the fuse boxes. So it bypasses them."
         extrafuse: "With this fuse out the current fell to 0.03 A. The load is on this wire."
         rem: "There is voltage on REM with the key out, and I can see where from: the jumper."
       repair:
@@ -58,11 +57,11 @@ en:
           tag: "0.0–0.2 mV"
           reading: "Under the bonnet and in the cabin every fuse reads 0.0 to 0.2 mV."
         extrafuse:
-          label: "Pull the fuse on the added wire from the positive post and read the current"
+          label: "Look over the wires at the battery"
           tag: "out: 0.03 A"
-          reading: "Clamp on the negative cable: it was 1.4 A, now 0.03 A. The fuse has been put back."
+          reading: "One more wire leaves the positive terminal, not a factory one, with its own fuse. With that fuse out, the current in the negative cable fell from 1.4 to 0.03 A. The fuse went back in."
         rem:
-          label: "Look in the boot and check what was added to the car"
+          label: "Look in the boot"
           tag: "REM: 12.1 V"
           reading: "There is a music amplifier in the boot. The key is out, yet REM has 12.1 V. A short jumper runs from the +12 V terminal to REM."
           predict:
@@ -97,10 +96,10 @@ en:
             running: "With jump leads the starter cranks briskly and starts the engine at once. It was short of charge."
             starter: "On the bench the starter spins evenly and draws a normal current."
         module:
-          label: "A control module is not going to sleep"
+          label: "A factory electronic module does not go to sleep"
           why: "Not proven yet. Measure the quiescent current, then find which fuse carries it."
           after:
             fuses: "The module fuses read 0.0–0.2 mV. A current of 1.4 A would give far more."
             extrafuse: "With the added wire's fuse out the current is 0.03 A. The factory modules are asleep."
         amplifier:
-          label: "The amplifier stays on while parked"
+          label: "Something added to the car stays on while it is parked"

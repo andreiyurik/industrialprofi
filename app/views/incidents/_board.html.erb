@@ -11,16 +11,16 @@
     <% incident.places.each do |place| %>
       <% checks = investigation.checks_at(place) %>
       <% if checks.empty? %>
-        <span class="station__place station__place--<%= place %>"><span class="station__name"><%= t("incidents.places.#{place}") %></span></span>
+        <span class="station__place station__place--<%= place %>"><span class="station__name"><%= incident.place_name(place) %></span></span>
       <% elsif incident.watch? %>
         <button type="submit" name="steps[]" value="<%= checks.first.key %>" class="station__place station__place--<%= place %> station__place--next">
-          <span class="station__name"><%= t("incidents.places.#{place}") %></span>
+          <span class="station__name"><%= incident.place_name(place) %></span>
         </button>
       <% else %>
         <button type="button" popovertarget="place-<%= place %>" class="station__place station__place--<%= place %>">
-          <span class="station__name"><%= t("incidents.places.#{place}") %></span>
+          <span class="station__name"><%= incident.place_name(place) %></span>
         </button>
-        <%= render layout: "incidents/sheet", locals: { id: "place-#{place}", title: t("incidents.places.#{place}") } do %>
+        <%= render layout: "incidents/sheet", locals: { id: "place-#{place}", title: incident.place_name(place) } do %>
           <% checks.each do |check| %>
             <button type="submit" name="steps[]" value="<%= check.key %>" class="btn incident__option">
               <span><%= incident.t("checks.#{check.key}.label") %></span>
