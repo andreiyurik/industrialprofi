@@ -5,12 +5,16 @@
 <section class="section">
   <div class="container container--reading incident" data-controller="announcer">
     <p class="incident__kicker"><%= t("incidents.section") %> · <%= t("incidents.modes.#{@incident.mode}") %></p>
-    <h1 class="incident__title"><%= @incident.title %></h1>
+    <div class="incident__head">
+      <h1 class="incident__title"><%= @incident.title %></h1>
+      <button type="button" class="incident-help__open" popovertarget="incident-help" aria-label="<%= t("incidents.help.title") %>" title="<%= t("incidents.help.title") %>">?</button>
+    </div>
+    <%= render "incidents/help", incident: @incident %>
 
     <div class="panel incident__call">
       <p><%= @incident.t("call") %></p>
       <p class="incident__hint">
-        <%= t("incidents.rules.#{@incident.scene && @incident.mode == "solo" ? "scene" : @incident.mode}", penalty: Incident::PENALTY_MINUTES) %>
+        <%= t("incidents.rules", penalty: Incident::PENALTY_MINUTES) unless @incident.scene %>
         <% if (passport = @lessons[Incident::PASSPORT_SLUG]) %>
           <%= link_to t("incidents.passport"), lesson_path(passport) %>
         <% end %>

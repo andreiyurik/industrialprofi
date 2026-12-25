@@ -46,6 +46,11 @@
       <div class="panel incident-entry" tabindex="-1" autofocus>
         <%= render "incidents/entry", entry: latest, incident:, investigation:, lessons: %>
       </div>
+    <% elsif latest.nil? %>
+      <div class="panel incident-entry">
+        <h2 class="incident-entry__title"><%= incident.t("goal") %></h2>
+        <p class="incident-entry__text"><%= t("incidents.start.#{incident.mode}") %></p>
+      </div>
     <% end %>
 
     <% unless investigation.finished? || investigation.pending %>
@@ -55,7 +60,7 @@
           <%= step.is_a?(Incident::Check) ? incident.t("checks.#{step.key}.label") : t("incidents.watch_verdict") %>
           <%= icon_tag "arrow-right" %>
         </button>
-      <% else %>
+      <% elsif latest %>
         <button type="button" popovertarget="cause" class="btn incident__next"><%= icon_tag "target" %> <%= t("incidents.name_cause") %></button>
         <%= render layout: "incidents/sheet", locals: { id: "cause", title: t("incidents.name_cause") } do %>
           <% investigation.remaining_diagnoses.each do |diagnosis| %>
