@@ -26,6 +26,7 @@ class Diagram
     auto-brake-circuit
     auto-can-bus
     push-button
+    level-sensor
     cnc-g-moves
     cnc-lathe-zero
     cnc-g71
@@ -166,7 +167,7 @@ class Diagram
     svar-tig-cycle
     svar-transfer
   ].freeze
-  FRAMED = %w[dial-indicator push-button].freeze
+  FRAMED = %w[dial-indicator push-button level-sensor].freeze
   SRC = /\Adiagram:(?<slug>[a-z0-9-]+)\z/
   SLOT = "diagram-slot"
 

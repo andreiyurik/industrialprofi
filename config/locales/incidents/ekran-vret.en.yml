@@ -10,6 +10,7 @@ en:
         rod: "2.0 m"
       guess: "The diagnosis is right, but so far it is a guess: you have not opened the scaling settings. The line “20 mA = 2.0 m” proves it."
       cause: "The new program has the wrong LT1 scale: it takes 20 mA for 2.0 m, while the sensor is set to 0–3 m. The sensor honestly gives 14.7 mA, which is 2 m. The program spreads the same scale over 2 m and gets 1.33."
+      inside: "Drag the water to 2 m: the sensor gives the same 14.7 mA you saw at the terminals. It was not lying. The bend is drawn far larger than real."
       silence_title: "Why this is dangerous"
       silence: "With this scale the screen barely rises above 2 m. The program will never see the 2.8 m stop setpoint, and the tank will overflow. There is no alarm: the sensor current is normal."
       expert:

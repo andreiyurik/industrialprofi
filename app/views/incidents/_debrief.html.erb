@@ -7,6 +7,11 @@
 
   <h3><%= t("incidents.cause") %></h3>
   <p><%= incident.t("cause") %></p>
+  <% if incident.figure %>
+    <h3><%= t("incidents.inside") %></h3>
+    <%= render "diagrams/framed", slug: incident.figure, caption: incident.t("inside") %>
+  <% end %>
+
   <% if incident.t?("silence") %>
     <h3><%= incident.t("silence_title") %></h3>
     <p><%= incident.t("silence") %></p>

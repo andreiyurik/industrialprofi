@@ -1,0 +1,4 @@
+en:
+  diagrams:
+    level_sensor:
+      alt: "Interactive drawing: water presses on the level sensor membrane and the current rises from 4 to 20 mA"
