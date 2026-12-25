@@ -222,7 +222,7 @@ rich-текст        rich_body / rich_*          ← пишет ЧЕЛОВЕК
        course.yml              # title, slug, description, position, status, icon (можно опустить)
        01-<раздел>/
          section.yml           # title → станет stage статьи
-         <статья>.md           # frontmatter → ЗАЧЕМ → тело → ## Задание
+         <статья>.md           # теория: frontmatter → ЗАЧЕМ → тело → [!ПРОВЕРЬ] + ### Ответы; практика: → ## Задание
    ```
    Эмблемы (`icon:`) — только из `bin/rails content:icons`; пустое значение = наследует
    эмблему выше, и это нормальный ответ. Правила и почему так — в `AUTHOR_PROFESSION.md`.

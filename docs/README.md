@@ -66,7 +66,7 @@ Settled — don't re-propose without the listed trigger.
 - [2026-11-30 Interactive figures are prebuilt pages](decisions/2026-11-30-interactive-figures-are-prebuilt-pages.md) — isometric device figures are static pages in a frame, used sparingly.
 - [2026-12-22 Many professions listed](decisions/2026-12-22-many-professions-listed.md) — the two-profession limit is lifted; calculators in the header stay.
 - [2026-12-24 Incidents pilot](decisions/2026-12-24-incidents-pilot.md) — superseded 2026-12-25. One troubleshooting scenario as a trial.
-- [2026-12-25 Callouts as chapter practice](decisions/2026-12-25-callouts-as-chapter-practice.md) — theory lessons in one section lose their tasks; practice becomes callouts plus hands-on work.
+- [2026-12-25 Callouts as chapter practice](decisions/2026-12-25-callouts-as-chapter-practice.md) — theory lessons lose their tasks everywhere; practice is separate lessons plus callouts.
 
 ## Operations
 

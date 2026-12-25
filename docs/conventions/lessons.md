@@ -24,8 +24,7 @@ every lesson follows.
 3. **Close by usefulness, not a template** — a theory lesson ends with thoughtful
    self-check questions in a `> [!ПРОВЕРЬ]` callout and short answers under
    `### Ответы`, which renders as a closed «Показать ответы» toggle up to the next
-   heading; a practical task, diagram or
-   infographic only where it genuinely adds value.
+   heading. No «## Задание» in a lesson: hands-on work is a practice lesson beside it.
 
 ## Practice lessons (`kind: practice`)
 
