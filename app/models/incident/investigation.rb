@@ -61,8 +61,10 @@ class Incident::Investigation
 
     def take(key)
       step = incident.step(key)
-      @entries << step if step
+      @entries << step if step && !premature?(step)
     end
+
+    def premature?(step) = incident.watch? && step.is_a?(Incident::Diagnosis) && next_expert_check.present?
 
     def predict(key)
       prediction = pending.predictions.find { it.key == key }
