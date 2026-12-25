@@ -1,0 +1,25 @@
+<%# locals: (incidents:) -%>
+<% first, *others = incidents %>
+<section class="incident-showcase" aria-labelledby="incident-showcase-title">
+  <header class="incident-showcase__head">
+    <h2 class="incident-showcase__title" id="incident-showcase-title"><%= t("incidents.showcase_title") %></h2>
+    <p class="incident-showcase__hint"><%= t("incidents.showcase_hint") %></p>
+  </header>
+
+  <div class="panel incident-feature">
+    <div class="incident-feature__body">
+      <h3 class="incident-feature__title"><%= first.title %></h3>
+      <p class="incident-feature__text"><%= first.tagline %></p>
+      <%= link_to t("incidents.accept"), incident_path(first), class: "btn btn--reversed", rel: "nofollow" %>
+    </div>
+    <% if first.scene %>
+      <div class="incident-feature__art">
+        <%= render "incidents/station", incident: first, investigation: first.investigate([]) %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if others.any? %>
+    <%= render "incidents/list", incidents: others %>
+  <% end %>
+</section>
