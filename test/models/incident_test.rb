@@ -76,6 +76,13 @@ class IncidentTest < ActiveSupport::TestCase
     assert_nil restored.interruption
   end
 
+  test "a watched callout gives its verdict only after every measurement" do
+    incident = Incident.find("uroven-propal")
+
+    assert_empty incident.investigate(%w[broken_cable]).entries
+    assert incident.investigate(incident.expert_route + %w[broken_cable]).solved?
+  end
+
   test "every key the registry points at exists" do
     Incident.all.each do |incident|
       assert_includes Incident::MODES, incident.mode
