@@ -1,6 +1,6 @@
 ---
 title: "Практика: линия из трёх дозаторов на ST"
-position: 2
+position: 3
 kind: practice
 difficulty: advanced
 resources:
@@ -45,7 +45,7 @@ resources:
 
 ### Шаг 1. Типы данных
 
-Заведи `TYPE E_DosatorState` (`State_Idle`, `State_Dosing`, `State_Done`, `State_Fault`) и `TYPE ST_Dosator` со всеми нужными полями (вход/выход/состояние). Опирайся на своё задание из статьи про [массивы и структуры](/ru/lessons/st-massivy-struktury-perechisleniya) — здесь ты доводишь его до полной рабочей версии.
+Заведи `TYPE E_DosatorState` (`State_Idle`, `State_Dosing`, `State_Done`, `State_Fault`) и `TYPE ST_Dosator` с уставкой, текущей массой, признаками «идёт дозирование» и «готов» и состоянием. Как объявлять такие типы, разобрано в статье про [массивы и структуры](/ru/lessons/st-massivy-struktury-perechisleniya).
 
 ### Шаг 2. FUNCTION_BLOCK дозатора
 
