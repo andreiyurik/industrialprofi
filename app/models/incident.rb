@@ -17,10 +17,10 @@ class Incident
   PASSPORT_SLUG = "uchebnaya-nasosnaya-stanciya"
 
   attr_reader :slug, :mode, :lesson_slug, :deadline, :checks, :diagnoses, :answer, :evidence, :expert_route,
-    :further_lesson_slugs, :following_slug, :icon, :scene, :figure
+    :further_lesson_slugs, :following_slug, :icon, :scene, :figure, :passport_slug
 
   def initialize(slug, mode:, lesson:, deadline:, checks:, diagnoses:, answer:, evidence:, expert_route:, further_lessons:, following: nil,
-    icon: "lightning", scene: nil, figure: nil)
+    icon: "lightning", scene: nil, figure: nil, passport: nil)
     @slug = slug
     @mode = mode
     @lesson_slug = lesson
@@ -35,6 +35,7 @@ class Incident
     @icon = icon
     @scene = scene
     @figure = figure
+    @passport_slug = passport
   end
 
   def self.check(key, minutes, dangerous: false, options: [], expected: nil, place: nil, replaces: [])
@@ -48,6 +49,7 @@ class Incident
 
   ALL = [
     new("uroven-propal",
+      passport: PASSPORT_SLUG,
       icon: "warning",
       scene: scene(level: 1.2, fault: "cable", alarm: true, live: false),
       mode: "watch",
@@ -65,6 +67,7 @@ class Incident
       further_lessons: %w[signaly-4-20ma-i-diskretnye 03-petlevaya-shema-izmeritelnogo-kanala],
       following: "ekran-vret"),
     new("ekran-vret",
+      passport: PASSPORT_SLUG,
       icon: "monitor",
       figure: "level-sensor",
       scene: scene(level: 2.0, fault: "controller", pumping: true),
@@ -89,6 +92,7 @@ class Incident
       further_lessons: %w[signaly-4-20ma-i-diskretnye uchebnaya-nasosnaya-stanciya],
       following: "posle-dozhdya"),
     new("posle-dozhdya",
+      passport: PASSPORT_SLUG,
       icon: "drop",
       scene: scene(level: 1.5, fault: "box", rain: true),
       mode: "solo",
@@ -116,6 +120,7 @@ class Incident
       further_lessons: %w[signaly-4-20ma-i-diskretnye 05-klemmnye-shemy-i-vneshnie-provodki podbor-i-podklyuchenie-datchika],
       following: "nasos-stoit"),
     new("nasos-stoit",
+      passport: PASSPORT_SLUG,
       mode: "solo",
       lesson: "programma-upravleniya-nasosom",
       deadline: 40,
@@ -140,21 +145,178 @@ class Incident
       answer: "broken_wire",
       evidence: %w[terminal button],
       expert_route: %w[inputs terminal button],
-      further_lessons: %w[uchebnaya-nasosnaya-stanciya programma-upravleniya-nasosom 07-praktika-prozvonka-cepi-po-klemmniku])
+      further_lessons: %w[uchebnaya-nasosnaya-stanciya programma-upravleniya-nasosom 07-praktika-prozvonka-cepi-po-klemmniku]),
+    new("uzo-i-chaynik",
+      icon: "plugs-connected",
+      mode: "together",
+      lesson: "02-uzo-i-difavtomaty",
+      deadline: 45,
+      checks: [
+        check("clamp", 5, place: "rcd", options: %w[zero one double], expected: "zero"),
+        check("button", 1, place: "rcd"),
+        check("tester", 10, place: "rcd", options: %w[ma7 ma22 ma45], expected: "ma22"),
+        check("swap_rcd", 20, place: "rcd"),
+        check("megger", 15, place: "cable", options: %w[low high], expected: "high"),
+        check("socket", 5, place: "socket"),
+        check("neutral", 10, place: "busbars"),
+        check("breaker", 3, place: "rcd", dangerous: true)
+      ],
+      diagnoses: [
+        diagnosis("kettle", lesson: "01-diagnostika-neispravnostey", proofs: %w[clamp]),
+        diagnosis("weak_rcd", lesson: "02-uzo-i-difavtomaty", proofs: %w[clamp tester swap_rcd]),
+        diagnosis("insulation", lesson: "01-soprotivlenie-izolyacii", proofs: %w[megger]),
+        diagnosis("swapped", lesson: "01-montazh-rozetok-i-vyklyuchateley", proofs: %w[socket neutral]),
+        diagnosis("bypass_neutral")
+      ],
+      answer: "bypass_neutral",
+      evidence: %w[neutral],
+      expert_route: %w[clamp neutral],
+      further_lessons: %w[01-diagnostika-neispravnostey 02-sborka-kvartirnego-shchita 01-soprotivlenie-izolyacii]),
+    new("treshchina-nautro",
+      icon: "magnifying-glass",
+      mode: "together",
+      lesson: "03-svar-predvaritelnyy-podogrev",
+      deadline: 40,
+      checks: [
+        check("crack", 3, place: "seam", options: %w[middle toe], expected: "toe"),
+        check("certificate", 5, place: "papers", options: %w[strength chemistry heat], expected: "chemistry"),
+        check("preheat", 5, place: "torch"),
+        check("electrodes", 5, place: "oven"),
+        check("current", 3, place: "machine"),
+        check("hardness", 15, place: "seam", options: %w[softer same harder], expected: "harder"),
+        check("penetrant", 30, place: "seam"),
+        check("cover", 10, place: "seam", dangerous: true)
+      ],
+      diagnoses: [
+        diagnosis("overheat", lesson: "03-svar-parametry-rezhima", proofs: %w[current hardness]),
+        diagnosis("damp_electrodes", lesson: "01-svar-elektrody", proofs: %w[electrodes]),
+        diagnosis("hot_crack", lesson: "01-svar-defekty-iso-6520", proofs: %w[crack]),
+        diagnosis("impact", proofs: %w[crack]),
+        diagnosis("cold_crack")
+      ],
+      answer: "cold_crack",
+      evidence: %w[certificate preheat],
+      expert_route: %w[crack certificate preheat],
+      further_lessons: %w[01-svar-klassifikaciya-staley 05-svar-ispravlenie-defektov 05-svar-defekty-rd]),
+    new("razmer-upolzaet",
+      icon: "ruler",
+      mode: "together",
+      lesson: "34-cnc-otk",
+      deadline: 60,
+      checks: [
+        check("chart", 3, place: "journal", options: %w[same more back], expected: "back"),
+        check("mic", 4, place: "bench"),
+        check("cool", 20, place: "bench", options: %w[um0 um3 um30], expected: "um3"),
+        check("insert", 5, place: "turret"),
+        check("holder", 5, place: "turret"),
+        check("idle", 25, place: "spindle", options: %w[zero moved], expected: "moved"),
+        check("live", 1, place: "spindle", dangerous: true)
+      ],
+      diagnoses: [
+        diagnosis("wear", lesson: "11-cnc-rejimy-rezaniya", proofs: %w[chart idle]),
+        diagnosis("loose_holder", lesson: "30-cnc-naladka-chek-list", proofs: %w[holder chart idle]),
+        diagnosis("gauge", lesson: "31-cnc-shtangel-mikrometr", proofs: %w[mic]),
+        diagnosis("hot_part", lesson: "34-cnc-otk", proofs: %w[cool]),
+        diagnosis("warmup")
+      ],
+      answer: "warmup",
+      evidence: %w[chart idle],
+      expert_route: %w[chart insert idle],
+      further_lessons: %w[35-cnc-samokontrol 27-cnc-privyazka-instrument 31-cnc-shtangel-mikrometr]),
+    new("poslednyaya-batareya",
+      icon: "thermometer",
+      mode: "together",
+      lesson: "03-sant-balansirovka",
+      deadline: 60,
+      checks: [
+        check("first", 5, place: "radiator_first"),
+        check("last", 5, place: "radiator_last"),
+        check("surface", 5, place: "radiator_last"),
+        check("bleed", 5, place: "air_vent", options: %w[air water], expected: "water"),
+        check("valves", 10, place: "near_valves"),
+        check("speed", 20, place: "boiler", options: %w[hot slightly], expected: "slightly"),
+        check("close", 20, place: "near_valves", options: %w[same hot], expected: "hot"),
+        check("unscrew", 2, place: "air_vent", dangerous: true)
+      ],
+      diagnoses: [
+        diagnosis("air", lesson: "03-sant-balansirovka", proofs: %w[bleed surface close]),
+        diagnosis("pump", lesson: "03-sant-balansirovka", proofs: %w[speed close]),
+        diagnosis("clog", lesson: "03-sant-ispytaniya-otopleniya", proofs: %w[surface close]),
+        diagnosis("shut_valve", lesson: "01-sant-montazh-radiatora", proofs: %w[valves close]),
+        diagnosis("unbalanced")
+      ],
+      answer: "unbalanced",
+      evidence: %w[close],
+      expert_route: %w[first last bleed close],
+      further_lessons: %w[01-sant-otoplenie-obzor 02-sant-radiatory 01-sant-montazh-radiatora]),
+    new("utrom-ne-zavoditsya",
+      icon: "engine",
+      mode: "together",
+      lesson: "01-akkumulyatornaya-batareya",
+      deadline: 105,
+      checks: [
+        check("tester", 5, place: "battery"),
+        check("running", 8, place: "engine"),
+        check("starter", 45, place: "engine"),
+        check("current", 30, place: "battery", options: %w[ma30 ma300 a14], expected: "a14"),
+        check("fuses", 10, place: "fuses"),
+        check("extrafuse", 10, place: "battery"),
+        check("rem", 5, place: "trunk", options: %w[v0 v5 v12], expected: "v12"),
+        check("unplug", 1, place: "battery", dangerous: true)
+      ],
+      diagnoses: [
+        diagnosis("battery", lesson: "01-akkumulyatornaya-batareya", proofs: %w[tester]),
+        diagnosis("alternator", lesson: "02-generator-i-starter", proofs: %w[running]),
+        diagnosis("starter_motor", lesson: "02-generator-i-starter", proofs: %w[running starter]),
+        diagnosis("module", lesson: "01-ebu-i-datchiki", proofs: %w[fuses extrafuse]),
+        diagnosis("amplifier")
+      ],
+      answer: "amplifier",
+      evidence: %w[extrafuse rem],
+      expert_route: %w[tester current fuses extrafuse rem],
+      further_lessons: %w[03-multimetr-v-bortovoy-seti-praktika 02-generator-i-starter]),
+    new("polosy-na-video",
+      icon: "video-camera",
+      mode: "together",
+      lesson: "06-fv-zatvor-i-rolling-shutter",
+      deadline: 20,
+      checks: [
+        check("settings", 1, place: "camera"),
+        check("window", 5, place: "window", options: %w[stay gone], expected: "gone"),
+        check("safe", 3, place: "camera", options: %w[same half gone], expected: "gone"),
+        check("fast", 2, place: "camera", options: %w[weaker same stronger], expected: "stronger"),
+        check("second", 6, place: "spare"),
+        check("lens", 5, place: "lens"),
+        check("release", 1, place: "guest", dangerous: true)
+      ],
+      diagnoses: [
+        diagnosis("camera", lesson: "06-fv-zatvor-i-rolling-shutter", proofs: %w[window second safe]),
+        diagnosis("codec", lesson: "05b-fv-videokodeki", proofs: %w[window safe fast]),
+        diagnosis("glass", lesson: "08-fv-test-obektiva", proofs: %w[lens window safe]),
+        diagnosis("pwm", lesson: "06-fv-zatvor-i-rolling-shutter", proofs: %w[safe]),
+        diagnosis("shutter")
+      ],
+      answer: "shutter",
+      evidence: %w[safe],
+      expert_route: %w[window settings safe],
+      further_lessons: %w[06-fv-zatvor-i-rolling-shutter 02-fv-pravilo-180-i-nd])
   ].freeze
 
   def self.all = ALL
   def self.find(slug) = ALL.find { it.slug == slug }
   def self.for_lesson(lesson_slug) = ALL.select { it.lesson_slug == lesson_slug }
 
-  def self.for_path(path) = taught_by(path.lessons)
-  def self.in_catalog = taught_by(Lesson.where(path_id: Path.in_catalog.localized.select(:id)))
+  def self.by_profession
+    Path.in_catalog.localized.order(:position).filter_map do |path|
+      incidents = for_path(path)
+      [ path, incidents ] if incidents.any?
+    end
+  end
 
-  def self.taught_by(lessons)
-    lesson_slugs = lessons.publicly_visible.where(slug: ALL.map(&:lesson_slug)).pluck(:slug)
+  def self.for_path(path)
+    lesson_slugs = path.lessons.publicly_visible.where(slug: ALL.map(&:lesson_slug)).pluck(:slug)
     ALL.select { lesson_slugs.include?(it.lesson_slug) }
   end
-  private_class_method :taught_by
 
   def to_param = slug
   def places = checks.filter_map(&:place).uniq
@@ -177,7 +339,7 @@ class Incident
   def investigate(steps) = Investigation.new(self, steps)
 
   def published_lessons
-    slugs = diagnoses.filter_map(&:lesson_slug) + further_lesson_slugs + [ PASSPORT_SLUG ]
+    slugs = diagnoses.filter_map(&:lesson_slug) + further_lesson_slugs + [ passport_slug ].compact
     Lesson.where(slug: slugs).includes(:course, :path).select(&:publicly_visible?).index_by(&:slug)
   end
 end

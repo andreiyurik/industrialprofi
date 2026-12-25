@@ -60,10 +60,20 @@ class ProjectsControllerTest < ActionDispatch::IntegrationTest
 
     get projects_path
     assert_select ".incident-feature a.btn[href=?]", incident_path(Incident.all.first)
-    assert_select ".incident-showcase .incident-card", Incident.for_lesson(Incident.all.first.lesson_slug).size - 1
+    assert_select ".incident-showcase .incident-card", false
 
     get projects_path(difficulty: "beginner")
     assert_select ".incident-showcase", false
+  end
+
+  test "the showcase takes one callout from each profession and names the profession" do
+    lessons(:pteep).update!(slug: Incident.find("uroven-propal").lesson_slug)
+    paths(:welder).lessons.publicly_visible.first.update!(slug: Incident.find("treshchina-nautro").lesson_slug)
+
+    get projects_path
+    assert_select ".incident-feature", text: /#{Incident.find("uroven-propal").title}/
+    assert_select ".incident-showcase .incident-card", 1
+    assert_select ".incident-card[href=?]", incident_path("treshchina-nautro"), text: /#{paths(:welder).title}/
   end
 
   test "callouts stay hidden while no public lesson teaches them" do

@@ -1,8 +1,9 @@
-<%# locals: (incidents:) -%>
+<%# locals: (incidents:, professions: {}) -%>
 <ul class="incident-list" role="list">
   <% incidents.each do |incident| %>
     <li>
       <%= link_to incident_path(incident), class: "panel panel--hover incident-card", rel: "nofollow" do %>
+        <% if professions[incident] %><span class="incident-card__text"><%= professions[incident] %></span><% end %>
         <span class="incident-card__title"><%= icon_tag incident.icon %> <%= incident.title %></span>
         <span class="badge badge--marker"><%= t("incidents.modes.#{incident.mode}") %></span>
         <span class="incident-card__text"><%= incident.tagline %></span>

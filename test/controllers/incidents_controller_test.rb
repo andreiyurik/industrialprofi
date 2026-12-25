@@ -65,6 +65,28 @@ class IncidentsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".translation_missing", false
   end
 
+  test "every callout opens and ends without missing texts in both languages" do
+    Incident.all.product(%i[ru en]).each do |incident, locale|
+      route = incident.expert_checks.flat_map { |check| [ check.key, ("#{check.key}:#{check.expected}" if check.predictable?) ].compact }
+
+      [ [], incident.checks.map(&:key).first(1), route + [ incident.answer ], [ incident.answer ] ].each do |steps|
+        get incident_path(incident, locale:, steps:)
+        assert_response :success
+        assert_no_match(/translation missing/i, response.body, "#{incident.slug} #{locale} #{steps}")
+      end
+    end
+  end
+
+  test "only the pump station callouts link to the station passport" do
+    lessons(:pteep).update!(slug: Incident::PASSPORT_SLUG)
+
+    get incident_path("nasos-stoit")
+    assert_select ".incident__call a[href=?]", lesson_path(Incident::PASSPORT_SLUG)
+
+    get incident_path("uzo-i-chaynik")
+    assert_select ".incident__call a", false
+  end
+
   test "unknown incident is a 404" do
     get incident_path("nope")
     assert_response :not_found

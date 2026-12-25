@@ -14,7 +14,7 @@
     <div class="panel incident__call">
       <p><%= @incident.t("call") %></p>
       <p class="incident__hint">
-        <% if (passport = @lessons[Incident::PASSPORT_SLUG]) %>
+        <% if (passport = @lessons[@incident.passport_slug]) %>
           <%= link_to t("incidents.passport"), lesson_path(passport) %>
         <% end %>
       </p>

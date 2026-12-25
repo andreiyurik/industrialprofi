@@ -1,0 +1,113 @@
+en:
+  incidents:
+    polosy-na-video:
+      title: "Bands on the video"
+      permit: "First a trial take on the working settings, then the interview."
+      tagline: "The light looks steady, but dark bands crawl across the interview footage. The guest is waiting."
+      call: "Hey, we've got two answers recorded and there are dark bands crawling over them. The office light looks steady to me. The guest can wait twenty minutes, no longer."
+      goal: "Where do the bands come from?"
+      guess: "The diagnosis is right, but so far it is a guess. A trial take under the same lamps at a different shutter speed proves it."
+      cause: "The office lamps pulse 100 times a second: on 50 Hz mains one period lasts 10 ms. A 1/60 s exposure (16.7 ms) holds 1.67 periods, so the rows of the frame get different amounts of light. At 30 fps each new frame starts a third of a period later, so the bands crawl. 1/50 s holds exactly 2 periods and 1/100 s exactly 1: every row gets the same light."
+      silence_title: "Why it is easy to miss"
+      silence: "The eye does not notice 100 pulses a second, and faint bands get lost on a small camera screen. Before recording, shoot a trial take on your working settings and view it magnified."
+      expert:
+        window: "Without the lamps the same camera records clean. So I look at the light and the settings."
+        settings: "30 frames and 1/60: by the 180° rule that is as it should be. But the light here comes from lamps."
+        safe: "Same camera, same lamps, I changed only the shutter speed and the bands are gone. Found it."
+      repair:
+        - "Set the shutter to 1/50 or 1/100 and reset the exposure with the aperture or ISO."
+        - "While the guest is still here, record both answers again."
+        - "View the new takes magnified, from start to end. No bands means the guest can go."
+      outcomes:
+        dangerous:
+          title: "Callout over: the guest has gone"
+          lead: "In the edit a deflicker filter weakened the bands, but they stayed on the face and the wall. The guest has gone, and there is nothing to reshoot today."
+        out_of_time:
+          title: "Out of time: the guest left"
+          lead: "%{minutes} min spent. Let's see where the time went."
+      checks:
+        settings:
+          label: "Open the recording settings on the camera"
+          tag: "30 fps, 1/60"
+          reading: "Manual mode: 30 fps, shutter 1/60."
+        window:
+          label: "Switch off the lamps and shoot a take by the window"
+          tag: "no bands"
+          reading: "Same 30 fps and 1/60, light from the window only. No bands."
+          predict:
+            question: "Lamps off, same camera and settings. What happens to the bands by the window?"
+            options:
+              stay: "They stay"
+              gone: "They disappear"
+            notes:
+              stay: "That would be so if the camera, lens or codec made the bands on their own. But they went away with the lamps."
+              gone: "Same camera and settings, no bands. They only appear under these lamps."
+        safe:
+          label: "Shoot takes at 1/50 and 1/100 under the lamps"
+          tag: "no bands"
+          reading: "No bands at 1/50 or at 1/100. The frame is darker at 1/100."
+          predict:
+            question: "Lamps on, you change only the shutter: 1/50, then 1/100. What happens to the bands?"
+            options:
+              same: "They stay at both"
+              half: "Gone at 1/50, still there at 1/100"
+              gone: "Gone at both"
+            notes:
+              same: "That would be so if the shutter speed made no difference. But the bands went away at both."
+              half: "1/100 s is 10 ms, exactly one flicker period on 50 Hz mains. That is already enough."
+              gone: "20 ms and 10 ms are 2 and 1 flicker periods. Every row gets the same light."
+        fast:
+          label: "Shorten the shutter to 1/200 and shoot a take"
+          tag: "harder bands"
+          reading: "The frame is darker and the bands have much more contrast."
+          predict:
+            question: "Lamps on, you set the shutter to 1/200. What happens to the bands?"
+            options:
+              weaker: "They get fainter"
+              same: "They stay the same"
+              stronger: "They get harder"
+            notes:
+              weaker: "A short shutter removes motion blur, not bands. It catches only part of a pulse, so rows differ more."
+              same: "The bands depend on the shutter: at 1/200 they have more contrast."
+              stronger: "1/200 s is 5 ms, half a flicker period. Some rows get the bright part, others the dim one."
+        second:
+          label: "Shoot on the second camera: 30 fps, 1/60, same lamps"
+          tag: "bands"
+          reading: "The second camera shows the same dark bands, crawling too."
+        lens:
+          label: "Fit another lens and shoot a take"
+          tag: "bands"
+          reading: "With another lens at 30 fps and 1/60 the bands are still there."
+        release:
+          label: "Let the guest go and remove the bands in the edit"
+          tag: "guest gone"
+          reading: "The guest said goodbye and left. Both answers are recorded with bands."
+      diagnoses:
+        camera:
+          label: "The camera is faulty"
+          why: "Not proven yet. See whether the bands repeat on another camera or under other light."
+          after:
+            window: "By the window this camera records clean on the same settings. It works."
+            second: "The second camera bands the same way. The first one is not broken."
+            safe: "This camera records clean under the same lamps at 1/50 and 1/100. It works."
+        codec:
+          label: "The codec or memory card damages the picture"
+          why: "Not proven yet. See whether the bands depend on the light and the shutter with the same recording setup."
+          after:
+            window: "By the window: same codec, same card, no bands."
+            safe: "Same codec and card, yet no bands at 1/50 or 1/100."
+            fast: "The bands change with the shutter speed. They appear before the frame reaches the codec."
+        glass:
+          label: "The lens is to blame"
+          why: "Not proven yet. Shoot with other glass or under other light."
+          after:
+            lens: "Another lens gives the same bands. The glass is not the cause."
+            window: "By the window there are no bands with this very lens."
+            safe: "Same lens, yet no bands at 1/50 or 1/100."
+        pwm:
+          label: "The lamps flicker in a way no shutter speed can fix"
+          why: "Not proven yet: some LEDs do behave like that. Try other shutter speeds under these lamps."
+          after:
+            safe: "No bands at 1/50 or 1/100. A shutter speed does fix these lamps: they pulse 100 times a second."
+        shutter:
+          label: "The shutter speed does not suit this light"

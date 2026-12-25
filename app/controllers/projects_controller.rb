@@ -19,11 +19,11 @@ class ProjectsController < ApplicationController
     scope = scope.where(difficulty: @selected_difficulty) if @selected_difficulty
     scope = scope.where(id: Current.user.lesson_bookmarks.select(:lesson_id)) if @saved_only
 
-    @incidents = @selected_difficulty || @saved_only ? [] : Incident.in_catalog
+    @callouts = @selected_difficulty || @saved_only ? [] : Incident.by_profession.sort_by { |path, _| path == @focus_path ? 0 : 1 }
 
     if Current.user.nil?
       last_change = [ scope.maximum(:updated_at), @paths.maximum(:updated_at), Course.where(path_id: @paths.select(:id)).maximum(:updated_at) ].compact.max
-      fresh_when etag: [ scope.count, last_change, @incidents.map { [ it.slug, it.title, it.tagline ] } ], last_modified: last_change
+      fresh_when etag: [ scope.count, last_change, @callouts.map { |path, incidents| [ path.title, incidents.map { [ it.slug, it.title, it.tagline ] } ] } ], last_modified: last_change
       return if performed?
     end
 

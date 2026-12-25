@@ -1,0 +1,114 @@
+en:
+  incidents:
+    poslednyaya-batareya:
+      title: "The last radiator"
+      tagline: "The first radiators are hot, the last is barely warm. The owner wants a stronger pump."
+      call: "The radiator in the far bedroom is barely warm, but the ones by the boiler are too hot to touch. I have bled it already, so fit a stronger pump: I leave in an hour."
+      goal: "Why is the last radiator not heating?"
+      guess: "You named the right cause, but so far it is a guess: you have not checked what happens to the last radiator with the near ones shut."
+      cause: "The system is not balanced. The valves on all radiators are equally open, and the path through the near ones is shorter and easier. That is where most of the water goes. The first radiator cools the water by only 7 °C, the last by 18 °C: several times less water flows through it."
+      silence_title: "Why a stronger pump does not fix it"
+      silence: "A stronger pump pushes more water through every branch, but it splits almost the same way. On speed three the last radiator gained just a couple of degrees. You get more noise and a bigger power bill, and the imbalance stays."
+      expert:
+        first: "Hot, and the water hardly cools: plenty flows through it."
+        last: "The water arrives cooled and cools a lot more. It looks like little gets here."
+        bleed: "No air, the radiator is full of water."
+        close: "I shut the near ones and the far one heated up. The radiator, pipes and pump are fine: the neighbours were taking the water."
+      repair:
+        - "Close down the balancing valves on the near radiators: the first one the most, each next one less. Leave the last one open. Write down every valve position in turns."
+        - "After each change give the system 20–30 minutes, measure flow and return on every radiator and adjust."
+        - "Check on a fully warm system: the last radiator is hot, the first ones have not gone cold, and the flow-to-return drop is similar on all five."
+      outcomes:
+        dangerous:
+          title: "Callout over: hot water on the floor"
+          lead: "The screw came out of the air vent and hot water hit the wall. You cannot put it back against the jet. By the time you shut both radiator valves, the floor was flooded and your hand scalded."
+        out_of_time:
+          title: "Time is up: the owner has to leave"
+          lead: "%{minutes} min spent. Let us see where the time went."
+      checks:
+        first:
+          label: "Measure flow and return on the first radiator"
+          tag: "64/57 °C"
+          reading: "Flow 64 °C, return 57 °C."
+        last:
+          label: "Measure flow and return on the last radiator"
+          tag: "50/32 °C"
+          reading: "Flow 50 °C, return 32 °C."
+        surface:
+          label: "Run a thermometer over the whole last radiator"
+          tag: "no cold spots"
+          reading: "46 °C at the top, 33 °C at the bottom. Even across the width, no cold spots."
+        bleed:
+          label: "Stop the pump, put on gloves, hold a mug under the air vent and open it a quarter turn"
+          tag: "water"
+          reading: "No hiss, water comes at once. The screw is closed, the pump is running again."
+          predict:
+            question: "What will come out of the air vent on the last radiator?"
+            options:
+              air: "Air for a good while first"
+              water: "Water at once"
+            notes:
+              air: "There is no air left here: the owner bled it and no more has collected."
+              water: "The radiator is full of water to the top."
+        valves:
+          label: "Check the shut-off and balancing valves on all radiators"
+          tag: "all open"
+          reading: "On all five radiators the shut-off and balancing valves are fully open."
+        speed:
+          label: "Switch the pump to speed three and wait"
+          tag: "speed III"
+          tag_radiator_last: "III: 52/35 °C"
+          reading: "After 20 minutes the last radiator shows flow 52 °C, return 35 °C. The pump got noisy. Speed set back to two."
+          predict:
+            question: "The pump was on speed two. What happens to the last radiator on speed three?"
+            options:
+              hot: "It gets as hot as the first"
+              slightly: "It warms by a couple of degrees"
+            notes:
+              hot: "The pump moves more, but the last radiator gets little of the extra."
+              slightly: "A little more water, nothing else. Still far from the first radiator."
+        close:
+          label: "Shut the balancing valves on the three near radiators and wait"
+          tag: "3 shut"
+          tag_radiator_last: "then 62/52 °C"
+          reading: "After 20 minutes the last radiator shows flow 62 °C, return 52 °C. The valves were reopened as before."
+          predict:
+            question: "The three near radiators are shut, pump and boiler run as before. What happens to the last one?"
+            options:
+              same: "Hardly any change"
+              hot: "It gets hot"
+            notes:
+              same: "That would be so if water could not get through the radiator or its pipes. But it can."
+              hot: "As soon as the near ones were shut, far more water went through the last one."
+        unscrew:
+          label: "Take the air vent screw right out to clear air and dirt"
+          tag: "jet"
+          reading: "The screw came right out, hot water is jetting from the hole."
+      diagnoses:
+        air:
+          label: "Air in the last radiator"
+          why: "The owner says he bled it, but that is not proven yet. Open the air vent or run a thermometer over the radiator."
+          after:
+            bleed: "Water comes from the vent at once: there is no air at the top."
+            surface: "With trapped air the top would be cold. It is 46 °C there, with no cold spots."
+            close: "With the near ones shut the radiator reached 62/52 °C. Trapped air would have prevented that."
+        pump:
+          label: "The pump is too weak"
+          why: "Not proven yet. See what changes at a higher speed, or when the same pump heats only the far radiators."
+          after:
+            speed: "Speed three added just a couple of degrees. Power is not the problem."
+            close: "The same pump at the same speed heated the last radiator to 62/52 °C. It has head enough."
+        clog:
+          label: "The last radiator is full of sludge"
+          why: "Not proven yet. Look for cold spots on the radiator and check whether it can heat without its neighbours."
+          after:
+            surface: "Sludge usually shows as a cold patch at the bottom. The radiator is evenly warm."
+            close: "With the near ones shut the radiator reached 62/52 °C: water passes through it freely."
+        shut_valve:
+          label: "A valve on the last radiator is partly shut"
+          why: "Not proven yet. See how the valves are set."
+          after:
+            valves: "Both valves on the last radiator are fully open."
+            close: "Nobody touched the last radiator's valves, and it reached 62/52 °C."
+        unbalanced:
+          label: "The near radiators take the water: no balancing"
