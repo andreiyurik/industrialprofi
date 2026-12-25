@@ -1,54 +1,67 @@
-<%# locals: (caption: nil) -%>
+<%# locals: (caption: nil, uid: "d") -%>
 <% scope = "diagrams.asu_loop_sheet" %>
 <%= render layout: "diagrams/figure", locals: { slug: "asu-loop-sheet", caption: caption } do %>
   <div class="diagram__stage">
-    <svg class="diagram__art" viewBox="0 0 480 672" role="img" aria-label="<%= t("alt", scope: scope) %>">
-      <text class="asul-strong" x="8" y="20"><%= t("field", scope: scope) %></text>
-      <rect class="art-ink art-body" x="50" y="32" width="380" height="82" rx="6" />
-      <text class="asul-strong" x="240" y="56" text-anchor="middle"><%= t("sensor", scope: scope) %></text>
-      <text x="240" y="78" text-anchor="middle"><%= t("range", scope: scope) %></text>
-      <text x="116" y="106" text-anchor="end">1 (+)</text>
-      <text x="364" y="106">2 (−)</text>
-      <path class="art-wire" d="M130 114V210M350 114V210" />
-      <text x="240" y="166" text-anchor="middle"><%= t("cable14", scope: scope) %></text>
-      <rect class="art-ink art-body" x="50" y="210" width="380" height="58" rx="6" />
-      <text class="asul-strong" x="240" y="244" text-anchor="middle"><%= t("jb", scope: scope) %></text>
-      <text x="144" y="244">5</text>
-      <text x="336" y="244" text-anchor="end">6</text>
-      <path class="art-wire" d="M130 268V350M350 268V350" />
-      <text x="240" y="314" text-anchor="middle"><%= t("cable27", scope: scope) %></text>
-      <path class="art-far" d="M8 326H112M148 326H332M368 326H472" />
-      <text class="asul-strong" x="8" y="344"><%= t("cabinet", scope: scope) %></text>
-      <rect class="art-ink art-body" x="50" y="350" width="380" height="58" rx="6" />
-      <text class="asul-strong" x="240" y="384" text-anchor="middle"><%= t("strip", scope: scope) %></text>
-      <text x="144" y="384">X2:1</text>
-      <text x="336" y="384" text-anchor="end">X2:2</text>
-      <path class="art-wire" d="M130 408V458M350 408V458" />
-      <rect class="art-ink art-body" x="24" y="458" width="188" height="132" rx="6" />
-      <text x="130" y="482" text-anchor="middle">+24 <%= t("v", scope: scope) %></text>
-      <text class="asul-strong" x="36" y="518"><%= t("psu", scope: scope) %></text>
-      <text x="200" y="562" text-anchor="end">0 <%= t("v", scope: scope) %></text>
-      <rect class="art-ink art-body" x="268" y="458" width="188" height="132" rx="6" />
-      <text x="350" y="482" text-anchor="middle">AI0 +</text>
-      <text class="asul-strong" x="280" y="518"><%= t("ai", scope: scope) %></text>
-      <text class="asul-dim" x="280" y="538"><%= t("rack", scope: scope) %></text>
-      <text x="280" y="562">AI0 −</text>
-      <path class="art-wire" d="M212 556H268" />
-      <path class="art-dots" d="M130 458V408M130 350V268M130 210V114M350 114V210M350 268V350M350 408V458M268 556H212" />
-      <circle class="asul-term" cx="130" cy="114" r="6" />
-      <circle class="asul-term" cx="350" cy="114" r="6" />
-      <circle class="asul-term" cx="130" cy="210" r="6" />
-      <circle class="asul-term" cx="350" cy="210" r="6" />
-      <circle class="asul-term" cx="130" cy="268" r="6" />
-      <circle class="asul-term" cx="350" cy="268" r="6" />
-      <circle class="asul-term" cx="130" cy="350" r="6" />
-      <circle class="asul-term" cx="350" cy="350" r="6" />
-      <circle class="asul-term" cx="130" cy="408" r="6" />
-      <circle class="asul-term" cx="350" cy="408" r="6" />
-      <rect class="art-quiet" x="24" y="606" width="432" height="58" rx="6" />
-      <text class="asul-strong" x="240" y="630" text-anchor="middle"><%= t("scale", scope: scope) %></text>
-      <text class="asul-dim" x="240" y="652" text-anchor="middle"><%= t("current", scope: scope) %></text>
+    <svg class="diagram__art" viewBox="0 0 480 640" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="asul-zone" x="6" y="6" width="468" height="322" rx="10" />
+      <rect class="asul-zone" x="6" y="342" width="468" height="292" rx="10" />
+      <text class="asul-strong" x="20" y="30"><%= t("field", scope: scope) %></text>
+      <text class="asul-strong" x="20" y="366"><%= t("cabinet", scope: scope) %></text>
+      <path class="asul-pipe" d="M150 26H330" /><path class="art-ink" d="M240 26V44" />
+      <rect class="art-ink art-body" x="120" y="62" width="240" height="72" rx="14" />
+      <circle class="art-ink art-body" cx="240" cy="68" r="24" />
+      <path class="art-quiet" d="M224 68H228M252 68H256M240 52V56" />
+      <path class="asul-needle" d="M240 68V52" />
+      <text class="asul-strong" x="240" y="112" text-anchor="middle"><%= t("sensor", scope: scope) %></text>
+      <text class="asul-dim" x="240" y="129" text-anchor="middle"><%= t("range", scope: scope) %></text>
+      <path class="asul-wire" d="M140 500V134" /><path class="asul-wire" d="M340 134V500" />
+      <path class="asul-wire" d="M140 560V590H340V560" />
+      <path class="art-dots" d="M140 500V134" /><path class="art-dots" d="M340 134V500" /><path class="art-dots" d="M340 560V590H140V560" />
+      <path class="asul-arrow" d="M132 272L140 256L148 272Z" />
+      <path class="asul-arrow" d="M132 180L140 164L148 180Z" />
+      <path class="asul-arrow" d="M332 164L340 180L348 164Z" />
+      <path class="asul-arrow" d="M332 256L340 272L348 256Z" />
+      <path class="asul-arrow" d="M248 582L232 590L248 598Z" />
+      <circle class="asul-term" cx="140" cy="220" r="7" />
+      <circle class="asul-term" cx="340" cy="220" r="7" />
+      <circle class="asul-term" cx="140" cy="420" r="7" />
+      <circle class="asul-term" cx="340" cy="420" r="7" />
+      <circle class="asul-term" cx="140" cy="134" r="7" />
+      <circle class="asul-term" cx="340" cy="134" r="7" />
+      <text x="122" y="140" text-anchor="end">1 (+)</text><text x="358" y="140">2 (−)</text>
+      <text class="asul-strong" x="122" y="218" text-anchor="end">JB-3 : 5</text><text class="asul-strong" x="358" y="218">JB-3 : 6</text>
+      <text class="asul-dim" x="122" y="237" text-anchor="end"><%= t("box", scope: scope) %></text><text class="asul-dim" x="358" y="237"><%= t("box", scope: scope) %></text>
+      <text class="asul-strong" x="122" y="418" text-anchor="end">X2:1</text><text class="asul-strong" x="358" y="418">X2:2</text>
+      <text class="asul-dim" x="122" y="437" text-anchor="end"><%= t("strip", scope: scope) %></text><text class="asul-dim" x="358" y="437"><%= t("strip", scope: scope) %></text>
+      <text class="asul-dim" x="240" y="188" text-anchor="middle"><%= t("cable14", scope: scope) %></text>
+      <text class="asul-dim" x="240" y="312" text-anchor="middle"><%= t("cable27", scope: scope) %></text>
+      <g class="asul-read asul-read--v0"><text class="asul-bar" x="240" y="244" text-anchor="middle">0 <%= t("bar", scope: scope) %></text><text class="asul-big" x="240" y="280" text-anchor="middle">4 <%= t("ma", scope: scope) %></text></g>
+      <g class="asul-read asul-read--v5"><text class="asul-bar" x="240" y="244" text-anchor="middle">5 <%= t("bar", scope: scope) %></text><text class="asul-big" x="240" y="280" text-anchor="middle">12 <%= t("ma", scope: scope) %></text></g>
+      <g class="asul-read asul-read--v10"><text class="asul-bar" x="240" y="244" text-anchor="middle">10 <%= t("bar", scope: scope) %></text><text class="asul-big" x="240" y="280" text-anchor="middle">20 <%= t("ma", scope: scope) %></text></g>
+      <rect class="art-ink art-body" x="40" y="500" width="170" height="60" rx="8" />
+      <rect class="art-ink art-body" x="270" y="500" width="170" height="60" rx="8" />
+      <text class="asul-strong" x="125" y="526" text-anchor="middle"><%= t("psu", scope: scope) %></text><text x="125" y="548" text-anchor="middle">+24 <%= t("v", scope: scope) %></text>
+      <text class="asul-strong" x="355" y="526" text-anchor="middle"><%= t("ai", scope: scope) %></text><text x="355" y="548" text-anchor="middle"><%= t("channel", scope: scope) %></text>
+      <circle class="asul-term" cx="140" cy="500" r="7" /><circle class="asul-term" cx="340" cy="500" r="7" />
+      <text x="128" y="585" text-anchor="end">0 <%= t("v", scope: scope) %></text><text x="352" y="585">AI0 −</text>
+      <text class="asul-dim" x="240" y="622" text-anchor="middle"><%= t("rack", scope: scope) %></text>
+      <circle class="asul-badge" cx="62" cy="500" r="13" /><text class="asul-num" x="62" y="505" text-anchor="middle">1</text>
+      <circle class="asul-badge" cx="26" cy="418" r="13" /><text class="asul-num" x="26" y="423" text-anchor="middle">2</text>
+      <circle class="asul-badge" cx="26" cy="218" r="13" /><text class="asul-num" x="26" y="223" text-anchor="middle">3</text>
+      <circle class="asul-badge" cx="100" cy="84" r="13" /><text class="asul-num" x="100" y="89" text-anchor="middle">4</text>
+      <circle class="asul-badge" cx="456" cy="218" r="13" /><text class="asul-num" x="456" y="223" text-anchor="middle">5</text>
+      <circle class="asul-badge" cx="456" cy="418" r="13" /><text class="asul-num" x="456" y="423" text-anchor="middle">6</text>
+      <circle class="asul-badge" cx="418" cy="500" r="13" /><text class="asul-num" x="418" y="505" text-anchor="middle">7</text>
     </svg>
   </div>
-  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("pick", scope: scope) %>">
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asul-v0" name="<%= uid %>-asul" class="asul-v0"> 0 <%= t("bar", scope: scope) %></label>
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asul-v5" name="<%= uid %>-asul" class="asul-v5" checked> 5 <%= t("bar", scope: scope) %></label>
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asul-v10" name="<%= uid %>-asul" class="asul-v10"> 10 <%= t("bar", scope: scope) %></label>
+  </div>
+  <p class="diagram__phases">
+    <span class="art-phase asul-read asul-read--v0"><%= t("say_v0", scope: scope) %></span>
+    <span class="art-phase asul-read asul-read--v5"><%= t("say_v5", scope: scope) %></span>
+    <span class="art-phase asul-read asul-read--v10"><%= t("say_v10", scope: scope) %></span>
+  </p>
 <% end %>

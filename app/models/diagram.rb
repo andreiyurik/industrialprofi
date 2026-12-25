@@ -121,7 +121,6 @@ class Diagram
     elk-acceptance-tests
     elk-switch-phase
     asu-hart
-    asu-loop-sheet
     asu-terminal-diagram
     asu-hot-standby
     asu-fbd-rs
