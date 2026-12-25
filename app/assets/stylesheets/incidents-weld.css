@@ -1,0 +1,137 @@
+.station__art.wd {
+  --wd-steel: color-mix(in oklab, oklch(var(--lch-action)) 14%, color-mix(in oklab, var(--color-always-white) 55%, var(--color-always-black)));
+  --wd-dark: color-mix(in oklab, oklch(var(--lch-action)) 22%, var(--color-always-black) 72%);
+  --wd-light: color-mix(in oklab, var(--wd-steel) 35%, var(--color-always-white));
+
+  .wd-wall { fill: color-mix(in oklab, oklch(var(--lch-action)) 24%, var(--color-always-black)); }
+  .wd-seams { fill: none; opacity: 0.07; stroke: var(--color-always-white); stroke-width: 1.5; }
+  .wd-floor { fill: color-mix(in oklab, var(--color-always-white) 30%, transparent); }
+  .wd-sky { fill: color-mix(in oklab, oklch(var(--lch-action)) 45%, var(--color-always-white)); }
+  .wd-dawn { fill: color-mix(in oklab, oklch(var(--lch-signal)) 35%, var(--color-always-white)); }
+  .wd-sun { fill: oklch(var(--lch-hivis)); }
+  .wd-yard { fill: color-mix(in oklab, var(--wd-steel) 45%, var(--wd-dark)); }
+  .wd-gate, .wd-frame { fill: none; stroke: var(--wd-light); stroke-width: 3; }
+  .wd-gate { stroke: var(--wd-dark); }
+  .wd-car__body { fill: var(--color-always-white); stroke: var(--wd-dark); stroke-width: 1.5; }
+  .wd-car__glass { fill: var(--wd-dark); }
+  .wd-wheel { fill: var(--color-always-black); stroke: var(--wd-light); stroke-width: 2; }
+  .wd-hub { fill: var(--wd-light); }
+  .wd-title { fill: var(--color-always-white); font-size: 17px; font-weight: 700; }
+
+  .wd-stand { fill: none; stroke: color-mix(in oklab, var(--wd-steel) 70%, var(--color-always-black)); stroke-linecap: round; stroke-width: 6; }
+  .wd-stand__top, .wd-trolley__frame { fill: var(--wd-steel); }
+  .wd-trolley__frame { fill: none; stroke: var(--wd-steel); stroke-linejoin: round; stroke-width: 7; }
+  .wd-steel, .wd-lug, .wd-bead { stroke: var(--wd-dark); stroke-linejoin: round; stroke-width: 1.5; }
+  .wd-steel--top { fill: var(--wd-steel); }
+  .wd-steel--front { fill: color-mix(in oklab, var(--wd-steel) 48%, var(--wd-dark)); }
+  .wd-steel--side { fill: color-mix(in oklab, var(--wd-steel) 28%, var(--wd-dark)); }
+  .wd-edge { stroke: var(--wd-light); stroke-width: 2; }
+  .wd-lug { fill: color-mix(in oklab, var(--wd-steel) 78%, var(--color-always-white)); }
+  .wd-lug--side { fill: color-mix(in oklab, var(--wd-steel) 50%, var(--wd-dark)); }
+  .wd-lug--side { stroke: none; }
+  .wd-lug--back { stroke: var(--wd-dark); }
+  .wd-hole { fill: color-mix(in oklab, oklch(var(--lch-action)) 24%, var(--color-always-black)); stroke: var(--wd-light); stroke-width: 2.5; }
+  .wd-hole__wall { fill: color-mix(in oklab, var(--wd-steel) 60%, var(--wd-dark)); }
+  .wd-bead { fill: color-mix(in oklab, var(--wd-steel) 55%, var(--wd-dark)); }
+  .wd-ripples { fill: none; stroke: var(--wd-light); stroke-linecap: round; stroke-width: 1.8; }
+  .wd-ripples--big { stroke-width: 4; }
+  .wd-fresh { fill: none; stroke: oklch(var(--lch-signal)); stroke-linecap: round; stroke-width: 6; opacity: 0.6; }
+  .wd-developer { fill: var(--color-always-white); opacity: 0.8; }
+  .wd-penetrant { fill: none; stroke: color-mix(in oklab, oklch(var(--lch-red)) 85%, var(--color-always-black)); stroke-linecap: round; stroke-linejoin: round; stroke-width: 6; }
+  .wd-penetrant--big { stroke-width: 11; }
+  .wd-crack, .wd-new, .wd-old { fill: none; stroke: var(--color-always-black); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.8; }
+  .wd-glint { fill: none; stroke: var(--wd-light); stroke-width: 2; }
+  .wd-crack--big { stroke-width: 4.5; }
+  .wd-paint { fill: color-mix(in oklab, oklch(var(--lch-green)) 30%, var(--wd-steel)); stroke: var(--wd-light); stroke-width: 1.5; }
+  .wd-old { stroke-dasharray: 3 5; stroke-width: 2; }
+  .wd-new { stroke-width: 3.5; }
+  .wd-dent { fill: var(--color-always-white); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .wd-circle { fill: none; stroke: var(--color-always-white); stroke-dasharray: 14 4; stroke-linecap: round; stroke-width: 2.5; }
+  .wd-chalk { fill: var(--color-always-white); font-size: 14px; font-weight: 600; }
+  .wd-tick { fill: none; stroke: var(--color-always-white); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+  .wd-leader { stroke: var(--color-always-white); stroke-width: 2; }
+  .wd-rim { fill: none; stroke: var(--color-always-white); stroke-width: 5; }
+
+  .wd-heat__core { stop-color: oklch(var(--lch-signal)); stop-opacity: 1; }
+  .wd-heat__edge { stop-color: oklch(var(--lch-signal)); stop-opacity: 0; }
+  .wd-mat { fill: color-mix(in oklab, oklch(var(--lch-signal)) 35%, var(--wd-dark)); stroke: var(--wd-light); stroke-width: 1.5; }
+  .wd-element { fill: none; stroke: oklch(var(--lch-hivis)); stroke-linecap: round; stroke-width: 3; }
+  .wd-lead { fill: none; stroke: var(--wd-light); stroke-width: 2.5; }
+
+  .wd-bench { fill: var(--color-subtle-light); stroke: var(--color-subtle-dark); stroke-width: 1.5; }
+  .wd-shelf { fill: none; stroke: var(--color-subtle); stroke-width: 3; }
+  .wd-board { fill: color-mix(in oklab, oklch(var(--lch-signal)) 30%, var(--wd-dark) 40%); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .wd-paper { fill: var(--color-always-white); stroke: var(--wd-dark); stroke-width: 1.5; }
+  .wd-clip { fill: var(--wd-steel); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .wd-print, .wd-table { fill: none; stroke: var(--wd-steel); stroke-width: 1.5; }
+  .wd-print { stroke-width: 2.5; }
+  .wd-stamp { fill: none; stroke: oklch(var(--lch-action)); stroke-width: 1.5; }
+  .wd-string { fill: none; stroke: var(--color-subtle-dark); stroke-width: 1.5; }
+  .wd-pencil { stroke: oklch(var(--lch-hivis)); stroke-linecap: round; stroke-width: 6; }
+  .wd-pencil__tip { stroke: var(--color-ink); stroke-linecap: round; stroke-width: 3; }
+
+  .wd-cylinder { fill: color-mix(in oklab, oklch(var(--lch-red)) 62%, var(--wd-dark)); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .wd-cylinder__shine { stroke: var(--color-always-white); stroke-linecap: round; stroke-width: 5; opacity: 0.25; }
+  .wd-collar { fill: none; stroke: color-mix(in oklab, oklch(var(--lch-red)) 62%, var(--wd-dark)); stroke-linejoin: round; stroke-width: 4; }
+  .wd-brass { fill: color-mix(in oklab, oklch(var(--lch-hivis)) 60%, var(--wd-dark)); stroke: var(--color-always-black); stroke-width: 1.2; }
+  .wd-gauge, .wd-dial { fill: var(--color-always-white); stroke: var(--wd-dark); stroke-width: 2.5; }
+  .wd-needle { fill: none; stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 2; }
+  .wd-chain { stroke: var(--color-subtle-dark); stroke-dasharray: 7 2; stroke-linecap: round; stroke-width: 4; }
+  .wd-hose, .wd-lead-cable { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 4; }
+  .wd-grip { stroke: color-mix(in oklab, oklch(var(--lch-action)) 60%, var(--wd-dark)); stroke-linecap: round; stroke-width: 12; }
+  .wd-neck { stroke: var(--wd-steel); stroke-linecap: round; stroke-width: 6; }
+  .wd-nozzle { fill: var(--wd-steel); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+
+  .wd-oven { fill: var(--wd-steel); stroke: var(--color-ink); stroke-width: 2; }
+  .wd-door { fill: color-mix(in oklab, var(--wd-steel) 70%, var(--color-always-white)); stroke: var(--wd-dark); stroke-width: 2; }
+  .wd-handle { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 6; }
+  .wd-lamp { fill: oklch(var(--lch-hivis)); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .wd-electrode { stroke: color-mix(in oklab, var(--color-always-white) 55%, var(--wd-steel)); stroke-linecap: round; stroke-width: 5; }
+  .wd-core { stroke: var(--color-subtle-dark); stroke-linecap: round; stroke-width: 2.5; }
+  .wd-quiver { fill: color-mix(in oklab, oklch(var(--lch-action)) 55%, var(--wd-dark)); stroke: var(--color-ink); stroke-width: 1.5; }
+  .wd-quiver__band { stroke: var(--wd-light); stroke-width: 3; }
+
+  .wd-welder { fill: color-mix(in oklab, oklch(var(--lch-action)) 70%, var(--wd-dark)); stroke: var(--color-ink); stroke-width: 2; }
+  .wd-display { fill: var(--color-always-black); stroke: var(--wd-light); stroke-width: 1.5; }
+  .wd-knob { fill: var(--wd-light); stroke: var(--color-always-black); stroke-width: 3; }
+  .wd-knob__mark { stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 3.5; }
+  .wd-socket { fill: var(--color-always-black); stroke: var(--wd-light); stroke-width: 2.5; }
+  .wd-mouth { fill: var(--color-always-black); stroke: var(--wd-light); stroke-width: 1.5; }
+  .wd-foot { fill: none; stroke: var(--color-ink); stroke-width: 5; }
+  .wd-post { fill: none; stroke: var(--color-subtle-dark); stroke-linejoin: round; stroke-width: 4; }
+  .wd-holder { stroke: color-mix(in oklab, oklch(var(--lch-signal)) 70%, var(--wd-dark)); stroke-linecap: round; stroke-width: 11; }
+  .wd-jaws, .wd-clamp { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 4; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wd-sun { animation: wd-sun 5s ease-in-out infinite alternate; }
+    .wd-lamp { animation: station-blink 2.4s ease-in-out infinite alternate; }
+    .wd-lens { animation: np-appear 0.5s ease-out backwards; }
+    .wd-penetrant { animation: np-appear 1.5s ease-out 0.3s backwards; }
+    .wd-glow { animation: np-appear 1.6s ease-out backwards, wd-breathe 4s ease-in-out 1.6s infinite alternate; }
+    .wd-fresh { animation: wd-draw 2.4s ease-in-out 0.8s backwards, wd-cool 4s ease-in-out 3.2s infinite alternate; stroke-dasharray: 100; }
+    .wd-element { animation: station-blink 2s ease-in-out infinite alternate; }
+    .wd-trolley { animation: wd-roll 1.4s ease-out backwards; }
+    .wd-paint { animation: np-appear 0.8s ease-out 0.3s backwards; }
+    .wd-new, .wd-new--glint { animation: wd-draw 1.2s ease-in 2.2s backwards; stroke-dasharray: 100; }
+    .wd-car { animation: wd-arrive 2.4s ease-out backwards; }
+  }
+}
+
+.station--weld {
+  span.station__place { display: none; }
+
+  .station__place--seam { --x: 3%; --y: 13%; --w: 94%; --h: 36.5%; }
+  .station__place--papers { --x: 2%; --y: 54.5%; --w: 46.5%; --h: 20.3%; }
+  .station__place--torch { --x: 51.5%; --y: 54.5%; --w: 46.5%; --h: 20.3%; }
+  .station__place--oven { --x: 2%; --y: 77.8%; --w: 46.5%; --h: 21.2%; }
+  .station__place--machine { --x: 51.5%; --y: 77.8%; --w: 46.5%; --h: 21.2%; }
+
+  .station__place--seam .station__name { inset-inline-start: 72%; }
+}
+
+@keyframes wd-sun { to { translate: 0 -4px; } }
+@keyframes wd-breathe { to { opacity: 0.6; } }
+@keyframes wd-draw { from { stroke-dashoffset: 100; } }
+@keyframes wd-cool { to { opacity: 0.3; } }
+@keyframes wd-roll { from { translate: -18px 0; } }
+@keyframes wd-arrive { from { translate: 40px 0; opacity: 0; } }

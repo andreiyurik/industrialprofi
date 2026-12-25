@@ -468,7 +468,7 @@
 
   .station__place--level { --x: 7.7%; --y: 3.9%; --w: 36.5%; --h: 29.6%; }
   .station__place--button { --x: 32.3%; --y: 44.8%; --w: 21.5%; --h: 12%; }
-  .station__place--strip { --x: 12%; --y: 59.6%; --w: 42%; --h: 10.6%; }
+  .station__place--strip { --x: 12%; --y: 59.2%; --w: 42%; --h: 11.6%; }
   .station__place--controller { --x: 12%; --y: 73.8%; --w: 60.5%; --h: 16%; }
   .station__place--contactor { --x: 73.2%; --y: 68%; --w: 25.6%; --h: 21.8%; }
 
@@ -477,6 +477,7 @@
   .station__place--button .station__name,
   .station__place--strip .station__name { inset-inline-start: 100%; translate: 0.25rem -50%; }
   .station__place--button .station__name { inset-block-start: 100%; }
+  .station__place--contactor .station__name { inset-block-start: 116%; }
   .station__place--strip .station__name { inset-block-start: 50%; }
 }
 

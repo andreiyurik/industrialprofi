@@ -1,6 +1,20 @@
 en:
   incidents:
     poslednyaya-batareya:
+      scene:
+        alt: "A winter evening, a house in section: a boiler with its pump and five radiators on a two-pipe system. The near ones are hot, the last one in the bedroom is barely warm."
+        repaired: "The valves of the near radiators are closed down, the last radiator has warmed up."
+        flooded: "Hot water is jetting from the air vent, there is a puddle on the floor."
+        late: "The owner is leaving, the last radiator is still barely warm."
+        flow: "water flow"
+        before: "before"
+        after: "after"
+      places:
+        radiator_first: "First"
+        radiator_last: "Last"
+        air_vent: "Air vent"
+        near_valves: "Valves"
+        boiler: "Boiler"
       title: "The last radiator"
       tagline: "The first radiators are hot, the last is barely warm. The owner wants a stronger pump."
       call: "The radiator in the far bedroom is barely warm, but the ones by the boiler are too hot to touch. I have bled it already, so fit a stronger pump. I leave in an hour, at least tell me what is wrong."

@@ -1,0 +1,135 @@
+.station__art.ht {
+  .ht-sky, .ht-glass { fill: color-mix(in oklab, oklch(var(--lch-action)) 36%, var(--color-always-black)); }
+  .ht-snow, .ht-moon { fill: var(--color-always-white); }
+  .ht-wall { fill: var(--color-subtle-light); stroke: var(--color-subtle-dark); stroke-linejoin: round; stroke-width: 2; }
+  .ht-roof { fill: none; stroke: color-mix(in oklab, oklch(var(--lch-red)) 55%, var(--color-always-black)); stroke-linejoin: round; stroke-width: 9; }
+  .ht-snowcap { fill: none; stroke: var(--color-always-white); stroke-linecap: round; stroke-linejoin: round; stroke-width: 6; }
+  .ht-cellar { fill: var(--color-subtle); opacity: 0.55; }
+  .ht-slab { stroke: var(--color-subtle-dark); stroke-width: 6; }
+  .ht-partition { stroke: var(--color-subtle); stroke-width: 7; }
+  .ht-frost { fill: var(--color-always-white); opacity: 0.75; }
+  .ht-frame { fill: none; stroke: var(--color-always-white); stroke-width: 2; }
+  .ht-glass { stroke: var(--color-always-white); stroke-width: 3; }
+  .ht-sill { stroke: var(--color-subtle-dark); stroke-width: 4; }
+
+  .ht-pipe { fill: none; stroke-linejoin: round; stroke-width: 6; }
+  .ht-pipe--supply { stroke: var(--color-negative); }
+  .ht-pipe--return { stroke: var(--color-link); }
+  .ht-flow { fill: none; stroke: var(--color-always-white); stroke-dasharray: 1 11; stroke-linecap: round; stroke-width: 2.5; }
+  .ht-surge { fill: none; opacity: 0; stroke: oklch(var(--lch-hivis)); stroke-linejoin: round; stroke-width: 3; }
+
+  .ht-radiator {
+    --metal: color-mix(in oklab, oklch(var(--lch-action)) 12%, var(--color-always-white) 78%);
+
+    rect { fill: var(--metal); stroke: color-mix(in oklab, var(--metal) 55%, var(--color-always-black)); stroke-width: 1.2; }
+  }
+  .ht-radiator--hot { --metal: color-mix(in oklab, oklch(var(--lch-red)) 68%, var(--color-always-white)); }
+  .ht-radiator--warm { --metal: color-mix(in oklab, oklch(var(--lch-signal)) 62%, var(--color-always-white)); }
+  .ht-radiator--cool { --metal: color-mix(in oklab, oklch(var(--lch-action)) 22%, var(--color-always-white)); }
+  .ht-collector { stroke: var(--color-subtle-dark); stroke-width: 6; }
+  .ht-heat { fill: none; stroke: var(--color-signal); stroke-linecap: round; stroke-width: 2; }
+  .ht-brass { fill: color-mix(in oklab, oklch(var(--lch-hivis)) 45%, oklch(var(--lch-signal))); stroke: var(--color-always-black); stroke-width: 1.2; }
+  .ht-handle { stroke: var(--color-negative); stroke-linecap: round; stroke-width: 6; }
+  .ht-cap { fill: var(--color-always-white); stroke: var(--color-always-black); stroke-width: 1.2; }
+  .ht-turned { fill: var(--color-always-white); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .ht-slot { stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 3; }
+
+  .ht-leader { stroke: var(--color-ink); stroke-dasharray: 4 3; stroke-width: 1.5; }
+  .ht-leader-dot { fill: none; stroke: var(--color-ink); stroke-width: 1.5; }
+  .ht-lens { fill: var(--color-always-white); stroke: var(--color-subtle-dark); stroke-width: 3; }
+  .ht-zoom-radiator { fill: color-mix(in oklab, oklch(var(--lch-action)) 24%, var(--color-always-white)); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .ht-screw { fill: color-mix(in oklab, var(--color-always-black) 30%, var(--color-always-white)); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .ht-hole { fill: var(--color-always-black); }
+  .ht-key { fill: none; stroke: color-mix(in oklab, var(--color-always-black) 65%, var(--color-always-white)); stroke-linecap: round; stroke-width: 4.5; }
+  .ht-mug { fill: color-mix(in oklab, oklch(var(--lch-action)) 45%, var(--color-always-white)); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .ht-mug-water { stroke: oklch(var(--lch-action)); stroke-width: 4; }
+  .ht-drop { fill: oklch(var(--lch-action)); }
+
+  .ht-boiler { fill: var(--color-always-white); stroke: var(--color-always-black); stroke-width: 2; }
+  .ht-firebox { fill: var(--color-always-black); }
+  .ht-flame { fill: oklch(var(--lch-signal)); stroke: oklch(var(--lch-hivis)); stroke-width: 1.5; transform-box: fill-box; transform-origin: bottom; }
+  .ht-gauge { fill: var(--color-always-white); stroke: var(--color-always-black); stroke-width: 2.5; }
+  .ht-gauge-scale { fill: none; stroke: color-mix(in oklab, var(--color-always-black) 40%, var(--color-always-white)); stroke-dasharray: 2 4; stroke-width: 4; }
+  .ht-needle { stroke: oklch(var(--lch-red)); stroke-linecap: round; stroke-width: 2.5; }
+  .ht-hub { fill: var(--color-always-black); }
+  .ht-pump { fill: color-mix(in oklab, oklch(var(--lch-red)) 60%, var(--color-always-black)); stroke: var(--color-always-black); stroke-width: 2; }
+  .ht-rotor { transform-box: fill-box; transform-origin: center; }
+  .ht-rotor-disc { fill: color-mix(in oklab, var(--color-always-white) 80%, var(--color-always-black)); }
+  .ht-blades { stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 3; }
+  .ht-link { stroke: var(--color-always-black); stroke-width: 3; }
+  .ht-switch { fill: var(--color-always-white); stroke: var(--color-always-black); stroke-width: 2; }
+  .ht-switch-on { fill: var(--color-always-black); }
+  .ht-switch-text { fill: var(--color-always-black); font-size: 15px; font-weight: 700; }
+  .ht-switch-text--on { fill: var(--color-always-white); }
+
+  .ht-board > rect:first-child { fill: var(--color-bg); stroke: var(--color-subtle-dark); stroke-width: 1.5; }
+  .ht-label { font-size: 14px; font-weight: 700; }
+  .ht-bar--before { fill: var(--color-negative); }
+  .ht-bar--last { fill: var(--color-link); }
+  .ht-bar--after { fill: var(--color-positive); }
+  .ht-even { transform-box: fill-box; transform-origin: bottom; }
+
+  .ht-door { fill: color-mix(in oklab, oklch(var(--lch-signal)) 35%, var(--color-always-black)); opacity: 0.75; }
+  .ht-knob { fill: oklch(var(--lch-hivis)); }
+  .ht-legs { stroke: color-mix(in oklab, oklch(var(--lch-action)) 30%, var(--color-always-black)); stroke-width: 11; }
+  .ht-shoes { stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 7; }
+  .ht-sweater { fill: color-mix(in oklab, oklch(var(--lch-green)) 70%, var(--color-always-white)); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .ht-coat { fill: color-mix(in oklab, oklch(var(--lch-action)) 45%, var(--color-always-black)); stroke: var(--color-always-white); stroke-width: 1.5; }
+  .ht-skin, .ht-watch { stroke: var(--color-always-black); stroke-width: 1.5; }
+  .ht-skin { fill: color-mix(in oklab, oklch(var(--lch-signal)) 35%, var(--color-always-white)); }
+  .ht-hair { fill: var(--color-always-black); }
+  .ht-arm { fill: none; stroke: color-mix(in oklab, oklch(var(--lch-green)) 70%, var(--color-always-white)); stroke-linecap: round; stroke-linejoin: round; stroke-width: 8; }
+  .ht-arm--coat { stroke: color-mix(in oklab, oklch(var(--lch-action)) 45%, var(--color-always-black)); }
+  .ht-watch { fill: var(--color-always-white); }
+  .ht-hands, .ht-carkey { fill: none; stroke: var(--color-always-black); stroke-width: 1.5; }
+  .ht-carkey { stroke: var(--color-always-white); stroke-width: 3; }
+  .ht-ring { fill: none; stroke: var(--color-always-white); stroke-width: 2.5; }
+
+  .ht-jet { fill: none; stroke: oklch(var(--lch-action)); stroke-dasharray: 9 3; stroke-linecap: round; stroke-width: 3; }
+  .ht-spray { fill: none; stroke: oklch(var(--lch-action)); stroke-dasharray: 8 7; stroke-linecap: round; stroke-width: 4; }
+  .ht-puddle { fill: oklch(var(--lch-action)); opacity: 0.8; }
+  .ht-ripple { stroke: oklch(var(--lch-action)); stroke-dasharray: 3 5; stroke-linecap: round; stroke-width: 3; }
+  .ht-screw--fallen { stroke-linejoin: round; }
+  .ht-slipper { fill: color-mix(in oklab, oklch(var(--lch-signal)) 60%, var(--color-always-black)); stroke: var(--color-always-black); stroke-width: 1.5; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ht-flow { animation: station-flow 0.9s linear infinite; }
+    .ht-rotor { animation: station-spin 1.4s linear infinite; }
+    .ht-flame { animation: ht-flicker 0.5s ease-in-out infinite alternate; }
+    .ht-snow { animation: ht-snowfall 4s ease-in-out infinite alternate; }
+    .ht-heat { animation: ht-rise 2.4s ease-in-out infinite alternate; }
+    .ht-jet, .ht-spray { animation: station-flow 0.3s linear infinite; }
+    .ht-ripple { animation: station-flow 0.8s linear infinite; }
+    .ht-puddle { animation: ht-spread 4s ease-out backwards; transform-box: fill-box; transform-origin: right bottom; }
+    .ht-needle { transform-origin: 42px 421px; }
+    .ht--flooded .ht-needle { animation: ht-drop-pressure 4s ease-in backwards; }
+    .ht-surge { animation: ht-surge 3.6s ease-in-out 0.3s backwards; }
+    .ht-fill { animation: ht-warm 3s ease-in-out 2.4s backwards; }
+    .ht-heat--late { animation: ht-appear 0.8s ease-in 5s backwards, ht-rise 2.4s ease-in-out 5s infinite alternate; }
+    .ht-even { animation: ht-level 1.4s ease-out 2s backwards; }
+  }
+}
+
+.station--heating {
+  span.station__place { display: none; }
+
+  .station__place--boiler { --x: 0.9%; --y: 68%; --w: 38.6%; --h: 30.8%; }
+  .station__place--radiator_first { --x: 5.2%; --y: 37.2%; --w: 16.6%; --h: 16.9%; }
+  .station__place--near_valves { --x: 19.6%; --y: 54.6%; --w: 43%; --h: 11%; }
+  .station__place--air_vent { --x: 78.2%; --y: 13.9%; --w: 19.9%; --h: 16.2%; }
+  .station__place--radiator_last { --x: 78.6%; --y: 37.2%; --w: 20.2%; --h: 18%; }
+
+  .station__place--near_valves .station__name { inset-block-start: 100%; }
+  .station__place--boiler .station__name { inset-inline-start: 30%; }
+  .station__place--radiator_last .station__name { inset-block-start: 50%; }
+}
+
+@keyframes ht-flicker { from { scale: 1 0.82; } }
+@keyframes ht-snowfall { to { translate: 0 6px; } }
+@keyframes ht-rise { from { opacity: 0.35; translate: 0 3px; } }
+@keyframes ht-appear { from { opacity: 0; } }
+@keyframes ht-spread { from { scale: 0.15 0.5; } }
+@keyframes ht-drop-pressure { from { rotate: 130deg; } }
+@keyframes ht-surge { from { opacity: 0.95; stroke-width: 16; } 40% { opacity: 0.95; stroke-width: 16; } to { opacity: 0; stroke-width: 3; } }
+@keyframes ht-warm { from { opacity: 0; } }
+@keyframes ht-level { from { scale: 1 0.3; } }

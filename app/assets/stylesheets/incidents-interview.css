@@ -1,0 +1,145 @@
+.station__art.iv {
+  --iv-dark: color-mix(in oklab, var(--color-always-black) 82%, var(--color-always-white));
+  --iv-metal: color-mix(in oklab, var(--color-always-black) 55%, var(--color-always-white));
+  --iv-edge: color-mix(in oklab, var(--color-ink) 45%, transparent);
+  --iv-jacket: color-mix(in oklab, oklch(var(--lch-action)) 70%, var(--color-always-black));
+
+  .iv-wall { fill: var(--color-subtle-light); }
+  .iv-floor { fill: color-mix(in oklab, var(--color-subtle) 65%, var(--color-subtle-light)); }
+  .iv-skirting { stroke: var(--color-disabled); stroke-width: 3; }
+  .iv-daylight { fill: var(--color-always-white); opacity: 0.18; }
+  .iv-glow { fill: var(--color-always-white); opacity: 0.16; }
+  .iv-fixture { fill: var(--iv-metal); }
+  .iv-lamp { fill: color-mix(in oklab, oklch(var(--lch-hivis)) 22%, var(--color-always-white)); }
+  .iv-clock { fill: var(--color-always-white); stroke: var(--iv-dark); stroke-width: 4; }
+  .iv-clock-ticks, .iv-hand { fill: none; stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 2.5; }
+  .iv-hand--hour { stroke-width: 3.5; }
+  .iv-pin { fill: var(--color-always-black); }
+  .iv-frame, .iv-sill { fill: var(--color-always-white); stroke: var(--iv-metal); stroke-width: 2; }
+  .iv-sky { fill: color-mix(in oklab, oklch(var(--lch-action)) 35%, var(--color-always-white)); }
+  .iv-city { fill: color-mix(in oklab, oklch(var(--lch-action)) 60%, var(--color-always-white)); }
+  .iv-mullion { fill: none; stroke: var(--color-always-white); stroke-width: 6; }
+  .iv-blind { fill: color-mix(in oklab, oklch(var(--lch-orange)) 18%, var(--color-always-white)); }
+  .iv-slats, .iv-cord { fill: none; stroke: var(--iv-metal); stroke-width: 1.5; }
+  .iv-shelf, .iv-tabletop, .iv-stool { fill: color-mix(in oklab, oklch(var(--lch-orange)) 60%, var(--color-always-black)); }
+  .iv-bracket, .iv-table-leg { fill: none; stroke: var(--iv-metal); stroke-linejoin: round; stroke-width: 4; }
+  .iv-strap, .iv-bag-strap { fill: none; stroke: color-mix(in oklab, oklch(var(--lch-orange)) 75%, var(--color-always-black)); stroke-linecap: round; stroke-width: 5; }
+  .iv-body, .iv-barrel, .iv-hood, .iv-cap, .iv-head, .iv-mount, .iv-monitor { fill: var(--iv-dark); stroke: var(--iv-edge); stroke-width: 1.5; }
+  .iv-barrel { fill: color-mix(in oklab, var(--color-always-black) 90%, var(--color-always-white)); }
+  .iv-dial { fill: var(--iv-metal); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .iv-knurl { fill: none; stroke: var(--iv-metal); stroke-width: 2; }
+  .iv-glass { fill: color-mix(in oklab, oklch(var(--lch-action)) 55%, var(--color-always-white)); }
+  .iv-mount-ring { fill: var(--color-disabled); }
+  .iv-rim { fill: var(--iv-dark); stroke: var(--iv-metal); stroke-width: 2.5; }
+  .iv-shine { fill: none; stroke: var(--color-always-white); stroke-linecap: round; stroke-width: 2; }
+  .iv-off { fill: var(--color-always-black); }
+  .iv-leg { fill: none; stroke: var(--iv-metal); stroke-linecap: round; stroke-width: 7; }
+  .iv-handle { stroke: var(--iv-dark); stroke-linecap: round; stroke-width: 7; }
+  .iv-buttons { stroke: var(--iv-metal); stroke-linecap: round; stroke-width: 4; }
+  .iv-rec { fill: var(--color-negative); }
+
+  .iv-shot-wall { fill: color-mix(in oklab, oklch(var(--lch-orange)) 16%, var(--color-always-white)); }
+  .iv-shot-board { fill: color-mix(in oklab, oklch(var(--lch-action)) 35%, var(--color-always-white)); stroke: var(--color-always-white); stroke-width: 3; }
+  .iv-shot-leaf { fill: color-mix(in oklab, oklch(var(--lch-green)) 80%, var(--color-always-black)); }
+  .iv-shot-pot { fill: color-mix(in oklab, oklch(var(--lch-orange)) 70%, var(--color-always-black)); }
+  .iv-shot-chair, .iv-chair, .iv-chair-seat { fill: color-mix(in oklab, oklch(var(--lch-green)) 45%, var(--color-always-black)); stroke: var(--iv-edge); stroke-width: 1.5; }
+  .iv-chair-seat { fill: color-mix(in oklab, oklch(var(--lch-green)) 65%, var(--color-always-black)); }
+  .iv-chair-leg { fill: none; stroke: var(--iv-metal); stroke-linecap: round; stroke-width: 5; }
+  .iv-jacket { fill: var(--iv-jacket); }
+  .iv-arm, .iv-sleeve-edge { fill: none; stroke: var(--iv-jacket); stroke-linejoin: round; stroke-width: 14; }
+  .iv-sleeve-edge { stroke: color-mix(in oklab, var(--iv-jacket) 55%, var(--color-always-white)); stroke-width: 17; }
+  .iv-cuff, .iv-watch-band { fill: none; stroke: var(--color-always-white); stroke-width: 4; }
+  .iv-watch-band { stroke: var(--color-always-black); stroke-width: 5; }
+  .iv-shirt { fill: var(--color-always-white); }
+  .iv-trousers { fill: var(--iv-metal); }
+  .iv-shoe { fill: var(--iv-dark); stroke: var(--iv-edge); }
+  .iv-skin { fill: color-mix(in oklab, oklch(var(--lch-orange)) 55%, var(--color-always-white)); }
+  .iv-hair { fill: color-mix(in oklab, oklch(var(--lch-orange)) 30%, var(--color-always-black)); }
+  .iv-face { fill: none; stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 2.5; }
+  .iv-mouth { fill: var(--color-always-white); stroke-width: 2; }
+  .iv-mic { fill: var(--color-always-black); stroke: var(--color-always-white); stroke-width: 1; }
+  .iv-foam { fill: var(--color-always-black); }
+  .iv-cable { fill: none; stroke: var(--color-always-black); stroke-width: 1.8; }
+  .iv-watch { fill: var(--color-always-white); stroke: var(--color-always-black); stroke-width: 2.5; }
+  .iv-watch-hand { fill: none; stroke: var(--color-always-black); stroke-width: 1.5; }
+  .iv-water { fill: oklch(var(--lch-action)); opacity: 0.55; }
+  .iv-tumbler { fill: none; stroke: var(--color-ink); stroke-width: 1.5; }
+  .iv-bag { fill: color-mix(in oklab, oklch(var(--lch-action)) 30%, var(--color-always-black)); stroke: var(--iv-edge); stroke-width: 1.5; }
+  .iv-bag-flap { fill: none; stroke: var(--iv-metal); stroke-width: 2; }
+
+  .iv-stop { stop-color: var(--color-always-black); }
+  .iv-band { fill: url("#iv-band"); }
+  .iv-bands { opacity: 0.42; }
+  .iv-bands--hard { opacity: 0.72; }
+  .iv-bands--small { opacity: 0.6; }
+  .iv-fade { opacity: 0; }
+  .iv-cool { fill: oklch(var(--lch-action)); opacity: 0.16; }
+  .iv-dim { fill: var(--color-always-black); opacity: 0.32; }
+  .iv-split { stroke: var(--color-always-white); stroke-width: 3; }
+  .iv-osd { fill: var(--color-always-black); opacity: 0.8; }
+  .iv-osd-text { fill: var(--color-always-white); font-size: 14px; font-weight: 700; }
+
+  .iv-doorway { fill: color-mix(in oklab, oklch(var(--lch-action)) 25%, var(--color-always-black)); stroke: var(--color-disabled); stroke-width: 3; }
+  .iv-door { fill: color-mix(in oklab, oklch(var(--lch-orange)) 45%, var(--color-always-black)); }
+  .iv-knob { fill: var(--color-always-white); }
+  .iv-coat { fill: color-mix(in oklab, oklch(var(--lch-orange)) 70%, var(--color-always-black)); }
+  .iv-coat-line { fill: none; stroke: color-mix(in oklab, oklch(var(--lch-orange)) 35%, var(--color-always-black)); stroke-width: 2.5; }
+  .iv-chair-moved { translate: -42px 0; }
+
+  .iv-bubble { fill: var(--color-always-white); stroke: var(--color-positive); stroke-width: 2.5; }
+  .iv-dot { fill: var(--color-always-black); }
+  .iv-card { fill: var(--color-bg); stroke: var(--color-disabled); stroke-width: 1.5; }
+  .iv-card-text { fill: var(--color-ink); font-size: 14px; font-weight: 700; }
+  .iv-card-text--bad { fill: var(--color-negative); }
+  .iv-card-text--good { fill: var(--color-positive); }
+  .iv-wave { fill: none; stroke: var(--color-ink); stroke-width: 2.5; }
+  .iv-edge { fill: none; stroke: var(--color-disabled); stroke-dasharray: 3 3; }
+  .iv-span { fill: none; stroke-width: 3.5; }
+  .iv-span--bad { stroke: var(--color-negative); }
+  .iv-span--good { stroke: var(--color-positive); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .iv-bands { animation: iv-crawl 6s linear infinite; }
+    .iv-bands--small { animation-name: iv-crawl-small; }
+    .iv-fade { animation: iv-out 2.6s ease-in-out 0.8s backwards; }
+    .iv-arm--watch { animation: iv-glance 9s ease-in-out infinite; }
+    .iv-head-guest { animation: iv-nod 9s ease-in-out infinite; }
+    .iv-mouth { animation: iv-talk 1.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: top; }
+    .iv-speech { animation: iv-appear 0.6s ease-out 2.8s backwards; }
+    .iv-dot { animation: iv-dot 1.8s ease-in-out infinite alternate; }
+    .iv-dot:nth-of-type(2) { animation-delay: 0.3s; }
+    .iv-dot:nth-of-type(3) { animation-delay: 0.6s; }
+    .iv-inset { animation: iv-appear 0.6s ease-out 2s backwards; }
+    .iv-leaving { animation: iv-appear 0.8s ease-out backwards; }
+  }
+
+  &.iv--solved .iv-head-guest, &.iv--solved .iv-arm--watch { animation: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &.iv--window .iv-lamp { animation: iv-lamps-off 5s ease-in-out; }
+    &.iv--window .iv-glow { animation: iv-glow-off 5s ease-in-out; }
+  }
+}
+
+.station--interview {
+  span.station__place { display: none; }
+
+  .station__place--window { --x: 2.7%; --y: 11%; --w: 26.8%; --h: 30.6%; }
+  .station__place--spare { --x: 31.4%; --y: 24.8%; --w: 29.6%; --h: 17.4%; }
+  .station__place--guest { --x: 66.4%; --y: 25.5%; --w: 33%; --h: 49.8%; }
+  .station__place--camera { --x: 2.7%; --y: 42.6%; --w: 63%; --h: 40.2%; }
+  .station__place--lens { --x: 66.4%; --y: 77.8%; --w: 33%; --h: 18.6%; }
+
+  .station__place--camera .station__name { inset-block-start: 100%; inset-inline-start: 34%; }
+}
+
+@keyframes iv-crawl { to { translate: 0 40px; } }
+@keyframes iv-crawl-small { to { translate: 0 16px; } }
+@keyframes iv-out { from { opacity: 1; } }
+@keyframes iv-glance { 0%, 62%, 92%, 100% { translate: 0 0; } 70%, 84% { translate: 0 -8px; } }
+@keyframes iv-nod { 0%, 62%, 92%, 100% { translate: 0 0; } 70%, 84% { translate: -2px 4px; } }
+@keyframes iv-talk { to { scale: 1 0.35; } }
+@keyframes iv-appear { from { opacity: 0; } }
+@keyframes iv-dot { to { opacity: 0.25; } }
+@keyframes iv-lamps-off { 12%, 70% { fill: var(--color-disabled); } }
+@keyframes iv-glow-off { 12%, 70% { opacity: 0; } }

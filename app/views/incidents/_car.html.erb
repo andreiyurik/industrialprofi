@@ -1,0 +1,251 @@
+<%# locals: (incident:, investigation:) -%>
+<% solved = investigation.solved? %>
+<% broke = investigation.dangerous? %>
+<% left = investigation.out_of_time? %>
+<% finished = investigation.finished? %>
+<% read = ->(key) { investigation.read?(key) } %>
+<% wire = read.("extrafuse") || solved %>
+<% boot = read.("rem") || solved %>
+<% state = solved ? "solved" : broke ? "dangerous" : left ? "left" : nil %>
+<% tags = investigation.checks.select { investigation.revealed?(it) }.map { incident.t("checks.#{it.key}.tag") } %>
+<% alt = [ incident.t("scene.alt"),
+     (incident.t("scene.#{state}") if state),
+     (incident.t("scene.read", list: tags.join("; ")) if tags.any?) ].compact.join(" ") %>
+<svg class="<%= class_names("station__art cr", "cr--running": solved, "cr--broke": broke) %>" viewBox="0 0 440 510" role="img" aria-label="<%= alt %>">
+  <defs>
+    <linearGradient id="cr-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop class="cr-sky-top" offset="0" />
+      <stop class="cr-sky-low" offset="1" />
+    </linearGradient>
+  </defs>
+
+  <rect fill="url(#cr-sky)" x="2" y="2" width="436" height="258" rx="14" />
+  <circle class="cr-sun" cx="404" cy="196" r="20" />
+  <path class="cr-far" d="M2 214l26 -10 22 6 34 -16 30 14 46 -8 40 12 52 -18 38 14 44 -6 36 10 34 -14 34 6V240H2Z" />
+  <path class="cr-snow" d="M2 236Q90 228 180 234T438 232V246Q438 260 424 260H16Q2 260 2 246Z" />
+  <g class="cr-flakes">
+    <circle cx="30" cy="60" r="2" /><circle cx="96" cy="30" r="1.6" /><circle cx="150" cy="86" r="1.6" />
+    <circle cx="176" cy="24" r="2" /><circle cx="240" cy="108" r="1.4" /><circle cx="300" cy="16" r="1.4" />
+    <circle cx="372" cy="112" r="1.8" /><circle cx="424" cy="70" r="1.6" /><circle cx="54" cy="132" r="1.4" />
+  </g>
+  <text class="cr-clock" x="18" y="34"><%= incident.t(left ? "scene.late" : "scene.clock") %></text>
+
+  <% if left %>
+    <g class="cr-steps">
+      <ellipse cx="42" cy="252" rx="5" ry="2.5" /><ellipse cx="56" cy="247" rx="5" ry="2.5" />
+      <ellipse cx="72" cy="253" rx="5" ry="2.5" /><ellipse cx="88" cy="248" rx="5" ry="2.5" />
+    </g>
+    <g class="cr-owner">
+      <path class="cr-legs" d="M18 220 11 240M20 220 27 241" />
+      <path class="cr-coat" d="M12 199Q19 194 24 200L27 222H12Z" />
+      <path class="cr-legs" d="M16 204 9 219" />
+      <circle cx="17" cy="189" r="7" />
+      <path d="M9 186Q17 175 25 186Z" />
+    </g>
+  <% end %>
+
+  <ellipse class="cr-shadow" cx="228" cy="243" rx="200" ry="6" />
+
+  <g transform="translate(14 6) scale(0.96)">
+    <g class="cr-bay">
+      <rect x="50" y="170" width="24" height="16" rx="3" />
+      <rect x="78" y="160" width="42" height="22" rx="6" />
+      <circle cx="90" cy="159" r="5" />
+      <rect x="124" y="160" width="16" height="16" rx="3" />
+    </g>
+    <path class="cr-rod" d="M52 182 84 104" />
+    <path class="cr-lid" d="M145 164 138 154 74 76Q70 72 66 76L64 79Q62 83 66 87L134 166Z" />
+    <path class="cr-lid-edge" d="M68 80 138 162" />
+
+    <path class="cr-body" d="M24 222Q18 214 20 200Q20 186 34 181Q76 170 142 164L188 122Q196 115 212 114Q252 110 292 118Q304 121 312 128L350 154 406 155Q421 157 422 170L425 196Q428 215 419 222H368A36 36 0 0 0 296 222H132A36 36 0 0 0 60 222Z" />
+    <path class="cr-glass" d="M153 162 192 126Q198 121 212 120L230 120 232 162Z" />
+    <path class="cr-glass" d="M241 120Q272 118 292 123Q300 125 308 131L338 154Q340 160 332 161L242 162Z" />
+    <path class="cr-glint" d="M172 156 205 126M186 157 213 133M262 156 292 128" />
+    <path class="cr-frost" d="M155 161 176 141Q175 153 185 154Q190 160 202 161ZM230 161 216 161Q223 154 221 148Q228 147 230 138ZM243 160 243 143Q247 151 254 151Q255 159 266 160ZM337 159 318 160Q326 155 324 148Q332 150 332 140Z" />
+    <path class="cr-crystals" d="M168 140v10M163 145h10M217 130v8M213 134h8M254 134v8M250 138h8M312 146v8M308 150h8" />
+    <path class="cr-roof-snow" d="M192 119Q200 108 214 110Q252 105 292 113Q306 117 310 126Q298 119 288 119Q250 113 214 116Q200 116 192 119Z" />
+    <path class="cr-seam" d="M146 170Q142 196 150 222M236 164V222M332 164Q330 190 318 204M24 200H62M370 200H424" />
+    <path class="cr-crease" d="M62 188Q200 176 400 180" />
+    <path class="cr-sill" d="M132 214H296V222H132Z" />
+    <path class="cr-handle" d="M212 180h16M306 180h16" />
+    <path class="cr-mirror" d="M150 164q-4 -14 8 -14l8 3q2 8 -4 11z" />
+    <path class="cr-bumper" d="M20 202H44L58 222H28Q18 218 20 202ZM424 200H404L384 222H418Q430 216 424 200Z" />
+    <path class="<%= class_names("cr-head", "cr-head--on": solved) %>" d="M22 190Q26 182 46 180L50 192 22 196Z" />
+    <path class="cr-tail" d="M408 164Q420 164 422 176L423 188H406Z" />
+
+    <% if boot %>
+      <path class="cr-opening" d="M350 155 408 156 404 172 362 170Z" />
+      <g class="cr-amp">
+        <rect x="370" y="146" width="32" height="14" rx="2" />
+        <path d="M376 146v14M382 146v14M388 146v14M394 146v14" />
+      </g>
+      <g transform="rotate(-58 350 155)">
+        <path class="cr-body" d="M350 153 408 153Q418 155 420 164L412 163 350 161Z" />
+      </g>
+    <% end %>
+
+    <% [ 96, 332 ].each do |x| %>
+      <circle class="cr-arch" cx="<%= x %>" cy="218" r="33" />
+      <circle class="cr-tyre" cx="<%= x %>" cy="218" r="29" />
+      <circle class="cr-rim" cx="<%= x %>" cy="218" r="18" />
+      <path class="cr-spokes" d="M<%= x %> 203V233M<%= x - 14 %> 213 <%= x + 14 %> 223M<%= x - 9 %> 230 <%= x + 9 %> 206" />
+      <circle class="cr-hub" cx="<%= x %>" cy="218" r="5" />
+    <% end %>
+  </g>
+
+  <% if solved %>
+    <path class="cr-beam" d="M35 186 3 174V214L35 194Z" />
+    <g class="cr-exhaust">
+      <circle class="cr-puff cr-puff--1" cx="430" cy="230" r="6" />
+      <circle class="cr-puff cr-puff--2" cx="431" cy="229" r="7" />
+      <circle class="cr-puff cr-puff--3" cx="429" cy="229" r="8" />
+    </g>
+  <% end %>
+
+  <% if boot || broke %>
+    <rect class="cr-bubble" x="178" y="6" width="256" height="96" rx="10" />
+    <path class="cr-tail-line" d="<%= boot ? "M396 102 391 144" : "M186 102 178 150" %>" />
+  <% end %>
+
+  <% if broke %>
+    <g transform="<%= "translate(124 40) scale(0.4) translate(-306 -44)" if boot %>">
+      <rect class="cr-dash" x="190" y="16" width="232" height="56" rx="24" />
+      <circle class="cr-gauge" cx="230" cy="44" r="20" />
+      <circle class="cr-gauge" cx="382" cy="44" r="20" />
+      <path class="cr-needle" d="M230 44 217 56M382 44 369 56" />
+      <% [ 270, 288, 306, 324, 342 ].each do |x| %><circle class="cr-warn" cx="<%= x %>" cy="44" r="6" /><% end %>
+    </g>
+    <text class="<%= class_names("cr-alarm", "cr-alarm--sky": boot) %>" x="<%= boot ? 124 : 306 %>" y="<%= boot ? 72 : 94 %>" text-anchor="middle"><%= incident.t("scene.dark") %></text>
+  <% end %>
+
+  <% if boot %>
+    <g class="cr-sleep">
+      <path class="cr-amp-fins" d="M200 24H326V54H200Z" />
+      <path class="cr-ribs" d="M212 24v30M224 24v30M236 24v30M248 24v30M260 24v30M272 24v30M284 24v30M296 24v30" />
+      <circle class="<%= class_names("cr-led", "cr-led--on": !solved) %>" cx="313" cy="39" r="6" />
+      <rect class="cr-strip" x="200" y="54" width="126" height="22" rx="3" />
+      <% [ 218, 262, 308 ].each do |x| %><circle class="cr-screw" cx="<%= x %>" cy="65" r="6" /><path class="cr-slot" d="M<%= x - 4 %> 65h8" /><% end %>
+      <text class="cr-mark" x="218" y="93" text-anchor="middle">+12</text>
+      <text class="cr-mark cr-mark--rem" x="262" y="93" text-anchor="middle">REM</text>
+      <text class="cr-mark" x="308" y="93" text-anchor="middle">GND</text>
+    </g>
+    <path class="cr-supply" d="M218 65H184V100" />
+    <path class="cr-ground-wire" d="M308 65 336 90V100" />
+    <% if solved %>
+      <path class="cr-remote" d="M262 65V48Q262 16 290 16H340Q352 16 356 28" />
+      <rect class="cr-radio" x="348" y="26" width="76" height="30" rx="4" />
+      <circle class="cr-knob" cx="361" cy="41" r="6" />
+      <rect class="cr-radio-screen" x="374" y="34" width="42" height="14" rx="2" />
+      <text class="cr-mark" x="386" y="69" text-anchor="middle"><%= incident.t("scene.radio") %></text>
+      <text class="cr-zzz" x="330" y="34">z<tspan dx="1" dy="-7">z</tspan></text>
+      <%= render "incidents/chip", x: 386, y: 87, width: 86, text: incident.t("scene.rem_off"), step: 2 %>
+    <% else %>
+      <rect class="cr-box" x="352" y="14" width="72" height="52" rx="6" />
+      <circle class="cr-cone" cx="388" cy="40" r="20" />
+      <circle class="cr-dome" cx="388" cy="40" r="7" />
+      <path class="cr-jumper" d="M218 65C220 46 260 46 262 65" />
+      <circle class="cr-node" cx="218" cy="65" r="3.5" />
+      <circle class="cr-node" cx="262" cy="65" r="3.5" />
+      <% if read.("rem") %>
+        <%= render "incidents/chip", x: 386, y: 85, width: 92, text: incident.t("checks.rem.tag") %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <rect class="st-cabinet" x="4" y="266" width="432" height="240" rx="12" />
+  <text class="cr-caption" x="424" y="286" text-anchor="end"><%= incident.t("scene.under") %></text>
+
+  <path class="cr-cable cr-cable--plus" d="M128 366H150Q160 366 160 378V455H174" />
+  <% if broke %>
+    <path class="cr-cable cr-cable--minus" d="M46 346Q48 318 36 318H22V338" />
+    <rect class="cr-clip" x="40" y="338" width="13" height="10" rx="2" transform="rotate(25 46 343)" />
+    <path class="cr-spark" d="M66 352 56 344M70 344V332M60 358H48" />
+  <% else %>
+    <path class="cr-cable cr-cable--minus" d="M66 364V330Q66 318 54 318H22V338" />
+  <% end %>
+  <circle class="cr-screw" cx="22" cy="343" r="7" />
+
+  <% if wire %>
+    <path class="cr-extra" d="M132 364C136 330 142 298 164 298H436" />
+    <rect class="cr-holder" x="184" y="290" width="34" height="16" rx="5" />
+    <path class="cr-holder-seam" d="M201 290v16" />
+  <% end %>
+
+  <rect class="cr-post" x="59" y="362" width="14" height="12" rx="2" />
+  <rect class="cr-post cr-post--plus" x="121" y="362" width="14" height="12" rx="2" />
+  <rect class="cr-battery" x="44" y="372" width="106" height="100" rx="6" />
+  <rect class="cr-battery-lid" x="44" y="372" width="106" height="18" rx="4" />
+  <text class="cr-sign" x="84" y="386" text-anchor="middle">−</text>
+  <text class="cr-sign cr-sign--plus" x="110" y="386" text-anchor="middle">+</text>
+  <rect class="cr-sticker" x="56" y="398" width="82" height="42" rx="3" />
+  <path class="cr-stripe" d="M56 404H138" />
+  <text class="cr-sticker-text" x="97" y="426" text-anchor="middle"><%= incident.t("scene.capacity") %></text>
+
+  <path class="cr-block" d="M188 374H288V420L296 426V458L282 470H196L188 458Z" />
+  <path class="cr-ribs" d="M196 384H276M196 396H262M270 464V432" />
+  <rect class="cr-cover" x="192" y="350" width="92" height="26" rx="10" />
+  <path class="cr-ribs" d="M234 356H274M234 363H274M234 370H274" />
+  <rect class="cr-cap" x="204" y="342" width="22" height="12" rx="3" />
+
+  <path class="cr-belt" d="M257.8 456.1 307.7 400.7A13 13 0 0 0 291.3 380.9L227.6 419.5A24 24 0 1 0 257.8 456.1Z" />
+  <circle class="cr-alternator" cx="298" cy="392" r="23" />
+  <path class="cr-vents" d="M298 372v6M298 406v6M278 392h6M312 392h6M284 378l4 4M308 402l4 4M284 406l4 -4M308 382l4 -4" />
+  <g class="cr-spin">
+    <circle class="cr-pulley" cx="298" cy="392" r="11" />
+    <path class="cr-slot" d="M298 384v16M290 392h16" />
+  </g>
+  <g class="cr-spin">
+    <circle class="cr-pulley" cx="240" cy="440" r="22" />
+    <path class="cr-slot" d="M240 422v36M222 440h36" />
+    <circle class="cr-screw" cx="240" cy="440" r="6" />
+  </g>
+
+  <rect class="cr-solenoid" x="172" y="447" width="38" height="17" rx="7" />
+  <rect class="cr-starter" x="166" y="461" width="50" height="28" rx="11" />
+  <path class="cr-ribs" d="M180 463v24M202 463v24" />
+  <circle class="cr-pinion" cx="221" cy="475" r="9" />
+  <circle class="cr-screw" cx="221" cy="475" r="3" />
+  <circle class="cr-screw" cx="174" cy="455" r="5" />
+  <% unless finished || read.("starter") || read.("running") %>
+    <text class="cr-click" x="252" y="494"><%= incident.t("scene.click") %></text>
+  <% end %>
+
+  <path class="cr-fuselid" d="M324 376 332 330Q333 324 340 324H412Q419 324 420 330L426 376Z" />
+  <path class="cr-ribs" d="M340 338H412M338 352H414M336 366H416" />
+  <rect class="cr-fusebox" x="318" y="376" width="112" height="94" rx="7" />
+  <% [ [ 390, %w[red blue yellow green] ], [ 432, %w[blue green red yellow] ] ].each do |y, row| %>
+    <% row.each_with_index do |colour, index| %>
+      <% x = 328 + index * 24 %>
+      <rect class="<%= class_names("cr-fuse", "cr-fuse--#{colour}") %>" x="<%= x %>" y="<%= y %>" width="18" height="28" rx="3" />
+      <path class="cr-fuse-top" d="M<%= x + 3 %> <%= y + 6 %>h4M<%= x + 11 %> <%= y + 6 %>h4M<%= x + 5 %> <%= y + 16 %>q4 8 8 0" />
+    <% end %>
+  <% end %>
+
+  <% if read.("fuses") %>
+    <path class="cr-probe cr-probe--red" d="M363 396 382 358 420 344" />
+    <path class="cr-probe cr-probe--black" d="M355 396 340 358 312 350" />
+    <path class="cr-tip" d="M363 396l-2 8M355 396l2 8" />
+    <%= render "incidents/chip", x: 374, y: 488, width: 102, text: incident.t("checks.fuses.tag") %>
+  <% end %>
+
+  <% if read.("current") %>
+    <circle class="cr-jaw" cx="40" cy="318" r="11" />
+    <rect class="cr-meter" x="10" y="272" width="68" height="36" rx="8" />
+    <%= render "incidents/chip", x: 44, y: 290, width: 56, text: incident.t("checks.current.tag") %>
+  <% end %>
+  <% if read.("extrafuse") %>
+    <%= render "incidents/chip", x: 204, y: 321, width: 124, text: incident.t("checks.extrafuse.tag") %>
+  <% end %>
+  <% if read.("running") %>
+    <%= render "incidents/chip", x: 99, y: 350, width: 60, text: incident.t("checks.running.tag") %>
+  <% end %>
+  <% if broke %>
+    <%= render "incidents/chip", x: 97, y: 492, width: 70, text: incident.t("checks.unplug.tag"), step: 1 %>
+  <% end %>
+  <% if read.("tester") %>
+    <%= render "incidents/chip", x: 97, y: 456, width: 104, text: incident.t("checks.tester.tag") %>
+  <% end %>
+  <% if read.("starter") %>
+    <%= render "incidents/chip", x: 192, y: 494, width: 66, text: incident.t("checks.starter.tag") %>
+  <% end %>
+</svg>

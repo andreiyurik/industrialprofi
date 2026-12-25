@@ -34,6 +34,7 @@ class Incident::Investigation
   def diagnoses = entries.grep(Incident::Diagnosis)
   def verdict = diagnoses.last
   def checked?(key) = checks.any? { it.key == key }
+  def read?(key) = checks.any? { it.key == key && revealed?(it) }
   def remaining_checks = incident.checks - entries
   def remaining_diagnoses = incident.diagnoses - entries
 

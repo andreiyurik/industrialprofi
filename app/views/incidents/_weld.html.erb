@@ -1,0 +1,232 @@
+<%# locals: (incident:, investigation:) -%>
+<% solved = investigation.solved? %>
+<% painted = investigation.dangerous? %>
+<% late = investigation.out_of_time? %>
+<% cracked = investigation.read?("crack") %>
+<% penetrated = investigation.read?("penetrant") %>
+<% state = solved ? "solved" : painted ? "dangerous" : late ? "out_of_time" : nil %>
+<% heard = incident.checks.reject(&:dangerous).select { investigation.read?(it.key) }.map { incident.t("checks.#{it.key}.tag") } %>
+<% alt = [ incident.t("scene.alt"),
+     (incident.t("scene.#{state}") if state),
+     (incident.t("scene.read", list: heard.join("; ")) if heard.any?) ].compact.join(" ") %>
+<% lug = "M150 176V122C150 96 174 82 205 82S260 96 260 122V176Z" %>
+<% crack = "M182 188l8-2 7 2 9-2 8 3 10-3 9 2 11-2 8 1" %>
+<% penetrant_line = "M166 187l9 2 7-1 8-2 7 2 9-2 8 3 10-3 9 2 11-2 8 1 9-2" %>
+<svg class="<%= class_names("station__art wd", "wd--solved": solved, "wd--painted": painted) %>" viewBox="0 0 440 510" role="img" aria-label="<%= alt %>">
+  <defs>
+    <radialGradient id="wd-heat">
+      <stop class="wd-heat__core" offset="0" />
+      <stop class="wd-heat__edge" offset="1" />
+    </radialGradient>
+    <clipPath id="wd-lens"><circle cx="76" cy="104" r="48" /></clipPath>
+  </defs>
+
+  <rect class="wd-wall" x="2" y="2" width="436" height="260" rx="14" />
+  <path class="wd-seams" d="M2 62H292M2 122H438M2 182H438M110 2V62M220 62V122M70 122V182M350 122V182M160 182V252M290 182V252" />
+  <rect class="wd-floor" x="12" y="252" width="416" height="4" rx="2" />
+
+  <rect class="wd-sky" x="300" y="12" width="124" height="48" rx="4" />
+  <rect class="wd-dawn" x="300" y="34" width="124" height="14" />
+  <circle class="wd-sun" cx="332" cy="48" r="13" />
+  <rect class="wd-yard" x="300" y="47" width="124" height="13" />
+  <path class="wd-gate" d="M354 48V30M416 48V30M354 34H362M416 34H408" />
+  <% if late %>
+    <g class="wd-car">
+      <path class="wd-car__body" d="M362 50v-8l8-2 6-9h20l8 9 8 2v8z" />
+      <path class="wd-car__glass" d="M374 40l4-6h7v6zM388 34h7l5 6h-12z" />
+      <circle class="wd-wheel" cx="374" cy="50" r="5" /><circle class="wd-wheel" cx="402" cy="50" r="5" />
+    </g>
+  <% end %>
+  <path class="wd-frame" d="M300 12H424V60H300ZM362 12V22" />
+
+  <text class="wd-title" x="16" y="34"><%= incident.t(solved ? "scene.later" : painted ? "scene.next_morning" : "scene.morning") %></text>
+
+  <% if solved %>
+    <ellipse class="wd-glow" cx="215" cy="180" rx="215" ry="100" fill="url(#wd-heat)" />
+  <% end %>
+
+  <% if painted %>
+    <g class="wd-trolley">
+      <path class="wd-trolley__frame" d="M44 228H374M44 228 24 168H12" />
+      <circle class="wd-wheel" cx="84" cy="241" r="11" /><circle class="wd-wheel" cx="330" cy="241" r="11" />
+      <circle class="wd-hub" cx="84" cy="241" r="3.5" /><circle class="wd-hub" cx="330" cy="241" r="3.5" />
+    </g>
+  <% else %>
+    <% [ 92, 318 ].each do |x| %>
+      <path class="wd-stand" d="M<%= x - 14 %> 224 <%= x - 22 %> 253M<%= x + 14 %> 224 <%= x + 22 %> 253M<%= x - 18 %> 240H<%= x + 18 %>" />
+      <rect class="wd-stand__top" x="<%= x - 24 %>" y="222" width="48" height="7" rx="2" />
+    <% end %>
+  <% end %>
+
+  <path class="wd-steel wd-steel--top" d="M40 196 80 148H400L360 196Z" />
+  <path class="wd-steel wd-steel--front" d="M40 196H360V224H40Z" />
+  <path class="wd-steel wd-steel--side" d="M360 196 400 148V176L360 224Z" />
+  <path class="wd-edge" d="M41 197H359" />
+
+  <% if solved %>
+    <% [ 76, 292 ].each do |x| %>
+      <path class="wd-mat" d="M<%= x %> 190 <%= x + 24 %> 160H<%= x + 74 %>L<%= x + 50 %> 190Z" />
+      <path class="wd-element" d="M<%= x + 11 %> 185 <%= x + 29 %> 163M<%= x + 23 %> 185 <%= x + 41 %> 163M<%= x + 35 %> 185 <%= x + 53 %> 163M<%= x + 47 %> 185 <%= x + 65 %> 163" />
+    <% end %>
+    <path class="wd-lead" d="M78 189Q44 193 12 186M360 166Q396 150 428 150" />
+  <% end %>
+
+  <% [ [ 12, -13 ], [ 9, -10 ], [ 6, -6.5 ], [ 3, -3 ] ].each do |dx, dy| %>
+    <path class="<%= class_names("wd-lug wd-lug--side", "wd-lug--back": dx == 12) %>" d="<%= lug %>" transform="translate(<%= dx %> <%= dy %>)" />
+  <% end %>
+  <path class="wd-lug" d="<%= lug %>" />
+  <circle class="wd-hole" cx="205" cy="124" r="21" />
+  <path class="wd-hole__wall" d="M187 135a21 21 0 0 1 27-30 24 24 0 0 0-27 30z" />
+
+  <g class="wd-weld">
+    <path class="wd-bead" d="M150 170H260L272 157 281 168 268 184Q205 190 142 184Z" />
+    <path class="wd-ripples" d="M<%= (0..12).map { "#{152 + it * 9} 171q7 6 0 13" }.join("M") %>M265 165l9 9" />
+    <% if solved %>
+      <path class="wd-fresh" d="M150 177H262L275 164" pathLength="100" />
+    <% end %>
+  </g>
+
+  <% if penetrated && !solved && !painted %>
+    <ellipse class="wd-developer" cx="214" cy="182" rx="66" ry="15" />
+    <% if cracked %><path class="wd-penetrant" d="<%= penetrant_line %>" /><% end %>
+  <% end %>
+
+  <% if painted %>
+    <path class="wd-paint" d="M136 168q70-10 126-2l16-15 12 12-16 24q-60 8-140 2z" />
+    <% if cracked %><path class="wd-old" d="<%= crack %>" /><% end %>
+    <% new_crack = "M168 195l9 1 8-3 10 2 9-2 12 3 9-2 11 2 10-3 12 1" %>
+    <path class="wd-glint wd-new--glint" d="<%= new_crack %>" transform="translate(0 2.5)" pathLength="100" />
+    <path class="wd-new" d="<%= new_crack %>" pathLength="100" />
+  <% elsif cracked && !solved %>
+    <path class="wd-glint" d="<%= crack %>" transform="translate(0 2.5)" />
+    <path class="wd-crack" d="<%= crack %>" />
+  <% end %>
+
+  <% if investigation.read?("hardness") %>
+    <circle class="wd-dent" cx="256" cy="193" r="2.5" /><circle class="wd-dent" cx="374" cy="160" r="2.5" />
+  <% end %>
+
+  <% unless solved || painted || cracked && late %>
+    <path class="wd-circle" d="M140 176c4-20 60-26 108-19s48 27 4 35-112 4-114-12c-1-8 8-15 22-18" />
+  <% end %>
+
+  <% if solved %>
+    <text class="wd-chalk" x="62" y="215"><%= incident.t("scene.sound") %></text>
+    <path class="wd-tick" d="M152 210l6 6 12-14" />
+  <% elsif painted %>
+    <text class="wd-chalk" x="62" y="215"><%= incident.t("scene.new_crack") %></text>
+    <path class="wd-tick" d="M178 214 186 202" />
+  <% else %>
+    <text class="wd-chalk" x="62" y="215"><%= incident.t("scene.evening") %></text>
+    <path class="wd-tick" d="M188 210l6 6 12-14" />
+  <% end %>
+
+  <% if cracked %>
+    <g class="wd-lens">
+      <path class="wd-leader" d="M110 138 182 186" />
+      <g clip-path="url(#wd-lens)">
+        <rect class="wd-steel--top" x="28" y="56" width="96" height="96" />
+        <path class="wd-bead" d="M28 56H124V106Q100 116 76 110T28 112Z" />
+        <path class="wd-ripples wd-ripples--big" d="M<%= (0..4).map { "#{34 + it * 22} 56q24 26 0 55" }.join("M") %>" />
+        <% if penetrated %><path class="wd-penetrant wd-penetrant--big" d="M28 126l14-4 12 5 14-7 12 6 15-5 13 4 16-6" /><% end %>
+        <path class="wd-crack wd-crack--big" d="M32 127l10-5 12 5 14-7 12 6 15-5 13 4 14-5" />
+      </g>
+      <circle class="wd-rim" cx="76" cy="104" r="48" />
+      <% if solved %><text class="wd-chalk" x="126" y="70"><%= incident.t("scene.before") %></text><% end %>
+    </g>
+    <%= render "incidents/chip", x: 76, y: 165, width: 100, text: incident.t("checks.crack.tag") %>
+  <% end %>
+
+  <% if penetrated %>
+    <%= render "incidents/chip", x: 340, y: 134, width: 108, text: incident.t("checks.penetrant.tag") %>
+  <% end %>
+  <% if investigation.read?("hardness") %>
+    <%= render "incidents/chip", x: 328, y: 178, width: 66, text: incident.t("checks.hardness.tag") %>
+  <% end %>
+  <% if investigation.read?("cover") %>
+    <%= render "incidents/chip", x: 328, y: 209, width: 92, text: incident.t("checks.cover.tag") %>
+  <% end %>
+  <% if solved %>
+    <%= render "incidents/chip", x: 205, y: 239, width: 136, text: incident.t("scene.preheated"), step: 2 %>
+  <% end %>
+
+  <rect class="wd-bench" x="2" y="268" width="436" height="240" rx="12" />
+  <path class="wd-shelf" d="M12 384H428M220 278V498" />
+
+  <g>
+    <rect class="wd-board" x="38" y="290" width="88" height="92" rx="5" />
+    <rect class="wd-paper" x="45" y="299" width="74" height="79" rx="2" />
+    <rect class="wd-clip" x="66" y="286" width="32" height="14" rx="3" />
+    <path class="wd-print" d="M52 308H104M52 315H88" />
+    <path class="wd-table" d="M51 323H113V355H51ZM51 331H113M51 339H113M51 347H113M71 323V355M92 323V355" />
+    <circle class="wd-stamp" cx="96" cy="366" r="9" /><circle class="wd-stamp" cx="96" cy="366" r="5" />
+    <path class="wd-print" d="M52 366H76" />
+    <path class="wd-paper" d="M138 326 190 320 195 368 143 374Z" />
+    <path class="wd-print" d="M147 336 182 332M148 345 184 341M149 354 170 352" />
+    <path class="wd-string" d="M96 290q34-14 40 20t64 30" />
+    <path class="wd-pencil" d="M200 340 208 370" />
+    <path class="wd-pencil__tip" d="M208 370 210 378" />
+  </g>
+
+  <g>
+    <path class="wd-cylinder" d="M244 381V324q0-18 26-18t26 18v57z" />
+    <path class="wd-cylinder__shine" d="M253 374V322" />
+    <path class="wd-foot" d="M248 381H292" />
+    <path class="wd-collar" d="M256 307v-13h28v13" />
+    <rect class="wd-brass" x="264" y="296" width="12" height="11" rx="2" />
+    <circle class="wd-gauge" cx="292" cy="295" r="9" />
+    <path class="wd-needle" d="M276 301H286M292 295 296 291" />
+    <path class="wd-chain" d="M236 344H304" />
+    <path class="wd-hose" d="M296 302q26 8 12 30t10 30q20 4 8-12t-26 2q-8 28 26 25" />
+    <path class="wd-grip" d="M326 377 346 353" />
+    <path class="wd-neck" d="M346 353 378 315" />
+    <path class="wd-nozzle" d="M372 314 382 293 399 307 380 320Z" />
+    <ellipse class="wd-mouth" cx="390.5" cy="300" rx="11" ry="4" transform="rotate(40 390.5 300)" />
+    <circle class="wd-brass" cx="346" cy="353" r="5" />
+  </g>
+
+  <g>
+    <path class="wd-foot" d="M28 494V502M96 494V502" />
+    <rect class="wd-oven" x="20" y="410" width="84" height="86" rx="6" />
+    <circle class="wd-dial" cx="44" cy="427" r="10" />
+    <path class="wd-needle" d="M44 427 50 421" />
+    <circle class="wd-lamp" cx="84" cy="427" r="5" />
+    <rect class="wd-door" x="28" y="443" width="68" height="46" rx="4" />
+    <path class="wd-handle" d="M86 456V476" />
+    <path class="wd-electrode" d="M122 450 117 420M128 450 127 416M134 450 138 418M140 450 147 424" />
+    <path class="wd-core" d="M117.8 425 117 420M127.3 421 127 416M137.3 423 138 418M145.8 429 147 424" />
+    <rect class="wd-quiver" x="116" y="442" width="30" height="56" rx="7" />
+    <path class="wd-quiver__band" d="M116 456H146M116 484H146" />
+    <path class="wd-paper" d="M153 468q14-7 27 1 13-8 27-1v28q-14-6-27 1-13-7-27-1z" />
+    <path class="wd-print" d="M180 470V497M159 475H174M159 482H174M159 489H170M186 475H201M186 482H201M186 489H197" />
+  </g>
+
+  <g>
+    <path class="wd-handle" d="M254 424v-10h64v10" />
+    <rect class="wd-welder" x="236" y="420" width="102" height="72" rx="8" />
+    <path class="wd-foot" d="M248 492V500M326 492V500" />
+    <rect class="wd-display" x="244" y="430" width="50" height="24" rx="3" />
+    <circle class="wd-knob" cx="315" cy="446" r="16" />
+    <path class="wd-knob__mark" d="M315 446 325 437" />
+    <circle class="wd-socket" cx="262" cy="476" r="7" /><circle class="wd-socket" cx="306" cy="476" r="7" />
+    <path class="wd-post" d="M398 500V414h-14" />
+    <path class="wd-lead-cable" d="M262 476q0 30 60 24t46-34q-6-18 12-24" />
+    <path class="wd-lead-cable" d="M306 476q6 14 44 8t58 6" />
+    <path class="wd-holder" d="M380 442 384 414" />
+    <path class="wd-jaws" d="M384 414 376 402M384 414 388 400" />
+    <path class="wd-clamp" d="M406 490 422 480M406 491 424 494" />
+  </g>
+
+  <% if investigation.read?("certificate") %>
+    <%= render "incidents/chip", x: 162, y: 299, width: 100, text: incident.t("checks.certificate.tag") %>
+  <% end %>
+  <% if investigation.read?("preheat") %>
+    <%= render "incidents/chip", x: 383, y: 368, width: 96, text: incident.t("checks.preheat.tag") %>
+  <% end %>
+  <% if investigation.read?("electrodes") %>
+    <%= render "incidents/chip", x: 65, y: 466, width: 110, text: incident.t("checks.electrodes.tag") %>
+  <% end %>
+  <% if investigation.read?("current") %>
+    <%= render "incidents/chip", x: 269, y: 442, width: 50, text: incident.t("checks.current.tag") %>
+  <% end %>
+</svg>

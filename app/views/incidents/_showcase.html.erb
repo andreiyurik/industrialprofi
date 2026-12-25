@@ -1,8 +1,6 @@
 <%# locals: (callouts:) -%>
 <% first_of_each = callouts.map { |path, incidents| [ incidents.first, path.title ] } %>
-<% feature = first_of_each.find { |incident, _| incident.scene } || first_of_each.first %>
-<% first, profession = feature %>
-<% others = first_of_each - [ feature ] %>
+<% (first, profession), *others = first_of_each %>
 <section class="incident-showcase" aria-labelledby="incident-showcase-title">
   <header class="incident-showcase__head">
     <h2 class="incident-showcase__title" id="incident-showcase-title"><%= t("incidents.showcase_title") %></h2>

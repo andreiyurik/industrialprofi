@@ -1,0 +1,190 @@
+<%# locals: (incident:, investigation:) -%>
+<% solved = investigation.solved? %>
+<% flooded = investigation.dangerous? %>
+<% late = investigation.out_of_time? %>
+<% read = ->(key) { investigation.read?(key) } %>
+<% state = solved ? "repaired" : flooded ? "flooded" : late ? "late" : nil %>
+<% alt = [ incident.t("scene.alt"), (incident.t("scene.#{state}") if state) ].compact.join(" ") %>
+<% radiators = [ [ 34, "hot" ], [ 108, "hot" ], [ 186, "hot" ], [ 262, "warm" ], [ 360, "cool" ] ] %>
+<% supply = [ "M10 350V170H354" ] + radiators.map { |x, _| "M#{x - 6} 170V210H#{x}" } %>
+<% returns = [ "M424 310H98V484H40V440" ] + radiators.map { |x, _| "M#{x + 60} 266H#{x + 64}V310" } %>
+<svg class="<%= class_names("station__art ht", "ht--repaired": solved, "ht--flooded": flooded) %>" viewBox="0 0 440 510" role="img" aria-label="<%= alt %>">
+  <rect class="ht-sky" x="2" y="2" width="436" height="80" rx="14" />
+  <g class="ht-snow">
+    <circle cx="24" cy="18" r="2" /><circle cx="66" cy="34" r="1.5" /><circle cx="118" cy="12" r="1.5" /><circle cx="296" cy="14" r="2" />
+    <circle cx="338" cy="36" r="1.5" /><circle cx="420" cy="52" r="2" /><circle cx="42" cy="50" r="1.5" /><circle cx="366" cy="12" r="1.5" />
+  </g>
+  <circle class="ht-moon" cx="398" cy="24" r="12" />
+  <circle class="ht-sky" cx="391" cy="20" r="11" />
+
+  <path class="ht-wall" d="M4 66 220 14 436 66V506H4Z" />
+  <path class="ht-roof" d="M4 68 220 16 436 68" />
+  <path class="ht-snowcap" d="M6 62 220 11 434 62" />
+  <rect class="ht-cellar" x="4" y="320" width="432" height="186" />
+  <path class="ht-slab" d="M4 321H436" />
+  <path class="ht-partition" d="M340 46V316" />
+
+  <% [ 40, 114, 192, 268 ].each do |x| %>
+    <rect class="ht-glass" x="<%= x %>" y="86" width="48" height="64" rx="3" />
+    <path class="ht-frost" d="M<%= x + 2 %> 148v-18q6 10 14 9q2 8 12 9ZM<%= x + 46 %> 148v-14q-5 7 -11 8q-1 5 -8 6Z" />
+    <path class="ht-frame" d="M<%= x + 24 %> 86V150M<%= x %> 112H<%= x + 48 %>" />
+    <path class="ht-sill" d="M<%= x - 4 %> 153H<%= x + 52 %>" />
+  <% end %>
+
+  <% supply.each do |d| %><path class="ht-pipe ht-pipe--supply" d="<%= d %>" /><% end %>
+  <% returns.each do |d| %><path class="ht-pipe ht-pipe--return" d="<%= d %>" /><% end %>
+  <% (supply + returns).each do |d| %><path class="ht-flow" d="<%= d %>" /><% end %>
+
+  <% if solved %>
+    <% radiators.first(3).each do |x, _| %>
+      <path class="ht-surge" d="M<%= x - 6 %> 170V210H<%= x %>M<%= x + 60 %> 266H<%= x + 64 %>V310" />
+    <% end %>
+  <% end %>
+
+  <% opened = read.("valves") || read.("close") %>
+  <% radiators.each_with_index do |(x, heat), index| %>
+    <% heat = "hot" if solved %>
+    <% tone = solved && index == 4 ? "cool" : heat %>
+    <g class="<%= class_names("ht-radiator", "ht-radiator--#{tone}") %>">
+      <path class="ht-collector" d="M<%= x + 4 %> 210H<%= x + 56 %>M<%= x + 4 %> 266H<%= x + 56 %>" />
+      <% 6.times do |section| %>
+        <rect x="<%= x + section * 10 + 0.5 %>" y="200" width="9" height="76" rx="4.5" />
+      <% end %>
+    </g>
+    <% if solved && index == 4 %>
+      <g class="ht-radiator ht-radiator--hot ht-fill">
+        <% 6.times do |section| %>
+          <rect x="<%= x + section * 10 + 0.5 %>" y="200" width="9" height="76" rx="4.5" />
+        <% end %>
+      </g>
+    <% end %>
+    <% if heat == "hot" && !(flooded && index == 4) %>
+      <path class="ht-heat <%= "ht-heat--late" if solved && index == 4 %>" d="M<%= x + 18 %> 196q-5 -5 0 -9t0 -9M<%= x + 34 %> 196q-5 -5 0 -9t0 -9M<%= x + 50 %> 196q-5 -5 0 -9t0 -9" />
+    <% end %>
+    <rect class="ht-brass" x="<%= x - 11 %>" y="182" width="10" height="13" rx="2" />
+    <path class="ht-handle" d="M<%= x - 1 %> 188.5H<%= x + 9 %>" />
+    <rect class="ht-brass" x="<%= x + 59 %>" y="283" width="10" height="16" rx="2" />
+    <% if solved && index < 4 %>
+      <circle class="ht-turned" cx="<%= x + 64 %>" cy="291" r="7" />
+      <path class="ht-slot" d="M<%= x + 64 %> 286V296" transform="rotate(<%= [ 80, 62, 44, 24 ][index] %> <%= x + 64 %> 291)" />
+    <% elsif opened && index < 3 %>
+      <circle class="ht-turned" cx="<%= x + 64 %>" cy="291" r="6" />
+      <path class="ht-slot" d="M<%= x + 64 %> 286V296" />
+    <% else %>
+      <rect class="ht-cap" x="<%= x + 67 %>" y="284" width="8" height="14" rx="2" />
+    <% end %>
+  <% end %>
+
+  <circle class="ht-leader-dot" cx="420" cy="203" r="4" />
+  <path class="ht-leader" d="M420 202 408 148" />
+  <circle class="ht-lens" cx="388" cy="112" r="39" />
+  <path class="ht-zoom-radiator" d="M354 98q0 -5 5 -5h6q5 0 5 5v42q-9 -1 -16 -8ZM370 101h3q5 0 5 5v12q0 5 -5 5h-3Z" />
+  <path class="ht-brass" d="M377 103h13v18h-13Z" />
+  <% if flooded %>
+    <circle class="ht-hole" cx="392" cy="112" r="4" />
+    <path class="ht-jet" d="M394 112q20 -6 29 22M394 110q22 -16 31 4M393 115q10 6 10 28" />
+  <% else %>
+    <rect class="ht-screw" x="390" y="107" width="9" height="10" rx="1" />
+    <path class="ht-key" d="M400 112h13M413 103v18" />
+  <% end %>
+  <path class="ht-mug" d="M386 128h19v12q0 5 -5 5h-9q-5 0 -5 -5ZM405 131q8 0 6 6q-1 3 -6 3" />
+  <% if read.("bleed") %>
+    <path class="ht-drop" d="M395 118q4 5 0 7q-4 -2 0 -7Z" />
+    <path class="ht-mug-water" d="M389 133h13" />
+  <% end %>
+
+  <path class="ht-pipe ht-pipe--supply" d="M10 368V346" />
+  <rect class="ht-boiler" x="6" y="362" width="72" height="80" rx="8" />
+  <rect class="ht-firebox" x="18" y="372" width="48" height="26" rx="4" />
+  <path class="ht-flame" d="M26 394q-4 -8 4 -15q0 7 4 9q4 4 0 6ZM40 394q-5 -9 3 -18q0 8 4 11q4 5 0 7ZM54 394q-4 -8 4 -13q0 6 4 8q3 3 -1 5Z" />
+  <circle class="ht-gauge" cx="42" cy="421" r="16" />
+  <path class="ht-gauge-scale" d="M31 427a13 13 0 1 1 22 0" />
+  <path class="ht-needle" d="<%= flooded ? "M42 421 32 427" : "M42 421 44 409" %>" />
+  <circle class="ht-hub" cx="42" cy="421" r="2.5" />
+
+  <circle class="ht-pump" cx="70" cy="484" r="18" />
+  <g class="ht-rotor">
+    <circle class="ht-rotor-disc" cx="70" cy="484" r="12" />
+    <path class="ht-blades" d="M70 473V495M59 484H81" />
+  </g>
+  <circle class="ht-hub" cx="70" cy="484" r="3" />
+  <path class="ht-link" d="M88 484H110" />
+  <rect class="ht-switch" x="108" y="470" width="66" height="28" rx="6" />
+  <rect class="ht-switch-on" x="129" y="474" width="22" height="20" rx="4" />
+  <text class="ht-switch-text" x="119" y="489" text-anchor="middle">I</text>
+  <text class="ht-switch-text ht-switch-text--on" x="140" y="489" text-anchor="middle">II</text>
+  <text class="ht-switch-text" x="162" y="489" text-anchor="middle">III</text>
+
+  <% if solved %>
+    <g class="ht-board">
+      <rect x="180" y="372" width="170" height="126" rx="10" />
+      <text class="ht-label" x="265" y="392" text-anchor="middle"><%= incident.t("scene.flow") %></text>
+      <text class="ht-label" x="190" y="434"><%= incident.t("scene.before") %></text>
+      <% [ 34, 27, 20, 11, 6 ].each_with_index do |height, index| %>
+        <rect class="ht-bar <%= index == 4 ? "ht-bar--last" : "ht-bar--before" %>" x="<%= 250 + index * 19 %>" y="<%= 436 - height %>" width="13" height="<%= height %>" rx="2" />
+      <% end %>
+      <text class="ht-label" x="190" y="484"><%= incident.t("scene.after") %></text>
+      <g class="ht-even">
+        <% 5.times do |index| %>
+          <rect class="ht-bar ht-bar--after" x="<%= 250 + index * 19 %>" y="466" width="13" height="20" rx="2" />
+        <% end %>
+      </g>
+    </g>
+  <% end %>
+
+  <rect class="ht-door" x="362" y="368" width="68" height="136" rx="3" />
+  <circle class="ht-knob" cx="370" cy="438" r="3.5" />
+  <g class="ht-owner">
+    <path class="ht-legs" d="M392 452V496M410 452V496" />
+    <path class="ht-shoes" d="M394 498H383M408 498H419" />
+    <path class="<%= late ? "ht-coat" : "ht-sweater" %>" d="M383 409q18 -12 36 0l<%= late ? "4 55H379" : "-3 47H386" %>Z" />
+    <circle class="ht-skin" cx="401" cy="390" r="13" />
+    <path class="ht-hair" d="M388 389q-1 -16 15 -14q13 2 11 14q-6 -8 -13 -8q-7 6 -13 8Z" />
+    <% if late %>
+      <path class="ht-arm ht-arm--coat" d="M386 416 377 444M416 416 424 442" />
+      <circle class="ht-ring" cx="377" cy="452" r="5" />
+      <path class="ht-carkey" d="M377 457V470M377 465h5M377 470h4" />
+    <% else %>
+      <path class="ht-arm" d="M386 415 378 436 397 428" />
+      <circle class="ht-watch" cx="398" cy="428" r="6" />
+      <path class="ht-hands" d="M398 428V424M398 428h3" />
+      <path class="ht-arm" d="M416 415 422 438" />
+      <path class="ht-coat" d="M411 433q12 -6 17 2l3 34q-10 6 -21 1Z" />
+    <% end %>
+  </g>
+
+  <% if flooded %>
+    <path class="ht-spray" d="M420 202q-18 -40 -50 -16t-42 64t-12 66M420 202q-30 -18 -50 12t-18 102M420 202q-10 -34 -36 -36t-38 14M420 202q-20 -2 -26 40t-4 72" />
+    <path class="ht-puddle" d="M276 318q10 -9 40 -7q20 -8 52 -4q40 -4 62 6q8 7 -20 8H296q-28 1 -20 -3Z" />
+    <path class="ht-screw ht-screw--fallen" d="M300 304l10 -3 3 9 -10 3Z" />
+    <path class="ht-slipper" d="M372 312q10 -12 20 -3l12 1q6 8 -6 8h-25ZM402 316q8 -11 18 -4l9 2q4 6 -7 6h-20Z" />
+    <path class="ht-ripple" d="M286 332v10M330 334v14M376 332v8" />
+  <% end %>
+
+  <% if read.("first") %>
+    <%= render "incidents/chip", x: 64, y: 238, width: 70, text: incident.t("checks.first.tag") %>
+  <% end %>
+  <% if read.("last") %>
+    <%= render "incidents/chip", x: 390, y: 192, width: 70, text: incident.t("checks.last.tag") %>
+  <% end %>
+  <% if read.("surface") %>
+    <%= render "incidents/chip", x: 390, y: 267, width: 86, text: incident.t("checks.surface.tag") %>
+  <% end %>
+  <% if read.("speed") %>
+    <%= render "incidents/chip", x: 381, y: 173, width: 104, text: incident.t("checks.speed.tag_radiator_last") %>
+    <%= render "incidents/chip", x: 142, y: 452, width: 80, text: incident.t("checks.speed.tag") %>
+  <% end %>
+  <% if read.("close") %>
+    <%= render "incidents/chip", x: 374, y: 288, width: 118, text: incident.t("checks.close.tag_radiator_last") %>
+    <%= render "incidents/chip", x: 254, y: 352, width: 100, text: incident.t("checks.close.tag") %>
+  <% end %>
+  <% if read.("valves") %>
+    <%= render "incidents/chip", x: 150, y: 352, width: 96, text: incident.t("checks.valves.tag") %>
+  <% end %>
+  <% if read.("bleed") %>
+    <%= render "incidents/chip", x: 388, y: 154, width: 50, text: incident.t("checks.bleed.tag") %>
+  <% end %>
+  <% if read.("unscrew") %>
+    <%= render "incidents/chip", x: 312, y: 112, width: 56, text: incident.t("checks.unscrew.tag") %>
+  <% end %>
+</svg>
