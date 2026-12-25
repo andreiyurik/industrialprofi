@@ -1699,6 +1699,7 @@ en:
     found_error_question: "Found a mistake?"
     suggest_edit: "Suggest an edit"
     show_answers: "Show the answers"
+    hide_answers: "Hide the answers"
     report_error: "Report a mistake"
 
   about:

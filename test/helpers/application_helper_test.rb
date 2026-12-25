@@ -218,7 +218,7 @@ class ApplicationHelperTest < ActionView::TestCase
     answers = page.at_css("details.answers")
 
     assert_nil answers["open"]
-    assert_equal I18n.t("lessons.show_answers"), answers.at_css("summary").text
+    assert_equal I18n.t("lessons.show_answers"), answers.at_css("summary .answers__show").text
     assert_equal "Обрыв", answers.at_css("li").text.strip
     assert answers.at_css(".prose-table table")
     assert_not_includes answers.text, "Дальше"
