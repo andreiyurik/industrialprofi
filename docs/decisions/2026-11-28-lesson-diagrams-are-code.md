@@ -19,4 +19,4 @@ screenshots still come through the illustration queue.
 Amended by [interactive figures are prebuilt pages](2026-11-30-interactive-figures-are-prebuilt-pages.md):
 script is allowed inside a framed figure, nowhere else.
 
-Related: [authoring prompt](../../tools/LESSON_DIAGRAM.md).
+Related: [authoring prompt](../../tools/skills/svg-scene/references/lesson-diagram.md).

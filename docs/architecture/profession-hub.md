@@ -47,7 +47,7 @@ flowchart TB
   hand. Words live in `paths.scenes.<slug>`. A profession without a partial has no scene.
   Not editable in the admin on purpose: a form would cap every scene at one generic
   layout, and pasted markup would be stored script on a public page. The brief for
-  drawing one is `tools/PROFESSION_SCENE.md`.
+  drawing one is the `svg-scene` skill in `tools/skills/svg-scene/`.
 - **One scene, two places**: the partial takes `mode:` — `:full` on the overview (drawing,
   phases, legend) and `:poster` on the catalog card (a crop of the drawing frozen `--poster`
   seconds into its lap, running on hover). `uid:` keeps SVG ids apart when a scene is drawn

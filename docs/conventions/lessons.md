@@ -48,7 +48,7 @@ in `PagesController::REFERENCE_LESSON_SLUGS`): `chtenie-shem-i-ugo`,
 
 Where motion explains better than text (current, switching, signals over time), place
 `![what it shows](diagram:<slug>)` with an italic caption under it. Authoring rules and
-the screenshot check: [LESSON_DIAGRAM](../../tools/LESSON_DIAGRAM.md). An interactive
+the screenshot check: the [svg-scene skill](../../tools/skills/svg-scene/SKILL.md). An interactive
 figure of a device is placed the same way; add one only where the mechanism is the lesson.
 
 ## Verify

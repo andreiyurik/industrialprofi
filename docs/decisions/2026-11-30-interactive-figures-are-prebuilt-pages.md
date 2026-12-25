@@ -22,4 +22,4 @@ runtime: Node runs only when a figure is rebuilt. The price is that a figure's l
 baked in per language and its greys are the kit's own, not the OKLCH tokens; only the
 light or dark theme is passed in.
 
-Related: [authoring prompt](../../tools/LESSON_DIAGRAM.md).
+Related: [authoring prompt](../../tools/skills/svg-scene/references/device-figure.md).
