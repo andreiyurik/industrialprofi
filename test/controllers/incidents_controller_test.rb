@@ -116,6 +116,18 @@ class IncidentsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".st-fault"
   end
 
+  test "the cabinet loses the signal while the sensor is disconnected" do
+    incident = Incident.find("posle-dozhdya")
+
+    get incident_path(incident, steps: %w[disconnect])
+    assert_select ".st-screen-text", text: incident.t("scene.interrupted")
+    assert_select ".st-lamp--on"
+
+    get incident_path(incident, steps: %w[disconnect box])
+    assert_select ".st-screen-text", text: incident.t("scene.screen")
+    assert_select ".st-lamp--on", 0
+  end
+
   test "help explains the mechanics and the cause is asked only after a first check" do
     incident = Incident.find("ekran-vret")
 

@@ -1,6 +1,7 @@
 class Incident
   Check = Data.define(:key, :minutes, :dangerous, :options, :expected, :place, :replaces) do
     def predictable? = options.any?
+    def interrupts? = replaces.any?
     def predictions = options.map { Prediction.new(check: self, option: it) }
   end
   Prediction = Data.define(:check, :option) do
