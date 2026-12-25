@@ -1,0 +1,19 @@
+en:
+  diagrams:
+    asu_protection_layers:
+      alt: "Layers of protection around a process, from the inside out: basic control system, alarms and operator action, safety instrumented system, relief valves and rupture discs, bunds and barriers, emergency response plan"
+      process: "The process"
+      process_does: "pressure, temperature, level"
+      bpcs: "BPCS — the ordinary control system"
+      bpcs_does: "keeps the process within set limits"
+      alarm: "Alarms and the operator"
+      alarm_does: "a person notices and steps in"
+      sis: "SIS — its own sensors and valves"
+      sis_does: "takes the process to a safe state"
+      relief: "Relief valves and rupture discs"
+      relief_does: "vent pressure without electronics"
+      bund: "Bunds and barriers"
+      bund_does: "hold what has already escaped"
+      plan: "Emergency services and plan"
+      plan_does: "rescue people and deal with the accident"
+      note: "Read from the inside out: the next layer is for when the previous one has failed"

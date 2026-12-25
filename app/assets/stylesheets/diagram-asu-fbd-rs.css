@@ -1,0 +1,12 @@
+.diagram.diagram-asu-fbd-rs {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+
+  .asub-strong { font-weight: 700; }
+  .asub-dim { fill: var(--color-subtle-dark); }
+  .asub-not { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 2; }
+  .asub-on { fill: var(--color-positive); font-weight: 700; }
+  .asub-off { font-weight: 700; }
+}

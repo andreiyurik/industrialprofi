@@ -1,0 +1,11 @@
+.diagram.diagram-asu-hart {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+
+  .asuh-strong { font-weight: 700; }
+  .asuh-dim { fill: var(--color-subtle-dark); }
+  .asuh-average { fill: none; stroke: var(--color-ink); stroke-dasharray: 6 5; stroke-width: 2; }
+  .asuh-wave { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+}

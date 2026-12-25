@@ -1,0 +1,10 @@
+en:
+  diagrams:
+    asu_fsa_station:
+      alt: "Process automation diagram of the training pump station: water goes from the intake tank through pump N1 to the header tank and on to consumers. Circles are field instruments: LS marked L with tag 1 at the intake tank, PT 1 on the pipe after the pump, LT 1 at the header tank. Signal lines run to the PLC, and the KM1 command runs from the PLC to the pump."
+      pump: "N1"
+      intake: "intake tank"
+      tank: "header tank"
+      users: "to consumers"
+      plc: "PLC in the cabinet"
+      note: "LS is a level switch, L beside it is the low limit; PT and LT send a number"

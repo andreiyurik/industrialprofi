@@ -1,0 +1,11 @@
+.diagram.diagram-asu-protection-layers {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .apl-name { font-weight: 700; }
+  .apl-note { fill: var(--color-subtle-dark); }
+  .apl-layer { fill: var(--color-bg); stroke: var(--color-subtle-dark); stroke-width: 1.25; }
+  .apl-sis { fill: var(--color-bg); stroke: var(--color-link); stroke-width: 3.5; }
+  .apl-core { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 1.5; }
+}

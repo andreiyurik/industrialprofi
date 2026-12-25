@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    asu_fbd_rs:
+      alt: "FBD network: the START signal feeds input SET of an RS block, STOP feeds RESET1 through an inversion, output Q1 drives the pump. START pressed: pump on; buttons released: it holds; STOP pressed or wire broken: off; both pressed: off."
+      start: "START"
+      stop: "STOP"
+      pump: "Pump"
+      invert: "the circle is NOT"
+      event: "What happened"
+      running: "on"
+      holds: "holds"
+      stopped: "off"
+      e1: "START pressed"
+      e2: "buttons released"
+      e3: "STOP pressed or broken"
+      e4: "both: reset wins"
+      note: "STOP is normally closed: intact and not pressed, RESET1 = FALSE"

@@ -1,0 +1,56 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.foto_signal_path" %>
+<%= render layout: "diagrams/figure", locals: { slug: "foto-signal-path", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 612" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<rect class="art-ink art-body" x="32" y="8" width="436" height="48" rx="8" />
+<text class="fsp-name" x="44" y="29">1. <%= t("s1", scope: scope) %></text>
+<text class="fsp-note" x="44" y="48"><%= t("l1", scope: scope) %></text>
+<path class="fsp-head" d="M250 64l-6-7h12z" />
+<rect class="art-ink art-body" x="32" y="64" width="436" height="48" rx="8" />
+<text class="fsp-name" x="44" y="85">2. <%= t("s2", scope: scope) %></text>
+<text class="fsp-note" x="44" y="104"><%= t("l2", scope: scope) %></text>
+<path class="fsp-head" d="M250 120l-6-7h12z" />
+<rect class="art-ink art-body" x="32" y="120" width="436" height="48" rx="8" />
+<text class="fsp-name" x="44" y="141">3. <%= t("s3", scope: scope) %></text>
+<text class="fsp-note" x="44" y="160"><%= t("l3", scope: scope) %></text>
+<path class="fsp-head" d="M250 176l-6-7h12z" />
+<rect class="art-ink art-body" x="32" y="176" width="436" height="48" rx="8" />
+<text class="fsp-name" x="44" y="197">4. <%= t("s4", scope: scope) %></text>
+<text class="fsp-note" x="44" y="216"><%= t("l4", scope: scope) %></text>
+<path class="fsp-head" d="M250 232l-6-7h12z" />
+<rect class="art-ink art-body" x="32" y="232" width="436" height="48" rx="8" />
+<text class="fsp-name" x="44" y="253">5. <%= t("s5", scope: scope) %></text>
+<text class="fsp-note" x="44" y="272"><%= t("l5", scope: scope) %></text>
+<path class="fsp-head" d="M250 288l-6-7h12z" />
+<rect class="fsp-adc" x="32" y="288" width="436" height="48" rx="8" />
+<text class="fsp-name" x="44" y="309">6. <%= t("s6", scope: scope) %></text>
+<text class="fsp-note" x="44" y="328"><%= t("l6", scope: scope) %></text>
+<path class="fsp-border" d="M8 358H472" />
+<text class="fsp-note" x="32" y="351" text-anchor="start"><%= t("analog", scope: scope) %></text>
+<text class="fsp-note" x="32" y="377" text-anchor="start"><%= t("digital", scope: scope) %></text>
+<text class="fsp-raw" x="468" y="377" text-anchor="end"><%= t("raw", scope: scope) %></text>
+<rect class="art-ink art-body" x="32" y="390" width="436" height="48" rx="8" />
+<text class="fsp-name" x="44" y="411">7. <%= t("s7", scope: scope) %></text>
+<text class="fsp-note" x="44" y="430"><%= t("l7", scope: scope) %></text>
+<path class="fsp-head" d="M250 446l-6-7h12z" />
+<rect class="art-ink art-body" x="32" y="446" width="436" height="48" rx="8" />
+<text class="fsp-name" x="44" y="467">8. <%= t("s8", scope: scope) %></text>
+<text class="fsp-note" x="44" y="486"><%= t("l8", scope: scope) %></text>
+<path class="fsp-head" d="M250 502l-6-7h12z" />
+<rect class="art-ink art-body" x="32" y="502" width="436" height="48" rx="8" />
+<text class="fsp-name" x="44" y="523">9. <%= t("s9", scope: scope) %></text>
+<text class="fsp-note" x="44" y="542"><%= t("l9", scope: scope) %></text>
+<path class="fsp-lost" d="M16 8V336" />
+<path class="fsp-calc" d="M16 390V550" />
+<path class="fsp-lost" d="M16 572h28" />
+<text x="52" y="577" text-anchor="start"><%= t("lost", scope: scope) %></text>
+<path class="fsp-calc" d="M16 598h28" />
+<text x="52" y="603" text-anchor="start"><%= t("calc", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

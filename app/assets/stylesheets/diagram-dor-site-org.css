@@ -1,0 +1,11 @@
+.diagram.diagram-dor-site-org {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .dso-name { font-weight: 700; }
+  .dso-note { font-size: 15px; }
+  .dso-master { fill: var(--color-selected); stroke: var(--color-ink); stroke-width: 2.5; }
+  .dso-check { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 6 4; stroke-width: 2; }
+  .dso-head { fill: var(--color-subtle-dark); }
+}

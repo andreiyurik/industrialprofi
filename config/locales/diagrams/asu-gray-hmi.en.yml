@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    asu_gray_hmi:
+      alt: "The same pumping station on two screens with over-pressure. On the loud screen the tanks, pipes, pump, valve and readings are brightly coloured, and the red pressure value gets lost. On the grey screen everything is muted and only the pressure alarm stands out: a red frame and a triangle"
+      loud: "Loud screen: where is the fault?"
+      calm: "ISA-101 “grey” screen"
+      tank1: "Suction tank"
+      tank2: "Head tank"
+      pump: "Pump"
+      valve: "Valve"
+      flow_value: "42 m³/h"
+      pressure: "Pressure"
+      pressure_value: "7.8 bar"
+      note: "Both screens show the same fault. The grey one keeps colour for the deviation only"

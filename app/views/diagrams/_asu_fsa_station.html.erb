@@ -1,0 +1,37 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_fsa_station" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-fsa-station", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 382" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="art-ink" x="16" y="96" width="110" height="70" rx="0" />
+      <path class="art-quiet" d="M22 122q12 -8 24 0t24 0t24 0t24 0" />
+      <rect class="art-ink" x="300" y="24" width="120" height="72" rx="0" />
+      <path class="art-quiet" d="M308 48q12 -8 24 0t24 0t24 0t24 0" />
+      <path class="asuf-pipe" d="M126 134H148M192 134H276V60H300M360 96V150" />
+      <path class="asuf-arrow" d="M352 140L360 154L368 140Z" />
+      <circle class="asuf-pipe" cx="170" cy="134" r="22" />
+      <path class="art-ink" d="M159 115L192 134L159 153" />
+      <text class="asuf-strong" x="170" y="100" text-anchor="middle"><%= t("pump", scope: scope) %></text>
+      <text class="asuf-dim" x="71" y="86" text-anchor="middle"><%= t("intake", scope: scope) %></text>
+      <text class="asuf-dim" x="360" y="16" text-anchor="middle"><%= t("tank", scope: scope) %></text>
+      <text class="asuf-dim" x="360" y="174" text-anchor="middle"><%= t("users", scope: scope) %></text>
+      <path class="art-quiet" d="M38 166V222M38 268V330M250 134V222M250 268V330M420 44H446V222M446 268V330" />
+      <path class="asuf-command" d="M170 330V156" />
+      <path class="asuf-command" d="M164 168L170 156L176 168" />
+      <text x="182" y="306">KM1</text>
+      <circle class="asuf-inst" cx="38" cy="245" r="23" />
+      <text class="asuf-strong" x="38" y="242" text-anchor="middle">LS</text>
+      <text x="38" y="262" text-anchor="middle">1</text>
+      <text class="asuf-strong" x="66" y="240">L</text>
+      <circle class="asuf-inst" cx="250" cy="245" r="23" />
+      <text class="asuf-strong" x="250" y="242" text-anchor="middle">PT</text>
+      <text x="250" y="262" text-anchor="middle">1</text>
+      <circle class="asuf-inst" cx="446" cy="245" r="23" />
+      <text class="asuf-strong" x="446" y="242" text-anchor="middle">LT</text>
+      <text x="446" y="262" text-anchor="middle">1</text>
+      <rect class="art-ink art-body" x="16" y="330" width="448" height="44" rx="6" />
+      <text class="asuf-strong" x="240" y="358" text-anchor="middle"><%= t("plc", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+<% end %>

@@ -1,0 +1,11 @@
+.diagram.diagram-asu-hot-standby {
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+
+  .asur-strong { font-weight: 700; }
+  .asur-dim { fill: var(--color-subtle-dark); }
+  .asur-active { fill: var(--color-bg); stroke: var(--color-positive); stroke-width: 3; }
+  .asur-standby { fill: var(--color-bg); stroke: var(--color-subtle-dark); stroke-dasharray: 6 4; stroke-width: 2; }
+  .asur-sync { fill: none; stroke: var(--color-ink); stroke-width: 4; }
+}

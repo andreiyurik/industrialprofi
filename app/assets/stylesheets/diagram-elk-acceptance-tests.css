@@ -1,0 +1,12 @@
+.diagram.diagram-elk-acceptance-tests {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .eat-name { font-weight: 700; }
+  .eat-note { fill: var(--color-subtle-dark); font-size: 14px; }
+  .eat-num { font-weight: 700; }
+  .eat-badge { fill: var(--color-subtle); }
+  .eat-head { fill: var(--color-subtle-dark); }
+  .eat-final { fill: var(--color-selected); stroke: var(--color-ink); stroke-width: 2; }
+}

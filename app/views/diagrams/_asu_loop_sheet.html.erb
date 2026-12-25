@@ -1,0 +1,54 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_loop_sheet" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-loop-sheet", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 672" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="asul-strong" x="8" y="20"><%= t("field", scope: scope) %></text>
+      <rect class="art-ink art-body" x="50" y="32" width="380" height="82" rx="6" />
+      <text class="asul-strong" x="240" y="56" text-anchor="middle"><%= t("sensor", scope: scope) %></text>
+      <text x="240" y="78" text-anchor="middle"><%= t("range", scope: scope) %></text>
+      <text x="116" y="106" text-anchor="end">1 (+)</text>
+      <text x="364" y="106">2 (−)</text>
+      <path class="art-wire" d="M130 114V210M350 114V210" />
+      <text x="240" y="166" text-anchor="middle"><%= t("cable14", scope: scope) %></text>
+      <rect class="art-ink art-body" x="50" y="210" width="380" height="58" rx="6" />
+      <text class="asul-strong" x="240" y="244" text-anchor="middle"><%= t("jb", scope: scope) %></text>
+      <text x="144" y="244">5</text>
+      <text x="336" y="244" text-anchor="end">6</text>
+      <path class="art-wire" d="M130 268V350M350 268V350" />
+      <text x="240" y="314" text-anchor="middle"><%= t("cable27", scope: scope) %></text>
+      <path class="art-far" d="M8 326H112M148 326H332M368 326H472" />
+      <text class="asul-strong" x="8" y="344"><%= t("cabinet", scope: scope) %></text>
+      <rect class="art-ink art-body" x="50" y="350" width="380" height="58" rx="6" />
+      <text class="asul-strong" x="240" y="384" text-anchor="middle"><%= t("strip", scope: scope) %></text>
+      <text x="144" y="384">X2:1</text>
+      <text x="336" y="384" text-anchor="end">X2:2</text>
+      <path class="art-wire" d="M130 408V458M350 408V458" />
+      <rect class="art-ink art-body" x="24" y="458" width="188" height="132" rx="6" />
+      <text x="130" y="482" text-anchor="middle">+24 <%= t("v", scope: scope) %></text>
+      <text class="asul-strong" x="36" y="518"><%= t("psu", scope: scope) %></text>
+      <text x="200" y="562" text-anchor="end">0 <%= t("v", scope: scope) %></text>
+      <rect class="art-ink art-body" x="268" y="458" width="188" height="132" rx="6" />
+      <text x="350" y="482" text-anchor="middle">AI0 +</text>
+      <text class="asul-strong" x="280" y="518"><%= t("ai", scope: scope) %></text>
+      <text class="asul-dim" x="280" y="538"><%= t("rack", scope: scope) %></text>
+      <text x="280" y="562">AI0 −</text>
+      <path class="art-wire" d="M212 556H268" />
+      <path class="art-dots" d="M130 458V408M130 350V268M130 210V114M350 114V210M350 268V350M350 408V458M268 556H212" />
+      <circle class="asul-term" cx="130" cy="114" r="6" />
+      <circle class="asul-term" cx="350" cy="114" r="6" />
+      <circle class="asul-term" cx="130" cy="210" r="6" />
+      <circle class="asul-term" cx="350" cy="210" r="6" />
+      <circle class="asul-term" cx="130" cy="268" r="6" />
+      <circle class="asul-term" cx="350" cy="268" r="6" />
+      <circle class="asul-term" cx="130" cy="350" r="6" />
+      <circle class="asul-term" cx="350" cy="350" r="6" />
+      <circle class="asul-term" cx="130" cy="408" r="6" />
+      <circle class="asul-term" cx="350" cy="408" r="6" />
+      <rect class="art-quiet" x="24" y="606" width="432" height="58" rx="6" />
+      <text class="asul-strong" x="240" y="630" text-anchor="middle"><%= t("scale", scope: scope) %></text>
+      <text class="asul-dim" x="240" y="652" text-anchor="middle"><%= t("current", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+<% end %>

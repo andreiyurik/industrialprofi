@@ -1,0 +1,9 @@
+.diagram.diagram-asu-opcua-architecture {
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+
+  .asua-strong { font-weight: 700; }
+  .asua-bus { fill: none; stroke: var(--color-ink); stroke-width: 4; }
+  .asua-label { fill: var(--color-bg); stroke: var(--color-ink); }
+}

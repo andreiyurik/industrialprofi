@@ -1,0 +1,36 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.dor_site_org" %>
+<%= render layout: "diagrams/figure", locals: { slug: "dor-site-org", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 400" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<rect class="art-ink art-body" x="96" y="10" width="288" height="54" rx="8" />
+<text class="dso-name" x="240" y="32" text-anchor="middle"><%= t("client", scope: scope) %></text>
+<text class="dso-note" x="240" y="53" text-anchor="middle"><%= t("client2", scope: scope) %></text>
+<path class="dso-check" d="M240 66V130" /><path class="dso-head" d="M240 138l-6-11h12z" />
+<text class="dso-note" x="252" y="106" text-anchor="start"><%= t("checks", scope: scope) %></text>
+<rect class="dso-master" x="120" y="140" width="240" height="50" rx="8" />
+<text class="dso-name" x="240" y="171" text-anchor="middle"><%= t("master", scope: scope) %></text>
+<path class="art-wire" d="M180 190V222H80V264M240 190V264" /><path class="dso-head" d="M80 272l-6-11h12zM240 272l-6-11h12z" />
+<path class="dso-check" d="M400 272V222H300V200" /><path class="dso-head" d="M300 192l-6 11h12z" />
+<text class="dso-note" x="160" y="250" text-anchor="middle"><%= t("tasks", scope: scope) %></text>
+<text class="dso-note" x="352" y="250" text-anchor="middle"><%= t("data", scope: scope) %></text>
+<rect class="art-ink art-body" x="4" y="274" width="152" height="120" rx="8" />
+<rect class="art-ink art-body" x="164" y="274" width="152" height="120" rx="8" />
+<rect class="art-ink art-body" x="324" y="274" width="152" height="120" rx="8" />
+<text class="dso-name" x="80" y="300" text-anchor="middle"><%= t("crew", scope: scope) %></text>
+<text class="dso-note" x="80" y="328" text-anchor="middle"><%= t("crew1", scope: scope) %></text>
+<text class="dso-note" x="80" y="348" text-anchor="middle"><%= t("crew2", scope: scope) %></text>
+<text class="dso-name" x="240" y="300" text-anchor="middle"><%= t("operators", scope: scope) %></text>
+<text class="dso-note" x="240" y="328" text-anchor="middle"><%= t("roller", scope: scope) %></text>
+<text class="dso-note" x="240" y="352" text-anchor="middle"><%= t("grader", scope: scope) %></text>
+<text class="dso-note" x="240" y="376" text-anchor="middle"><%= t("paver", scope: scope) %></text>
+<text class="dso-name" x="400" y="300" text-anchor="middle"><%= t("lab", scope: scope) %></text>
+<text class="dso-note" x="400" y="328" text-anchor="middle"><%= t("lab1", scope: scope) %></text>
+<text class="dso-note" x="400" y="348" text-anchor="middle"><%= t("lab2", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

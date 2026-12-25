@@ -1,0 +1,42 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_alarm_journal" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-alarm-journal", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 414" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<text class="aaj-note" x="14" y="18" text-anchor="start"><%= t("head_time", scope: scope) %></text>
+<text class="aaj-note" x="104" y="18" text-anchor="start"><%= t("head_text", scope: scope) %></text>
+<rect class="aaj-row aaj-crit" x="4" y="30" width="472" height="88" rx="8" />
+<text class="aaj-time" x="14" y="56">14:07:12</text>
+<text class="aaj-name" x="104" y="56" text-anchor="start"><%= t("e1", scope: scope) %></text>
+<rect class="aaj-critmark" x="13" y="75" width="17" height="17" rx="2" />
+<text class="aaj-name" x="40" y="89" text-anchor="start"><%= t("alarm", scope: scope) %></text>
+<text x="164" y="82" text-anchor="start"><%= t("e1_state", scope: scope) %></text>
+<text class="aaj-strong" x="164" y="104" text-anchor="start"><%= t("e1_ack", scope: scope) %></text>
+<rect class="aaj-row aaj-warn" x="4" y="126" width="472" height="88" rx="8" />
+<text class="aaj-time" x="14" y="152">14:02:40</text>
+<text class="aaj-name" x="104" y="152" text-anchor="start"><%= t("e2", scope: scope) %></text>
+<path class="aaj-warnmark" d="M22 170l10 18h-20z" />
+<text class="aaj-name" x="40" y="185" text-anchor="start"><%= t("warning", scope: scope) %></text>
+<text x="164" y="178" text-anchor="start"><%= t("e2_state", scope: scope) %></text>
+<text class="aaj-note" x="164" y="200" text-anchor="start"><%= t("e2_ack", scope: scope) %></text>
+<rect class="aaj-row aaj-crit" x="4" y="222" width="472" height="88" rx="8" />
+<text class="aaj-time" x="14" y="248">13:48:05</text>
+<text class="aaj-name" x="104" y="248" text-anchor="start"><%= t("e3", scope: scope) %></text>
+<rect class="aaj-critmark" x="13" y="267" width="17" height="17" rx="2" />
+<text class="aaj-name" x="40" y="281" text-anchor="start"><%= t("alarm", scope: scope) %></text>
+<text x="164" y="274" text-anchor="start"><%= t("e3_state", scope: scope) %></text>
+<text class="aaj-strong" x="164" y="296" text-anchor="start"><%= t("e3_ack", scope: scope) %></text>
+<rect class="aaj-row aaj-done" x="4" y="318" width="472" height="88" rx="8" />
+<text class="aaj-time" x="14" y="344">13:20:31</text>
+<text class="aaj-name" x="104" y="344" text-anchor="start"><%= t("e4", scope: scope) %></text>
+<rect class="aaj-critmark aaj-old" x="13" y="363" width="17" height="17" rx="2" />
+<text class="aaj-name" x="40" y="377" text-anchor="start"><%= t("alarm", scope: scope) %></text>
+<text x="164" y="370" text-anchor="start"><%= t("e4_state", scope: scope) %></text>
+<text class="aaj-note" x="164" y="392" text-anchor="start"><%= t("e4_ack", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

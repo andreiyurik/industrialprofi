@@ -1,0 +1,21 @@
+en:
+  diagrams:
+    dor_site_org:
+      alt: 'Site structure: the road foreman in the middle assigns work to the labour crew and to the roller, grader and paver operators and receives reports from the laboratory; the client’s construction control checks the site from above'
+      client: Client’s
+      client2: construction control
+      checks: checks
+      master: Road foreman
+      tasks: tasks
+      data: reports
+      crew: Crew
+      crew1: road
+      crew2: workers
+      operators: Operators
+      roller: roller
+      grader: grader
+      paver: asphalt paver
+      lab: Laboratory
+      lab1: measurements
+      lab2: and tests
+      note: Solid lines are work assigned by the foreman, dashed lines are data and checks. Reporting lines vary between sites

@@ -1,0 +1,12 @@
+en:
+  diagrams:
+    asu_hot_standby:
+      alt: "Hot standby: two racks, each with its own power supply and processor. CPU A is active, CPU B stands by, a sync link joins them. CPU A reaches the I/O station over network A, CPU B over network B."
+      psu: "PSU"
+      active: "active"
+      standby: "standby"
+      sync: "state synchronisation"
+      net_a: "network A"
+      net_b: "network B"
+      io: "I/O station"
+      note: "If CPU A fails, CPU B takes control over its own network"

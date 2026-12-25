@@ -1,0 +1,33 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_protection_layers" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-protection-layers", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 388" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<rect class="apl-layer" x="4" y="4" width="472" height="380" rx="14" />
+<text class="apl-name" x="240" y="24" text-anchor="middle"><%= t("plan", scope: scope) %></text>
+<text class="apl-note" x="240" y="43" text-anchor="middle"><%= t("plan_does", scope: scope) %></text>
+<rect class="apl-layer" x="13" y="50" width="454" height="326" rx="14" />
+<text class="apl-name" x="240" y="70" text-anchor="middle"><%= t("bund", scope: scope) %></text>
+<text class="apl-note" x="240" y="89" text-anchor="middle"><%= t("bund_does", scope: scope) %></text>
+<rect class="apl-layer" x="22" y="96" width="436" height="272" rx="14" />
+<text class="apl-name" x="240" y="116" text-anchor="middle"><%= t("relief", scope: scope) %></text>
+<text class="apl-note" x="240" y="135" text-anchor="middle"><%= t("relief_does", scope: scope) %></text>
+<rect class="apl-sis" x="31" y="142" width="418" height="218" rx="14" />
+<text class="apl-name" x="240" y="162" text-anchor="middle"><%= t("sis", scope: scope) %></text>
+<text class="apl-note" x="240" y="181" text-anchor="middle"><%= t("sis_does", scope: scope) %></text>
+<rect class="apl-layer" x="40" y="188" width="400" height="164" rx="14" />
+<text class="apl-name" x="240" y="208" text-anchor="middle"><%= t("alarm", scope: scope) %></text>
+<text class="apl-note" x="240" y="227" text-anchor="middle"><%= t("alarm_does", scope: scope) %></text>
+<rect class="apl-layer" x="49" y="234" width="382" height="110" rx="14" />
+<text class="apl-name" x="240" y="254" text-anchor="middle"><%= t("bpcs", scope: scope) %></text>
+<text class="apl-note" x="240" y="273" text-anchor="middle"><%= t("bpcs_does", scope: scope) %></text>
+<rect class="apl-core" x="58" y="280" width="364" height="56" rx="12" />
+<text class="apl-name" x="240" y="305" text-anchor="middle"><%= t("process", scope: scope) %></text>
+<text class="apl-note" x="240" y="325" text-anchor="middle"><%= t("process_does", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

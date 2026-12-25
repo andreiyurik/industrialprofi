@@ -1,0 +1,35 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_terminal_diagram" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-terminal-diagram", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 326" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="asut-strong" x="8" y="20"><%= t("strip", scope: scope) %></text>
+      <rect class="art-ink art-body" x="8" y="32" width="464" height="126" rx="4" />
+      <path class="art-quiet" d="M8 68H472M8 113H472M196 32V158M284 32V158" />
+      <text class="asut-dim" x="102" y="55" text-anchor="middle"><%= t("outer", scope: scope) %></text>
+      <text class="asut-strong" x="240" y="55" text-anchor="middle">X2</text>
+      <text class="asut-dim" x="378" y="55" text-anchor="middle"><%= t("inner", scope: scope) %></text>
+      <text x="102" y="88" text-anchor="middle"><%= t("kc27", scope: scope) %></text>
+      <text x="102" y="106" text-anchor="middle">JB-3:5</text>
+      <text class="asut-strong" x="240" y="97" text-anchor="middle">1</text>
+      <text x="378" y="97" text-anchor="middle">+24 <%= t("v", scope: scope) %>, <%= t("psu", scope: scope) %></text>
+      <text x="102" y="133" text-anchor="middle"><%= t("kc27", scope: scope) %></text>
+      <text x="102" y="151" text-anchor="middle">JB-3:6</text>
+      <text class="asut-strong" x="240" y="142" text-anchor="middle">2</text>
+      <text x="378" y="142" text-anchor="middle"><%= t("ai", scope: scope) %></text>
+      <text class="asut-strong" x="8" y="196"><%= t("journal", scope: scope) %></text>
+      <rect class="art-ink art-body" x="8" y="208" width="464" height="108" rx="4" />
+      <path class="art-quiet" d="M8 244H472M8 280H472M128 208V316M300 208V316" />
+      <text class="asut-dim" x="68" y="231" text-anchor="middle"><%= t("cable", scope: scope) %></text>
+      <text class="asut-dim" x="214" y="231" text-anchor="middle"><%= t("source", scope: scope) %></text>
+      <text class="asut-dim" x="386" y="231" text-anchor="middle"><%= t("dest", scope: scope) %></text>
+      <text class="asut-strong" x="68" y="267" text-anchor="middle"><%= t("kc14", scope: scope) %></text>
+      <text x="214" y="267" text-anchor="middle">PT1: 1, 2</text>
+      <text x="386" y="267" text-anchor="middle">JB-3: 5, 6</text>
+      <text class="asut-strong" x="68" y="303" text-anchor="middle"><%= t("kc27", scope: scope) %></text>
+      <text x="214" y="303" text-anchor="middle">JB-3: 5, 6</text>
+      <text x="386" y="303" text-anchor="middle">X2: 1, 2</text>
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+<% end %>

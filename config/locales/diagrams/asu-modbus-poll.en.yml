@@ -1,0 +1,16 @@
+en:
+  diagrams:
+    asu_modbus_poll:
+      alt: "A generic Modbus polling window: device 1, function 03 (holding registers), start address 19, two registers. Register number 40020, address 19, value 50 is frequency; number 40021, address 20, value 1450 is speed."
+      title: "Modbus poll"
+      slave: "device (slave)"
+      function: "function"
+      start: "start address"
+      count: "register count"
+      number: "number"
+      address: "address"
+      value: "value"
+      meaning: "meaning"
+      freq: "frequency"
+      speed: "speed"
+      note: "The request uses a zero-based address, the datasheet a one-based number"

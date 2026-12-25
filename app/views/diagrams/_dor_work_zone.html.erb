@@ -1,0 +1,39 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.dor_work_zone" %>
+<%= render layout: "diagrams/figure", locals: { slug: "dor-work-zone", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 660" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<rect class="dwz-road" x="40" y="10" width="150" height="640" />
+<path class="dwz-edge" d="M40 10V650M190 10V650" />
+<path class="dwz-axis" d="M115 10V650" />
+<path class="dwz-arrow" d="M152 640V604M144 616L152 604L160 616" />
+<path class="dwz-arrow" d="M76 26V62M68 50L76 62L84 50" />
+<path class="art-far" d="M200 110H470M200 250H470M200 350H470M200 480H470" />
+<rect class="dwz-work" x="134" y="112" width="52" height="136" />
+<path class="dwz-cone" d="M182 467L190 482H174Z" /><path class="dwz-cone" d="M170 441L178 456H162Z" /><path class="dwz-cone" d="M157 415L165 430H149Z" /><path class="dwz-cone" d="M144 389L152 404H136Z" /><path class="dwz-cone" d="M131 363L139 378H123Z" /><path class="dwz-cone" d="M118 347L126 362H110Z" /><path class="dwz-cone" d="M118 319L126 334H110Z" /><path class="dwz-cone" d="M118 291L126 306H110Z" /><path class="dwz-cone" d="M118 263L126 278H110Z" /><path class="dwz-cone" d="M118 95L126 110H110Z" /><path class="dwz-cone" d="M137 75L145 90H129Z" /><path class="dwz-cone" d="M156 55L164 70H148Z" /><path class="dwz-cone" d="M175 35L183 50H167Z" />
+<rect class="dwz-barrier" x="114" y="114" width="8" height="30" rx="2" /><rect class="dwz-barrier" x="114" y="148" width="8" height="30" rx="2" /><rect class="dwz-barrier" x="114" y="182" width="8" height="30" rx="2" /><rect class="dwz-barrier" x="114" y="216" width="8" height="30" rx="2" />
+<rect class="dwz-barrier" x="122" y="242" width="62" height="8" rx="2" />
+<circle class="art-ink art-body" cx="150" cy="160" r="8" /><circle class="art-ink art-body" cx="168" cy="200" r="8" />
+<path class="dwz-warn" d="M214 582L232 613H196Z" /><path class="art-ink" d="M214 613V628" />
+<circle class="dwz-limit" cx="214" cy="532" r="17" /><text class="dwz-num" x="214" y="537" text-anchor="middle">40</text>
+<circle class="art-ink art-body" cx="214" cy="28" r="15" /><path class="art-quiet" d="M204 38L224 18M201 33L219 15M209 41L227 23" />
+<text class="dwz-note" x="240" y="33" text-anchor="start"><%= t("end", scope: scope) %></text>
+<text class="dwz-name" x="240" y="62" text-anchor="start"><%= t("return", scope: scope) %></text>
+<text class="dwz-note" x="240" y="82" text-anchor="start"><%= t("return_note", scope: scope) %></text>
+<text class="dwz-name" x="240" y="172" text-anchor="start"><%= t("work", scope: scope) %></text>
+<text class="dwz-note" x="240" y="194" text-anchor="start"><%= t("work_note", scope: scope) %></text>
+<text class="dwz-note" x="240" y="214" text-anchor="start"><%= t("work_note2", scope: scope) %></text>
+<text class="dwz-name" x="240" y="296" text-anchor="start"><%= t("buffer", scope: scope) %></text>
+<text class="dwz-note" x="240" y="318" text-anchor="start"><%= t("buffer_note", scope: scope) %></text>
+<text class="dwz-name" x="240" y="408" text-anchor="start"><%= t("taper", scope: scope) %></text>
+<text class="dwz-note" x="240" y="430" text-anchor="start"><%= t("taper_note", scope: scope) %></text>
+<text class="dwz-name" x="240" y="510" text-anchor="start"><%= t("warning", scope: scope) %></text>
+<text class="dwz-note" x="240" y="537" text-anchor="start"><%= t("limit_note", scope: scope) %></text>
+<text class="dwz-note" x="240" y="603" text-anchor="start"><%= t("sign_note", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

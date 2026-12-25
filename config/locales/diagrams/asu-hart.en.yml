@@ -1,0 +1,13 @@
+en:
+  diagrams:
+    asu_hart:
+      alt: "Loop current graph: a steady 12 mA level with a ±0.5 mA sine on top. Bit 1 is sent as 1200 Hz, bit 0 as 2200 Hz. The PLC sees the 12 mA average, the HART communicator reads the bits."
+      y_axis: "loop current, mA (stretched)"
+      high: "12.5"
+      low: "11.5"
+      freq: "frequency in each bit, Hz"
+      plc: "PLC: 12 mA"
+      plc_note: "sees the average"
+      hart: "HART: 101100"
+      hart_note: "reads frequencies"
+      note: "The sine averages to zero, so the measurement does not shift"

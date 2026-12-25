@@ -1,0 +1,9 @@
+.diagram.diagram-asu-loop-sheet {
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+
+  .asul-strong { font-weight: 700; }
+  .asul-dim { fill: var(--color-subtle-dark); }
+  .asul-term { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+}

@@ -1,0 +1,16 @@
+.diagram.diagram-foto-light-hardness {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .flh-name { font-weight: 700; }
+  .flh-result { fill: var(--color-link); font-weight: 700; }
+  .flh-note { fill: var(--color-subtle-dark); }
+  .flh-ray { fill: none; stroke: var(--color-subtle-dark); stroke-width: 0.75; }
+  .flh-angle { fill: none; stroke: var(--color-link); stroke-width: 1.5; }
+  .flh-source { fill: var(--color-link); }
+  .flh-wall { fill: var(--color-always-white); stroke: var(--color-subtle-dark); }
+  .flh-shade { fill: var(--color-always-black); }
+  .flh-mark { fill: none; stroke: var(--color-link); stroke-width: 1.5; }
+  .flh-rule { stroke: var(--color-subtle); }
+}

@@ -1,0 +1,19 @@
+en:
+  diagrams:
+    asu_loop_sheet:
+      alt: "Loop diagram of channel PT1 on one sheet: terminals 1 and 2 of a 0–10 bar pressure transmitter, cable KS-14, terminals 5 and 6 of junction box JB-3, cable KS-27, cabinet terminals X2:1 and X2:2. X2:1 goes to +24 V of power supply BP2, X2:2 to input AI0 of the module in rack 1, slot 3. The other AI0 lead returns to 0 V of the supply."
+      field: "Field"
+      sensor: "PT1 · pressure sensor"
+      range: "0–10 bar, 2-wire"
+      cable14: "KS-14, 2×0.75, shielded"
+      jb: "JB-3"
+      cable27: "KS-27"
+      cabinet: "Cabinet"
+      strip: "terminals"
+      v: "V"
+      psu: "BP2"
+      ai: "AI module"
+      rack: "rack 1, slot 3"
+      scale: "4 mA = 0 bar, 20 mA = 10 bar"
+      current: "one current around the whole loop"
+      note: "This one sheet is enough to walk the whole channel"

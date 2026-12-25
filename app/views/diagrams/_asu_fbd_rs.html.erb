@@ -1,0 +1,33 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_fbd_rs" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-fbd-rs", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 386" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="art-ink art-body" x="176" y="16" width="128" height="144" rx="6" />
+      <text class="asub-strong" x="240" y="42" text-anchor="middle">RS</text>
+      <path class="art-quiet" d="M176 54H304" />
+      <text x="186" y="83">SET</text>
+      <text x="186" y="131">RESET1</text>
+      <text x="294" y="83" text-anchor="end">Q1</text>
+      <path class="art-wire" d="M84 78H176M84 126H162M304 78H390" />
+      <circle class="asub-not" cx="169" cy="126" r="7" />
+      <text class="asub-strong" x="76" y="84" text-anchor="end"><%= t("start", scope: scope) %></text>
+      <text class="asub-strong" x="76" y="132" text-anchor="end"><%= t("stop", scope: scope) %></text>
+      <text class="asub-strong" x="398" y="84"><%= t("pump", scope: scope) %></text>
+      <text class="asub-dim" x="169" y="182" text-anchor="middle"><%= t("invert", scope: scope) %></text>
+      <rect class="art-quiet" x="8" y="200" width="464" height="178" rx="6" />
+      <text class="asub-dim" x="20" y="226"><%= t("event", scope: scope) %></text>
+      <text class="asub-dim" x="460" y="226" text-anchor="end"><%= t("pump", scope: scope) %></text>
+      <path class="art-far" d="M8 238H472" />
+      <text x="20" y="264"><%= t("e1", scope: scope) %></text>
+      <text class="asub-on" x="460" y="264" text-anchor="end"><%= t("running", scope: scope) %></text>
+      <text x="20" y="298"><%= t("e2", scope: scope) %></text>
+      <text class="asub-on" x="460" y="298" text-anchor="end"><%= t("holds", scope: scope) %></text>
+      <text x="20" y="332"><%= t("e3", scope: scope) %></text>
+      <text class="asub-off" x="460" y="332" text-anchor="end"><%= t("stopped", scope: scope) %></text>
+      <text x="20" y="366"><%= t("e4", scope: scope) %></text>
+      <text class="asub-off" x="460" y="366" text-anchor="end"><%= t("stopped", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+<% end %>

@@ -1,0 +1,39 @@
+.diagram.diagram-asu-gray-hmi {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .agh-title { font-size: 17px; font-weight: 700; }
+  .agh-screen { fill: var(--color-bg); stroke: var(--color-subtle-dark); }
+  .agh-tank { fill: none; stroke: var(--color-ink); stroke-width: 1.5; }
+  .agh-pipe { fill: none; stroke-width: 8; }
+  .agh-lead { fill: none; stroke: var(--color-subtle-dark); }
+  .agh-pump, .agh-valve { stroke: var(--color-ink); stroke-width: 1.5; }
+  .agh-value { stroke-width: 2; }
+  .agh-big { font-weight: 700; }
+  .agh-bang { stroke: var(--color-bg); stroke-linecap: round; stroke-width: 3.5; }
+  .agh-mark { fill: var(--color-negative); }
+
+  .agh-loud {
+    .agh-pipe { stroke: var(--color-link); }
+    .agh-tank1 { fill: var(--color-positive); }
+    .agh-tank2 { fill: var(--color-link); }
+    .agh-pump { fill: var(--color-negative); }
+    .agh-rotor { fill: var(--color-signal); }
+    .agh-valve { fill: var(--color-positive); }
+    .agh-flow { fill: var(--color-bg); stroke: var(--color-signal); }
+    .agh-on-flow { fill: var(--color-signal); }
+    .agh-alarm { fill: var(--color-bg); stroke: var(--color-negative); }
+    .agh-on-alarm { fill: var(--color-negative); }
+    .agh-mark, .agh-bang { display: none; }
+  }
+
+  .agh-calm {
+    .agh-pipe { stroke: var(--color-subtle); }
+    .agh-level { fill: var(--color-subtle); }
+    .agh-pump, .agh-valve { fill: var(--color-subtle-light); }
+    .agh-rotor { fill: var(--color-subtle-dark); }
+    .agh-flow { fill: none; stroke: none; }
+    .agh-alarm { fill: var(--color-bg); stroke: var(--color-negative); stroke-width: 4; }
+  }
+}

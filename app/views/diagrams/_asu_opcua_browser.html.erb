@@ -1,0 +1,36 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_opcua_browser" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-opcua-browser", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 492" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="art-ink art-body" x="8" y="8" width="464" height="238" rx="6" />
+      <path class="art-quiet" d="M8 44H472" />
+      <text class="asus-strong" x="20" y="31"><%= t("tree", scope: scope) %></text>
+      <rect class="asus-selected" x="72" y="171" width="388" height="26" rx="4" />
+      <text x="20" y="70">Root</text>
+      <text x="44" y="96">Objects</text>
+      <text class="asus-dim" x="68" y="122">Server</text>
+      <text x="68" y="152"><%= t("station", scope: scope) %></text>
+      <text class="asus-strong" x="92" y="190">PT1</text>
+      <text class="asus-dim" x="116" y="214">EngineeringUnits: <%= t("bar", scope: scope) %></text>
+      <text x="92" y="238">LT1</text>
+      <path class="art-quiet" d="M28 78V90H40M52 104V116H64M52 116V146H64M76 160V184H88M76 184V232H88M100 198V208H112" />
+      <rect class="art-ink art-body" x="8" y="258" width="464" height="226" rx="6" />
+      <path class="art-quiet" d="M8 294H472" />
+      <text class="asus-strong" x="20" y="281"><%= t("attributes", scope: scope) %></text>
+      <text class="asus-dim" x="20" y="322">NodeId</text>
+      <text x="200" y="322">ns=2;s=Pump.PT1</text>
+      <text class="asus-dim" x="20" y="352">DisplayName</text>
+      <text x="200" y="352">PT1</text>
+      <text class="asus-dim" x="20" y="382">DataType</text>
+      <text x="200" y="382">Float</text>
+      <text class="asus-dim" x="20" y="412">Value</text>
+      <text class="asus-value" x="200" y="412"><%= t("value", scope: scope) %></text>
+      <text class="asus-dim" x="20" y="442">StatusCode</text>
+      <text class="asus-good" x="200" y="442">Good</text>
+      <text class="asus-dim" x="20" y="472">SourceTimestamp</text>
+      <text x="200" y="472">10:42:15</text>
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+<% end %>

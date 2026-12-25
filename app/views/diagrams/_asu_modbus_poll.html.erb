@@ -1,0 +1,35 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_modbus_poll" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-modbus-poll", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 340" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="art-ink art-body" x="8" y="8" width="464" height="324" rx="6" />
+      <path class="art-quiet" d="M8 44H472" />
+      <text class="asum-strong" x="20" y="31"><%= t("title", scope: scope) %></text>
+      <text x="20" y="72"><%= t("slave", scope: scope) %></text>
+      <text class="asum-strong" x="460" y="72" text-anchor="end">1</text>
+      <text x="20" y="98"><%= t("function", scope: scope) %></text>
+      <text class="asum-strong" x="460" y="98" text-anchor="end">03 · Holding</text>
+      <text x="20" y="124"><%= t("start", scope: scope) %></text>
+      <text class="asum-strong" x="460" y="124" text-anchor="end">19</text>
+      <text x="20" y="150"><%= t("count", scope: scope) %></text>
+      <text class="asum-strong" x="460" y="150" text-anchor="end">2</text>
+      <rect class="art-quiet" x="20" y="168" width="440" height="108" rx="4" />
+      <path class="art-quiet" d="M20 204H460M20 240H460M114 168V276M196 168V276M306 168V276" />
+      <text class="asum-dim" x="67" y="192" text-anchor="middle"><%= t("number", scope: scope) %></text>
+      <text class="asum-dim" x="155" y="192" text-anchor="middle"><%= t("address", scope: scope) %></text>
+      <text class="asum-dim" x="251" y="192" text-anchor="middle"><%= t("value", scope: scope) %></text>
+      <text class="asum-dim" x="383" y="192" text-anchor="middle"><%= t("meaning", scope: scope) %></text>
+      <text x="67" y="228" text-anchor="middle">40020</text>
+      <text class="asum-strong" x="155" y="228" text-anchor="middle">19</text>
+      <text class="asum-value" x="251" y="228" text-anchor="middle">50</text>
+      <text x="383" y="228" text-anchor="middle"><%= t("freq", scope: scope) %></text>
+      <text x="67" y="264" text-anchor="middle">40021</text>
+      <text class="asum-strong" x="155" y="264" text-anchor="middle">20</text>
+      <text class="asum-value" x="251" y="264" text-anchor="middle">1450</text>
+      <text x="383" y="264" text-anchor="middle"><%= t("speed", scope: scope) %></text>
+      <text class="asum-strong" x="240" y="312" text-anchor="middle">40020 − 40001 = 19</text>
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+<% end %>

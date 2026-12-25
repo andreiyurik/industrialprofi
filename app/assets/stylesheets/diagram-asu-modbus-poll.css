@@ -1,0 +1,10 @@
+.diagram.diagram-asu-modbus-poll {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+
+  .asum-strong { font-weight: 700; }
+  .asum-dim { fill: var(--color-subtle-dark); }
+  .asum-value { fill: var(--color-link); font-weight: 700; }
+}

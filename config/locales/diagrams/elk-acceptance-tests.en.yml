@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    elk_acceptance_tests:
+      alt: 'Acceptance test flow: visual inspection, insulation resistance measurement, RCD test button check, earth fault loop measurement, earth electrode resistance measurement, then test reports and the commissioning certificate'
+      s1: Visual inspection
+      n1: eyes and hands, no instruments
+      s2: Insulation resistance
+      n2: insulation tester, circuit dead
+      s3: RCD test button
+      n3: energised — the RCD must trip
+      s4: Earth fault loop
+      n4: will the breaker trip on a fault
+      s5: Earth electrode
+      n5: resistance into the soil
+      protocols: Test reports
+      act: Certificate
+      note: 'The test button checks the mechanism, not the trip current: that needs an instrument'

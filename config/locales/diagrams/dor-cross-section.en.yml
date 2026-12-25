@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    dor_cross_section:
+      alt: 'Cross section of an embankment: road centreline, carriageway falling 20 ‰ to both sides, shoulders with a steeper fall, 1:1.5 side slopes down to natural ground. Setting-out stakes mark the centreline, carriageway edges, shoulder edges and slope toes; the benchmark stands outside the embankment'
+      axis: centreline
+      way: carriageway between its edges
+      crown: 20 ‰
+      shoulder: shoulder
+      slope: '1:1.5'
+      toe: toe
+      benchmark: benchmark
+      ground: natural ground
+      legend: 'stakes: centre, edges, shoulders, toes'
+      note: 'Falls and slope are examples and exaggerated in the drawing: working values come from the design'

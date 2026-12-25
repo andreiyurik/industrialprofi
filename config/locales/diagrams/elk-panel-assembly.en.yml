@@ -1,0 +1,16 @@
+en:
+  diagrams:
+    elk_panel_assembly:
+      alt: 'A flat consumer unit in six stages: empty enclosure with DIN rails and N and PE busbars, devices on the rails, neutral links, live links, circuit cables, finished board with circuit numbers. The bathroom and kitchen circuits sit behind a 30 mA RCD and their neutrals go to a separate N2 busbar'
+      mode: Assembly stage
+      meter: meter
+      ma: mA
+      supply: 'supply: L, N, PE'
+      groups: to circuits — L, N and PE
+      steps:
+        s1: '1. Enclosure, rails and busbars: PE bonded to the case, N on insulators'
+        s2: 2. Main breaker, meter space, fire-protection RCD, 30 mA RCD and circuit breakers
+        s3: 3. Neutrals. The 30 mA RCD has its own N2 bar. The dashed meter leads are connected by its representative
+        s4: '4. Live: links and busbar combs, the circuits behind the 30 mA RCD get their own comb'
+        s5: '5. Cables with slack: L to the breaker, N to the bar of its circuit, PE to the PE bar'
+        s6: '6. Labels: 1 lights, 2 rooms, 3 bathroom, 4 kitchen. Then check with the power off'
