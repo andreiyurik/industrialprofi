@@ -46,11 +46,11 @@
 }
 
 .answers > summary {
-  --btn-background: var(--color-subtle-light);
+  --btn-background: var(--color-subtle);
   --btn-border-color: transparent;
   --btn-border-radius: 99rem;
   --btn-hover-background: var(--color-subtle);
-  --btn-hover-border: transparent;
+  --btn-hover-border: var(--color-subtle-dark);
 
   list-style: none;
 
@@ -69,4 +69,11 @@
   --btn-color: var(--color-subtle-dark);
   --btn-padding: 0.55em 0;
   --btn-hover-background: transparent;
+  --btn-hover-border: transparent;
+
+  @media (any-hover: hover) {
+    &:hover {
+      --btn-color: var(--color-ink);
+    }
+  }
 }
