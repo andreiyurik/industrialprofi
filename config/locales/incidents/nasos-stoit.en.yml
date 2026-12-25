@@ -16,6 +16,7 @@ en:
     cpu: "CPU"
     pump: "Pump"
     scene_alt: "Station diagram: tank with level sensor LT1, a cable through a junction box, a control cabinet with a panel, a PLC and terminals X2. The panel says: %{screen}."
+    inside: "See how it works inside"
     close: "Close"
     places:
       controller: "PLC"

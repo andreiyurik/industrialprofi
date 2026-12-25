@@ -16,10 +16,10 @@ class Incident
   PASSPORT_SLUG = "uchebnaya-nasosnaya-stanciya"
 
   attr_reader :slug, :mode, :lesson_slug, :deadline, :checks, :diagnoses, :answer, :evidence, :expert_route,
-    :further_lesson_slugs, :following_slug, :icon, :scene
+    :further_lesson_slugs, :following_slug, :icon, :scene, :figure
 
   def initialize(slug, mode:, lesson:, deadline:, checks:, diagnoses:, answer:, evidence:, expert_route:, further_lessons:, following: nil,
-    icon: "lightning", scene: nil)
+    icon: "lightning", scene: nil, figure: nil)
     @slug = slug
     @mode = mode
     @lesson_slug = lesson
@@ -33,6 +33,7 @@ class Incident
     @following_slug = following
     @icon = icon
     @scene = scene
+    @figure = figure
   end
 
   def self.check(key, minutes, dangerous: false, options: [], expected: nil, place: nil, replaces: [])
@@ -64,6 +65,7 @@ class Incident
       following: "ekran-vret"),
     new("ekran-vret",
       icon: "monitor",
+      figure: "level-sensor",
       scene: scene(level: 2.0, fault: "controller", pumping: true),
       mode: "together",
       lesson: "metrologiya-poverka-pogreshnost",
