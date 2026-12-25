@@ -1721,51 +1721,6 @@ en:
     signature_name: "Andrey Yurik"
     signature_role: "Founder of IndustrialProfi.com, industrial automation engineer, Ruby on Rails developer"
     contact_html: 'Want to write to me personally — find me on <a href="%{telegram_url}" target="_blank" rel="noopener">Telegram</a>. I reply to everyone.'
-    compare:
-      title: "Ways to learn a trade"
-      lead: "We're not comparing websites — we're comparing ways to learn, each with its own strengths. A comparison table with IndustrialProfi.com."
-      cols:
-        - "Forums and YouTube"
-        - "Paid courses"
-        - "Trade school and college"
-        - "IndustrialProfi"
-      rows:
-        - label: "Structured path"
-          cells:
-            - "Scraps — you build the map yourself"
-            - "Yes, but within a single course"
-            - "Yes, but with padding and outdated material"
-            - "A trade roadmap from zero to a solid foundation"
-        - label: "Price"
-          cells:
-            - "Free"
-            - "Tens of thousands of rubles"
-            - "Years of study, not affordable for everyone"
-            - "Free, forever"
-        - label: "Source of knowledge"
-          cells:
-            - "Retellings — quality is a lottery"
-            - "The instructor's retelling"
-            - "Textbooks, often outdated"
-            - "Community, linked to primary sources: GOST, PUE, and the world's best books and videos"
-        - label: "Practice"
-          cells:
-            - "You come up with it yourself"
-            - "Depends on the course"
-            - "Scheduled labs"
-            - "Tasks close to real work, plus a practice journal"
-        - label: "Official credential"
-          cells:
-            - "None"
-            - "A certificate — not recognized everywhere"
-            - "Yes: a diploma, a grade"
-            - "None — prepares you to walk into certification already understanding it"
-        - label: "Openness of materials"
-          cells:
-            - "Scattered across the web"
-            - "Locked behind payment"
-            - "Handouts inside the institution"
-            - "Open forever: CC BY-SA, code under AGPL"
     cta_explore: "Browse professions"
     cta_support: "Support the project"
 

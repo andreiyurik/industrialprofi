@@ -50,13 +50,6 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select ".about-cta a[href=?]", support_us_path
   end
 
-  test "about page states the honest comparison" do
-    get about_path
-    assert_select ".about-compare table tbody tr", count: 6
-    # the honesty row: we don't hand out certificates and say so
-    assert_includes @response.body, "готовит прийти на аттестацию"
-  end
-
   test "footer exposes the about link on every page" do
     # "About the project" lives in the footer now — the header carries only the
     # "use the product" links (professions/practice/calculators).
