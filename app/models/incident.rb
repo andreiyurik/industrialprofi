@@ -10,7 +10,7 @@ class Incident
   end
   Diagnosis = Data.define(:key, :lesson_slug, :proofs)
 
-  Scene = Data.define(:level, :fault, :pumping, :alarm, :rain, :live)
+  Scene = Data.define(:drawing, :level, :fault, :pumping, :alarm, :rain, :live)
 
   MODES = %w[watch together solo].freeze
   PENALTY_MINUTES = 5
@@ -42,8 +42,8 @@ class Incident
     Check.new(key:, minutes:, dangerous:, options:, expected:, place:, replaces:)
   end
   def self.diagnosis(key, lesson: nil, proofs: []) = Diagnosis.new(key:, lesson_slug: lesson, proofs:)
-  def self.scene(level:, fault:, pumping: false, alarm: false, rain: false, live: true)
-    Scene.new(level:, fault:, pumping:, alarm:, rain:, live:)
+  def self.scene(level:, fault:, drawing: "station", pumping: false, alarm: false, rain: false, live: true)
+    Scene.new(drawing:, level:, fault:, pumping:, alarm:, rain:, live:)
   end
   private_class_method :check, :diagnosis, :scene
 
@@ -121,18 +121,19 @@ class Incident
       following: "nasos-stoit"),
     new("nasos-stoit",
       passport: PASSPORT_SLUG,
+      scene: scene(drawing: "pumps", level: 0.2, fault: "wire"),
       mode: "solo",
       lesson: "programma-upravleniya-nasosom",
       deadline: 40,
       checks: [
-        check("inputs", 2),
-        check("lt1", 5),
-        check("output", 2),
-        check("coil", 5),
-        check("terminal", 3),
-        check("button", 5),
-        check("module", 30),
-        check("jumper", 1, dangerous: true)
+        check("inputs", 2, place: "controller"),
+        check("lt1", 5, place: "level"),
+        check("output", 2, place: "controller"),
+        check("coil", 5, place: "contactor"),
+        check("terminal", 3, place: "strip"),
+        check("button", 5, place: "button"),
+        check("module", 30, place: "controller"),
+        check("jumper", 1, dangerous: true, place: "strip")
       ],
       diagnoses: [
         diagnosis("level_sensor", lesson: "signaly-4-20ma-i-diskretnye"),

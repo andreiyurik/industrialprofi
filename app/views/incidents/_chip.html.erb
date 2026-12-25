@@ -1,0 +1,5 @@
+<%# locals: (x:, y:, text:, width: 46, step: nil) -%>
+<g class="<%= class_names("np-chip", "np-step np-step--#{step}" => step) %>">
+  <rect x="<%= x - width / 2 %>" y="<%= y - 9 %>" width="<%= width %>" height="18" rx="5"></rect>
+  <text x="<%= x %>" y="<%= y + 5 %>" text-anchor="middle"><%= text %></text>
+</g>

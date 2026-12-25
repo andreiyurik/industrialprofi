@@ -18,7 +18,7 @@
     </div>
     <% if first.scene %>
       <div class="incident-feature__art">
-        <%= render "incidents/station", incident: first, investigation: first.investigate([]) %>
+        <%= render "incidents/#{first.scene.drawing}", incident: first, investigation: first.investigate([]) %>
       </div>
     <% end %>
   </div>
