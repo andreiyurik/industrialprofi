@@ -9,8 +9,13 @@ class IncidentsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "meta[name=robots][content=?]", "noindex, follow"
     assert_no_match "public", response.headers["Cache-Control"]
-    assert_select "turbo-frame#incident[data-turbo-action=advance] button[name='steps[]']",
-      @incident.checks.size + @incident.diagnoses.size
+    assert_select "turbo-frame#incident[data-turbo-action=advance]" do
+      @incident.checks.each { assert_select "[popover] button[name='steps[]'][value=?]", it.key, 1 }
+      assert_select "button[name='steps[]']", @incident.checks.size
+    end
+
+    get incident_path(@incident, steps: %w[inputs])
+    assert_select "button[name='steps[]']", @incident.checks.size - 1 + @incident.diagnoses.size
   end
 
   test "keeps readings, explanations and the cause out of the page until they are earned" do

@@ -5,11 +5,13 @@ class IncidentsTest < ApplicationSystemTestCase
     incident = Incident.find("nasos-stoit")
     visit incident_path(incident)
 
+    click_button I18n.t("incidents.places.controller")
     click_button incident.t("checks.inputs.label")
     assert_text incident.t("checks.inputs.reading")
     assert_selector ".incident-entry:focus"
     assert_match "steps", current_url
 
+    click_button I18n.t("incidents.name_cause")
     click_button incident.t("diagnoses.dry_run.label")
     assert_text incident.t("diagnoses.dry_run.why")
 
@@ -17,8 +19,11 @@ class IncidentsTest < ApplicationSystemTestCase
     assert_no_text incident.t("diagnoses.dry_run.why")
     assert_text incident.t("checks.inputs.reading")
 
+    click_button I18n.t("incidents.places.strip")
     click_button incident.t("checks.terminal.label")
+    click_button I18n.t("incidents.places.button")
     click_button incident.t("checks.button.label")
+    click_button I18n.t("incidents.name_cause")
     click_button incident.t("diagnoses.broken_wire.label")
 
     assert_selector ".incident-debrief__title:focus", text: I18n.t("incidents.outcomes.solved.title")

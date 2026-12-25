@@ -5,8 +5,8 @@
     <%= hidden_field_tag "steps[]", step, id: nil %>
   <% end %>
 
-  <div class="station">
-    <%= render "incidents/station", incident:, investigation: %>
+  <div class="<%= class_names("station", "station--#{incident.scene.drawing}") %>">
+    <%= render "incidents/#{incident.scene.drawing}", incident:, investigation: %>
 
     <% incident.places.each do |place| %>
       <% checks = investigation.checks_at(place) %>
