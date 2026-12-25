@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    foto_frame_anatomy:
+      alt: "Anatomy of a strong frame: light, shooting position, moment and subject converge into one picture. Camera settings stand apart, tied to it by a thin dashed line labelled “matter, but don't decide”"
+      light: "Light"
+      light_how: "a particular hour and weather"
+      point: "Position"
+      point_how: "walk, climb, lie down"
+      moment: "Moment"
+      moment_how: "happens only once"
+      hero: "Subject"
+      hero_how: "interesting on its own"
+      frame: "a strong frame"
+      weak: "matter, but don't decide"
+      camera: "Camera settings"
+      camera_list: "aperture, shutter, ISO, model"
+      note: "The four ingredients cost legwork and time. Technique only keeps the frame from being spoiled"

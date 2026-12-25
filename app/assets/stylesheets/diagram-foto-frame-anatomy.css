@@ -1,0 +1,13 @@
+.diagram.diagram-foto-frame-anatomy {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .ffa-name { font-size: 18px; font-weight: 700; }
+  .ffa-note { fill: var(--color-subtle-dark); }
+  .ffa-flow { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-width: 2.5; }
+  .ffa-head { fill: var(--color-link); }
+  .ffa-frame { fill: var(--color-bg); stroke: var(--color-link); stroke-width: 3; }
+  .ffa-weak { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 4 5; stroke-width: 1; }
+  .ffa-camera { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 4 5; stroke-width: 1; }
+}

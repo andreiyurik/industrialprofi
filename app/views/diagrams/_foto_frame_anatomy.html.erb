@@ -1,0 +1,35 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.foto_frame_anatomy" %>
+<%= render layout: "diagrams/figure", locals: { slug: "foto-frame-anatomy", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 456" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<path class="ffa-flow" d="M116 66V74H364V66M116 140V158H364V140M240 74V176" />
+<path class="ffa-head" d="M240 184l-8-11h16z" />
+<rect class="art-ink art-body" x="6" y="8" width="220" height="58" rx="8" />
+<text class="ffa-name" x="116" y="33" text-anchor="middle"><%= t("light", scope: scope) %></text>
+<text class="ffa-note" x="116" y="54" text-anchor="middle"><%= t("light_how", scope: scope) %></text>
+<rect class="art-ink art-body" x="254" y="8" width="220" height="58" rx="8" />
+<text class="ffa-name" x="364" y="33" text-anchor="middle"><%= t("point", scope: scope) %></text>
+<text class="ffa-note" x="364" y="54" text-anchor="middle"><%= t("point_how", scope: scope) %></text>
+<rect class="art-ink art-body" x="6" y="82" width="220" height="58" rx="8" />
+<text class="ffa-name" x="116" y="107" text-anchor="middle"><%= t("moment", scope: scope) %></text>
+<text class="ffa-note" x="116" y="128" text-anchor="middle"><%= t("moment_how", scope: scope) %></text>
+<rect class="art-ink art-body" x="254" y="82" width="220" height="58" rx="8" />
+<text class="ffa-name" x="364" y="107" text-anchor="middle"><%= t("hero", scope: scope) %></text>
+<text class="ffa-note" x="364" y="128" text-anchor="middle"><%= t("hero_how", scope: scope) %></text>
+<rect class="ffa-frame" x="112" y="188" width="256" height="140" rx="6" />
+<path class="art-quiet" d="M124 292l52-50 34 30 42-46 62 66M314 292l18-18 24 18M124 292H356" />
+<circle class="art-quiet" cx="330" cy="220" r="12" />
+<text class="ffa-name" x="240" y="316" text-anchor="middle"><%= t("frame", scope: scope) %></text>
+<path class="ffa-weak" d="M240 328V384" />
+<text class="ffa-note" x="250" y="362" text-anchor="start"><%= t("weak", scope: scope) %></text>
+<rect class="ffa-camera" x="56" y="386" width="368" height="62" rx="8" />
+<text class="ffa-name" x="240" y="411" text-anchor="middle"><%= t("camera", scope: scope) %></text>
+<text class="ffa-note" x="240" y="434" text-anchor="middle"><%= t("camera_list", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

@@ -1,0 +1,12 @@
+en:
+  diagrams:
+    asu_opcua_architecture:
+      alt: "Exchange levels: SCADA, MES, ERP and the cloud are clients on a shared OPC UA network. Data comes from a PLC with a built-in OPC UA server and from a separate gateway OPC server. Sensors and drives hang under the PLC on Profinet, old machines under the gateway on Modbus RTU."
+      clients: "Clients: they take the data"
+      cloud: "cloud"
+      plc: "PLC"
+      server: "OPC UA server"
+      gateway: "gateway"
+      field: "sensors, drives"
+      old: "old machines"
+      note: "Field protocols stay below, data goes up over OPC UA"

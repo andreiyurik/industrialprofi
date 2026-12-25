@@ -1,0 +1,23 @@
+en:
+  diagrams:
+    asu_loop_sheet:
+      alt: "The closed loop of channel PT1. Current runs from +24 V of supply BP2 through terminal X2:1 and terminal 5 of box JB-3 to terminal 1 of the pressure sensor, leaves terminal 2, passes JB-3:6 and X2:2 into input AI0 of the module and returns to 0 V. Pressure of 0, 5 and 10 bar gives 4, 12 and 20 mA."
+      field: "Field"
+      cabinet: "Cabinet"
+      sensor: "PT1 · pressure sensor"
+      range: "0–10 bar, 2-wire"
+      box: "box"
+      strip: "terminals"
+      cable14: "cable KS-14"
+      cable27: "cable KS-27"
+      bar: "bar"
+      ma: "mA"
+      v: "V"
+      psu: "BP2"
+      ai: "AI module"
+      channel: "AI0 +"
+      rack: "rack 1, slot 3"
+      pick: "Pressure in the pipe"
+      say_v0: "No pressure: 4 mA in the loop. A break would give 0 mA"
+      say_v5: "Half scale: the same 12 mA at all seven points"
+      say_v10: "Full scale: the sensor lets 20 mA through"

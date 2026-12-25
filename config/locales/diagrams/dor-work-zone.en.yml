@@ -1,0 +1,18 @@
+en:
+  diagrams:
+    dor_work_zone:
+      alt: 'Top view of a two-lane road with the right lane closed. Five areas along the direction of travel, bottom to top: advance warning with road works and speed limit signs, taper with a diagonal line of cones, longitudinal buffer, work area with continuous barriers and workers, termination with cones and an end of restrictions sign'
+      end: end of limits
+      return: 5. Termination
+      return_note: cones on the taper
+      work: 4. Work area
+      work_note: people and plant
+      work_note2: behind the barrier
+      buffer: 3. Buffer
+      buffer_note: 'empty: no people, no plant'
+      taper: 2. Taper
+      taper_note: eases traffic out of lane
+      warning: 1. Advance warning
+      limit_note: speed limit
+      sign_note: “Road works”
+      note: Not to scale. Oncoming traffic gets its own signs, and the approved plan sets the right of way

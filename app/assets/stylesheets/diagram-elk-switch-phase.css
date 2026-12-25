@@ -1,0 +1,15 @@
+.diagram.diagram-elk-switch-phase {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .esp-title { font-size: 17px; font-weight: 700; }
+  .esp-verdict { font-weight: 700; }
+  .esp-note { font-size: 15px; }
+  .esp-term { font-size: 20px; font-weight: 700; }
+  text.esp-ok { fill: var(--color-positive); }
+  text.esp-bad { fill: var(--color-negative); }
+  .esp-live { fill: none; stroke: var(--color-negative); stroke-linecap: round; stroke-width: 5; }
+  .esp-key { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 4; }
+  .esp-hot { fill: var(--color-highlight); stroke: var(--color-negative); stroke-width: 4; }
+}

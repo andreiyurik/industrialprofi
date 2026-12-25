@@ -1,0 +1,10 @@
+ru:
+  diagrams:
+    asu_opcua_browser:
+      alt: "Окно OPC UA-клиента в общем виде. Сверху дерево узлов: Root, Objects, насосная станция, в ней выбранный PT1 со свойством EngineeringUnits (бар) и LT1. Снизу атрибуты PT1: NodeId, DisplayName, DataType Float, Value 5,0, StatusCode Good и метка времени."
+      tree: "Дерево узлов"
+      station: "PumpStation"
+      bar: "бар"
+      attributes: "Атрибуты PT1"
+      value: "5,0"
+      note: "Сервер сам сообщает имя, тип, единицы и качество значения"

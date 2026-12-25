@@ -1,0 +1,19 @@
+en:
+  diagrams:
+    asu_modbus_tables:
+      alt: "The four Modbus data types with function codes. Coils: bit, read 01, write 05 and 15. Discrete inputs: bit, read only 02. Input registers: 16 bits, read only 04. Holding registers: 16 bits, read 03, write 06 and 16."
+      read: "read"
+      write: "write"
+      readonly: "read only"
+      coils: "Coils"
+      coils_size: "1 bit"
+      coils_ex: "outputs: start a pump, open a valve"
+      inputs: "Discrete Inputs"
+      inputs_size: "1 bit"
+      inputs_ex: "inputs: button, limit switch, fault"
+      iregs: "Input Registers"
+      iregs_size: "16 bit"
+      iregs_ex: "measurements: current, pressure, temperature"
+      hregs: "Holding Registers"
+      hregs_size: "16 bit"
+      hregs_ex: "setpoints and parameters"

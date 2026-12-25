@@ -1,0 +1,12 @@
+.diagram.diagram-asu-modbus-tables {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+
+  .asumm-strong { font-weight: 700; }
+  .asumm-dim { fill: var(--color-subtle-dark); font-size: 14px; }
+  .asumm-read { fill: var(--color-selected); stroke: var(--color-link); stroke-width: 2; }
+  .asumm-write { fill: var(--color-highlight); stroke: var(--color-signal); stroke-width: 2; }
+  .asumm-none { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 5 4; }
+}

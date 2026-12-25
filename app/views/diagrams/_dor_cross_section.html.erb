@@ -1,0 +1,34 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.dor_cross_section" %>
+<%= render layout: "diagrams/figure", locals: { slug: "dor-cross-section", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 330" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<path class="art-far" d="M8 218C25 218 40 220 60 220C100 222 140 232 190 228C240 224 290 212 340 214C370 215 395 220 420 220C440 220 455 222 472 222" />
+<path class="dcs-fill" d="M60 220L135 170L170 164L240 156L310 164L345 170L420 220C395 220 370 215 340 214C290 212 240 224 190 228C140 232 100 222 60 220Z" />
+<path class="art-ink" d="M60 220L135 170L170 164L240 156L310 164L345 170L420 220" />
+<path class="dcs-road" d="M170 164L240 156L310 164" />
+<path class="dcs-axis" d="M240 62V246" />
+<path class="dcs-stake" d="M60 220V198" /><circle class="dcs-head" cx="60" cy="195" r="4" /><path class="dcs-stake" d="M135 170V148" /><circle class="dcs-head" cx="135" cy="145" r="4" /><path class="dcs-stake" d="M170 164V142" /><circle class="dcs-head" cx="170" cy="139" r="4" /><path class="dcs-stake" d="M240 156V134" /><circle class="dcs-head" cx="240" cy="131" r="4" /><path class="dcs-stake" d="M310 164V142" /><circle class="dcs-head" cx="310" cy="139" r="4" /><path class="dcs-stake" d="M345 170V148" /><circle class="dcs-head" cx="345" cy="145" r="4" /><path class="dcs-stake" d="M420 220V198" /><circle class="dcs-head" cx="420" cy="195" r="4" />
+<path class="art-ink art-body" d="M450 222V206H466V222Z" /><path class="dcs-head" d="M451 196H465L458 205Z" />
+<text class="dcs-name" x="240" y="30" text-anchor="middle"><%= t("axis", scope: scope) %></text>
+<text class="dcs-note" x="240" y="54" text-anchor="middle"><%= t("way", scope: scope) %></text>
+<path class="art-quiet" d="M170 100V92H310V100" />
+<path class="dcs-fall" d="M232 142L190 147M197 141L190 147L198 151M248 142L290 147M283 141L290 147L282 151" />
+<text class="dcs-note" x="204" y="182" text-anchor="middle"><%= t("crown", scope: scope) %></text>
+<text class="dcs-note" x="276" y="182" text-anchor="middle"><%= t("crown", scope: scope) %></text>
+<text class="dcs-note" x="124" y="140" text-anchor="end"><%= t("shoulder", scope: scope) %></text>
+<text class="dcs-note" x="356" y="140" text-anchor="start"><%= t("shoulder", scope: scope) %></text>
+<text class="dcs-note" x="126" y="204" text-anchor="middle"><%= t("slope", scope: scope) %></text>
+<text class="dcs-note" x="354" y="204" text-anchor="middle"><%= t("slope", scope: scope) %></text>
+<text class="dcs-note" x="60" y="250" text-anchor="middle"><%= t("toe", scope: scope) %></text>
+<text class="dcs-note" x="472" y="250" text-anchor="end"><%= t("benchmark", scope: scope) %></text>
+<text class="dcs-note" x="240" y="268" text-anchor="middle"><%= t("ground", scope: scope) %></text>
+<circle class="dcs-head" cx="30" cy="298" r="4" /><path class="dcs-stake" d="M30 302V316" />
+<text class="dcs-note" x="46" y="312" text-anchor="start"><%= t("legend", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

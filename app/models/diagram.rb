@@ -1,6 +1,16 @@
 # Lesson schemes and interactive figures: curated code in the repo, placed as `![alt](diagram:<slug>)`.
 class Diagram
   SLUGS = %w[
+    asu-hart
+    asu-loop-sheet
+    asu-terminal-diagram
+    asu-hot-standby
+    asu-fbd-rs
+    asu-modbus-poll
+    asu-modbus-tables
+    asu-opcua-architecture
+    asu-opcua-browser
+    asu-fsa-station
     current-loop
     switch-circuits
     plc-scan
@@ -32,6 +42,12 @@ class Diagram
     dor-frost-heave
     dor-pavement-layers
     dor-roller-passes
+    dor-cross-section
+    dor-site-org
+    dor-work-zone
+    elk-acceptance-tests
+    elk-panel-assembly
+    elk-switch-phase
     el-bathtub
     el-breadboard
     el-buses
@@ -54,6 +70,12 @@ class Diagram
     el-thermal-cycles
     el-trace-width
     el-transistor-switch
+    asu-alarm-journal
+    asu-gray-hmi
+    asu-protection-layers
+    foto-frame-anatomy
+    foto-light-hardness
+    foto-signal-path
     foto-depth-of-field
     foto-equal-exposure
     foto-rolling-shutter
@@ -94,6 +116,18 @@ class Diagram
     svar-transfer
   ].freeze
   STATIC = %w[
+    dor-cross-section
+    dor-site-org
+    dor-work-zone
+    elk-acceptance-tests
+    elk-switch-phase
+    asu-hart
+    asu-terminal-diagram
+    asu-hot-standby
+    asu-fbd-rs
+    asu-opcua-architecture
+    asu-opcua-browser
+    asu-fsa-station
     auto-brake-circuit
     auto-can-bus
     auto-automatic-gearboxes
@@ -134,6 +168,12 @@ class Diagram
     el-trace-width
     el-transistor-switch
     rs485-modbus
+    asu-alarm-journal
+    asu-modbus-tables
+    asu-gray-hmi
+    foto-frame-anatomy
+    foto-light-hardness
+    foto-signal-path
     sant-air-valve
     sant-axonometry
     sant-ball-valve

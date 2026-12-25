@@ -1,0 +1,68 @@
+.diagram.diagram-asu-protection-layers {
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+
+  .asupl-strong { font-weight: 700; }
+  .asupl-dim { fill: var(--color-subtle-dark); font-size: 14px; }
+  .asupl-source { fill: var(--color-subtle-light); stroke: var(--color-negative); stroke-width: 2; }
+  .asupl-card { fill: var(--color-bg); stroke: var(--color-subtle-dark); stroke-width: 1.5; }
+  .asupl-tag { font-size: 14px; font-weight: 700; visibility: hidden; }
+  text.asupl-fail { fill: var(--color-negative); }
+  text.asupl-ok { fill: var(--color-positive); }
+  text.asupl-idle { fill: var(--color-subtle-dark); }
+  .asupl-hazard { fill: none; stroke: var(--color-negative); stroke-linejoin: round; stroke-width: 6; }
+  .asupl-march { stroke: var(--color-bg); }
+  .asupl-head { fill: var(--color-negative); }
+  .asupl-path, .asupl-say { visibility: hidden; }
+
+  &:has(.asupl-1:checked) {
+    .asupl-path1, .asupl-say1, .asupl-row1 .asupl-ok { visibility: visible; }
+    .asupl-row1 .asupl-card { fill: var(--color-highlight); stroke: var(--color-positive); stroke-width: 3; }
+    :is(.asupl-row2, .asupl-row3, .asupl-row4, .asupl-row5, .asupl-row6) .asupl-idle { visibility: visible; }
+    :is(.asupl-row2, .asupl-row3, .asupl-row4, .asupl-row5, .asupl-row6) { opacity: 0.45; }
+  }
+
+  &:has(.asupl-2:checked) {
+    .asupl-path2, .asupl-say2, .asupl-row2 .asupl-ok { visibility: visible; }
+    .asupl-row2 .asupl-card { fill: var(--color-highlight); stroke: var(--color-positive); stroke-width: 3; }
+    :is(.asupl-row1) .asupl-fail { visibility: visible; }
+    :is(.asupl-row1) .asupl-card { stroke: var(--color-negative); stroke-width: 2; }
+    :is(.asupl-row3, .asupl-row4, .asupl-row5, .asupl-row6) .asupl-idle { visibility: visible; }
+    :is(.asupl-row3, .asupl-row4, .asupl-row5, .asupl-row6) { opacity: 0.45; }
+  }
+
+  &:has(.asupl-3:checked) {
+    .asupl-path3, .asupl-say3, .asupl-row3 .asupl-ok { visibility: visible; }
+    .asupl-row3 .asupl-card { fill: var(--color-highlight); stroke: var(--color-positive); stroke-width: 3; }
+    :is(.asupl-row1, .asupl-row2) .asupl-fail { visibility: visible; }
+    :is(.asupl-row1, .asupl-row2) .asupl-card { stroke: var(--color-negative); stroke-width: 2; }
+    :is(.asupl-row4, .asupl-row5, .asupl-row6) .asupl-idle { visibility: visible; }
+    :is(.asupl-row4, .asupl-row5, .asupl-row6) { opacity: 0.45; }
+  }
+
+  &:has(.asupl-4:checked) {
+    .asupl-path4, .asupl-say4, .asupl-row4 .asupl-ok { visibility: visible; }
+    .asupl-row4 .asupl-card { fill: var(--color-highlight); stroke: var(--color-positive); stroke-width: 3; }
+    :is(.asupl-row1, .asupl-row2, .asupl-row3) .asupl-fail { visibility: visible; }
+    :is(.asupl-row1, .asupl-row2, .asupl-row3) .asupl-card { stroke: var(--color-negative); stroke-width: 2; }
+    :is(.asupl-row5, .asupl-row6) .asupl-idle { visibility: visible; }
+    :is(.asupl-row5, .asupl-row6) { opacity: 0.45; }
+  }
+
+  &:has(.asupl-5:checked) {
+    .asupl-path5, .asupl-say5, .asupl-row5 .asupl-ok { visibility: visible; }
+    .asupl-row5 .asupl-card { fill: var(--color-highlight); stroke: var(--color-positive); stroke-width: 3; }
+    :is(.asupl-row1, .asupl-row2, .asupl-row3, .asupl-row4) .asupl-fail { visibility: visible; }
+    :is(.asupl-row1, .asupl-row2, .asupl-row3, .asupl-row4) .asupl-card { stroke: var(--color-negative); stroke-width: 2; }
+    :is(.asupl-row6) .asupl-idle { visibility: visible; }
+    :is(.asupl-row6) { opacity: 0.45; }
+  }
+
+  &:has(.asupl-6:checked) {
+    .asupl-path6, .asupl-say6, .asupl-row6 .asupl-ok { visibility: visible; }
+    .asupl-row6 .asupl-card { fill: var(--color-highlight); stroke: var(--color-positive); stroke-width: 3; }
+    :is(.asupl-row1, .asupl-row2, .asupl-row3, .asupl-row4, .asupl-row5) .asupl-fail { visibility: visible; }
+    :is(.asupl-row1, .asupl-row2, .asupl-row3, .asupl-row4, .asupl-row5) .asupl-card { stroke: var(--color-negative); stroke-width: 2; }
+  }
+}

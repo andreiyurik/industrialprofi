@@ -1,0 +1,13 @@
+.diagram.diagram-asu-fsa-station {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+
+  .asuf-strong { font-weight: 700; }
+  .asuf-dim { fill: var(--color-subtle-dark); }
+  .asuf-pipe { fill: none; stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 3; }
+  .asuf-arrow { fill: var(--color-ink); }
+  .asuf-inst { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+  .asuf-command { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-width: 2; }
+}

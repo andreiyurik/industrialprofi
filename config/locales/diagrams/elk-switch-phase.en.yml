@@ -1,0 +1,13 @@
+en:
+  diagrams:
+    elk_switch_phase:
+      alt: 'Two circuits with the switch off. Right: the switch is in the live wire between L and the lamp, so the lampholder is dead. Wrong: the switch is in the neutral after the lamp, so live reaches the lampholder and it stays energised'
+      right: 'Right: switch in the live'
+      wrong: 'Wrong: switch in the neutral'
+      switch: 'off'
+      lamp: lampholder
+      safe: lampholder is dead
+      danger: lamp is dark but the holder is live
+      legend_live: live
+      legend_dead: no voltage
+      note: Before changing a lamp or repairing, still switch off the breaker and check that there is no voltage

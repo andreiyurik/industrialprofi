@@ -1,0 +1,15 @@
+.diagram.diagram-foto-signal-path {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .fsp-name { font-weight: 700; }
+  .fsp-note { fill: var(--color-subtle-dark); }
+  .fsp-raw { fill: var(--color-link); font-weight: 700; }
+  .fsp-adc { fill: var(--color-bg); stroke: var(--color-link); stroke-width: 3; }
+  .fsp-head { fill: var(--color-link); }
+  .fsp-border { stroke: var(--color-link); stroke-width: 2; stroke-dasharray: 9 5; }
+  .fsp-lost, .fsp-calc { fill: none; stroke-width: 6; }
+  .fsp-lost { stroke: var(--color-negative); }
+  .fsp-calc { stroke: var(--color-positive); stroke-dasharray: 8 3; }
+}

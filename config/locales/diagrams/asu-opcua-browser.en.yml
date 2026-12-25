@@ -1,0 +1,10 @@
+en:
+  diagrams:
+    asu_opcua_browser:
+      alt: "A generic OPC UA client window. On top the node tree: Root, Objects, the pump station with the selected PT1 and its EngineeringUnits property (bar), and LT1. Below are the PT1 attributes: NodeId, DisplayName, DataType Float, Value 5.0, StatusCode Good and a timestamp."
+      tree: "Node tree"
+      station: "PumpStation"
+      bar: "bar"
+      attributes: "PT1 attributes"
+      value: "5.0"
+      note: "The server itself reports the name, type, units and quality"

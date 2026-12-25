@@ -1,0 +1,83 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.asu_protection_layers" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-protection-layers", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 600" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="asupl-source" x="8" y="6" width="464" height="50" rx="8" />
+      <text class="asupl-strong" x="240" y="27" text-anchor="middle"><%= t("process", scope: scope) %></text>
+      <text x="240" y="47" text-anchor="middle"><%= t("process_does", scope: scope) %></text>
+      <text class="asupl-dim" x="44" y="84"><%= t("prevent", scope: scope) %></text>
+      <text class="asupl-dim" x="44" y="436"><%= t("mitigate", scope: scope) %></text>
+      <g class="asupl-row asupl-row1">
+        <rect class="asupl-card" x="44" y="96" width="428" height="68" rx="8" />
+        <text class="asupl-strong" x="56" y="120">1. <%= t("bpcs", scope: scope) %></text>
+        <text class="asupl-dim" x="56" y="142"><%= t("bpcs_does", scope: scope) %></text>
+        <text class="asupl-tag asupl-fail" x="460" y="158" text-anchor="end">✕ <%= t("failed", scope: scope) %></text>
+        <text class="asupl-tag asupl-ok" x="460" y="158" text-anchor="end">✓ <%= t("stopped", scope: scope) %></text>
+        <text class="asupl-tag asupl-idle" x="460" y="158" text-anchor="end"><%= t("idle", scope: scope) %></text>
+      </g>
+      <g class="asupl-row asupl-row2">
+        <rect class="asupl-card" x="44" y="174" width="428" height="68" rx="8" />
+        <text class="asupl-strong" x="56" y="198">2. <%= t("alarm", scope: scope) %></text>
+        <text class="asupl-dim" x="56" y="220"><%= t("alarm_does", scope: scope) %></text>
+        <text class="asupl-tag asupl-fail" x="460" y="236" text-anchor="end">✕ <%= t("failed", scope: scope) %></text>
+        <text class="asupl-tag asupl-ok" x="460" y="236" text-anchor="end">✓ <%= t("stopped", scope: scope) %></text>
+        <text class="asupl-tag asupl-idle" x="460" y="236" text-anchor="end"><%= t("idle", scope: scope) %></text>
+      </g>
+      <g class="asupl-row asupl-row3">
+        <rect class="asupl-card" x="44" y="252" width="428" height="68" rx="8" />
+        <text class="asupl-strong" x="56" y="276">3. <%= t("sis", scope: scope) %></text>
+        <text class="asupl-dim" x="56" y="298"><%= t("sis_does", scope: scope) %></text>
+        <text class="asupl-tag asupl-fail" x="460" y="314" text-anchor="end">✕ <%= t("failed", scope: scope) %></text>
+        <text class="asupl-tag asupl-ok" x="460" y="314" text-anchor="end">✓ <%= t("stopped", scope: scope) %></text>
+        <text class="asupl-tag asupl-idle" x="460" y="314" text-anchor="end"><%= t("idle", scope: scope) %></text>
+      </g>
+      <g class="asupl-row asupl-row4">
+        <rect class="asupl-card" x="44" y="330" width="428" height="68" rx="8" />
+        <text class="asupl-strong" x="56" y="354">4. <%= t("relief", scope: scope) %></text>
+        <text class="asupl-dim" x="56" y="376"><%= t("relief_does", scope: scope) %></text>
+        <text class="asupl-tag asupl-fail" x="460" y="392" text-anchor="end">✕ <%= t("failed", scope: scope) %></text>
+        <text class="asupl-tag asupl-ok" x="460" y="392" text-anchor="end">✓ <%= t("stopped", scope: scope) %></text>
+        <text class="asupl-tag asupl-idle" x="460" y="392" text-anchor="end"><%= t("idle", scope: scope) %></text>
+      </g>
+      <g class="asupl-row asupl-row5">
+        <rect class="asupl-card" x="44" y="448" width="428" height="68" rx="8" />
+        <text class="asupl-strong" x="56" y="472">5. <%= t("bund", scope: scope) %></text>
+        <text class="asupl-dim" x="56" y="494"><%= t("bund_does", scope: scope) %></text>
+        <text class="asupl-tag asupl-fail" x="460" y="510" text-anchor="end">✕ <%= t("failed", scope: scope) %></text>
+        <text class="asupl-tag asupl-ok" x="460" y="510" text-anchor="end">✓ <%= t("stopped", scope: scope) %></text>
+        <text class="asupl-tag asupl-idle" x="460" y="510" text-anchor="end"><%= t("idle", scope: scope) %></text>
+      </g>
+      <g class="asupl-row asupl-row6">
+        <rect class="asupl-card" x="44" y="526" width="428" height="68" rx="8" />
+        <text class="asupl-strong" x="56" y="550">6. <%= t("plan", scope: scope) %></text>
+        <text class="asupl-dim" x="56" y="572"><%= t("plan_does", scope: scope) %></text>
+        <text class="asupl-tag asupl-fail" x="460" y="588" text-anchor="end">✕ <%= t("failed", scope: scope) %></text>
+        <text class="asupl-tag asupl-ok" x="460" y="588" text-anchor="end">✓ <%= t("stopped", scope: scope) %></text>
+        <text class="asupl-tag asupl-idle" x="460" y="588" text-anchor="end"><%= t("idle", scope: scope) %></text>
+      </g>
+      <g class="asupl-path asupl-path1"><path class="asupl-hazard" d="M22 56V130H44" /><path class="art-dots asupl-march" d="M22 56V130H44" /><path class="asupl-head" d="M32 123L43 130L32 137Z" /></g>
+      <g class="asupl-path asupl-path2"><path class="asupl-hazard" d="M22 56V208H44" /><path class="art-dots asupl-march" d="M22 56V208H44" /><path class="asupl-head" d="M32 201L43 208L32 215Z" /></g>
+      <g class="asupl-path asupl-path3"><path class="asupl-hazard" d="M22 56V286H44" /><path class="art-dots asupl-march" d="M22 56V286H44" /><path class="asupl-head" d="M32 279L43 286L32 293Z" /></g>
+      <g class="asupl-path asupl-path4"><path class="asupl-hazard" d="M22 56V364H44" /><path class="art-dots asupl-march" d="M22 56V364H44" /><path class="asupl-head" d="M32 357L43 364L32 371Z" /></g>
+      <g class="asupl-path asupl-path5"><path class="asupl-hazard" d="M22 56V482H44" /><path class="art-dots asupl-march" d="M22 56V482H44" /><path class="asupl-head" d="M32 475L43 482L32 489Z" /></g>
+      <g class="asupl-path asupl-path6"><path class="asupl-hazard" d="M22 56V560H44" /><path class="art-dots asupl-march" d="M22 56V560H44" /><path class="asupl-head" d="M32 553L43 560L32 567Z" /></g>
+    </svg>
+  </div>
+  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("pick", scope: scope) %>">
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asupl-1" name="<%= uid %>-asupl" class="asupl-1"> <%= t("pick_bpcs", scope: scope) %></label>
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asupl-2" name="<%= uid %>-asupl" class="asupl-2"> <%= t("pick_alarm", scope: scope) %></label>
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asupl-3" name="<%= uid %>-asupl" class="asupl-3" checked> <%= t("pick_sis", scope: scope) %></label>
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asupl-4" name="<%= uid %>-asupl" class="asupl-4"> <%= t("pick_relief", scope: scope) %></label>
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asupl-5" name="<%= uid %>-asupl" class="asupl-5"> <%= t("pick_bund", scope: scope) %></label>
+    <label class="diagram__option"><input type="radio" id="<%= uid %>-asupl-6" name="<%= uid %>-asupl" class="asupl-6"> <%= t("pick_plan", scope: scope) %></label>
+  </div>
+  <p class="diagram__phases">
+    <span class="art-phase asupl-say asupl-say1"><%= t("say_bpcs", scope: scope) %></span>
+    <span class="art-phase asupl-say asupl-say2"><%= t("say_alarm", scope: scope) %></span>
+    <span class="art-phase asupl-say asupl-say3"><%= t("say_sis", scope: scope) %></span>
+    <span class="art-phase asupl-say asupl-say4"><%= t("say_relief", scope: scope) %></span>
+    <span class="art-phase asupl-say asupl-say5"><%= t("say_bund", scope: scope) %></span>
+    <span class="art-phase asupl-say asupl-say6"><%= t("say_plan", scope: scope) %></span>
+  </p>
+<% end %>

@@ -1,0 +1,14 @@
+.diagram.diagram-dor-cross-section {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .dcs-name { font-weight: 700; }
+  .dcs-note { font-size: 16px; }
+  .dcs-fill { fill: var(--color-subtle); }
+  .dcs-road { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 7; }
+  .dcs-axis { stroke: var(--color-ink); stroke-dasharray: 12 4 2 4; stroke-width: 1; }
+  .dcs-stake { stroke: var(--color-link); stroke-width: 2; }
+  .dcs-head { fill: var(--color-link); }
+  .dcs-fall { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
+}

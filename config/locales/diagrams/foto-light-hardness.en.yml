@@ -1,0 +1,15 @@
+en:
+  diagrams:
+    foto_light_hardness:
+      alt: "Hardness of light for three source positions in front of a ball, with the shadow on a wall. A small source close by: angular size about 4 degrees, a narrow shadow edge. The same source moved twice as far: about 2 degrees, an even narrower edge. A large softbox up close: about 35 degrees, the shadow is surrounded by a wide smooth penumbra"
+      near: "Small source, close"
+      near_result: "hard light"
+      near_angle: "angle ≈ 4°"
+      far: "Same one, farther"
+      far_result: "harder still"
+      far_angle: "angle ≈ 2°"
+      soft: "Large softbox, close"
+      soft_result: "soft light"
+      soft_angle: "angle ≈ 35°"
+      edge: "edge"
+      note: "The blue wedge is the source's angular size seen from the ball. The wider it is, the wider the penumbra"

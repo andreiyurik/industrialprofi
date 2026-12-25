@@ -1,0 +1,36 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_hot_standby" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-hot-standby", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 368" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="art-quiet" x="8" y="8" width="208" height="134" rx="6" />
+      <rect class="art-ink art-body" x="18" y="18" width="62" height="114" rx="6" />
+      <text class="asur-strong" x="49" y="70" text-anchor="middle"><%= t("psu", scope: scope) %></text>
+      <text class="asur-strong" x="49" y="92" text-anchor="middle">1</text>
+      <rect class="asur-active" x="90" y="18" width="116" height="114" rx="6" />
+      <text class="asur-strong" x="148" y="64" text-anchor="middle">CPU A</text>
+      <text x="148" y="94" text-anchor="middle"><%= t("active", scope: scope) %></text>
+      <rect class="art-quiet" x="264" y="8" width="208" height="134" rx="6" />
+      <rect class="art-ink art-body" x="400" y="18" width="62" height="114" rx="6" />
+      <text class="asur-strong" x="431" y="70" text-anchor="middle"><%= t("psu", scope: scope) %></text>
+      <text class="asur-strong" x="431" y="92" text-anchor="middle">2</text>
+      <rect class="asur-standby" x="274" y="18" width="116" height="114" rx="6" />
+      <text class="asur-strong" x="332" y="64" text-anchor="middle">CPU B</text>
+      <text x="332" y="94" text-anchor="middle"><%= t("standby", scope: scope) %></text>
+      <path class="asur-sync" d="M206 56H274" />
+      <text class="asur-dim" x="240" y="166" text-anchor="middle"><%= t("sync", scope: scope) %></text>
+      <path class="art-far" d="M240 56V148" />
+      <path class="art-wire" d="M110 132V210H190V278" />
+      <path class="art-wire" d="M370 132V236H290V278" />
+      <path class="art-dots" d="M110 132V210H190V278" />
+      <text x="100" y="200" text-anchor="end"><%= t("net_a", scope: scope) %></text>
+      <text x="380" y="200"><%= t("net_b", scope: scope) %></text>
+      <rect class="art-ink art-body" x="90" y="278" width="300" height="82" rx="6" />
+      <text x="190" y="302" text-anchor="middle">A</text>
+      <text x="290" y="302" text-anchor="middle">B</text>
+      <text class="asur-strong" x="240" y="330" text-anchor="middle"><%= t("io", scope: scope) %></text>
+      <text class="asur-dim" x="240" y="350" text-anchor="middle">DI · DO · AI · AO</text>
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+<% end %>

@@ -1,0 +1,39 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.elk_switch_phase" %>
+<%= render layout: "diagrams/figure", locals: { slug: "elk-switch-phase", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 446" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<g transform="translate(0 0)">
+<text class="esp-title esp-ok" x="10" y="24" text-anchor="start"><%= t("right", scope: scope) %></text>
+<path class="esp-live" d="M50 100H130" /><path class="art-wire" d="M180 100H298M342 100H430" />
+<circle class="art-ink art-body" cx="130" cy="100" r="5" /><circle class="art-ink art-body" cx="180" cy="100" r="5" /><path class="esp-key" d="M134 97L170 72" />
+<circle class="art-ink art-body" cx="320" cy="100" r="22" /><path class="art-ink" d="M305 85L335 115M335 85L305 115" />
+<circle class="art-ink art-body" cx="44" cy="100" r="6" /><circle class="art-ink art-body" cx="436" cy="100" r="6" />
+<text class="esp-term" x="28" y="106" text-anchor="middle">L</text><text class="esp-term" x="454" y="106" text-anchor="middle">N</text>
+<text class="esp-note" x="155" y="56" text-anchor="middle"><%= t("switch", scope: scope) %></text>
+<text class="esp-note" x="320" y="150" text-anchor="middle"><%= t("lamp", scope: scope) %></text>
+<text class="esp-verdict esp-ok" x="240" y="184" text-anchor="middle"><%= t("safe", scope: scope) %></text>
+</g>
+<path class="art-far" d="M10 210H470" />
+<g transform="translate(0 214)">
+<text class="esp-title esp-bad" x="10" y="24" text-anchor="start"><%= t("wrong", scope: scope) %></text>
+<path class="esp-live" d="M50 100H138M182 100H280" /><path class="art-wire" d="M330 100H430" />
+<circle class="art-ink art-body" cx="280" cy="100" r="5" /><circle class="art-ink art-body" cx="330" cy="100" r="5" /><path class="esp-key" d="M284 97L320 72" />
+<circle class="esp-hot" cx="160" cy="100" r="22" /><path class="art-ink" d="M145 85L175 115M175 85L145 115" />
+<circle class="art-ink art-body" cx="44" cy="100" r="6" /><circle class="art-ink art-body" cx="436" cy="100" r="6" />
+<text class="esp-term" x="28" y="106" text-anchor="middle">L</text><text class="esp-term" x="454" y="106" text-anchor="middle">N</text>
+<text class="esp-note" x="305" y="56" text-anchor="middle"><%= t("switch", scope: scope) %></text>
+<text class="esp-note" x="160" y="150" text-anchor="middle"><%= t("lamp", scope: scope) %></text>
+<text class="esp-verdict esp-bad" x="240" y="184" text-anchor="middle"><%= t("danger", scope: scope) %></text>
+</g>
+<path class="esp-live" d="M70 430H110" />
+<text class="esp-note" x="120" y="435" text-anchor="start"><%= t("legend_live", scope: scope) %></text>
+<path class="art-wire" d="M280 430H320" />
+<text class="esp-note" x="330" y="435" text-anchor="start"><%= t("legend_dead", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

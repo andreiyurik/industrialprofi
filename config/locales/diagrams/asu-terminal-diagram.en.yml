@@ -1,0 +1,17 @@
+en:
+  diagrams:
+    asu_terminal_diagram:
+      alt: "Two tables for channel PT1. Terminal diagram X2: terminal 1 takes cable KS-27 from terminal 5 of box JB-3 outside and goes to +24 V of BP2 inside the cabinet; terminal 2 comes from terminal 6 and goes to AI0. Cable schedule: KS-14 from PT1 (terminals 1, 2) to JB-3 (5, 6), KS-27 from JB-3 (5, 6) to X2 (1, 2)."
+      strip: "Terminal diagram X2"
+      outer: "outside"
+      inner: "inside cabinet"
+      kc27: "KS-27"
+      kc14: "KS-14"
+      v: "V"
+      psu: "BP2"
+      ai: "module, AI0"
+      journal: "Cable schedule"
+      cable: "cable"
+      source: "from"
+      dest: "to"
+      note: "Both tables meet at terminal strip X2"

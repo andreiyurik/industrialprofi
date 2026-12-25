@@ -1,0 +1,78 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.foto_light_hardness" %>
+<%= render layout: "diagrams/figure", locals: { slug: "foto-light-hardness", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 760" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<text class="flh-name" x="12" y="24" text-anchor="start"><%= t("near", scope: scope) %></text>
+<text class="flh-result" x="468" y="24" text-anchor="end"><%= t("near_result", scope: scope) %></text>
+<path class="flh-ray" d="M170 130L404 169.0M170 130L404 75.4M170 122L404 176.6M170 122L404 83.0" />
+<path class="flh-angle" d="M170 122L290 126L170 130" />
+<rect class="flh-wall" x="404" y="34" width="14" height="184" />
+<rect class="flh-shade" x="404" y="169.0" width="14" height="7.6" opacity="0.50" />
+<path class="flh-mark" d="M423 169.0h7V176.6h-7" />
+<rect class="flh-shade" x="404" y="75.4" width="14" height="7.6" opacity="0.50" />
+<path class="flh-mark" d="M423 83.0h7V75.4h-7" />
+<rect class="flh-shade" x="404" y="83.0" width="14" height="86.0" />
+<circle class="flh-source" cx="170" cy="126" r="5" />
+<circle class="art-ink art-body" cx="290" cy="126" r="24" />
+<text class="flh-note" x="164" y="210" text-anchor="start"><%= t("near_angle", scope: scope) %></text>
+<text class="flh-note" x="434" y="131" text-anchor="start"><%= t("edge", scope: scope) %></text>
+<path class="flh-rule" d="M12 228H468" />
+<text class="flh-name" x="12" y="258" text-anchor="start"><%= t("far", scope: scope) %></text>
+<text class="flh-result" x="468" y="258" text-anchor="end"><%= t("far_result", scope: scope) %></text>
+<path class="flh-ray" d="M44 364L404 393.3M44 364L404 323.0M44 356L404 397.0M44 356L404 326.7" />
+<path class="flh-angle" d="M44 356L290 360L44 364" />
+<rect class="flh-wall" x="404" y="268" width="14" height="184" />
+<rect class="flh-shade" x="404" y="393.3" width="14" height="3.7" opacity="0.50" />
+<path class="flh-mark" d="M423 393.3h7V397.0h-7" />
+<rect class="flh-shade" x="404" y="323.0" width="14" height="3.7" opacity="0.50" />
+<path class="flh-mark" d="M423 326.7h7V323.0h-7" />
+<rect class="flh-shade" x="404" y="326.7" width="14" height="66.5" />
+<circle class="flh-source" cx="44" cy="360" r="5" />
+<circle class="art-ink art-body" cx="290" cy="360" r="24" />
+<text class="flh-note" x="38" y="444" text-anchor="start"><%= t("far_angle", scope: scope) %></text>
+<text class="flh-note" x="434" y="365" text-anchor="start"><%= t("edge", scope: scope) %></text>
+<path class="flh-rule" d="M12 462H468" />
+<text class="flh-name" x="12" y="492" text-anchor="start"><%= t("soft", scope: scope) %></text>
+<text class="flh-result" x="468" y="492" text-anchor="end"><%= t("soft_result", scope: scope) %></text>
+<path class="flh-ray" d="M196 654L404 640.7M196 654L404 534.5M196 594L404 713.5M196 594L404 607.3" />
+<path class="flh-angle" d="M196 594L290 624L196 654" />
+<rect class="flh-wall" x="404" y="502" width="14" height="244" />
+<rect class="flh-shade" x="404" y="640.7" width="14" height="6.1" opacity="0.96" />
+<rect class="flh-shade" x="404" y="646.8" width="14" height="6.1" opacity="0.88" />
+<rect class="flh-shade" x="404" y="652.9" width="14" height="6.1" opacity="0.79" />
+<rect class="flh-shade" x="404" y="658.9" width="14" height="6.1" opacity="0.71" />
+<rect class="flh-shade" x="404" y="665.0" width="14" height="6.1" opacity="0.62" />
+<rect class="flh-shade" x="404" y="671.0" width="14" height="6.1" opacity="0.54" />
+<rect class="flh-shade" x="404" y="677.1" width="14" height="6.1" opacity="0.46" />
+<rect class="flh-shade" x="404" y="683.2" width="14" height="6.1" opacity="0.38" />
+<rect class="flh-shade" x="404" y="689.2" width="14" height="6.1" opacity="0.29" />
+<rect class="flh-shade" x="404" y="695.3" width="14" height="6.1" opacity="0.21" />
+<rect class="flh-shade" x="404" y="701.4" width="14" height="6.1" opacity="0.12" />
+<rect class="flh-shade" x="404" y="707.4" width="14" height="6.1" opacity="0.04" />
+<path class="flh-mark" d="M423 640.7h7V713.5h-7" />
+<rect class="flh-shade" x="404" y="601.2" width="14" height="6.1" opacity="0.96" />
+<rect class="flh-shade" x="404" y="595.1" width="14" height="6.1" opacity="0.88" />
+<rect class="flh-shade" x="404" y="589.1" width="14" height="6.1" opacity="0.79" />
+<rect class="flh-shade" x="404" y="583.0" width="14" height="6.1" opacity="0.71" />
+<rect class="flh-shade" x="404" y="577.0" width="14" height="6.1" opacity="0.62" />
+<rect class="flh-shade" x="404" y="570.9" width="14" height="6.1" opacity="0.54" />
+<rect class="flh-shade" x="404" y="564.8" width="14" height="6.1" opacity="0.46" />
+<rect class="flh-shade" x="404" y="558.8" width="14" height="6.1" opacity="0.38" />
+<rect class="flh-shade" x="404" y="552.7" width="14" height="6.1" opacity="0.29" />
+<rect class="flh-shade" x="404" y="546.6" width="14" height="6.1" opacity="0.21" />
+<rect class="flh-shade" x="404" y="540.6" width="14" height="6.1" opacity="0.12" />
+<rect class="flh-shade" x="404" y="534.5" width="14" height="6.1" opacity="0.04" />
+<path class="flh-mark" d="M423 607.3h7V534.5h-7" />
+<rect class="flh-shade" x="404" y="607.3" width="14" height="33.4" />
+<rect class="flh-source" x="184" y="594" width="12" height="60" rx="3" />
+<circle class="art-ink art-body" cx="290" cy="624" r="24" />
+<text class="flh-note" x="184" y="738" text-anchor="start"><%= t("soft_angle", scope: scope) %></text>
+<text class="flh-note" x="434" y="629" text-anchor="start"><%= t("edge", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

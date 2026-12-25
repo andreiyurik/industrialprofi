@@ -1,0 +1,18 @@
+.diagram.diagram-dor-work-zone {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .dwz-name { font-weight: 700; }
+  .dwz-note { fill: var(--color-subtle-dark); font-size: 14px; }
+  .dwz-num { font-size: 13px; font-weight: 700; }
+  .dwz-road { fill: var(--color-subtle); }
+  .dwz-edge { stroke: var(--color-ink); stroke-width: 2; }
+  .dwz-axis { stroke: var(--color-ink); stroke-dasharray: 14 10; stroke-width: 1.5; }
+  .dwz-arrow { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; }
+  .dwz-work { fill: var(--color-highlight); }
+  .dwz-cone { fill: var(--color-signal); }
+  .dwz-barrier { fill: var(--color-ink); }
+  .dwz-warn { fill: var(--color-bg); stroke: var(--color-negative); stroke-linejoin: round; stroke-width: 3; }
+  .dwz-limit { fill: var(--color-bg); stroke: var(--color-negative); stroke-width: 4; }
+}

@@ -1,0 +1,40 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_opcua_architecture" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-opcua-architecture", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 382" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="asua-strong" x="8" y="20"><%= t("clients", scope: scope) %></text>
+      <rect class="art-ink art-body" x="8" y="32" width="110" height="48" rx="6" />
+      <text class="asua-strong" x="63" y="62" text-anchor="middle">SCADA</text>
+      <path class="art-wire" d="M63 80V142" />
+      <rect class="art-ink art-body" x="126" y="32" width="110" height="48" rx="6" />
+      <text class="asua-strong" x="181" y="62" text-anchor="middle">MES</text>
+      <path class="art-wire" d="M181 80V142" />
+      <rect class="art-ink art-body" x="244" y="32" width="110" height="48" rx="6" />
+      <text class="asua-strong" x="299" y="62" text-anchor="middle">ERP</text>
+      <path class="art-wire" d="M299 80V142" />
+      <rect class="art-ink art-body" x="362" y="32" width="110" height="48" rx="6" />
+      <text class="asua-strong" x="417" y="62" text-anchor="middle"><%= t("cloud", scope: scope) %></text>
+      <path class="art-wire" d="M417 80V142" />
+      <path class="asua-bus" d="M24 142H456" />
+      <path class="art-dots" d="M24 142H456" />
+      <rect class="asua-label" x="188" y="100" width="104" height="26" rx="6" />
+      <text class="asua-strong" x="240" y="119" text-anchor="middle">OPC UA</text>
+      <path class="art-wire" d="M118 142V180M362 142V180" />
+      <rect class="art-ink art-body" x="8" y="180" width="220" height="70" rx="6" />
+      <text class="asua-strong" x="118" y="210" text-anchor="middle"><%= t("plc", scope: scope) %></text>
+      <text x="118" y="234" text-anchor="middle"><%= t("server", scope: scope) %></text>
+      <rect class="art-ink art-body" x="252" y="180" width="220" height="70" rx="6" />
+      <text class="asua-strong" x="362" y="210" text-anchor="middle"><%= t("gateway", scope: scope) %></text>
+      <text x="362" y="234" text-anchor="middle"><%= t("server", scope: scope) %></text>
+      <path class="art-wire" d="M118 250V316M362 250V316" />
+      <text x="130" y="288">Profinet</text>
+      <text x="374" y="288">Modbus RTU</text>
+      <rect class="art-quiet" x="8" y="316" width="220" height="58" rx="6" />
+      <text x="118" y="350" text-anchor="middle"><%= t("field", scope: scope) %></text>
+      <rect class="art-quiet" x="252" y="316" width="220" height="58" rx="6" />
+      <text x="362" y="350" text-anchor="middle"><%= t("old", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases"><%= t("note", scope: scope) %></p>
+<% end %>

@@ -1,0 +1,36 @@
+.diagram.diagram-asu-loop-sheet {
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+
+  .asul-strong { font-weight: 700; }
+  .asul-dim { fill: var(--color-subtle-dark); font-size: 14px; }
+  .asul-bar { font-size: 18px; }
+  .asul-big { fill: var(--color-link); font-size: 34px; font-weight: 700; }
+  .asul-zone { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 6 5; stroke-width: 1; }
+  .asul-pipe { stroke: var(--color-subtle-dark); stroke-linecap: round; stroke-width: 12; }
+  .asul-needle { stroke: var(--color-link); stroke-linecap: round; stroke-width: 3; transform-origin: 240px 68px; transition: rotate 0.4s; }
+  .asul-wire { fill: none; stroke: var(--color-subtle-dark); stroke-width: 3; }
+  .asul-arrow { fill: var(--color-link); }
+  .asul-term { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 2; }
+  .asul-badge { fill: var(--color-ink); }
+  text.asul-num { fill: var(--color-ink-reversed); font-size: 15px; font-weight: 700; }
+  .asul-read { visibility: hidden; }
+
+  &:has(.asul-v0:checked) {
+    .asul-read--v0 { visibility: visible; }
+    .asul-needle { rotate: -90deg; }
+    .art-dots { animation-duration: 1.6s; }
+  }
+
+  &:has(.asul-v5:checked) {
+    .asul-read--v5 { visibility: visible; }
+    .art-dots { animation-duration: 0.8s; }
+  }
+
+  &:has(.asul-v10:checked) {
+    .asul-read--v10 { visibility: visible; }
+    .asul-needle { rotate: 90deg; }
+    .art-dots { animation-duration: 0.45s; }
+  }
+}

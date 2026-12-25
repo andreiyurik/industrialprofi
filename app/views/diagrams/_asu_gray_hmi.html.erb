@@ -1,0 +1,60 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.asu_gray_hmi" %>
+<%= render layout: "diagrams/figure", locals: { slug: "asu-gray-hmi", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 470" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<g class="agh-loud">
+<text class="agh-title" x="12" y="18" text-anchor="start"><%= t("loud", scope: scope) %></text>
+<rect class="agh-screen" x="4" y="28" width="472" height="200" rx="8" />
+<path class="agh-pipe" d="M112 164H172M232 164H288M332 164H366" />
+<rect class="agh-tank" x="32" y="64" width="80" height="120" rx="6" />
+<rect class="agh-level agh-tank1" x="36" y="118" width="72" height="62" />
+<text x="72" y="54" text-anchor="middle"><%= t("tank1", scope: scope) %></text>
+<rect class="agh-tank" x="366" y="64" width="80" height="120" rx="6" />
+<rect class="agh-level agh-tank2" x="370" y="76" width="72" height="104" />
+<text x="406" y="54" text-anchor="middle"><%= t("tank2", scope: scope) %></text>
+<circle class="agh-pump" cx="202" cy="164" r="30" />
+<path class="agh-rotor" d="M192 148L220 164L192 180Z" />
+<path class="agh-valve" d="M288 152L310 164L288 176ZM332 152L310 164L332 176Z" />
+<text x="202" y="216" text-anchor="middle"><%= t("pump", scope: scope) %></text>
+<text x="310" y="216" text-anchor="middle"><%= t("valve", scope: scope) %></text>
+<rect class="agh-value agh-flow" x="28" y="194" width="88" height="26" rx="4" />
+<text class="agh-on-flow" x="72" y="213" text-anchor="middle"><%= t("flow_value", scope: scope) %></text>
+<rect class="agh-value agh-alarm" x="178" y="72" width="132" height="44" rx="4" />
+<text class="agh-on-alarm" x="244" y="90" text-anchor="middle"><%= t("pressure", scope: scope) %></text>
+<text class="agh-on-alarm agh-big" x="244" y="109" text-anchor="middle"><%= t("pressure_value", scope: scope) %></text>
+<path class="agh-lead" d="M244 116V128H262V164" />
+<path class="agh-mark" d="M330 74l18 32h-36z" />
+<path class="agh-bang" d="M330 85v10M330 100v1" />
+</g>
+<g class="agh-calm">
+<text class="agh-title" x="12" y="258" text-anchor="start"><%= t("calm", scope: scope) %></text>
+<rect class="agh-screen" x="4" y="268" width="472" height="200" rx="8" />
+<path class="agh-pipe" d="M112 404H172M232 404H288M332 404H366" />
+<rect class="agh-tank" x="32" y="304" width="80" height="120" rx="6" />
+<rect class="agh-level agh-tank1" x="36" y="358" width="72" height="62" />
+<text x="72" y="294" text-anchor="middle"><%= t("tank1", scope: scope) %></text>
+<rect class="agh-tank" x="366" y="304" width="80" height="120" rx="6" />
+<rect class="agh-level agh-tank2" x="370" y="316" width="72" height="104" />
+<text x="406" y="294" text-anchor="middle"><%= t("tank2", scope: scope) %></text>
+<circle class="agh-pump" cx="202" cy="404" r="30" />
+<path class="agh-rotor" d="M192 388L220 404L192 420Z" />
+<path class="agh-valve" d="M288 392L310 404L288 416ZM332 392L310 404L332 416Z" />
+<text x="202" y="456" text-anchor="middle"><%= t("pump", scope: scope) %></text>
+<text x="310" y="456" text-anchor="middle"><%= t("valve", scope: scope) %></text>
+<rect class="agh-value agh-flow" x="28" y="434" width="88" height="26" rx="4" />
+<text class="agh-on-flow" x="72" y="453" text-anchor="middle"><%= t("flow_value", scope: scope) %></text>
+<rect class="agh-value agh-alarm" x="178" y="312" width="132" height="44" rx="4" />
+<text class="agh-on-alarm" x="244" y="330" text-anchor="middle"><%= t("pressure", scope: scope) %></text>
+<text class="agh-on-alarm agh-big" x="244" y="349" text-anchor="middle"><%= t("pressure_value", scope: scope) %></text>
+<path class="agh-lead" d="M244 356V368H262V404" />
+<path class="agh-mark" d="M330 314l18 32h-36z" />
+<path class="agh-bang" d="M330 325v10M330 340v1" />
+</g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <span><%= t("note", scope: scope) %></span>
+  </p>
+<% end %>

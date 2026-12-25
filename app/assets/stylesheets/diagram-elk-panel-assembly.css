@@ -1,0 +1,53 @@
+.diagram.diagram-elk-panel-assembly {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 15px; }
+  .epa-on { font-weight: 700; }
+  .epa-note { fill: var(--color-subtle-dark); }
+  .epa-rail { fill: var(--color-disabled); }
+  .epa-slot { fill: var(--color-subtle-light); stroke: var(--color-subtle-dark); stroke-dasharray: 6 4; }
+  .epa-bus-n { fill: var(--color-selected); stroke: var(--color-link); stroke-width: 2; }
+  .epa-bus-pe { fill: var(--color-highlight); stroke: var(--color-positive); stroke-width: 2; }
+  .epa-bolt { fill: var(--color-ink); }
+  .epa-l, .epa-n, .epa-pe, .epa-pe2 { fill: none; stroke-linejoin: round; stroke-width: 3; }
+  .epa-l { stroke: var(--color-ink); }
+  .epa-n { stroke: var(--color-link); }
+  .epa-pe { stroke: var(--color-positive); }
+  .epa-pe2 { stroke: var(--color-signal); stroke-dasharray: 7 7; }
+  .epa-knot-l { fill: var(--color-ink); }
+  .epa-knot-n { fill: var(--color-link); }
+  .epa-dash { stroke-dasharray: 5 4; }
+  .epa-tag { fill: var(--color-ink); }
+  text.epa-tagnum { fill: var(--color-ink-reversed); font-weight: 700; }
+  .epa-say { visibility: hidden; }
+
+  &:has(#elk-panel-assembly-1:checked) {
+    .epa-s2, .epa-s3, .epa-s4, .epa-s5, .epa-s6 { visibility: hidden; }
+    .epa-say--1 { visibility: visible; }
+  }
+
+  &:has(#elk-panel-assembly-2:checked) {
+    .epa-s3, .epa-s4, .epa-s5, .epa-s6 { visibility: hidden; }
+    .epa-say--2 { visibility: visible; }
+  }
+
+  &:has(#elk-panel-assembly-3:checked) {
+    .epa-s4, .epa-s5, .epa-s6 { visibility: hidden; }
+    .epa-say--3 { visibility: visible; }
+  }
+
+  &:has(#elk-panel-assembly-4:checked) {
+    .epa-s5, .epa-s6 { visibility: hidden; }
+    .epa-say--4 { visibility: visible; }
+  }
+
+  &:has(#elk-panel-assembly-5:checked) {
+    .epa-s6 { visibility: hidden; }
+    .epa-say--5 { visibility: visible; }
+  }
+
+  &:has(#elk-panel-assembly-6:checked) {
+    .epa-say--6 { visibility: visible; }
+  }
+}

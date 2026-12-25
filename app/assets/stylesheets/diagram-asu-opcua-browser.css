@@ -1,0 +1,12 @@
+.diagram.diagram-asu-opcua-browser {
+  .diagram__pause { display: none; }
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+
+  .asus-strong { font-weight: 700; }
+  .asus-dim { fill: var(--color-subtle-dark); }
+  .asus-selected { fill: var(--color-bg); stroke: var(--color-link); stroke-width: 2; }
+  .asus-value { fill: var(--color-link); font-weight: 700; }
+  .asus-good { fill: var(--color-positive); font-weight: 700; }
+}

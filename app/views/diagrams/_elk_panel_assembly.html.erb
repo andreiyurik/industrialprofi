@@ -1,0 +1,73 @@
+<%# locals: (caption: nil, uid: "d") -%>
+<% scope = "diagrams.elk_panel_assembly" %>
+<%= render layout: "diagrams/figure", locals: { slug: "elk-panel-assembly", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 492" role="img" aria-label="<%= t("alt", scope: scope) %>">
+<g class="epa-s1"><rect class="art-ink art-body" x="14" y="44" width="452" height="392" rx="10" />
+<rect class="epa-rail" x="34" y="124" width="412" height="12" /><rect class="epa-rail" x="34" y="264" width="412" height="12" />
+<rect class="epa-bus-n" x="140" y="344" width="60" height="18" /><rect class="epa-bus-pe" x="214" y="344" width="62" height="18" /><rect class="epa-bus-n" x="292" y="344" width="44" height="18" />
+<text class="epa-on" x="184" y="338" text-anchor="middle">N</text>
+<text class="epa-on" x="260" y="338" text-anchor="middle">PE</text>
+<text class="epa-on" x="334" y="340" text-anchor="middle">N2</text>
+<path class="epa-pe" d="M276 353H284V414" /><path class="epa-pe2" d="M276 353H284V414" />
+<circle class="epa-bolt" cx="284" cy="420" r="6" /></g>
+<g class="epa-s2"><rect class="art-ink art-body" x="50" y="95" width="64" height="70" rx="4" />
+<rect class="epa-slot" x="140" y="95" width="90" height="70" rx="4" />
+<rect class="art-ink art-body" x="256" y="95" width="70" height="70" rx="4" />
+<rect class="art-ink art-body" x="366" y="95" width="70" height="70" rx="4" />
+<rect class="art-ink art-body" x="60" y="235" width="34" height="70" rx="4" />
+<rect class="art-ink art-body" x="98" y="235" width="34" height="70" rx="4" />
+<rect class="art-ink art-body" x="340" y="235" width="34" height="70" rx="4" />
+<rect class="art-ink art-body" x="378" y="235" width="34" height="70" rx="4" />
+<text class="epa-on" x="82" y="135" text-anchor="middle">C40</text>
+<text class="epa-on" x="185" y="135" text-anchor="middle"><%= t("meter", scope: scope) %></text>
+<text class="epa-on" x="291" y="127" text-anchor="middle">300</text>
+<text class="epa-on" x="291" y="147" text-anchor="middle"><%= t("ma", scope: scope) %></text>
+<text class="epa-on" x="401" y="127" text-anchor="middle">30</text>
+<text class="epa-on" x="401" y="147" text-anchor="middle"><%= t("ma", scope: scope) %></text>
+<text class="epa-on" x="77" y="276" text-anchor="middle">C10</text>
+<text class="epa-on" x="115" y="276" text-anchor="middle">C16</text>
+<text class="epa-on" x="357" y="276" text-anchor="middle">C16</text>
+<text class="epa-on" x="395" y="276" text-anchor="middle">C16</text></g>
+<g class="epa-s3"><path class="epa-n" d="M310 165V210H160V344" />
+<path class="epa-n" d="M310 185H344V80H420V95" />
+<path class="epa-n" d="M420 165V195H450V326H314V344" />
+<path class="epa-l epa-dash" d="M66 165V182H158V165" />
+<path class="epa-n epa-dash" d="M98 165V174H178V165" />
+<path class="epa-l epa-dash" d="M214 95V78H272V95" />
+<path class="epa-n epa-dash" d="M196 95V68H310V95" />
+<circle class="epa-knot-n" cx="310" cy="185" r="4" /></g>
+<g class="epa-s4"><path class="epa-l" d="M272 165V224H77M77 235V224M115 235V224" />
+<path class="epa-l" d="M272 195H356V88H382V95" />
+<path class="epa-l" d="M382 165V224H357M357 235V224M382 224H395V235" />
+<circle class="epa-knot-l" cx="272" cy="195" r="4" /><circle class="epa-knot-l" cx="115" cy="224" r="4" /><circle class="epa-knot-l" cx="382" cy="224" r="4" /></g>
+<g class="epa-s5"><path class="epa-l" d="M66 95V14" />
+<path class="epa-n" d="M98 95V14" />
+<path class="epa-pe" d="M232 344V316H136V14" /><path class="epa-pe2" d="M232 344V316H136V14" />
+<path class="epa-l" d="M77 305V462M115 305V462M357 305V462M395 305V462" />
+<path class="epa-n" d="M150 362V462M164 362V462M300 362V462M318 362V462" />
+<path class="epa-pe" d="M224 362V462" /><path class="epa-pe2" d="M224 362V462" />
+<path class="epa-pe" d="M238 362V462" /><path class="epa-pe2" d="M238 362V462" />
+<path class="epa-pe" d="M252 362V462" /><path class="epa-pe2" d="M252 362V462" />
+<path class="epa-pe" d="M266 362V462" /><path class="epa-pe2" d="M266 362V462" />
+<text class="epa-note" x="144" y="26" text-anchor="start"><%= t("supply", scope: scope) %></text>
+<text class="epa-note" x="240" y="484" text-anchor="middle"><%= t("groups", scope: scope) %></text></g>
+<g class="epa-s6"><rect class="epa-tag" x="66" y="242" width="22" height="20" rx="3" /><text class="epa-tagnum" x="77" y="257" text-anchor="middle">1</text><rect class="epa-tag" x="104" y="242" width="22" height="20" rx="3" /><text class="epa-tagnum" x="115" y="257" text-anchor="middle">2</text><rect class="epa-tag" x="346" y="242" width="22" height="20" rx="3" /><text class="epa-tagnum" x="357" y="257" text-anchor="middle">3</text><rect class="epa-tag" x="384" y="242" width="22" height="20" rx="3" /><text class="epa-tagnum" x="395" y="257" text-anchor="middle">4</text></g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <% 1.upto(6) do |step| %>
+      <%= tag.span t("steps.s#{step}", scope: scope), class: [ "epa-say", "epa-say--#{step}" ] %>
+    <% end %>
+  </p>
+
+  <div class="diagram__controls" role="radiogroup" aria-label="<%= t("mode", scope: scope) %>">
+    <% 1.upto(6) do |step| %>
+      <label class="diagram__option">
+        <input type="radio" name="elk-panel-assembly-step-<%= uid %>" id="elk-panel-assembly-<%= step %>" <%= tag.attributes(checked: step == 6) %>>
+        <%= step %>
+      </label>
+    <% end %>
+  </div>
+<% end %>
