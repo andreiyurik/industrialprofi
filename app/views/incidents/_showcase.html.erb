@@ -1,5 +1,8 @@
-<%# locals: (incidents:) -%>
-<% first, *others = incidents %>
+<%# locals: (callouts:) -%>
+<% first_of_each = callouts.map { |path, incidents| [ incidents.first, path.title ] } %>
+<% feature = first_of_each.find { |incident, _| incident.scene } || first_of_each.first %>
+<% first, profession = feature %>
+<% others = first_of_each - [ feature ] %>
 <section class="incident-showcase" aria-labelledby="incident-showcase-title">
   <header class="incident-showcase__head">
     <h2 class="incident-showcase__title" id="incident-showcase-title"><%= t("incidents.showcase_title") %></h2>
@@ -8,6 +11,7 @@
 
   <div class="panel incident-feature">
     <div class="incident-feature__body">
+      <p class="incident__kicker"><%= profession %></p>
       <h3 class="incident-feature__title"><%= first.title %></h3>
       <p class="incident-feature__text"><%= first.tagline %></p>
       <%= link_to t("incidents.accept"), incident_path(first), class: "btn btn--reversed", rel: "nofollow" %>
@@ -20,6 +24,6 @@
   </div>
 
   <% if others.any? %>
-    <%= render "incidents/list", incidents: others %>
+    <%= render "incidents/list", incidents: others.map(&:first), professions: others.to_h %>
   <% end %>
 </section>

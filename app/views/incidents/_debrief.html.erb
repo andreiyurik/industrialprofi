@@ -55,7 +55,7 @@
       <li><%= line %></li>
     <% end %>
   </ol>
-  <p class="incident__hint"><%= t("incidents.permit") %></p>
+  <p class="incident__hint"><%= incident.t?("permit") ? incident.t("permit") : t("incidents.permit") %></p>
 
   <% further = lessons.values_at(*incident.further_lesson_slugs).compact %>
   <% if further.any? %>

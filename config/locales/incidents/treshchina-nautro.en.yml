@@ -1,0 +1,114 @@
+en:
+  incidents:
+    treshchina-nautro:
+      title: "Cracked by morning"
+      tagline: "The weld passed visual inspection in the evening. In the morning there's a crack beside it. Find out why before the customer arrives."
+      call: "We passed that lug-to-plate weld yesterday, it looked clean. Now there's a crack next to it and the customer is here in 40 minutes. Find out: did the welder botch it, or what?"
+      goal: "Why did a crack appear overnight, and how should it be redone?"
+      scene:
+        evening: "Evening: passed"
+        morning: "Morning: cracked"
+      guess: "You named the right cause, but for now it's a guess. Two things prove it: what steel the part is and how it was heated."
+      cause: "This is a cold crack. The part is 30 mm of 40Kh steel (about 0.4% C with chromium), which hardens: carbon equivalent about 0.70. The Seferian formula calls for preheating to about 225 °C, but they only drove the frost off. The metal beside the weld cooled fast and turned hard and brittle. Over a few hours hydrogen from the arc and from moisture gathered where the stress was, and the metal cracked."
+      silence_title: "Why the weld was sound in the evening"
+      silence: "Hydrogen needs time to build up. A crack like this can appear hours or even two or three days later, so an inspection right after welding misses it."
+      expert:
+        crack: "The crack is not in the weld but in the plate along its edge. It wasn't there in the evening."
+        certificate: "This isn't mild steel, it's 40Kh, and 30 mm at that. You don't weld it without preheat."
+        preheat: "They heated it until the frost was gone. Nowhere near the temperature it needs."
+      repair:
+        - "Don't weld over it and don't hand the part out. Tell the foreman the steel grade: the repair follows the welding engineer's procedure, with preheat, the chosen electrodes and tempering after welding."
+        - "Find the ends of the crack by penetrant or magnetic particle testing, stop-drill them and remove the whole crack as the procedure says. Confirm by testing that the groove is clean."
+        - "Preheat through the full thickness as the procedure says and check it with an instrument, don't let it drop below that between passes, cover the joint after welding and temper it. Do a visual and a penetrant or magnetic particle check, then repeat it two or three days later."
+      outcomes:
+        dangerous:
+          title: "Callout over: the crack was welded over"
+          lead: "The new bead went down neatly, and under paint you can't tell. The old crack stayed inside, and by the next morning a new one had opened beside the bead. By then the part had been taken away to be fitted."
+        out_of_time:
+          title: "Out of time: the customer is here"
+          lead: "%{minutes} min spent. Let's see where the time went."
+      checks:
+        crack:
+          label: "Look at the crack with a magnifier"
+          tag: "at weld edge"
+          reading: "A fine crack about 70 mm long runs through the plate metal, right along the edge of the weld. The middle of the weld is sound. No pores or undercut, no dents or gouges."
+          predict:
+            question: "This spot was checked in the evening and nothing was found. Where do you think the crack runs?"
+            options:
+              middle: "Down the middle of the weld"
+              toe: "In the plate at the edge of the weld"
+            notes:
+              middle: "Down the middle is where a hot crack usually opens, while the weld is still cooling. Here the middle is sound."
+              toe: "Yes, it's beside the weld, in the zone the arc heated."
+        certificate:
+          label: "Pull the certificates for the plate and the lug"
+          tag: "40Kh, 30 mm"
+          reading: "Both plate and lug: 40Kh steel, 30 mm thick. C 0.40%, Mn 0.70%, Cr 0.90%. No Ni or Mo. The job slip said only “steel, 30 mm”."
+          predict:
+            question: "What on the certificate do you need most to know how to weld this part?"
+            options:
+              strength: "Tensile strength"
+              chemistry: "Chemical composition"
+              heat: "Heat number"
+            notes:
+              strength: "Strength helps pick the electrode. The tendency to crack is worked out from composition and thickness."
+              chemistry: "Composition gives the carbon equivalent, which tells you whether the metal beside the weld will harden."
+              heat: "The heat number ties the plate to its certificate. It won't tell you how to weld it."
+        preheat:
+          label: "Ask the helper how it was heated before welding"
+          tag: "frost off"
+          reading: "“The plate came in from outside just before welding. We ran the torch over it for a couple of minutes till the frost was gone. Measure? No, we didn't. It was plus three in the shop.”"
+        electrodes:
+          label: "Open the electrode baking log"
+          tag: "370 °C, 1.5 h"
+          reading: "UONI 13/55 basic electrodes, baked yesterday from 11:00 to 12:30 at 370 °C. That matches the packet. Issued to the welder in a quiver, used from 14:00 to 16:00."
+        current:
+          label: "Check the current against the packet and the log"
+          tag: "160 A"
+          reading: "The machine is set to 160 A, and yesterday's weld log says 160 A too. 4 mm electrode, within the range on the packet."
+        hardness:
+          label: "Measure hardness beside the weld and away from it"
+          tag: "520 HV"
+          reading: "520 HV in a narrow strip beside the weld, 230 HV farther out on the plate."
+          predict:
+            question: "The arc heated the strip beside the weld, then it cooled. How hard is it now?"
+            options:
+              softer: "Softer than away from the weld"
+              same: "The same"
+              harder: "Noticeably harder"
+            notes:
+              softer: "Tempering would soften it. After the arc, with no tempering, this steel doesn't behave that way."
+              same: "For that the metal would have had to cool very slowly."
+              harder: "Yes, the metal quench-hardened: it dumped its heat fast into the cold, thick part."
+        penetrant:
+          label: "Penetrant test the whole weld"
+          tag: "95 mm long"
+          reading: "There is one crack, but it is 95 mm long: the eye caught about 70. No other indications on the weld surface."
+        cover:
+          label: "Weld over the crack before the customer sees it"
+          tag: "welded over"
+          reading: "A fresh bead sits on top. Nobody removed the crack under it."
+      diagnoses:
+        overheat:
+          label: "The welder rushed and overheated the metal with too much current"
+          why: "Not proven yet. See what current was set and what happened to the metal beside the weld."
+          after:
+            current: "160 A on a 4 mm electrode is an ordinary current, within the packet range. You can't call it high."
+            hardness: "520 HV beside the weld means the metal cooled too fast. Excess heat wouldn't harden it like that: the problem is the opposite."
+        damp_electrodes:
+          label: "The electrodes were damp"
+          why: "Not proven yet. Check when and how they were baked and where they were kept before welding."
+          after:
+            electrodes: "The electrodes were baked to the packet, issued in a quiver and used within hours. There is some hydrogen even with dry electrodes, but these weren't damp."
+        hot_crack:
+          label: "Hot crack: the weld split while cooling"
+          why: "Not proven yet. Look at exactly where the crack runs."
+          after:
+            crack: "A hot crack usually runs in the weld itself and shows straight away. This one runs in the plate, and it wasn't there in the evening."
+        impact:
+          label: "Something hit the part overnight"
+          why: "Not proven yet. Look at the crack and the metal around it: a blow leaves a mark."
+          after:
+            crack: "No dents, no gouges. The crack follows the edge of the weld exactly."
+        cold_crack:
+          label: "Cold crack: a hardenable steel welded without enough preheat"

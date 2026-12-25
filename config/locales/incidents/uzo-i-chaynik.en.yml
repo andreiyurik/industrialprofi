@@ -1,0 +1,112 @@
+en:
+  incidents:
+    uzo-i-chaynik:
+      title: "The RCD and the kettle"
+      tagline: "A socket was added in the kitchen. Empty, it is quiet; plug in the kettle and the RCD trips."
+      call: "We had a socket added by the window yesterday. I plug the kettle in: click, and the kitchen sockets are dead. Is the RCD weak? Guests in 45 minutes."
+      goal: "Why does the RCD trip when something is plugged into the new socket?"
+      guess: "The diagnosis is right, but so far it is a guess: you have not traced where the new line's wires land in the board."
+      cause: "The new line takes its live from after the RCD, but its neutral is clamped in the common N bar. The kettle's current goes out through the RCD and comes back past it. To the RCD all 8.7 A looks like leakage: 290 times its 30 mA."
+      silence_title: "Why the empty socket tripped nothing"
+      silence: "With nothing plugged into the new socket no current flows there, so the RCD has nothing to notice. The T button checks the RCD itself and cannot show where the neutral of a line behind it is connected."
+      expert:
+        clamp: "An old socket on this RCD runs the kettle and all the current comes back. Not the kettle, not the RCD: I look at the new line."
+        neutral: "The live goes through the RCD, the neutral goes past it. Found it."
+      repair:
+        - "Switch off the main switch, secure it against being switched on and prove the board is dead. The terminals ahead of the main switch stay live: do not touch them."
+        - "Move the new line's blue core from the common bar to this RCD's N bar, tighten it and label the line."
+        - "Restore power and boil the kettle in the new socket: the RCD must stay on. Then press T: the RCD must trip."
+      outcomes:
+        dangerous:
+          title: "Callout over: the kitchen has no RCD now"
+          lead: "The kettle boils and the owner is happy. But if the kettle or the dishwasher now faults to its casing, a 16 A breaker will not notice 30 mA of leakage. The casing stays live. Put the RCD back and find out why it tripped."
+        out_of_time:
+          title: "Time is up: the guests are at the door"
+          lead: "%{minutes} min spent. Let's see where the time went."
+      checks:
+        clamp:
+          label: "Boil the kettle in an old socket on this RCD and clamp the current after the RCD"
+          tag: "L+N: 0.0 A"
+          reading: "The board is open and live: you wear insulating gloves and touch no terminals. 8.7 A on the L core alone, 8.7 A on the N core alone, 0.0 A on both together. The kettle boils and the RCD holds."
+          predict:
+            question: "A 2 kW kettle on 230 V is boiling in an old socket. What will the clamp meter show around L and N together after the RCD?"
+            options:
+              zero: "0 A"
+              one: "8.7 A"
+              double: "17.4 A"
+            notes:
+              zero: "The currents in L and N are equal and opposite, so their fields cancel. The RCD compares them the same way."
+              one: "8.7 A is the current in one core. L and N together give zero: the currents run opposite ways."
+              double: "The currents do not add up: they run opposite ways. A healthy line sums to zero."
+        button:
+          label: "Press the T button on the RCD"
+          tag: "trips"
+          reading: "The RCD tripped at once. Reset, it holds."
+        tester:
+          label: "Check the RCD's trip current with a tester from an old socket"
+          tag: "22 mA"
+          reading: "Tripped at 22 mA."
+          predict:
+            question: "A 30 mA RCD. The tester slowly raises the leakage current. At what current may a healthy RCD trip?"
+            options:
+              ma7: "7 mA"
+              ma22: "22 mA"
+              ma45: "45 mA"
+            notes:
+              ma7: "Up to 15 mA, half the rating, a 30 mA RCD must not trip."
+              ma22: "A healthy 30 mA RCD trips between 15 and 30 mA of alternating current."
+              ma45: "Later than 30 mA is a fault: such an RCD gets replaced."
+        swap_rcd:
+          label: "Make the board dead and replace the RCD with a new one of the same kind"
+          tag: "new: click"
+          reading: "A new RCD is fitted. Kettle in the new socket: click, as before."
+        megger:
+          label: "Isolate, disconnect the new line and measure its insulation with an insulation tester"
+          tag: ">500 MΩ"
+          reading: "L–N, L–PE and N–PE: all above 500 MΩ. Nothing in the socket; the line was reconnected as it was."
+          predict:
+            question: "The RCD holds with the new socket empty. What will the insulation tester show on the new line?"
+            options:
+              low: "Below 0.5 MΩ"
+              high: "Hundreds of MΩ"
+            notes:
+              low: "A leak from live to earth would trip the RCD without any kettle. A neutral-to-earth fault is unnoticed without a load, but there is none here either."
+              high: "The insulation is sound. N–PE is still measured: an idle line will not reveal a neutral-to-earth fault."
+        socket:
+          label: "Isolate, prove dead and open the new socket"
+          tag: "cores correct"
+          reading: "Brown and blue on the socket contacts, green-yellow on the earth contact. Terminals tight, no signs of heat."
+        neutral:
+          label: "Isolate the board, take the cover off and trace the new line's cores"
+          tag: "N: common bar"
+          reading: "Brown comes from a breaker after the RCD. Blue is clamped in the common N bar by the incomer. Green-yellow is on the PE bar."
+        breaker:
+          label: "Fit a plain breaker instead of the RCD so the kettle works"
+          tag: "16 A breaker"
+          reading: "A breaker sits where the RCD was. The kettle boils in the new socket."
+      diagnoses:
+        kettle:
+          label: "The kettle leaks to its casing"
+          why: "Not proven yet. Put the same kettle into another socket on this RCD and look at the currents."
+          after:
+            clamp: "The same kettle boils on this same RCD and it holds. The kettle has no leak that would trip it."
+        weak_rcd:
+          label: "The RCD is faulty and trips too early"
+          why: "Not proven yet. See whether this RCD carries a load from an old socket, or check its trip current with a tester."
+          after:
+            clamp: "This same RCD carries the kettle's 8.7 A from an old socket without a murmur."
+            tester: "The RCD trips at 22 mA, within 15–30 mA. It is fine."
+            swap_rcd: "A new RCD did the same. It is not the RCD."
+        insulation:
+          label: "The new line's insulation is damaged"
+          why: "Not proven yet. Disconnect the line and measure the insulation, including the N–PE pair."
+          after:
+            megger: "All three pairs read above 500 MΩ. The insulation is sound."
+        swapped:
+          label: "N and PE are swapped in the new socket"
+          why: "Not proven yet. Open the socket dead or trace the cores in the board."
+          after:
+            socket: "In the socket blue is on a socket contact and green-yellow on the earth contact. All in place."
+            neutral: "In the board green-yellow sits on the PE bar and blue on a neutral bar. N and PE are not swapped."
+        bypass_neutral:
+          label: "The new line's neutral bypasses this RCD"

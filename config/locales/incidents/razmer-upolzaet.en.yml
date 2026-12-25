@@ -1,0 +1,109 @@
+en:
+  incidents:
+    razmer-upolzaet:
+      title: "The size is creeping"
+      tagline: "The first shafts are in size, then the diameter creeps up. What do you adjust to stop making scrap?"
+      call: "Look, the Ø30h7 shaft was in size in the morning, but by lunch it went over the top limit: the mic reads 30.007. Lunch is nearly over, the machine has stood for almost an hour and I've got a batch to run. Can you help me work it out?"
+      goal: "Why does the diameter grow from part to part?"
+      guess: "The diagnosis is right, but so far it is a guess. Two measurements prove it: the size trend in the log and the turret position before and after a run with no cutting."
+      cause: "The machine drifts as it heats up. On a cooled machine the first shaft comes out in size; as it warms, the spindle axis and the turret move apart: 0.007 mm on the radius after 20 minutes of idle running, which is 0.014 mm on the diameter. During a break the machine partly cools and the size comes back. On another machine the drift may go the other way."
+      silence_title: "Why this is dangerous"
+      silence: "If you take out 0.017 mm with an offset on the warm machine and cut straight after a break, the first shaft comes out at about 29.973 mm. That is below 29.979: the metal is gone and the part can't be saved."
+      expert:
+        chart: "A worn insert does not recover during a break. Yet the size came back. Something changes while the machine stands."
+        insert: "Little wear, no chipping. The insert is not the main thing here."
+        idle: "The tool did not cut, yet the turret moved 0.007 mm away from the arbor. On the diameter that is 0.014. This is machine warm-up."
+      repair:
+        - "Before a batch, warm the machine up without cutting as its manual says, until the position stops changing. Warm it up again after a long stop."
+        - "On the warm machine, turn a shaft, measure it and use the X wear offset to bring the size to 29.990 mm, the middle of the tolerance. Check the sign and diameter mode on your control. Set aside shafts over 30.000 for rework."
+        - "Check that it worked: measure the first shaft after a break, then every fifth one, and log it. Sizes should stay between 29.979 and 30.000 without creeping one way."
+      outcomes:
+        dangerous:
+          title: "Challenge over: a micrometer on a turning shaft"
+          lead: "The jaws caught, the micrometer was torn out of your hand and hit the guard. Your hand was spared only by chance. Measure after the spindle has stopped completely."
+        out_of_time:
+          title: "Out of time: the batch has to start"
+          lead: "You spent %{minutes} min. Let's see where the time went."
+      checks:
+        chart:
+          label: "Copy this morning's sizes and measuring times from the log"
+          tag: "29.990→30.007"
+          reading: "8:00 — 29.985. 8:20 — 29.997. 8:50 — 30.003. 9:45 — 30.006. 30-minute break. 10:15 — 29.990. 10:35 — 30.000. 11:15 — 30.005. 12:00 — 30.007. Neither the insert nor the offsets were changed."
+          predict:
+            question: "Before the break the shaft was 30.006. What was the first shaft after half an hour of standstill?"
+            options:
+              same: "About 30.006, as before the break"
+              more: "Bigger, about 30.010"
+              back: "Smaller, about 29.990"
+            notes:
+              same: "That would be so if the cause did not change during the standstill. But the log says 29.990."
+              more: "That would be the growth carrying on. But during the standstill the size went back to 29.990."
+              back: "The log says 29.990: during the standstill the size nearly returned to the morning value."
+        mic:
+          label: "Remeasure the same shaft with a second micrometer and check both on a 30 mm gauge block"
+          tag: "30.000 = 30.000"
+          reading: "Both micrometers read 30.000 on the gauge block. On the same shaft their readings match."
+        cool:
+          label: "Let the last shaft cool on a surface plate and measure it at 20 °C"
+          tag: "20 °C: 30.004"
+          reading: "Straight after machining: 30.007 at 29 °C. After cooling to 20 °C: 30.004."
+          predict:
+            question: "A Ø30 steel shaft is 9 degrees warmer than the standard 20 °C. How much will it shrink when it cools?"
+            options:
+              um0: "It won't change"
+              um3: "By about 0.003 mm"
+              um30: "By about 0.030 mm"
+            notes:
+              um0: "Steel expands with heat: about 0.0000115 of its size per degree. Here that is 0.003 mm."
+              um3: "30 × 0.0000115 × 9 = 0.003 mm. Noticeable against a 0.021 tolerance, but not the whole drift."
+              um30: "That is ten times too much: 30 × 0.0000115 × 9 = 0.003 mm."
+        insert:
+          label: "With the spindle stopped, inspect the insert edge under a measuring microscope"
+          tag: "wear 0.05 mm"
+          reading: "An even 0.05 mm wear land on the flank, no chipping or built-up edge. Up to 0.3 mm is allowed for finishing."
+        holder:
+          label: "With the spindle stopped, check the insert and toolholder clamping with a wrench"
+          tag: "tight"
+          reading: "The insert screw and the holder clamp are tight. The holder does not move by hand."
+        idle:
+          label: "Use a dial indicator to compare the turret position now and after 20 minutes of idle running"
+          tag: "0.007 away"
+          reading: "Indicator on the turret, tip against an arbor in the chuck, spindle stopped: zero. After 20 minutes of rotation without cutting, a stop and a return to the same programmed position: the tip is 0.007 mm farther from the axis."
+          predict:
+            question: "The machine runs the spindle for 20 minutes and cuts nothing. What will the indicator show at the same position?"
+            options:
+              zero: "The same zero"
+              moved: "It will move off zero"
+            notes:
+              zero: "That would be so if it were all about the tool and cutting force. But the pointer moved 0.007 mm."
+              moved: "The pointer moved 0.007 mm, though the tool never touched metal."
+        live:
+          label: "Open the door in setup mode and catch the shaft with a micrometer at low speed"
+          tag: "while turning"
+          reading: "The turning shaft caught the micrometer."
+      diagnoses:
+        wear:
+          label: "The insert is wearing"
+          why: "Not proven yet. Wear does make a shaft grow. Check in the log what the size did after the break."
+          after:
+            chart: "After the break the shaft is 29.990 again with the same insert. A worn edge does not restore itself."
+            idle: "The turret moved 0.007 mm on the radius with no cutting at all. That is 0.014 on the diameter in 20 minutes, most of the drift."
+        loose_holder:
+          label: "The tool clamping has come loose"
+          why: "Not proven yet. Check the clamping and see whether the size comes back after a standstill."
+          after:
+            holder: "The insert and holder are tight, nothing moves by hand."
+            chart: "During the break the size went back. A holder that has shifted does not return on its own."
+            idle: "The drift happens without the tool too: the indicator on the turret moved during idle running."
+        gauge:
+          label: "The micrometer reads wrong"
+          why: "Not proven yet. Check the micrometer on a gauge block and remeasure with a second one."
+          after:
+            mic: "Both micrometers are right on the 30 mm block and agree on the shaft. The shaft really is that size."
+        hot_part:
+          label: "The shaft is just warm and will cool into size"
+          why: "Not proven yet. Let the shaft cool to 20 °C and measure it again."
+          after:
+            cool: "The cooled shaft is 30.004, still over 30.000. Part heating accounts for only 0.003 mm."
+        warmup:
+          label: "The machine is warming up and the size drifts with it"

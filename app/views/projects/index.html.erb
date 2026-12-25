@@ -12,8 +12,8 @@
       <p class="projects__stats"><%= t("projects.tasks", count: @total_tasks) %> · <%= t("projects.paths_count", count: @paths.size) %></p>
     </div>
 
-    <% if @incidents.any? %>
-      <%= render "incidents/showcase", incidents: @incidents %>
+    <% if @callouts.any? %>
+      <%= render "incidents/showcase", callouts: @callouts %>
     <% end %>
 
     <nav class="project-filters" aria-label="<%= t("projects.filters_label") %>">

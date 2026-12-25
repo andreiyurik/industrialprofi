@@ -6,7 +6,7 @@ en:
     row: "Callout: %{title}"
     list_title: "Callouts"
     showcase_title: "Callouts: find the fault"
-    showcase_hint: "Something is wrong at the station, and you find out why. On screen, works on a phone, about ten minutes each."
+    showcase_hint: "Something has gone wrong, and you find out why. On screen, works on a phone, about ten minutes each."
     list_hint: "On screen, works on a phone, about ten minutes each"
     following: "Next callout: %{title}"
     watch_verdict: "What did they conclude"
@@ -42,7 +42,7 @@ en:
       ok: "Got it"
       note: "The minutes aren't real: only your actions use them up, so think as long as you like. You can't break anything, and you can start over at any time."
       watch:
-        lead: "Something is broken at the station. A technician looks for the cause and you follow their reasoning."
+        lead: "Something is broken. A technician looks for the cause and you follow their reasoning."
         steps:
           - title: "Press the highlighted equipment."
             text: "The technician will take a measurement there."
@@ -51,7 +51,7 @@ en:
           - title: "Get to the cause."
             text: "In the next callout the search is yours."
       play:
-        lead: "Something is broken at the station. Find the cause, as on a real callout."
+        lead: "Something has gone wrong. Find the cause, as on a real callout."
         steps:
           - title: "Press equipment in a blue frame."
             text: "Choose what to check: every check costs some minutes."
@@ -60,7 +60,7 @@ en:
           - title: "Name the cause once you see it."
             text: "A wrong answer costs %{penalty} minutes, then you can keep looking."
       list:
-        lead: "Something is broken at the station. Find the cause, as on a real callout."
+        lead: "Something has gone wrong. Find the cause, as on a real callout."
         steps:
           - title: "Choose what to check."
             text: "Every check costs some minutes."
@@ -80,7 +80,7 @@ en:
     wrong: "Wrong, +%{count} min"
     cause: "Cause"
     your_route: "Your route: %{minutes} min"
-    expert_route: "Commissioning technician's route: %{minutes} min"
+    expert_route: "Expert's route: %{minutes} min"
     next: "What comes next"
     permit: "On a live site this is done by authorised personnel."
     further: "Read up"
