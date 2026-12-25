@@ -55,6 +55,22 @@ class ProjectsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".todo__item .difficulty-mark", false
   end
 
+  test "callouts lead the page, and step aside once a filter is on" do
+    lessons(:pteep).update!(slug: Incident.all.first.lesson_slug)
+
+    get projects_path
+    assert_select ".incident-feature a.btn[href=?]", incident_path(Incident.all.first)
+    assert_select ".incident-showcase .incident-card", Incident.for_lesson(Incident.all.first.lesson_slug).size - 1
+
+    get projects_path(difficulty: "beginner")
+    assert_select ".incident-showcase", false
+  end
+
+  test "callouts stay hidden while no public lesson teaches them" do
+    get projects_path
+    assert_select ".incident-showcase", false
+  end
+
   test "filters by difficulty" do
     get projects_path(difficulty: "beginner")
     assert_select ".todo__item", 1

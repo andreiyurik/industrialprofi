@@ -147,10 +147,14 @@ class Incident
   def self.find(slug) = ALL.find { it.slug == slug }
   def self.for_lesson(lesson_slug) = ALL.select { it.lesson_slug == lesson_slug }
 
-  def self.for_path(path)
-    lesson_slugs = path.lessons.publicly_visible.where(slug: ALL.map(&:lesson_slug)).pluck(:slug)
+  def self.for_path(path) = taught_by(path.lessons)
+  def self.in_catalog = taught_by(Lesson.where(path_id: Path.in_catalog.localized.select(:id)))
+
+  def self.taught_by(lessons)
+    lesson_slugs = lessons.publicly_visible.where(slug: ALL.map(&:lesson_slug)).pluck(:slug)
     ALL.select { lesson_slugs.include?(it.lesson_slug) }
   end
+  private_class_method :taught_by
 
   def to_param = slug
   def places = checks.filter_map(&:place).uniq

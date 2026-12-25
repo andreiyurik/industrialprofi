@@ -12,6 +12,10 @@
       <p class="projects__stats"><%= t("projects.tasks", count: @total_tasks) %> · <%= t("projects.paths_count", count: @paths.size) %></p>
     </div>
 
+    <% if @incidents.any? %>
+      <%= render "incidents/showcase", incidents: @incidents %>
+    <% end %>
+
     <nav class="project-filters" aria-label="<%= t("projects.filters_label") %>">
       <div class="project-filters__group">
         <%= link_to t("projects.any_difficulty"), projects_path(saved: saved_param),

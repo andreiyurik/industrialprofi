@@ -104,7 +104,8 @@ flowchart TB
 - The old `?path=` views of `/projects`, `/resources`, `/glossary` 301 into the hub; the
   site-wide pages stay in the footer and palette. Every tab ends in «Улучшить карту».
 - **Projects** (`/projects`): all `kind: practice` lessons across published paths with
-  difficulty filters.
+  difficulty filters. «Вызовы» lead the page (`Incident.in_catalog`): the first with its station drawing, the
+  rest as cards; they step aside once a filter is on.
 - **Calculators** (`/calculators`): a code registry (no DB) + one Stimulus controller for
   all the math; calculators that draw add a scene controller
   (`controllers/calculators/*_controller.js`) over `diagrams/_<slug>.html.erb` and a `viz-<slug>.css`.

@@ -146,7 +146,7 @@
   }
 }
 
-.incident-card {
+.panel.incident-card {
   --panel-padding: 1em 1.25em;
 
   align-content: start;
@@ -166,6 +166,51 @@
   color: var(--color-subtle-dark);
   font-size: 0.9rem;
   grid-column: 1 / -1;
+}
+
+.incident-showcase {
+  display: grid;
+  gap: var(--block-space);
+  margin-block: var(--block-space-double);
+
+  @media (min-width: 720px) {
+    .incident-list { grid-template-columns: repeat(3, 1fr); }
+  }
+}
+
+.incident-showcase__title {
+  font-size: 1.4rem;
+  margin-block: 0;
+}
+
+.incident-showcase__hint {
+  color: var(--color-subtle-dark);
+  margin-block: var(--block-space-half) 0;
+}
+
+.panel.incident-feature {
+  align-items: center;
+  display: grid;
+  gap: var(--block-space-double);
+
+  @media (min-width: 720px) {
+    --panel-padding: 1.25em 2em;
+
+    grid-template-columns: 1fr minmax(0, 22rem);
+  }
+}
+
+.incident-feature__title {
+  font-size: clamp(1.55rem, 4vw, 2.1rem);
+  line-height: 1.15;
+  margin-block: 0;
+  text-wrap: balance;
+}
+
+.incident-feature__text {
+  font-size: 1.1rem;
+  margin-block: var(--block-space) var(--block-space-double);
+  max-inline-size: 48ch;
 }
 
 .incident-invite p {

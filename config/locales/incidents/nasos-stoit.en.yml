@@ -5,6 +5,8 @@ en:
     accept: "Take the callout"
     row: "Callout: %{title}"
     list_title: "Callouts"
+    showcase_title: "Callouts: find the fault"
+    showcase_hint: "Something is wrong at the station, and you find out why. On screen, works on a phone, about ten minutes each."
     list_hint: "On screen, works on a phone, about ten minutes each"
     following: "Next callout: %{title}"
     watch_verdict: "What did they conclude"
