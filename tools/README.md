@@ -19,6 +19,8 @@
 - [`DEEPEN_LESSON.md`](DEEPEN_LESSON.md) — точечно углубить одну готовую статью.
 - [`skills/svg-scene/`](skills/svg-scene/SKILL.md) — skill `/svg-scene`: анимированные сцены на SVG + CSS
   в статьях, на обзоре профессии и в вызовах; общее ремесло, правила каждого вида, проверка кадрами.
+- [`skills/callout/`](skills/callout/SKILL.md) — skill `/callout`: принципы практических механик, как придумать
+  и проверить «Вызов», исследования и список того, что осталось.
 - [`LESSON_IMAGES.md`](LESSON_IMAGES.md) — инфографика к статьям (Nano Banana,
   фиксированный стиль).
 

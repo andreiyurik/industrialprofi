@@ -24,7 +24,7 @@ the founder extended the lesson rule to every profession.
   readings appear on it, the fault only at the end. Text stays a caption. No JS of our own.
 - **Hands-on** tasks stay as practice lessons beside the callouts on «Практика».
 - No points, ranks, streaks or real-time timer. The run still lives in the URL; no tables.
-- **More callouts** beyond this section only if people ask for the next one.
+- **More callouts:** see [callouts in every trade](2026-12-25-callouts-in-every-trade.md).
 
 This is an exception to the mechanics pause in
 [users before features](2026-09-21-users-before-features.md).
