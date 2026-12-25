@@ -3,28 +3,47 @@
     <%= hidden_field_tag "steps[]", step, id: nil %>
   <% end %>
 
-  <% if investigation.remaining_checks.any? %>
-    <h2 class="incident__heading"><%= t("incidents.checks") %></h2>
+  <% if (check = investigation.pending) %>
+    <h2 class="incident__heading"><%= incident.t("checks.#{check.key}.predict.question") %></h2>
     <ul class="incident__options" role="list">
-      <% investigation.remaining_checks.each do |check| %>
+      <% check.predictions.each do |prediction| %>
         <li>
-          <button type="submit" name="steps[]" value="<%= check.key %>" class="btn incident__option">
-            <span><%= incident.t("checks.#{check.key}.label") %></span>
-            <span class="badge badge--marker"><%= t("incidents.minutes", count: check.minutes) %></span>
+          <button type="submit" name="steps[]" value="<%= prediction.key %>" class="btn incident__option">
+            <%= incident.t("checks.#{check.key}.predict.options.#{prediction.option}") %>
+          </button>
+        </li>
+      <% end %>
+    </ul>
+  <% elsif incident.watch? %>
+    <% step = investigation.next_expert_check || incident.step(incident.answer) %>
+    <button type="submit" name="steps[]" value="<%= step.key %>" class="btn btn--reversed incident__next">
+      <%= step.is_a?(Incident::Check) ? incident.t("checks.#{step.key}.label") : t("incidents.watch_verdict") %>
+      <%= icon_tag "arrow-right" %>
+    </button>
+  <% else %>
+    <% if investigation.remaining_checks.any? %>
+      <h2 class="incident__heading"><%= t("incidents.checks") %></h2>
+      <ul class="incident__options" role="list">
+        <% investigation.remaining_checks.each do |check| %>
+          <li>
+            <button type="submit" name="steps[]" value="<%= check.key %>" class="btn incident__option">
+              <span><%= incident.t("checks.#{check.key}.label") %></span>
+              <span class="badge badge--marker"><%= t("incidents.minutes", count: check.minutes) %></span>
+            </button>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <h2 class="incident__heading"><%= t("incidents.verdict") %></h2>
+    <ul class="incident__options" role="list">
+      <% investigation.remaining_diagnoses.each do |diagnosis| %>
+        <li>
+          <button type="submit" name="steps[]" value="<%= diagnosis.key %>" class="btn incident__option">
+            <span><%= incident.t("diagnoses.#{diagnosis.key}.label") %></span>
           </button>
         </li>
       <% end %>
     </ul>
   <% end %>
-
-  <h2 class="incident__heading"><%= t("incidents.verdict") %></h2>
-  <ul class="incident__options" role="list">
-    <% investigation.remaining_diagnoses.each do |diagnosis| %>
-      <li>
-        <button type="submit" name="steps[]" value="<%= diagnosis.key %>" class="btn incident__option">
-          <span><%= incident.t("diagnoses.#{diagnosis.key}.label") %></span>
-        </button>
-      </li>
-    <% end %>
-  </ul>
 <% end %>

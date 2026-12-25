@@ -1,7 +1,7 @@
 ---
 summary: A one-scenario troubleshooting pilot («Вызов на объект»), the single exception to the mechanics pause; kept only if engineers finish it and ask for more.
 date: 2026-12-24
-status: accepted
+status: superseded
 revisit_when: 5–10 engineers have been asked to play the pilot scenario
 paths:
   - "app/models/incident.rb"
@@ -12,6 +12,8 @@ paths:
 ---
 
 # Incidents pilot
+
+Superseded by [callouts as chapter practice](2026-12-25-callouts-as-chapter-practice.md).
 
 A pilot, not a released feature: one scenario on the training pump station, where the
 reader finds a fault by choosing checks that cost time. It is one exception to the pause

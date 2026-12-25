@@ -77,7 +77,52 @@ class IncidentsControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", incident_path(@incident)
   end
 
+  test "watching offers one next step and shows the technician's reasoning" do
+    incident = Incident.find("uroven-propal")
+
+    get incident_path(incident)
+    assert_select "button[name='steps[]']", 1
+    assert_select "button[value=channel]"
+
+    get incident_path(incident, steps: %w[channel cabinet sensor broken_cable])
+    assert_select ".incident-debrief[data-outcome=watched]"
+    assert_includes page_text, incident.t("expert.sensor")
+    assert_select "a[href=?]", incident_path("ekran-vret")
+  end
+
+  test "a prediction is asked before the reading is shown" do
+    incident = Incident.find("ekran-vret")
+
+    get incident_path(incident, steps: %w[scale])
+    assert_select "button[name='steps[]']", 3
+    assert_not_includes page_text, incident.t("checks.scale.reading")
+
+    get incident_path(incident, steps: %w[scale scale:m3])
+    assert_includes page_text, incident.t("checks.scale.reading")
+    assert_includes page_text, incident.t("checks.scale.predict.notes.m3")
+  end
+
+  test "every incident plays to its cause in both languages" do
+    Incident.all.product(%i[ru en]).each do |incident, locale|
+      route = incident.expert_checks.flat_map { [ it.key, (incident_prediction(it) if it.predictable?) ].compact }
+      get incident_path(incident, locale:, steps: route + [ incident.answer ])
+
+      assert_select ".incident-debrief[data-outcome=?]", incident.watch? ? "watched" : "solved"
+      assert_no_match(/translation missing/i, response.body)
+      assert_not_includes page_text, incident.t("guess") if incident.t?("guess")
+    end
+  end
+
+  test "the practice tab lists the profession's callouts" do
+    lessons(:pteep).update!(slug: "metrologiya-poverka-pogreshnost")
+
+    get path_practice_path(lessons(:pteep).path)
+    assert_select ".incident-card", 3
+  end
+
   private
+    def incident_prediction(check) = "#{check.key}:#{check.expected}"
+
     def page_text = Nokogiri::HTML(response.body).text
 
     def assert_no_secrets(except:)

@@ -88,12 +88,16 @@
     padding-inline-start: 1.25rem;
   }
 
-  .btn {
-    margin-block-start: var(--block-space-double);
-  }
 }
 
-.incident-debrief[data-outcome="solved"] {
+.incident-debrief__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--block-space-half);
+  margin-block-start: var(--block-space-double);
+}
+
+.incident-debrief:is([data-outcome="solved"], [data-outcome="watched"]) {
   --panel-border-color: var(--color-positive);
 }
 
@@ -120,4 +124,54 @@
 .incident :is(.incident-entry, .incident-debrief__title):focus-visible {
   outline: 2px solid var(--color-link);
   outline-offset: 4px;
+}
+
+.incident__kicker {
+  color: var(--color-subtle-dark);
+  font-size: 0.9rem;
+  margin-block: 0 var(--block-space-half);
+}
+
+.incident__next {
+  margin-block-start: var(--block-space-double);
+}
+
+.incident-list {
+  display: grid;
+  gap: var(--block-space);
+
+  @media (min-width: 640px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.incident-card {
+  --panel-padding: 1em 1.25em;
+
+  align-content: start;
+  block-size: 100%;
+  color: var(--color-ink);
+  display: grid;
+  gap: var(--block-space-half);
+  grid-template-columns: 1fr auto;
+  text-decoration: none;
+}
+
+.incident-card__title {
+  font-weight: 600;
+}
+
+.incident-card__text {
+  color: var(--color-subtle-dark);
+  font-size: 0.9rem;
+  grid-column: 1 / -1;
+}
+
+.incident-invite p {
+  margin-block: var(--block-space-half) var(--block-space);
+}
+
+.incident-invite__title {
+  font-size: 1.2rem;
+  margin-block: 0;
 }

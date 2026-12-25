@@ -1,7 +1,26 @@
 en:
   incidents:
-    lesson_section: "Site callout"
-    rules: "Check in any order: every check costs time. You can give a diagnosis at any moment, a wrong one costs %{penalty} minutes."
+    section: "Site callout"
+    invite: "Section read. Want to test yourself on site?"
+    accept: "Take the callout"
+    row: "Callout: %{title}"
+    list_title: "Callouts"
+    list_hint: "On screen, works on a phone, about ten minutes each"
+    following: "Next callout: %{title}"
+    watch_verdict: "What did they conclude"
+    thinks: "The technician thinks:"
+    modes:
+      watch: "Watch"
+      together: "Together"
+      solo: "Solo"
+    prediction:
+      right: "Matched"
+      wrong: "Did not match"
+      yours: "Your prediction: %{name}."
+    rules:
+      watch: "The technician looks for the cause and you follow. Before each step, think what you would check."
+      together: "Check in any order: every check costs time. Before measuring, say what the meter will show; being wrong is fine. A wrong diagnosis costs %{penalty} minutes."
+      solo: "Check in any order: every check costs time. You can give a diagnosis at any moment, a wrong one costs %{penalty} minutes."
     passport: "Station data sheet: signals and terminals"
     spent: "%{spent} of %{deadline} min gone."
     left: "%{left} min left"
@@ -23,20 +42,27 @@ en:
       solved:
         title: "Cause found"
         lead: "You did it in %{minutes} min. Now repair and test."
-      dangerous:
-        title: "Callout over: the protection was bypassed"
-        lead: "Water is flowing, but the station has no STOP button. Remove the jumper and find the break."
+      watched:
+        title: "Cause found"
+        lead: "The technician needed %{minutes} min and three measurements: each one ruled out half the loop."
       out_of_time:
-        title: "Out of time: the village has no water"
+        title: "Out of time"
         lead: "%{minutes} min spent. Let's see where the time went."
     nasos-stoit:
-      title: "Site callout: the pumps are stopped"
+      title: "The pumps are stopped"
       tagline: "02:40, the tank is nearly empty, the pumps are stopped, the alarm lamp is off. Find the cause in 40 minutes."
       call: "02:40. The dispatcher calls: “I have a Low Level signal: the elevated tank is at 0.2 metres, both pumps are stopped, the Alarm lamp (HL1) is off. The operator on duty pressed START and nothing changed.” The village loses water in 40 minutes."
       guess: "The diagnosis is right, but so far it is a guess. Two measurements prove it: 0 V at terminal X1:8 and 24 V on both SB2 contacts."
       cause: "The wire from the STOP button (SB2) to terminal X1:8 is broken. STOP is normally closed: while all is well it feeds 24 V to input DI0.3. To the program a break looks like a pressed button: stop_btn = FALSE, auto mode is dropped, the pump gets no command."
       silence_title: "Why the lamp stayed off"
       silence: "To the program this is not a fault. A fault means no water, a failed sensor or an open emergency stop circuit. STOP simply drops auto mode. Low level is a separate signal to the dispatcher and does not light the lamp."
+      outcomes:
+        dangerous:
+          title: "Callout over: the protection was bypassed"
+          lead: "Water is flowing, but the station has no STOP button. Remove the jumper and find the break."
+        out_of_time:
+          title: "Out of time: the village has no water"
+          lead: "%{minutes} min spent. Let's see where the time went."
       expert:
         inputs: "DI0.3 is off — the search narrows to the STOP circuit."
         terminal: "0 V at the terminal, so the module is not to blame."

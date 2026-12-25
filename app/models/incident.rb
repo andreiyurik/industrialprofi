@@ -1,13 +1,24 @@
 class Incident
-  Check = Data.define(:key, :minutes, :dangerous)
+  Check = Data.define(:key, :minutes, :dangerous, :options, :expected) do
+    def predictable? = options.any?
+    def predictions = options.map { Prediction.new(check: self, option: it) }
+  end
+  Prediction = Data.define(:check, :option) do
+    def key = "#{check.key}:#{option}"
+    def right? = option == check.expected
+  end
   Diagnosis = Data.define(:key, :lesson_slug, :proofs)
 
+  MODES = %w[watch together solo].freeze
   PENALTY_MINUTES = 5
+  PASSPORT_SLUG = "uchebnaya-nasosnaya-stanciya"
 
-  attr_reader :slug, :lesson_slug, :deadline, :checks, :diagnoses, :answer, :evidence, :expert_route, :further_lesson_slugs
+  attr_reader :slug, :mode, :lesson_slug, :deadline, :checks, :diagnoses, :answer, :evidence, :expert_route,
+    :further_lesson_slugs, :following_slug
 
-  def initialize(slug, lesson:, deadline:, checks:, diagnoses:, answer:, evidence:, expert_route:, further_lessons:)
+  def initialize(slug, mode:, lesson:, deadline:, checks:, diagnoses:, answer:, evidence:, expert_route:, further_lessons:, following: nil)
     @slug = slug
+    @mode = mode
     @lesson_slug = lesson
     @deadline = deadline
     @checks = checks
@@ -16,14 +27,77 @@ class Incident
     @evidence = evidence
     @expert_route = expert_route
     @further_lesson_slugs = further_lessons
+    @following_slug = following
   end
 
-  def self.check(key, minutes, dangerous: false) = Check.new(key:, minutes:, dangerous:)
+  def self.check(key, minutes, dangerous: false, options: [], expected: nil) = Check.new(key:, minutes:, dangerous:, options:, expected:)
   def self.diagnosis(key, lesson: nil, proofs: []) = Diagnosis.new(key:, lesson_slug: lesson, proofs:)
   private_class_method :check, :diagnosis
 
   ALL = [
+    new("uroven-propal",
+      mode: "watch",
+      lesson: "metrologiya-poverka-pogreshnost",
+      deadline: 60,
+      checks: [
+        check("channel", 1),
+        check("cabinet", 3),
+        check("sensor", 10)
+      ],
+      diagnoses: [ diagnosis("broken_cable") ],
+      answer: "broken_cable",
+      evidence: %w[cabinet sensor],
+      expert_route: %w[channel cabinet sensor],
+      further_lessons: %w[signaly-4-20ma-i-diskretnye 03-petlevaya-shema-izmeritelnogo-kanala],
+      following: "ekran-vret"),
+    new("ekran-vret",
+      mode: "together",
+      lesson: "metrologiya-poverka-pogreshnost",
+      deadline: 40,
+      checks: [
+        check("loop", 5, options: %w[ma107 ma133 ma147], expected: "ma147"),
+        check("channel", 2, options: %w[same less], expected: "same"),
+        check("scale", 3, options: %w[m2 m3 m4], expected: "m2"),
+        check("swap", 40)
+      ],
+      diagnoses: [
+        diagnosis("sensor", lesson: "metrologiya-poverka-pogreshnost", proofs: %w[loop swap]),
+        diagnosis("leak", lesson: "signaly-4-20ma-i-diskretnye", proofs: %w[loop]),
+        diagnosis("module", lesson: "signaly-4-20ma-i-diskretnye", proofs: %w[channel]),
+        diagnosis("scale_range")
+      ],
+      answer: "scale_range",
+      evidence: %w[scale],
+      expert_route: %w[loop channel scale],
+      further_lessons: %w[signaly-4-20ma-i-diskretnye uchebnaya-nasosnaya-stanciya],
+      following: "posle-dozhdya"),
+    new("posle-dozhdya",
+      mode: "solo",
+      lesson: "metrologiya-poverka-pogreshnost",
+      deadline: 60,
+      checks: [
+        check("channel", 2),
+        check("scale", 3),
+        check("loop", 5),
+        check("display", 10),
+        check("disconnect", 5),
+        check("box", 5),
+        check("swap", 40),
+        check("mask", 2, dangerous: true)
+      ],
+      diagnoses: [
+        diagnosis("sensor", lesson: "metrologiya-poverka-pogreshnost", proofs: %w[swap display]),
+        diagnosis("scale_range", lesson: "signaly-4-20ma-i-diskretnye", proofs: %w[scale]),
+        diagnosis("module", lesson: "signaly-4-20ma-i-diskretnye", proofs: %w[loop]),
+        diagnosis("leakage")
+      ],
+      answer: "leakage",
+      evidence: %w[disconnect],
+      expert_route: %w[channel display disconnect box],
+      further_lessons: %w[signaly-4-20ma-i-diskretnye 05-klemmnye-shemy-i-vneshnie-provodki podbor-i-podklyuchenie-datchika],
+      following: "nasos-stoit"),
     new("nasos-stoit",
+      mode: "solo",
       lesson: "programma-upravleniya-nasosom",
       deadline: 40,
       checks: [
@@ -54,10 +128,23 @@ class Incident
   def self.find(slug) = ALL.find { it.slug == slug }
   def self.for_lesson(lesson_slug) = ALL.select { it.lesson_slug == lesson_slug }
 
+  def self.for_path(path)
+    lesson_slugs = path.lessons.publicly_visible.where(slug: ALL.map(&:lesson_slug)).pluck(:slug)
+    ALL.select { lesson_slugs.include?(it.lesson_slug) }
+  end
+
   def to_param = slug
+  def watch? = mode == "watch"
+  def following = following_slug && self.class.find(following_slug)
   def title = t("title")
   def tagline = t("tagline")
   def t(key, **) = I18n.t("incidents.#{slug}.#{key}", **)
+
+  def t?(key) = I18n.exists?("incidents.#{slug}.#{key}")
+
+  def outcome_text(outcome, part, **)
+    I18n.t("incidents.#{slug}.outcomes.#{outcome}.#{part}", default: :"incidents.outcomes.#{outcome}.#{part}", **)
+  end
 
   def step(key) = checks.find { it.key == key } || diagnoses.find { it.key == key }
   def check_for(key) = checks.find { it.key == key }
@@ -66,7 +153,7 @@ class Incident
   def investigate(steps) = Investigation.new(self, steps)
 
   def published_lessons
-    slugs = diagnoses.filter_map(&:lesson_slug) + further_lesson_slugs
+    slugs = diagnoses.filter_map(&:lesson_slug) + further_lesson_slugs + [ PASSPORT_SLUG ]
     Lesson.where(slug: slugs).includes(:course, :path).select(&:publicly_visible?).index_by(&:slug)
   end
 end

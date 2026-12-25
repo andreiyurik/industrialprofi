@@ -1,0 +1,30 @@
+en:
+  incidents:
+    uroven-propal:
+      title: "The level is gone"
+      tagline: "The alarm lamp is on, the pump is stopped, the screen says “no signal”. Watch a technician find the cause in three measurements."
+      call: "06:10. The Alarm lamp (HL1) is on and the pump has stopped. Instead of the tank level the screen says “LT1: no signal”. The tank holds about an hour of water."
+      cause: "The cable between the cabinet and sensor LT1 is broken. The 24 V supply reaches terminals X2:3 and X2:4 but never gets to the sensor. The loop is open, the current is 0 mA, so the program stopped the pump and raised the alarm."
+      silence_title: "Why 0 mA is not an empty tank"
+      silence: "An empty tank would give 4 mA. The scale does not start at zero on purpose: that way a break can't be mistaken for a low level."
+      expert:
+        channel: "“An empty tank would give 4 mA. Zero means no current at all: a break, no supply or a dead sensor.”"
+        cabinet: "“There is voltage at the terminals but no current. The supply and the controller input are alive. So the break is further out: in the cable or in the sensor itself.”"
+        sensor: "“24 V in the cabinet and zero here. The voltage never reached the sensor, so the cable is broken and the sensor is not to blame.”"
+      repair:
+        - "Isolate the loop and prove with a meter that it is dead."
+        - "Test the cable cores for continuity, find the break, repair or replace the cable."
+        - "Restore power and compare the level on the screen with a dipstick in the tank. Reset the alarm and start the pump."
+      checks:
+        channel:
+          label: "Look at the LT1 channel current in the controller"
+          reading: "0.0 mA."
+        cabinet:
+          label: "Measure the voltage between terminals X2:3 and X2:4 in the cabinet"
+          reading: "24 V."
+        sensor:
+          label: "Go up to the tank and measure the voltage at the sensor terminals"
+          reading: "0 V."
+      diagnoses:
+        broken_cable:
+          label: "The cable between the cabinet and the sensor is broken"
