@@ -1,70 +1,13 @@
 <div class="panel incident-debrief" data-outcome="<%= investigation.outcome %>">
   <h2 class="incident-debrief__title" tabindex="-1" autofocus><%= incident.outcome_text(investigation.outcome, :title) %></h2>
-  <p><%= incident.outcome_text(investigation.outcome, :lead, minutes: investigation.minutes_spent) %></p>
   <% if investigation.guess? %>
     <p><strong><%= incident.t("guess") %></strong></p>
+  <% else %>
+    <p><%= incident.outcome_text(investigation.outcome, :lead, minutes: investigation.minutes_spent) %></p>
   <% end %>
 
-  <h3><%= t("incidents.cause") %></h3>
-  <p><%= incident.t("cause") %></p>
-  <% if incident.figure %>
-    <h3><%= t("incidents.inside") %></h3>
-    <%= render "diagrams/framed", slug: incident.figure, caption: incident.t("inside") %>
-  <% end %>
-
-  <% if incident.t?("silence") %>
-    <h3><%= incident.t("silence_title") %></h3>
-    <p><%= incident.t("silence") %></p>
-  <% end %>
-
-  <% unless incident.watch? %>
-    <div class="incident-routes">
-      <div>
-        <h3><%= t("incidents.your_route", minutes: investigation.minutes_spent) %></h3>
-        <% if investigation.entries.any? %>
-          <ol>
-            <% investigation.entries.each do |entry| %>
-              <li>
-                <% if entry.is_a?(Incident::Check) %>
-                  <%= incident.t("checks.#{entry.key}.label") %> — <%= t("incidents.minutes", count: entry.minutes) %>
-                <% else %>
-                  <%= t("incidents.diagnosis", name: incident.t("diagnoses.#{entry.key}.label")) %><% unless investigation.correct?(entry) %> — <%= t("incidents.minutes", count: Incident::PENALTY_MINUTES) %><% end %>
-                <% end %>
-              </li>
-            <% end %>
-          </ol>
-        <% end %>
-      </div>
-      <div>
-        <h3><%= t("incidents.expert_route", minutes: incident.expert_checks.sum(&:minutes)) %></h3>
-        <ol>
-          <% incident.expert_checks.each do |check| %>
-            <li>
-              <%= incident.t("checks.#{check.key}.label") %> — <%= t("incidents.minutes", count: check.minutes) %>.
-              <span class="incident__hint"><%= incident.t("expert.#{check.key}") %></span>
-            </li>
-          <% end %>
-        </ol>
-      </div>
-    </div>
-  <% end %>
-
-  <h3><%= t("incidents.next") %></h3>
-  <ol>
-    <% incident.t("repair").each do |line| %>
-      <li><%= line %></li>
-    <% end %>
-  </ol>
-  <p class="incident__hint"><%= incident.t?("permit") ? incident.t("permit") : t("incidents.permit") %></p>
-
-  <% further = lessons.values_at(*incident.further_lesson_slugs).compact %>
-  <% if further.any? %>
-    <h3><%= t("incidents.further") %></h3>
-    <ul>
-      <% further.each do |lesson| %>
-        <li><%= link_to lesson.title, lesson_path(lesson) %></li>
-      <% end %>
-    </ul>
+  <% if investigation.solved? %>
+    <%= render "incidents/story", incident:, investigation:, lessons: %>
   <% end %>
 
   <div class="incident-debrief__buttons">
@@ -75,4 +18,11 @@
     <%= link_to t("incidents.restart"), incident_path(incident),
           class: "btn#{" btn--reversed" unless investigation.solved? && incident.following}", rel: "nofollow" %>
   </div>
+
+  <% unless investigation.solved? %>
+    <details class="incident-debrief__story">
+      <summary class="btn"><%= t("incidents.reveal") %></summary>
+      <%= render "incidents/story", incident:, investigation:, lessons: %>
+    </details>
+  <% end %>
 </div>

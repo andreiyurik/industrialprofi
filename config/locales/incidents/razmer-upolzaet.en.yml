@@ -6,13 +6,13 @@ en:
       call: "Look, the Ø30h7 shaft was in size in the morning, but by lunch it went over the top limit: the mic reads 30.007. Lunch is nearly over, the machine has stood for almost an hour and I've got a batch to run. Can you help me work it out?"
       goal: "Why does the diameter grow from part to part?"
       guess: "The diagnosis is right, but so far it is a guess. Two measurements prove it: the size trend in the log and the turret position before and after a run with no cutting."
-      cause: "The machine drifts as it heats up. On a cooled machine the first shaft comes out in size; as it warms, the spindle axis and the turret move apart: 0.007 mm on the radius after 20 minutes of idle running, which is 0.014 mm on the diameter. During a break the machine partly cools and the size comes back. On another machine the drift may go the other way."
+      cause: "The machine drifts as it heats up. On a cooled machine the first shaft comes out in size; as it warms, the spindle axis and the turret move apart: 0.006 mm on the radius after 20 minutes of idle running, which is 0.012 mm on the diameter. During a break the machine partly cools and the size comes back. On another machine the drift may go the other way."
       silence_title: "Why this is dangerous"
       silence: "If you take out 0.017 mm with an offset on the warm machine and cut straight after a break, the first shaft comes out at about 29.973 mm. That is below 29.979: the metal is gone and the part can't be saved."
       expert:
         chart: "A worn insert does not recover during a break. Yet the size came back. Something changes while the machine stands."
         insert: "Little wear, no chipping. The insert is not the main thing here."
-        idle: "The tool did not cut, yet the turret moved 0.007 mm away from the arbor. On the diameter that is 0.014. This is machine warm-up."
+        idle: "The tool did not cut, yet the turret moved 0.006 mm away from the arbor. On the diameter that is 0.012. This is machine warm-up."
       repair:
         - "Before a batch, warm the machine up without cutting as its manual says, until the position stops changing. Warm it up again after a long stop."
         - "On the warm machine, turn a shaft, measure it and use the X wear offset to bring the size to 29.990 mm, the middle of the tolerance. Check the sign and diameter mode on your control. Set aside shafts over 30.000 for rework."
@@ -36,7 +36,7 @@ en:
               more: "Bigger, about 30.010"
               back: "Smaller, about 29.990"
             notes:
-              same: "That would be so if the cause did not change during the standstill. But the log says 29.990."
+              same: "Then you would look for something a pause does not change. But the log says 29.990."
               more: "That would be the growth carrying on. But during the standstill the size went back to 29.990."
               back: "The log says 29.990: during the standstill the size nearly returned to the morning value."
         mic:
@@ -67,16 +67,16 @@ en:
           reading: "The insert screw and the holder clamp are tight. The holder does not move by hand."
         idle:
           label: "Use a dial indicator to compare the turret position now and after 20 minutes of idle running"
-          tag: "0.007 away"
-          reading: "Indicator on the turret, tip against an arbor in the chuck, spindle stopped: zero. After 20 minutes of rotation without cutting, a stop and a return to the same programmed position: the tip is 0.007 mm farther from the axis."
+          tag: "0.006 away"
+          reading: "The indicator is fixed to the turret and its tip touches an arbor in the chuck. Spindle stopped, needle on zero. The spindle ran 20 minutes without cutting, stopped, and the turret went back to the same point: it is now 0.006 mm farther from the axis."
           predict:
             question: "The machine runs the spindle for 20 minutes and cuts nothing. What will the indicator show at the same position?"
             options:
               zero: "The same zero"
               moved: "It will move off zero"
             notes:
-              zero: "That would be so if it were all about the tool and cutting force. But the pointer moved 0.007 mm."
-              moved: "The pointer moved 0.007 mm, though the tool never touched metal."
+              zero: "That would be so if it were all about the tool and cutting force. But the pointer moved 0.006 mm."
+              moved: "The pointer moved 0.006 mm, though the tool never touched metal."
         live:
           label: "Open the door in setup mode and catch the shaft with a micrometer at low speed"
           tag: "while turning"
@@ -87,7 +87,7 @@ en:
           why: "Not proven yet. Wear does make a shaft grow. Check in the log what the size did after the break."
           after:
             chart: "After the break the shaft is 29.990 again with the same insert. A worn edge does not restore itself."
-            idle: "The turret moved 0.007 mm on the radius with no cutting at all. That is 0.014 on the diameter in 20 minutes, most of the drift."
+            idle: "The turret moved 0.006 mm with no cutting at all. On the diameter that is 0.012: exactly what the shaft gained between 8:00 and 8:20."
         loose_holder:
           label: "The tool clamping has come loose"
           why: "Not proven yet. Check the clamping and see whether the size comes back after a standstill."
@@ -106,4 +106,4 @@ en:
           after:
             cool: "The cooled shaft is 30.004, still over 30.000. Part heating accounts for only 0.003 mm."
         warmup:
-          label: "The machine is warming up and the size drifts with it"
+          label: "Not the tool: the machine itself is shifting"

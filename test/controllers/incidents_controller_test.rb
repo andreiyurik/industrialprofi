@@ -92,6 +92,16 @@ class IncidentsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".incident__call a", false
   end
 
+  test "the cause stays folded after a callout that went wrong" do
+    get incident_path(@incident, steps: %w[jumper])
+    assert_select ".incident-debrief[data-outcome=dangerous] details:not([open]) summary", I18n.t("incidents.reveal")
+    assert_select ".incident-debrief details p", text: @incident.t("cause")
+
+    get incident_path(@incident, steps: %w[inputs terminal button broken_wire])
+    assert_select ".incident-debrief details", false
+    assert_select ".incident-debrief > p", text: @incident.t("cause")
+  end
+
   test "unknown incident is a 404" do
     get incident_path("nope")
     assert_response :not_found

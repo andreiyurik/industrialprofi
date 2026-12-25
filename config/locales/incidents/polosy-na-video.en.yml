@@ -4,7 +4,7 @@ en:
       title: "Bands on the video"
       permit: "First a trial take on the working settings, then the interview."
       tagline: "The light looks steady, but dark bands crawl across the interview footage. The guest is waiting."
-      call: "Hey, we've got two answers recorded and there are dark bands crawling over them. The office light looks steady to me. The guest can wait twenty minutes, no longer."
+      call: "Hey, we've recorded half the interview and there are dark bands crawling over it. The office light looks steady to me. The guest can wait fifteen minutes, no longer."
       goal: "Where do the bands come from?"
       guess: "The diagnosis is right, but so far it is a guess. A trial take under the same lamps at a different shutter speed proves it."
       cause: "The office lamps pulse 100 times a second: on 50 Hz mains one period lasts 10 ms. A 1/60 s exposure (16.7 ms) holds 1.67 periods, so the rows of the frame get different amounts of light. At 30 fps each new frame starts a third of a period later, so the bands crawl. 1/50 s holds exactly 2 periods and 1/100 s exactly 1: every row gets the same light."
@@ -43,9 +43,9 @@ en:
               stay: "That would be so if the camera, lens or codec made the bands on their own. But they went away with the lamps."
               gone: "Same camera and settings, no bands. They only appear under these lamps."
         safe:
-          label: "Shoot takes at 1/50 and 1/100 under the lamps"
+          label: "Change the shutter speed and shoot trial takes under the lamps"
           tag: "no bands"
-          reading: "No bands at 1/50 or at 1/100. The frame is darker at 1/100."
+          reading: "Shot at 1/50 and at 1/100. No bands on either; the picture at 1/100 is darker."
           predict:
             question: "Lamps on, you change only the shutter: 1/50, then 1/100. What happens to the bands?"
             options:
@@ -105,7 +105,7 @@ en:
             window: "By the window there are no bands with this very lens."
             safe: "Same lens, yet no bands at 1/50 or 1/100."
         pwm:
-          label: "The lamps flicker in a way no shutter speed can fix"
+          label: "It is purely the lamps, only different light will help"
           why: "Not proven yet: some LEDs do behave like that. Try other shutter speeds under these lamps."
           after:
             safe: "No bands at 1/50 or 1/100. A shutter speed does fix these lamps: they pulse 100 times a second."

@@ -91,6 +91,16 @@
 
 }
 
+.incident-debrief__story {
+  margin-block-start: var(--block-space);
+
+  > summary {
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+  }
+}
+
 .incident-debrief__buttons {
   display: flex;
   flex-wrap: wrap;

@@ -44,7 +44,7 @@ en:
     help:
       title: "How it works"
       ok: "Got it"
-      note: "The minutes aren't real: only your actions use them up, so think as long as you like. You can't break anything, and you can start over at any time."
+      note: "The minutes aren't real: only your actions use them up, so think as long as you like. No real equipment gets hurt, and you can start over at any time."
       watch:
         lead: "Something is broken. A technician looks for the cause and you follow their reasoning."
         steps:
@@ -83,6 +83,7 @@ en:
     right: "Correct"
     wrong: "Wrong, +%{count} min"
     cause: "Cause"
+    reveal: "Show the cause"
     your_route: "Your route: %{minutes} min"
     expert_route: "Expert's route: %{minutes} min"
     next: "What comes next"
