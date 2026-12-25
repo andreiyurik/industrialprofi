@@ -25,6 +25,26 @@ en:
         out_of_time:
           title: "Out of time: the guest left"
           lead: "%{minutes} min spent. Let's see where the time went."
+      scene:
+        alt: "An office set up for an interview: two ceiling lamps, a window, a camera on a tripod with a large monitor where dark bands crawl over the footage, a second camera on a shelf, a spare lens on a table and a guest on a chair with a lapel mic."
+        screen_window: "The monitor shows a clean take shot by the window."
+        screen_safe: "The monitor shows two clean takes: at 1/50 and at 1/100."
+        screen_fast: "The monitor shows a dark frame with hard bands."
+        solved: "The shutter speed is fixed, the picture on the monitor is clean and the interview goes on. The lamp light pulses: 1/60 s holds 1.67 pulses, 1/50 s exactly 2."
+        released: "The chair is empty, the lapel mic lies on the seat and the footage still has bands."
+        left: "The guest leaves in a coat, the chair is empty and the footage still has bands."
+        footage: "footage"
+        by_window: "by window"
+        at_safe: "1/50, 1/100"
+        pulses: "light pulses"
+        slow: "1/60: 1.67"
+        fit: "1/50: 2"
+      places:
+        camera: "Camera"
+        window: "Window"
+        spare: "Camera 2"
+        lens: "Lens"
+        guest: "Guest"
       checks:
         settings:
           label: "Open the recording settings on the camera"

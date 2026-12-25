@@ -1,0 +1,255 @@
+<%# locals: (incident:, investigation:) -%>
+<% solved = investigation.solved? %>
+<% released = investigation.dangerous? %>
+<% left = investigation.out_of_time? %>
+<% finished = investigation.finished? %>
+<% read = ->(key) { investigation.read?(key) } %>
+<% last_take = investigation.checks.reverse.find { %w[window safe fast second lens].include?(it.key) && read.(it.key) }&.key %>
+<% take = finished ? nil : last_take %>
+<% clean = solved || take == "window" || take == "safe" %>
+<% state = solved ? "solved" : released ? "released" : left ? "left" : nil %>
+<% alt = [ incident.t("scene.alt"), (incident.t("scene.#{state}") if state), (incident.t("scene.screen_#{take}") if %w[window safe fast].include?(take)) ].compact.join(" ") %>
+<% second_read = read.("second") %>
+<svg class="<%= class_names("station__art iv", "iv--solved": solved, "iv--window": take == "window") %>" viewBox="0 0 440 510" role="img" aria-label="<%= alt %>">
+  <defs>
+    <linearGradient id="iv-band" x1="0" y1="0" x2="0" y2="1">
+      <stop class="iv-stop" offset="0" stop-opacity="0" />
+      <stop class="iv-stop" offset="0.5" stop-opacity="1" />
+      <stop class="iv-stop" offset="1" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect class="iv-wall" x="2" y="2" width="436" height="506" rx="14" />
+  <path class="iv-floor" d="M2 384H438V494a14 14 0 0 1-14 14H16a14 14 0 0 1-14-14Z" />
+  <path class="iv-skirting" d="M2 384H438" />
+  <path class="iv-daylight" d="M22 392H112L164 500H44Z" />
+
+  <% [ 40, 270 ].each do |x| %>
+    <path class="iv-glow" d="M<%= x %> 28H<%= x + 130 %>L<%= x + 152 %> 92H<%= x - 22 %>Z" />
+    <rect class="iv-fixture" x="<%= x - 4 %>" y="8" width="138" height="22" rx="4" />
+    <rect class="iv-lamp" x="<%= x %>" y="12" width="130" height="14" rx="2" />
+  <% end %>
+
+  <circle class="iv-clock" cx="208" cy="84" r="24" />
+  <path class="iv-clock-ticks" d="M208 64V69M208 99V104M188 84H193M223 84H228" />
+  <path class="iv-hand iv-hand--hour" d="M208 84 196 78" />
+  <path class="iv-hand" d="M208 84V68" transform="rotate(<%= investigation.minutes_spent * 6 %> 208 84)" />
+  <circle class="iv-pin" cx="208" cy="84" r="2.5" />
+
+  <rect class="iv-frame" x="18" y="62" width="106" height="126" rx="4" />
+  <rect class="iv-sky" x="25" y="69" width="92" height="112" />
+  <path class="iv-city" d="M25 181V152H44V136H62V160H80V144H100V166H117V181Z" />
+  <path class="iv-mullion" d="M71 69V181M25 128H117" />
+  <rect class="iv-blind" x="23" y="67" width="96" height="26" />
+  <path class="iv-slats" d="M23 74H119M23 80H119M23 86H119" />
+  <path class="iv-cord" d="M110 93V140" />
+  <rect class="iv-sill" x="12" y="186" width="118" height="8" rx="3" />
+
+  <rect class="iv-shelf" x="140" y="190" width="126" height="8" rx="2" />
+  <path class="iv-bracket" d="M154 198 154 212 168 198M252 198V212L238 198" />
+  <path class="iv-strap" d="M164 156C142 160 146 188 152 204S168 220 170 190" />
+  <rect class="iv-body" x="162" y="142" width="66" height="48" rx="7" />
+  <rect class="iv-body" x="176" y="133" width="28" height="11" rx="3" />
+  <circle class="iv-dial" cx="218" cy="140" r="5" />
+  <rect class="iv-barrel" x="228" y="151" width="24" height="32" rx="3" />
+  <path class="iv-knurl" d="M235 152V182M240 152V182M245 152V182" />
+  <rect class="iv-glass" x="252" y="154" width="5" height="26" rx="2" />
+  <svg x="168" y="150" width="48" height="32" viewBox="0 0 48 32">
+    <rect class="<%= second_read ? "iv-shot-wall" : "iv-off" %>" width="48" height="32" />
+    <% if second_read %>
+      <path class="iv-jacket" d="M11 32q2-14 13-14t13 14Z" />
+      <circle class="iv-skin" cx="24" cy="12" r="7" />
+      <g class="iv-bands iv-bands--small">
+        <% [ -16, 0, 16, 32 ].each do |y| %><rect class="iv-band" y="<%= y %>" width="48" height="10" /><% end %>
+      </g>
+    <% end %>
+  </svg>
+
+  <g class="iv-tripod">
+    <path class="iv-leg" d="M222 436 190 500M222 436 256 500M222 436V494" />
+    <rect class="iv-head" x="206" y="422" width="32" height="16" rx="4" />
+    <path class="iv-handle" d="M236 432 272 446" />
+  </g>
+
+  <rect class="iv-body" x="156" y="382" width="108" height="42" rx="7" />
+  <rect class="iv-body" x="150" y="388" width="12" height="30" rx="4" />
+  <circle class="iv-dial" cx="244" cy="394" r="7" />
+  <path class="iv-knurl" d="M244 388V391M238 394H241M247 394H250" />
+  <rect class="iv-barrel" x="264" y="386" width="22" height="34" rx="3" />
+  <path class="iv-knurl" d="M270 387V419M275 387V419M280 387V419" />
+  <path class="iv-hood" d="M286 387 296 382V424L286 419Z" />
+  <circle class="iv-rec" cx="170" cy="412" r="4" />
+
+  <rect class="iv-mount" x="196" y="370" width="16" height="14" />
+  <rect class="iv-monitor" x="14" y="216" width="254" height="158" rx="10" />
+  <svg x="22" y="224" width="238" height="134" viewBox="0 0 238 134">
+    <rect class="iv-shot-wall" width="238" height="134" />
+    <rect class="iv-shot-board" x="18" y="20" width="52" height="40" rx="3" />
+    <path class="iv-shot-leaf" d="M205 96q-24-10-20-40q20 8 20 40q2-44 24-52q4 34-24 52Z" />
+    <path class="iv-shot-pot" d="M192 94H220L215 122H197Z" />
+    <rect class="iv-shot-chair" x="86" y="62" width="76" height="72" rx="14" />
+    <path class="iv-jacket" d="M76 134q4-54 48-54t48 54Z" />
+    <path class="iv-shirt" d="M112 81 124 108 136 81Z" />
+    <circle class="iv-mic" cx="107" cy="101" r="4" />
+    <rect class="iv-skin" x="116" y="62" width="16" height="22" rx="6" />
+    <ellipse class="iv-skin" cx="124" cy="46" rx="22" ry="26" />
+    <path class="iv-hair" d="M101 48q-4-34 24-34t23 34q-5-18-12-21q-12 10-35 6Z" />
+    <path class="iv-face" d="M114 45h5M130 45h5M116 58q8 5 16 0" />
+    <% if take == "window" %><rect class="iv-cool" width="238" height="134" /><% end %>
+    <% if take == "fast" %><rect class="iv-dim" width="238" height="134" /><% end %>
+    <% if !clean || solved %>
+      <g class="<%= "iv-fade" if solved %>">
+        <g class="<%= class_names("iv-bands", "iv-bands--hard": take == "fast") %>">
+          <% [ -40, 0, 40, 80, 120 ].each do |y| %><rect class="iv-band" y="<%= y %>" width="238" height="24" /><% end %>
+        </g>
+      </g>
+    <% end %>
+    <% if take == "safe" %>
+      <rect class="iv-dim" x="119" width="119" height="134" />
+      <path class="iv-split" d="M119 0V134" />
+      <% [ [ 36, "1/50" ], [ 202, "1/100" ] ].each do |x, speed| %>
+        <rect class="iv-osd" x="<%= x - 28 %>" y="106" width="56" height="22" rx="5" />
+        <text class="iv-osd-text" x="<%= x %>" y="122" text-anchor="middle"><%= speed %></text>
+      <% end %>
+    <% end %>
+    <% osd = if released || left then incident.t("scene.footage")
+         elsif solved then "REC 1/50"
+         elsif take == "window" then incident.t("scene.by_window")
+         elsif take == "fast" then "1/200"
+         else "REC"
+         end %>
+    <% recording = !released && !left && !%w[window safe fast].include?(take) || solved %>
+    <% width = 16 + osd.length * 8 + (recording ? 14 : 0) %>
+    <% unless take == "safe" %>
+      <rect class="iv-osd" x="6" y="6" width="<%= width %>" height="22" rx="5" />
+      <% if recording %><circle class="iv-rec iv-rec--live" cx="18" cy="17" r="5" /><% end %>
+      <text class="iv-osd-text" x="<%= recording ? 28 : 14 %>" y="22"><%= osd %></text>
+    <% end %>
+  </svg>
+  <path class="iv-buttons" d="M222 366h10M238 366h10" />
+
+  <% if left %>
+    <rect class="iv-doorway" x="364" y="118" width="70" height="266" />
+    <path class="iv-door" d="M364 118 386 130V372L364 384Z" />
+    <circle class="iv-knob" cx="380" cy="256" r="3" />
+    <g class="iv-leaving">
+      <path class="iv-trousers" d="M392 290H420L418 388H408L406 312L404 388H394Z" />
+      <path class="iv-shoe" d="M388 388h16v8h-16ZM408 388h16v8h-16Z" />
+      <path class="iv-coat" d="M384 212q22-18 44 0l6 108h-56Z" />
+      <path class="iv-coat-line" d="M406 208V320M386 222 380 290M426 222 432 290" />
+      <circle class="iv-skin" cx="406" cy="182" r="21" />
+      <path class="iv-hair" d="M385 184q-4-28 21-28t21 28q-6-16-12-18q-10 9-30 6Z" />
+      <path class="iv-face" d="M397 182h4M411 182h4M400 193h11" />
+    </g>
+  <% end %>
+
+  <g class="<%= "iv-chair-moved" if left %>">
+    <rect class="iv-chair" x="320" y="200" width="88" height="112" rx="16" />
+    <path class="iv-chair-leg" d="M324 310 316 394M404 310 412 394" />
+    <rect class="iv-chair-seat" x="312" y="298" width="104" height="18" rx="7" />
+    <% if released || left %>
+      <path class="iv-cable" d="M352 298q-6 18 6 30t-4 44" />
+      <rect class="iv-mic" x="346" y="288" width="12" height="10" rx="3" />
+      <circle class="iv-foam" cx="352" cy="286" r="5" />
+    <% end %>
+  </g>
+
+  <% unless released || left %>
+    <path class="iv-trousers" d="M334 296H394L398 318H386L384 384H370L366 322H362L358 384H344L342 318H330Z" />
+    <path class="iv-shoe" d="M340 382h20v11h-24q-1-8 4-11ZM368 382h20q5 3 4 11h-24Z" />
+    <path class="iv-jacket" d="M326 300V232q0-28 38-28t38 28v68Z" />
+    <path class="iv-shirt" d="M350 205 364 238 378 205Z" />
+    <path class="iv-cable" d="M347 228q-12 30-6 70t-6 62" />
+    <rect class="iv-mic" x="342" y="220" width="11" height="10" rx="3" />
+    <path class="iv-sleeve-edge" d="M394 230Q410 250 406 278L386 294" />
+    <path class="iv-arm" d="M394 230Q410 250 406 278L386 294" />
+    <path class="iv-cuff" d="M391 284 399 294" />
+    <ellipse class="iv-skin" cx="379" cy="298" rx="10" ry="7" />
+    <g class="iv-arm--watch">
+      <path class="iv-sleeve-edge" d="M334 230Q318 252 322 278L354 263" />
+      <path class="iv-arm" d="M334 230Q318 252 322 278L354 263" />
+      <path class="iv-cuff" d="M351 257 357 270" />
+      <path class="iv-skin" d="M360 259q8-7 17-4q5 4-1 8l-11 5q-5 0-5-9Z" />
+      <path class="iv-watch-band" d="M352 256 359 272" />
+      <circle class="iv-watch" cx="355.5" cy="264" r="6" />
+      <path class="iv-watch-hand" d="M355.5 264v-4M355.5 264h3" />
+    </g>
+    <g class="iv-head-guest">
+      <rect class="iv-skin" x="356" y="186" width="16" height="22" rx="6" />
+      <ellipse class="iv-skin" cx="364" cy="170" rx="24" ry="27" />
+      <path class="iv-hair" d="M339 174q-5-35 26-35t25 35q-5-19-13-22q-13 11-38 6Z" />
+      <path class="iv-face" d="M353 169h6M370 169h6" />
+      <% if solved %>
+        <path class="iv-face iv-mouth" d="M355 182q9 9 18 0Z" />
+      <% else %>
+        <path class="iv-face" d="M357 184h14" />
+      <% end %>
+    </g>
+  <% end %>
+
+  <% unless left %>
+  <rect class="iv-stool" x="414" y="318" width="22" height="6" rx="2" />
+  <path class="iv-chair-leg" d="M425 324V392M416 394H434" />
+  <path class="iv-water" d="M419 304H431L430 317H420Z" />
+  <path class="iv-tumbler" d="M418 294H432L430 317H420Z" />
+  <% end %>
+
+  <% if solved %>
+    <g class="iv-speech">
+      <path class="iv-bubble" d="M300 108h76a12 12 0 0 1 12 12v12a12 12 0 0 1-12 12h-22l-4 14-10-14h-40a12 12 0 0 1-12-12v-12a12 12 0 0 1 12-12Z" />
+      <% [ 318, 338, 358 ].each do |x| %><circle class="iv-dot" cx="<%= x %>" cy="126" r="5" /><% end %>
+    </g>
+  <% end %>
+
+  <g transform="translate(0 10)">
+    <rect class="iv-tabletop" x="294" y="442" width="142" height="12" rx="3" />
+    <path class="iv-table-leg" d="M304 454V490M426 454V490" />
+    <path class="iv-bag-strap" d="M312 416q20-26 44 0" />
+    <rect class="iv-bag" x="302" y="410" width="66" height="34" rx="9" />
+    <path class="iv-bag-flap" d="M304 422H366M327 418h16v10h-16Z" />
+    <rect class="iv-mount-ring" x="388" y="436" width="26" height="6" rx="1" />
+    <rect class="iv-barrel" x="384" y="427" width="34" height="10" rx="2" />
+    <rect class="iv-barrel" x="380" y="409" width="42" height="19" rx="3" />
+    <path class="iv-knurl" d="M386 412V425M392 412V425M398 412V425M404 412V425M410 412V425M416 412V425" />
+    <path class="iv-barrel" d="M384 409 381 399H421L418 409Z" />
+    <ellipse class="iv-rim" cx="401" cy="399" rx="20" ry="7" />
+    <ellipse class="iv-glass" cx="401" cy="399" rx="14" ry="4.5" />
+    <path class="iv-shine" d="M391 398q4-3 10-3" />
+  </g>
+
+  <% if read.("window") %>
+    <%= render "incidents/chip", x: 71, y: 201, width: 92, text: incident.t("checks.window.tag") %>
+  <% end %>
+  <% if second_read %>
+    <%= render "incidents/chip", x: 204, y: 204, width: 66, text: incident.t("checks.second.tag") %>
+  <% end %>
+  <% if read.("lens") %>
+    <%= render "incidents/chip", x: 365, y: 480, width: 66, text: incident.t("checks.lens.tag") %>
+  <% end %>
+  <% if released %>
+    <%= render "incidents/chip", x: 364, y: 252, width: 100, text: incident.t("checks.release.tag") %>
+  <% end %>
+
+  <% if solved %>
+    <g class="iv-inset">
+      <rect class="iv-card" x="8" y="398" width="172" height="104" rx="9" />
+      <text class="iv-card-text" x="18" y="416"><%= incident.t("scene.pulses") %></text>
+      <path class="iv-wave" d="M18 448q18 -46 36 0q18 -46 36 0q18 -46 36 0" />
+      <path class="iv-edge" d="M18 424V494M90 452V494" />
+      <path class="iv-span iv-span--bad" d="M18 464H78M78 458V470" />
+      <text class="iv-card-text iv-card-text--bad" x="98" y="469"><%= incident.t("scene.slow") %></text>
+      <path class="iv-span iv-span--good" d="M18 486H90M90 480V492" />
+      <text class="iv-card-text iv-card-text--good" x="98" y="491"><%= incident.t("scene.fit") %></text>
+    </g>
+  <% else %>
+    <% if read.("settings") %>
+      <%= render "incidents/chip", x: 92, y: 444, width: 112, text: incident.t("checks.settings.tag") %>
+    <% end %>
+    <% if read.("safe") %>
+      <%= render "incidents/chip", x: 92, y: 467, width: 170, text: "#{incident.t("scene.at_safe")}: #{incident.t("checks.safe.tag")}" %>
+    <% end %>
+    <% if read.("fast") %>
+      <%= render "incidents/chip", x: 92, y: 490, width: 170, text: "1/200: #{incident.t("checks.fast.tag")}" %>
+    <% end %>
+  <% end %>
+</svg>

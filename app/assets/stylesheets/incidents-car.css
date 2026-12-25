@@ -1,0 +1,153 @@
+.station__art.cr {
+  --cr-paint: color-mix(in oklab, oklch(var(--lch-red)) 66%, var(--color-always-black));
+  --cr-metal: color-mix(in oklab, var(--color-always-white) 68%, var(--color-always-black));
+  --cr-steel: color-mix(in oklab, var(--color-always-white) 42%, var(--color-always-black));
+  --cr-dark: color-mix(in oklab, var(--color-always-white) 16%, var(--color-always-black));
+
+  .cr-sky-top { stop-color: color-mix(in oklab, oklch(var(--lch-action)) 46%, var(--color-always-black)); }
+  .cr-sky-low { stop-color: color-mix(in oklab, oklch(var(--lch-action)) 40%, var(--color-always-white)); }
+  .cr-sun { fill: color-mix(in oklab, oklch(var(--lch-hivis)) 45%, var(--color-always-white)); opacity: 0.85; }
+  .cr-far { fill: color-mix(in oklab, oklch(var(--lch-action)) 52%, var(--color-always-white) 30%); }
+  .cr-snow { fill: color-mix(in oklab, var(--color-always-white) 92%, oklch(var(--lch-action))); }
+  .cr-flakes { fill: var(--color-always-white); opacity: 0.8; }
+  .cr-clock { fill: var(--color-always-white); font-size: 20px; font-weight: 700; }
+  .cr-shadow { fill: var(--color-always-black); opacity: 0.25; }
+  .cr-steps { fill: var(--cr-steel); opacity: 0.6; }
+  .cr-owner { fill: var(--cr-dark); }
+  .cr-legs { fill: none; stroke: var(--cr-dark); stroke-linecap: round; stroke-width: 5; }
+  .cr-coat { fill: color-mix(in oklab, oklch(var(--lch-action)) 55%, var(--color-always-black)); }
+
+  .cr-bay { fill: var(--cr-steel); stroke: var(--cr-dark); stroke-width: 2; }
+  .cr-rod { stroke: var(--cr-dark); stroke-linecap: round; stroke-width: 2.5; }
+  .cr-lid, .cr-body { fill: var(--cr-paint); stroke: var(--cr-dark); stroke-linejoin: round; stroke-width: 2; }
+  .cr-lid-edge { stroke: var(--color-always-white); stroke-width: 1.5; opacity: 0.4; }
+  .cr-glass { fill: color-mix(in oklab, oklch(var(--lch-action)) 38%, var(--color-always-black)); stroke: var(--cr-metal); stroke-linejoin: round; stroke-width: 3; }
+  .cr-glint { stroke: var(--color-always-white); stroke-linecap: round; stroke-width: 3; opacity: 0.22; }
+  .cr-frost { fill: var(--color-always-white); opacity: 0.6; }
+  .cr-crystals { stroke: var(--color-always-white); stroke-linecap: round; stroke-width: 1.5; opacity: 0.8; }
+  .cr-roof-snow { fill: var(--color-always-white); }
+  .cr-seam { fill: none; stroke: var(--color-always-black); stroke-width: 1.5; opacity: 0.55; }
+  .cr-crease { fill: none; stroke: var(--color-always-white); stroke-width: 1.5; opacity: 0.3; }
+  .cr-sill, .cr-bumper { fill: var(--cr-dark); }
+  .cr-handle { stroke: var(--cr-metal); stroke-linecap: round; stroke-width: 4; }
+  .cr-mirror { fill: var(--cr-paint); stroke: var(--cr-dark); stroke-width: 2; }
+  .cr-head { fill: var(--cr-metal); stroke: var(--cr-dark); stroke-width: 1.5; }
+  .cr-head--on { fill: oklch(var(--lch-hivis)); }
+  .cr-tail { fill: oklch(var(--lch-red)); stroke: var(--cr-dark); stroke-width: 1.5; }
+  .cr-arch, .cr-tyre { fill: var(--color-always-black); }
+  .cr-tyre { stroke: var(--cr-dark); stroke-width: 3; }
+  .cr-rim { fill: var(--cr-metal); stroke: var(--cr-steel); stroke-width: 3; }
+  .cr-spokes { stroke: var(--cr-steel); stroke-linecap: round; stroke-width: 4; }
+  .cr-hub { fill: var(--cr-dark); }
+  .cr-beam { fill: oklch(var(--lch-hivis)); opacity: 0.55; }
+  .cr-puff { fill: var(--color-always-white); opacity: 0.75; transform-box: fill-box; transform-origin: center; }
+  .cr-puff--2 { translate: 2px -12px; opacity: 0.55; }
+  .cr-puff--3 { translate: 0 -28px; opacity: 0.35; }
+  .cr-opening { fill: var(--color-always-black); }
+  .cr-amp { fill: var(--cr-metal); stroke: var(--cr-dark); stroke-width: 1.5; }
+
+  .cr-bubble { fill: var(--color-subtle-light); stroke: var(--color-subtle-dark); stroke-width: 2; }
+  .cr-tail-line { stroke: var(--color-subtle-dark); stroke-width: 2; stroke-dasharray: 4 3; }
+  .cr-amp-fins { fill: var(--cr-metal); stroke: var(--cr-dark); stroke-width: 2; }
+  .cr-ribs { fill: none; stroke: var(--cr-dark); stroke-width: 2; opacity: 0.6; }
+  .cr-strip { fill: var(--cr-dark); stroke: var(--color-always-black); }
+  .cr-led { fill: var(--cr-dark); stroke: var(--color-always-black); stroke-width: 2; }
+  .cr-led--on { fill: var(--color-positive); }
+  .cr-screw { fill: var(--cr-metal); stroke: var(--cr-dark); stroke-width: 2; }
+  .cr-slot { fill: none; stroke: var(--cr-dark); stroke-linecap: round; stroke-width: 2; }
+  .cr-mark { font-size: 14px; font-weight: 700; }
+  .cr-supply, .cr-ground-wire, .cr-remote, .cr-jumper { fill: none; stroke: var(--color-negative); stroke-linejoin: round; stroke-width: 3.5; }
+  .cr-ground-wire { stroke: var(--color-ink); }
+  .cr-remote { stroke: var(--color-link); }
+  .cr-jumper { stroke-width: 3.5; }
+  .cr-node { fill: var(--color-negative); }
+  .cr-box, .cr-radio { fill: var(--cr-dark); stroke: var(--color-subtle-dark); stroke-width: 2; }
+  .cr-cone { fill: var(--cr-steel); stroke: var(--cr-metal); stroke-width: 3; }
+  .cr-dome, .cr-knob { fill: var(--cr-metal); }
+  .cr-radio-screen { fill: oklch(var(--lch-action)); }
+  .cr-zzz { font-size: 18px; font-weight: 700; }
+  .cr-dash { fill: var(--color-always-black); stroke: var(--cr-steel); stroke-width: 2; }
+  .cr-gauge { fill: var(--cr-dark); stroke: var(--cr-steel); stroke-width: 2; }
+  .cr-needle { stroke: var(--cr-steel); stroke-linecap: round; stroke-width: 2.5; }
+  .cr-warn { fill: var(--cr-dark); }
+  .cr-alarm { fill: var(--color-negative); font-size: 14px; font-weight: 700; }
+  .cr-alarm--sky { fill: var(--color-always-white); }
+
+  .cr-caption { fill: var(--color-subtle-dark); font-size: 14px; }
+  .cr-cable, .cr-extra { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 7; }
+  .cr-cable--plus { stroke: var(--color-negative); }
+  .cr-cable--minus { stroke: color-mix(in oklab, var(--color-link) 70%, var(--color-always-black)); }
+  .cr-extra { stroke: var(--color-negative); stroke-width: 3.5; }
+  .cr-holder { fill: var(--cr-dark); stroke: var(--color-subtle-dark); stroke-width: 2; }
+  .cr-holder-seam { stroke: var(--cr-metal); stroke-width: 1.5; }
+  .cr-clip { fill: var(--cr-metal); stroke: var(--cr-dark); stroke-width: 1.5; }
+  .cr-spark { stroke: var(--color-signal); stroke-linecap: round; stroke-width: 3; }
+  .cr-post { fill: var(--cr-metal); stroke: var(--cr-dark); stroke-width: 2; }
+  .cr-post--plus { fill: color-mix(in oklab, oklch(var(--lch-red)) 55%, var(--cr-metal)); }
+  .cr-battery, .cr-battery-lid { fill: var(--cr-dark); stroke: var(--cr-steel); stroke-width: 2; }
+  .cr-battery-lid { fill: color-mix(in oklab, var(--color-always-white) 26%, var(--color-always-black)); }
+  .cr-sign { fill: var(--color-always-white); font-size: 18px; font-weight: 700; }
+  .cr-sticker { fill: var(--color-always-white); }
+  .cr-stripe { stroke: oklch(var(--lch-action)); stroke-width: 9; }
+  .cr-sticker-text { fill: var(--color-always-black); font-size: 16px; font-weight: 700; }
+  .cr-block { fill: var(--cr-steel); stroke: var(--cr-dark); stroke-linejoin: round; stroke-width: 2; }
+  .cr-cover { fill: var(--cr-metal); stroke: var(--cr-dark); stroke-width: 2; }
+  .cr-cap { fill: var(--cr-dark); stroke: var(--color-always-black); }
+  .cr-belt { fill: none; stroke: var(--color-always-black); stroke-linejoin: round; stroke-width: 7; }
+  .cr-alternator { fill: var(--cr-metal); stroke: var(--cr-dark); stroke-width: 2.5; }
+  .cr-vents { stroke: var(--cr-dark); stroke-linecap: round; stroke-width: 3; }
+  .cr-pulley { fill: var(--cr-metal); stroke: var(--cr-dark); stroke-width: 3; }
+  .cr-spin { transform-box: fill-box; transform-origin: center; }
+  .cr-solenoid, .cr-starter { fill: var(--cr-metal); stroke: var(--cr-dark); stroke-width: 2; }
+  .cr-pinion { fill: var(--cr-steel); stroke: var(--cr-metal); stroke-dasharray: 3.5 3.57; stroke-width: 4; }
+  .cr-click { font-size: 15px; font-weight: 700; }
+  .cr-fuselid { fill: color-mix(in oklab, var(--color-always-white) 30%, var(--color-always-black)); stroke: var(--cr-steel); stroke-linejoin: round; stroke-width: 2; }
+  .cr-fusebox { fill: var(--cr-dark); stroke: var(--cr-steel); stroke-width: 2; }
+  .cr-fuse { stroke: var(--color-always-black); stroke-width: 1.5; }
+  .cr-fuse--red { fill: oklch(var(--lch-red)); }
+  .cr-fuse--blue { fill: oklch(var(--lch-blue)); }
+  .cr-fuse--yellow { fill: oklch(var(--lch-hivis)); }
+  .cr-fuse--green { fill: oklch(var(--lch-green)); }
+  .cr-fuse-top { fill: none; stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 2; }
+  .cr-probe { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; }
+  .cr-probe--red { stroke: var(--color-negative); }
+  .cr-probe--black { stroke: var(--color-ink); }
+  .cr-tip { stroke: var(--cr-metal); stroke-linecap: round; stroke-width: 2; }
+  .cr-jaw { fill: none; stroke: oklch(var(--lch-hivis)); stroke-width: 6; }
+  .cr-meter { fill: oklch(var(--lch-hivis)); stroke: var(--cr-dark); stroke-width: 2; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cr-flakes { animation: cr-fall 5s ease-in-out infinite alternate; }
+    .cr-click { animation: cr-click 2.4s ease-out infinite; }
+    .cr-led--on { animation: cr-pulse 1.4s ease-in-out infinite alternate; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .station__art.cr--running {
+    .cr-spin { animation: station-spin 1.2s linear infinite; }
+    .cr-belt { stroke-dasharray: 9 3; animation: station-current 0.9s linear infinite; }
+    .cr-puff { animation: cr-puff 2.4s ease-out infinite; }
+    .cr-puff--2 { animation-delay: -0.8s; }
+    .cr-puff--3 { animation-delay: -1.6s; }
+    .cr-beam { animation: cr-light 1.2s ease-in 0.4s backwards; }
+    .cr-zzz { animation: cr-pulse 2s ease-in-out infinite alternate; }
+  }
+}
+
+@keyframes cr-fall { from { translate: 0 -6px; } to { translate: 3px 8px; } }
+@keyframes cr-click { 0%, 60% { opacity: 0.55; } 70%, 85% { opacity: 1; } }
+@keyframes cr-pulse { to { opacity: 0.45; } }
+@keyframes cr-puff { from { opacity: 0.8; scale: 0.5; } to { opacity: 0; scale: 1.5; } }
+@keyframes cr-light { from { opacity: 0; } 30% { opacity: 0.5; } 50% { opacity: 0; } }
+
+.station--car {
+  span.station__place { display: none; }
+
+  .station__place--battery { --x: 2%; --y: 69%; --w: 33%; --h: 26%; }
+  .station__place--engine { --x: 37.5%; --y: 68%; --w: 33.5%; --h: 28%; }
+  .station__place--fuses { --x: 71.5%; --y: 62.5%; --w: 27%; --h: 31%; }
+  .station__place--trunk { --x: 74%; --y: 28%; --w: 24.5%; --h: 16%; }
+
+  .station__place--battery .station__name { inset-block-start: 100%; }
+}

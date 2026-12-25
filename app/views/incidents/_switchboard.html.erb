@@ -1,0 +1,193 @@
+<%# locals: (incident:, investigation:) -%>
+<% solved = investigation.solved? %>
+<% bypassed = investigation.dangerous? %>
+<% late = investigation.out_of_time? %>
+<% finished = investigation.finished? %>
+<% latest = investigation.checks.select { investigation.revealed?(it) }.last&.key %>
+<% read = ->(key) { investigation.read?(key) } %>
+<% powered = solved || bypassed || (!finished && %w[clamp button].include?(latest)) %>
+<% old_socket = !finished && latest == "clamp" %>
+<% boiling = solved || bypassed || old_socket %>
+<% open = read.("neutral") || solved %>
+<% tripping = investigation.entries.empty? %>
+<% kettle = old_socket ? 128 : 190 %>
+<% state = solved ? "repaired" : bypassed ? "bypassed" : late ? "late" : powered ? "powered" : "tripped" %>
+<% heard = investigation.checks.select { investigation.read?(it.key) }.map { incident.t("checks.#{it.key}.tag") } %>
+<% alt = [ incident.t("scene.alt"), incident.t("scene.#{state}"), (incident.t("scene.read", list: heard.join("; ")) if heard.any? && !finished) ].compact.join(" ") %>
+<svg class="<%= class_names("station__art sb", "sb--tripping": tripping) %>" viewBox="0 0 440 510" role="img" aria-label="<%= alt %>">
+  <rect class="sb-wall" x="2" y="2" width="436" height="218" rx="14" />
+  <path class="sb-tiles" d="M2 100H306M2 136H438M2 68H306M40 68V172M100 68V172M160 68V172M220 68V172M340 116V172M400 116V172" />
+
+  <rect class="sb-frame" x="312" y="14" width="114" height="104" rx="4" />
+  <rect class="sb-sky" x="320" y="22" width="98" height="88" />
+  <path class="sb-mullion" d="M369 22V110M320 56H418" />
+  <circle class="sb-star" cx="340" cy="38" r="2" /><circle class="sb-star" cx="398" cy="78" r="1.5" /><circle class="sb-star" cx="388" cy="36" r="7" />
+  <path class="sb-sill" d="M306 120H432" />
+
+  <circle class="sb-clock" cx="164" cy="40" r="26" />
+  <path class="sb-clock__marks" d="M164 18V23M164 57V62M142 40H147M181 40H186" />
+  <path class="sb-clock__hands" d="<%= late ? "M164 40V22M164 40 175 46" : "M164 40H182M164 40 156 49" %>" />
+
+  <path class="sb-counter__front" d="M12 180H300V218H12Z" />
+  <path class="sb-counter__gap" d="M108 180V218M204 180V218M50 188H70M146 188H166M242 188H262" />
+  <rect class="sb-counter" x="8" y="170" width="298" height="10" rx="3" />
+
+  <path class="sb-duct-wall" d="M296 140H400V226" />
+  <path class="sb-duct-wall__seam" d="M296 140H400V226" />
+
+  <% [ [ 52, false ], [ 280, true ] ].each do |x, fresh| %>
+    <rect class="<%= class_names("sb-socket", "sb-socket--new": fresh) %>" x="<%= x - 19 %>" y="121" width="38" height="38" rx="7" />
+    <circle class="sb-socket__well" cx="<%= x %>" cy="140" r="13" />
+    <circle class="sb-socket__hole" cx="<%= x - 5.5 %>" cy="140" r="2.6" /><circle class="sb-socket__hole" cx="<%= x + 5.5 %>" cy="140" r="2.6" />
+    <path class="sb-socket__earth" d="M<%= x %> 127V131M<%= x %> 149V153" />
+  <% end %>
+
+  <path class="sb-cord" d="<%= old_socket ? "M104 166C80 168 72 146 52 141" : "M216 166C244 170 254 146 280 141" %>" />
+  <circle class="sb-plug" cx="<%= old_socket ? 52 : 280 %>" cy="140" r="9" />
+
+  <g transform="translate(<%= kettle %> 0)">
+    <rect class="sb-kettle__base" x="-28" y="161" width="56" height="9" rx="3" />
+    <path class="sb-kettle__handle" d="M15 114C40 112 42 150 22 152" />
+    <path class="sb-kettle__body" d="M-20 161C-27 140-20 112-13 106H13C20 112 27 140 20 161Z" />
+    <path class="sb-kettle__body" d="M-19 116-36 108-31 122-22 132Z" />
+    <path class="sb-kettle__lid" d="M-14 106C-10 98 10 98 14 106Z" />
+    <circle class="sb-kettle__knob" cx="0" cy="98" r="4" />
+    <path class="sb-kettle__glint" d="M-12 118C-16 130-16 142-14 152" />
+    <rect class="sb-kettle__water" x="-4" y="124" width="8" height="28" rx="4" />
+    <circle class="<%= class_names("sb-kettle__lamp", "sb-kettle__lamp--on": boiling) %>" cx="13" cy="154" r="4" />
+    <% if boiling %>
+      <g class="sb-steam">
+        <path d="M-34 102c-8-8 6-14-2-24" />
+        <path d="M-22 96c-8-10 8-16 0-28" />
+        <path d="M-44 94c-6-8 5-12-1-20" />
+      </g>
+    <% end %>
+  </g>
+
+  <% unless powered %><rect class="sb-dark" x="2" y="2" width="436" height="218" rx="14" /><% end %>
+
+  <% if late %>
+    <rect class="sb-bubble" x="204" y="14" width="92" height="34" rx="10" />
+    <path class="sb-bubble" d="M264 47 290 62 282 47" />
+    <text class="sb-bubble__text" x="250" y="37" text-anchor="middle"><%= incident.t("scene.bell") %></text>
+  <% end %>
+
+  <rect class="sb-board" x="4" y="224" width="432" height="282" rx="12" />
+  <path class="sb-rail" d="M12 330H428" />
+
+  <path class="sb-wire sb-wire--l" d="M6 282H40V296M40 360V408H112V284H150V296M281 224V296M388 224V282H325V296" />
+  <path class="sb-wire sb-wire--n" d="M6 272H66V296M66 360V416H40V466M72 466V422H122V278H194V296" />
+
+  <% if open %><rect class="sb-tray" x="14" y="394" width="412" height="36" rx="4" /><% end %>
+
+  <% if open %>
+    <path class="sb-wire sb-wire--l" d="M40 394V408H112V394M162 394V400H325V394M281 394V400" />
+    <path class="sb-wire sb-wire--n" d="M66 394V416H40V430M72 430V422H122V394" />
+  <% end %>
+  <path class="sb-wire sb-wire--l" d="M162 360V400H325V360M281 400V360" />
+  <path class="sb-wire sb-wire--n" d="M182 360V420H186V466M214 466V412H248V224" />
+  <path class="sb-wire sb-wire--pe" d="M344 466V414M412 224V414H390V466" />
+  <path class="sb-wire sb-wire--stripe" d="M344 466V414M412 224V414H390V466" />
+  <% if solved %>
+    <path class="sb-wire sb-wire--n sb-moved" d="M400 224V424H242V466" />
+  <% elsif open %>
+    <path class="sb-wire sb-wire--n sb-traced" d="M400 224V424H104V466" />
+  <% else %>
+    <path class="sb-wire sb-wire--n" d="M400 224V400" />
+  <% end %>
+
+  <% unless open %>
+    <rect class="sb-lid" x="14" y="394" width="412" height="36" rx="4" />
+    <path class="sb-lid__slots" d="M24 398V405M44 398V405M64 398V405M84 398V405M104 398V405M124 398V405M144 398V405M164 398V405M184 398V405M204 398V405M224 398V405M244 398V405M264 398V405M284 398V405M304 398V405M324 398V405M344 398V405M364 398V405M384 398V405M404 398V405M24 419V426M44 419V426M64 419V426M84 419V426M104 419V426M124 419V426M144 419V426M164 419V426M184 419V426M204 419V426M224 419V426M244 419V426M264 419V426M284 419V426M304 419V426M324 419V426M344 419V426M364 419V426M384 419V426M404 419V426" />
+  <% end %>
+
+  <% if solved %>
+    <path class="sb-flow" d="M162 362V400H325V362M325 296V282H388V224V140H298" />
+    <path class="sb-flow sb-flow--back" d="M298 140H400V424H242V466H186V420H182V362" />
+  <% end %>
+
+  <rect class="sb-module" x="24" y="296" width="58" height="64" rx="4" />
+  <rect class="sb-slot" x="33" y="307" width="40" height="28" rx="3" />
+  <rect class="sb-lever" x="35" y="309" width="36" height="12" rx="3" />
+  <text class="sb-mark" x="53" y="353" text-anchor="middle"><%= incident.t("scene.main") %></text>
+
+  <% if bypassed %>
+    <rect class="sb-gone" x="128" y="292" width="88" height="72" rx="6" />
+    <path class="sb-wire sb-wire--n" d="M194 292V346H182V364" />
+    <rect class="sb-module sb-module--swapped" x="143" y="296" width="38" height="64" rx="4" />
+    <rect class="sb-slot" x="152" y="307" width="20" height="28" rx="3" />
+    <rect class="sb-lever" x="154" y="309" width="16" height="12" rx="3" />
+    <text class="sb-mark" x="162" y="353" text-anchor="middle">C16</text>
+  <% else %>
+    <rect class="sb-module" x="130" y="296" width="84" height="64" rx="4" />
+    <rect class="sb-slot" x="140" y="307" width="30" height="34" rx="3" />
+    <rect class="<%= class_names("sb-lever sb-lever--rcd", "sb-lever--down": !powered) %>" x="142" y="309" width="26" height="14" rx="3" />
+    <circle class="sb-test" cx="192" cy="320" r="12" />
+    <text class="sb-test__text" x="192" y="325.5" text-anchor="middle"><%= incident.t("scene.test") %></text>
+    <text class="sb-mark" x="172" y="355" text-anchor="middle"><%= incident.t("scene.rating") %></text>
+  <% end %>
+
+  <% [ 281, 325 ].each do |x| %>
+    <rect class="sb-module" x="<%= x - 19 %>" y="296" width="38" height="64" rx="4" />
+    <rect class="sb-slot" x="<%= x - 10 %>" y="307" width="20" height="28" rx="3" />
+    <rect class="sb-lever" x="<%= x - 8 %>" y="309" width="16" height="12" rx="3" />
+    <text class="sb-mark" x="<%= x %>" y="353" text-anchor="middle">C16</text>
+  <% end %>
+
+  <% [ [ 22, 118, [ 40, 72, 104 ], "sb-holder--n" ], [ 164, 98, [ 186, 214, 242 ], "sb-holder--n" ], [ 302, 122, [ 344, 390 ], "sb-holder--pe" ] ].each do |x, width, screws, kind| %>
+    <rect class="<%= class_names("sb-holder", kind) %>" x="<%= x %>" y="456" width="<%= width %>" height="22" rx="4" />
+    <rect class="sb-bar" x="<%= x + 6 %>" y="460" width="<%= width - 12 %>" height="14" rx="2" />
+    <% screws.each do |screw| %>
+      <circle class="sb-screw" cx="<%= screw %>" cy="467" r="5.5" />
+      <path class="sb-screw__slot" d="M<%= screw - 4 %> 467H<%= screw + 4 %>" />
+    <% end %>
+  <% end %>
+  <text class="sb-name" x="81" y="497" text-anchor="middle"><%= incident.t("scene.common_bar") %></text>
+  <text class="sb-name" x="213" y="497" text-anchor="middle"><%= incident.t("scene.rcd_bar") %></text>
+  <text class="sb-name" x="363" y="497" text-anchor="middle">PE</text>
+
+  <% unless open %>
+    <% [ [ 22, 118 ], [ 164, 98 ], [ 302, 122 ] ].each do |x, width| %>
+      <rect class="sb-cover" x="<%= x %>" y="429" width="<%= width %>" height="51" rx="5" />
+    <% end %>
+  <% end %>
+
+  <% if solved %>
+    <circle class="sb-found" cx="104" cy="467" r="14" />
+    <circle class="sb-fixed" cx="242" cy="467" r="14" />
+  <% end %>
+
+  <% if read.("clamp") %>
+    <path class="sb-lead" d="M194 382H216" />
+    <ellipse class="sb-jaw" cx="172" cy="378" rx="23" ry="11" />
+    <%= render "incidents/chip", x: 272, y: 379, width: 114, text: incident.t("checks.clamp.tag") %>
+  <% end %>
+  <% if read.("button") %>
+    <%= render "incidents/chip", x: 110, y: 241, width: 100, text: incident.t("checks.button.tag") %>
+  <% end %>
+  <% if read.("swap_rcd") %>
+    <%= render "incidents/chip", x: 222, y: 241, width: 112, text: incident.t("checks.swap_rcd.tag") %>
+  <% end %>
+  <% if bypassed %>
+    <%= render "incidents/chip", x: 172, y: 262, width: 112, text: incident.t("checks.breaker.tag") %>
+    <text class="sb-alarm" x="184" y="382" text-anchor="middle"><%= incident.t("scene.no_rcd") %></text>
+  <% end %>
+  <% if read.("tester") %>
+    <rect class="sb-device" x="20" y="66" width="64" height="44" rx="8" />
+    <path class="sb-device__lead" d="M52 110V122" />
+    <%= render "incidents/chip", x: 52, y: 88, width: 54, text: incident.t("checks.tester.tag") %>
+  <% end %>
+  <% if read.("megger") %>
+    <path class="sb-probe sb-probe--red" d="M334 180C334 168 330 160 326 146" />
+    <path class="sb-probe sb-probe--black" d="M376 180C376 168 370 160 364 146" />
+    <rect class="sb-device" x="310" y="178" width="88" height="38" rx="8" />
+    <%= render "incidents/chip", x: 354, y: 197, width: 78, text: incident.t("checks.megger.tag") %>
+  <% end %>
+  <% if read.("socket") %>
+    <%= render "incidents/chip", x: 254, y: 74, width: 112, text: incident.t("checks.socket.tag") %>
+  <% end %>
+  <% if open %>
+    <% text = solved ? incident.t("scene.moved") : incident.t("checks.neutral.tag") %>
+    <%= render "incidents/chip", x: 70, y: 379, width: 120, text: text %>
+  <% end %>
+</svg>

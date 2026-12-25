@@ -1,0 +1,110 @@
+.station__art.lt {
+  .lt-machine { fill: var(--color-subtle); stroke: var(--color-subtle-dark); stroke-width: 2; }
+  .lt-title { font-size: 17px; font-weight: 700; }
+  .lt-clock, .lt-screen { fill: var(--color-always-black); stroke: var(--color-subtle-dark); stroke-width: 2; }
+  .lt-clock-text { fill: var(--color-always-white); font-size: 17px; font-weight: 700; }
+  .lt-zone { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 2.5; }
+  .lt-chips-tray { fill: var(--color-disabled); }
+  .lt-axis { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 14 4 2 4; stroke-width: 1; }
+  .lt-headstock, .lt-carriage { fill: var(--color-disabled); stroke: var(--color-ink); stroke-width: 1.5; }
+  .lt-chuck, .lt-turret { fill: color-mix(in oklab, var(--color-ink) 30%, var(--color-bg)); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .lt-groove { fill: none; stroke: var(--color-ink); stroke-width: 1.5; }
+  .lt-hole { fill: var(--color-ink); }
+  .lt-jaw, .lt-holder, .lt-slot, .lt-hub { fill: color-mix(in oklab, var(--color-ink) 48%, var(--color-bg)); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .lt-shaft { fill: color-mix(in oklab, oklch(var(--lch-blue)) 16%, color-mix(in oklab, var(--color-always-white) 82%, var(--color-always-black))); stroke: var(--color-always-black); stroke-linejoin: round; stroke-width: 2; }
+  .lt-shine { fill: none; stroke: var(--color-always-white); stroke-linecap: round; stroke-width: 3; }
+  .lt-onmetal { fill: var(--color-always-black); font-size: 14px; font-weight: 700; }
+  .lt-maker { fill: var(--color-always-white); font-size: 14px; font-weight: 700; }
+  .lt-screw { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
+  .lt-insert { fill: oklch(var(--lch-hivis)); stroke: var(--color-always-black); stroke-linejoin: round; stroke-width: 1.5; }
+  .lt-key { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .lt-key-end { fill: var(--color-ink); }
+  .lt-leader { fill: none; stroke: var(--color-ink); stroke-width: 1.5; }
+  .lt-lens { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 4; }
+  .lt-lens-rim { stroke: var(--color-ink); stroke-linecap: round; stroke-width: 8; }
+  .lt-wear { stroke: var(--color-always-black); stroke-width: 4; }
+  .lt-stem, .lt-plunger { fill: none; stroke: var(--color-ink); stroke-width: 4; }
+  .lt-magnet { fill: var(--color-link); stroke: var(--color-ink); stroke-width: 1.5; }
+  .lt-ball { fill: var(--color-ink); }
+  .lt-dial { fill: var(--color-always-white); stroke: var(--color-ink); stroke-width: 3; }
+  .lt-ticks { stroke: var(--color-always-black); stroke-width: 1.5; }
+  .lt-zero { stroke: oklch(var(--lch-action)); stroke-width: 3; }
+  .lt-needle { stroke: var(--color-negative); stroke-linecap: round; stroke-width: 2.5; }
+  .lt-pin { fill: var(--color-always-black); }
+  .lt-drift, .lt-turn--alarm, .lt-impact { fill: none; stroke: var(--color-negative); stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; }
+  .lt-alarm { fill: var(--color-negative); font-size: 15px; font-weight: 700; }
+  .lt-spin { fill: none; stroke: var(--color-always-white); stroke-dasharray: 10 14; stroke-linecap: round; stroke-width: 5; }
+  .lt-turn { fill: none; stroke: var(--color-positive); stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; }
+  .lt-turn--alarm { stroke: var(--color-negative); }
+  .lt-door { fill: oklch(var(--lch-blue) / 0.2); stroke: var(--color-ink); stroke-width: 2.5; }
+  .lt-glass { fill: oklch(var(--lch-blue) / 0.08); stroke: var(--color-ink); stroke-width: 3; }
+  .lt-reflection { fill: none; stroke: oklch(var(--lch-blue) / 0.45); stroke-linecap: round; stroke-width: 6; }
+  .lt-handle { fill: var(--color-ink); }
+  .lt-panel { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 2; }
+  .lt-screen-text { fill: var(--color-always-white); font-size: 15px; font-weight: 700; }
+  .lt-screen-ok { fill: oklch(var(--lch-hivis)); font-size: 14px; font-weight: 700; }
+  .lt-screen-line { stroke: var(--color-always-white); stroke-dasharray: 6 4; stroke-width: 1.5; }
+  .lt-button { fill: var(--color-raised); stroke: var(--color-subtle-dark); }
+  .lt-estop-ring { fill: oklch(var(--lch-hivis)); stroke: var(--color-ink); }
+  .lt-estop { fill: var(--color-negative); stroke: var(--color-ink); stroke-width: 2; }
+  .lt-lamp { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
+  .lt-lamp--on { fill: var(--color-positive); }
+  .lt-board { fill: var(--color-disabled); stroke: var(--color-ink); stroke-width: 1.5; }
+  .lt-paper { fill: var(--color-surface); }
+  .lt-clip { fill: var(--color-ink); }
+  .lt-heading { font-size: 15px; font-weight: 700; }
+  .lt-ink { font-size: 14px; }
+  .lt-rule { fill: none; stroke: var(--color-subtle); stroke-width: 1.5; }
+  .lt-scribble { fill: none; stroke: var(--color-subtle-dark); stroke-linecap: round; stroke-width: 1.5; }
+  .lt-pencil { stroke: oklch(var(--lch-hivis)); stroke-width: 8; }
+  .lt-pencil-tip { stroke: var(--color-ink); stroke-width: 4; }
+  .lt-limit { stroke: var(--color-negative); stroke-dasharray: 6 4; stroke-width: 1.5; }
+  .lt-trend { fill: none; stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2; }
+  .lt-break { stroke: var(--color-subtle-dark); stroke-dasharray: 2 4; stroke-width: 2; }
+  .lt-dot { fill: var(--color-ink); }
+  .lt-dot--over { fill: var(--color-negative); }
+  .lt-dot--good { fill: var(--color-positive); }
+  .lt-settled { fill: none; stroke: var(--color-positive); stroke-width: 3; }
+  .lt-divider { stroke: var(--color-positive); stroke-width: 1.5; }
+  .lt-good { fill: var(--color-positive); font-size: 14px; font-weight: 700; }
+  .lt-plate { fill: color-mix(in oklab, var(--color-ink) 22%, var(--color-bg)); stroke: var(--color-ink); stroke-width: 1.5; }
+  .lt-grain { stroke: var(--color-ink); stroke-linecap: round; stroke-width: 2; }
+  .lt-mic-frame { fill: oklch(var(--lch-action)); stroke: var(--color-always-black); stroke-linejoin: round; stroke-width: 2; }
+  .lt-mic-bar { fill: none; stroke: var(--color-ink); stroke-width: 6; }
+  .lt-mic-sleeve, .lt-mic-thimble, .lt-gauge { fill: color-mix(in oklab, var(--color-always-white) 82%, var(--color-always-black)); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .lt-mic-knurl { stroke: var(--color-always-black); stroke-width: 1.5; }
+  .lt-case, .lt-tag { fill: var(--color-raised); stroke: var(--color-ink); stroke-width: 2; }
+  .lt-tag { fill: oklch(var(--lch-hivis)); stroke: var(--color-always-black); }
+  .lt-tag-text { fill: var(--color-always-black); font-size: 14px; font-weight: 700; }
+  .lt-probe-wire { fill: none; stroke: var(--color-ink); stroke-width: 2.5; }
+  .lt-probe { fill: var(--color-signal); stroke: var(--color-always-black); stroke-width: 1.5; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lt-trend, .lt-settled { animation: lt-draw 1.4s ease-out backwards; stroke-dasharray: 1; }
+    .lt-settled { animation-delay: 1.8s; }
+    .lt-later { animation: lt-appear 0.3s ease-out var(--lt-delay) backwards; }
+    .lt-later--1 { --lt-delay: 1.8s; }
+    .lt-later--2 { --lt-delay: 2.2s; }
+    .lt-later--3 { --lt-delay: 2.6s; }
+    .lt-later--4 { --lt-delay: 3s; }
+    .lt-needle { animation: lt-needle 1.6s ease-in-out 0.4s backwards; }
+    .lt-spin { animation: lt-spin 0.5s linear infinite; }
+    .lt-drift { animation: lt-blink 0.7s ease-in-out 4 alternate; }
+    .lt-impact { animation: lt-blink 0.4s ease-in-out 3 alternate; }
+  }
+}
+
+.station--lathe {
+  span.station__place { display: none; }
+
+  .station__place--journal { --x: 1.4%; --y: 65.9%; --w: 47.7%; --h: 33.5%; }
+  .station__place--bench { --x: 51.4%; --y: 65.9%; --w: 47.3%; --h: 33.5%; }
+  .station__place--turret { --x: 44%; --y: 6%; --w: 34%; --h: 32%; }
+  .station__place--spindle { --x: 3%; --y: 23%; --w: 36%; --h: 31%; }
+}
+
+@keyframes lt-draw { from { stroke-dashoffset: 1; } }
+@keyframes lt-appear { from { opacity: 0; } }
+@keyframes lt-needle { from { rotate: -38deg; transform-origin: 284px 142px; } to { rotate: 0deg; transform-origin: 284px 142px; } }
+@keyframes lt-spin { to { stroke-dashoffset: -24; } }
+@keyframes lt-blink { to { opacity: 0.25; } }

@@ -42,7 +42,7 @@ class Incident
     Check.new(key:, minutes:, dangerous:, options:, expected:, place:, replaces:)
   end
   def self.diagnosis(key, lesson: nil, proofs: []) = Diagnosis.new(key:, lesson_slug: lesson, proofs:)
-  def self.scene(level:, fault:, drawing: "station", pumping: false, alarm: false, rain: false, live: true)
+  def self.scene(drawing: "station", level: nil, fault: nil, pumping: false, alarm: false, rain: false, live: true)
     Scene.new(drawing:, level:, fault:, pumping:, alarm:, rain:, live:)
   end
   private_class_method :check, :diagnosis, :scene
@@ -148,6 +148,7 @@ class Incident
       expert_route: %w[inputs terminal button],
       further_lessons: %w[uchebnaya-nasosnaya-stanciya programma-upravleniya-nasosom 07-praktika-prozvonka-cepi-po-klemmniku]),
     new("uzo-i-chaynik",
+      scene: scene(drawing: "switchboard"),
       icon: "plugs-connected",
       mode: "together",
       lesson: "02-uzo-i-difavtomaty",
@@ -174,6 +175,7 @@ class Incident
       expert_route: %w[clamp neutral],
       further_lessons: %w[01-diagnostika-neispravnostey 02-sborka-kvartirnego-shchita 01-soprotivlenie-izolyacii]),
     new("treshchina-nautro",
+      scene: scene(drawing: "weld"),
       icon: "magnifying-glass",
       mode: "together",
       lesson: "03-svar-predvaritelnyy-podogrev",
@@ -200,6 +202,7 @@ class Incident
       expert_route: %w[crack certificate preheat],
       further_lessons: %w[01-svar-klassifikaciya-staley 05-svar-ispravlenie-defektov 05-svar-defekty-rd]),
     new("razmer-upolzaet",
+      scene: scene(drawing: "lathe"),
       icon: "ruler",
       mode: "together",
       lesson: "34-cnc-otk",
@@ -225,6 +228,7 @@ class Incident
       expert_route: %w[chart insert idle],
       further_lessons: %w[35-cnc-samokontrol 27-cnc-privyazka-instrument 31-cnc-shtangel-mikrometr]),
     new("poslednyaya-batareya",
+      scene: scene(drawing: "heating"),
       icon: "thermometer",
       mode: "together",
       lesson: "03-sant-balansirovka",
@@ -251,6 +255,7 @@ class Incident
       expert_route: %w[first last bleed close],
       further_lessons: %w[01-sant-otoplenie-obzor 02-sant-radiatory 01-sant-montazh-radiatora]),
     new("utrom-ne-zavoditsya",
+      scene: scene(drawing: "car"),
       icon: "engine",
       mode: "together",
       lesson: "01-akkumulyatornaya-batareya",
@@ -277,6 +282,7 @@ class Incident
       expert_route: %w[tester current extrafuse rem],
       further_lessons: %w[03-multimetr-v-bortovoy-seti-praktika 02-generator-i-starter]),
     new("polosy-na-video",
+      scene: scene(drawing: "interview"),
       icon: "video-camera",
       mode: "together",
       lesson: "06-fv-zatvor-i-rolling-shutter",

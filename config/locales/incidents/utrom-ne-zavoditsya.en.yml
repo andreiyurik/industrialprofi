@@ -103,3 +103,22 @@ en:
             extrafuse: "With the added wire's fuse out the current is 0.03 A. The factory modules are asleep."
         amplifier:
           label: "Something added to the car stays on while it is parked"
+      places:
+        battery: "Battery"
+        engine: "Engine"
+        fuses: "Fuses"
+        trunk: "Boot"
+      scene:
+        alt: "A frosty morning. A passenger car with the bonnet open. Under the bonnet: the battery, the engine with alternator and starter, the fuse box."
+        solved: "The engine started and the headlights are on. In the boot the amplifier is off, REM is wired to the head unit."
+        dangerous: "The dashboard went dark, the engine stalled, a terminal is off the battery."
+        left: "The owner left on foot, the car stayed with the bonnet open."
+        read: "Measured: %{list}."
+        under: "Under the bonnet"
+        clock: "07:10"
+        late: "09:10"
+        click: "click!"
+        capacity: "60 Ah"
+        radio: "head unit"
+        rem_off: "REM: 0 V"
+        dark: "Dashboard dead"

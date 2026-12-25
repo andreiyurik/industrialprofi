@@ -1,0 +1,110 @@
+.station__art.sb {
+  --sb-brown: color-mix(in oklab, oklch(var(--lch-orange)) 55%, var(--color-always-black));
+  --sb-blue: oklch(var(--lch-action));
+  --sb-green: color-mix(in oklab, var(--color-positive) 80%, var(--color-always-black));
+  --sb-steel: color-mix(in oklab, var(--color-always-white) 78%, var(--color-always-black));
+  --sb-outline: color-mix(in oklab, var(--color-always-black) 80%, var(--color-always-white));
+
+  .sb-wall { fill: color-mix(in oklab, oklch(var(--lch-amber)) 14%, var(--color-bg)); stroke: var(--color-ring-strong); }
+  .sb-tiles { fill: none; stroke: var(--color-ring); stroke-width: 1.5; }
+  .sb-frame { fill: var(--color-always-white); stroke: var(--sb-outline); stroke-width: 2; }
+  .sb-sky { fill: color-mix(in oklab, var(--sb-blue) 45%, var(--color-always-black)); }
+  .sb-mullion { stroke: var(--color-always-white); stroke-width: 5; }
+  .sb-star { fill: var(--color-always-white); }
+  .sb-sill { stroke: var(--sb-steel); stroke-linecap: round; stroke-width: 7; }
+  .sb-clock { fill: var(--color-always-white); stroke: var(--sb-outline); stroke-width: 3; }
+  .sb-clock__marks { stroke: var(--sb-outline); stroke-width: 2; }
+  .sb-clock__hands { fill: none; stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 3.5; }
+  .sb-counter { fill: color-mix(in oklab, oklch(var(--lch-orange)) 55%, var(--color-always-black)); }
+  .sb-counter__front { fill: color-mix(in oklab, var(--sb-blue) 28%, var(--color-always-white) 55%); stroke: var(--sb-outline); stroke-width: 1.5; }
+  .sb-counter__gap { stroke: var(--sb-outline); stroke-width: 2; }
+  .sb-duct-wall { fill: none; stroke: var(--sb-outline); stroke-linejoin: round; stroke-width: 15; }
+  .sb-duct-wall__seam { fill: none; stroke: var(--color-always-white); stroke-linejoin: round; stroke-width: 12; }
+  .sb-socket { fill: var(--sb-steel); stroke: var(--sb-outline); stroke-width: 2; }
+  .sb-socket--new { fill: var(--color-always-white); }
+  .sb-socket__well { fill: none; stroke: var(--sb-outline); stroke-width: 1.5; }
+  .sb-socket__hole { fill: var(--color-always-black); }
+  .sb-socket__earth { stroke: var(--color-signal); stroke-width: 3; }
+  .sb-cord { fill: none; stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 4; }
+  .sb-plug { fill: var(--sb-outline); stroke: var(--color-always-black); stroke-width: 2; }
+  .sb-kettle__base, .sb-kettle__lid, .sb-kettle__knob { fill: var(--sb-outline); }
+  .sb-kettle__handle { fill: none; stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 8; }
+  .sb-kettle__body { fill: var(--sb-steel); stroke: var(--color-always-black); stroke-linejoin: round; stroke-width: 2; }
+  .sb-kettle__glint { fill: none; stroke: var(--color-always-white); stroke-linecap: round; stroke-width: 4; }
+  .sb-kettle__water { fill: var(--sb-blue); opacity: 0.7; }
+  .sb-kettle__lamp { fill: var(--color-always-black); }
+  .sb-kettle__lamp--on { fill: oklch(var(--lch-hivis)); stroke: var(--color-signal); stroke-width: 2; }
+  .sb-steam path { fill: none; stroke: color-mix(in oklab, var(--sb-blue) 55%, var(--color-subtle-dark)); stroke-linecap: round; stroke-width: 4.5; }
+  .sb-dark { fill: var(--color-always-black); opacity: 0.32; }
+  .sb-bubble { fill: var(--color-always-white); stroke: var(--sb-outline); stroke-width: 2; }
+  .sb-bubble__text { fill: var(--color-always-black); font-size: 18px; font-weight: 700; }
+
+  .sb-board { fill: var(--color-subtle-light); stroke: var(--color-subtle-dark); stroke-width: 3; }
+  .sb-rail { stroke: var(--color-disabled); stroke-width: 10; }
+  .sb-wire { fill: none; stroke-linejoin: round; stroke-width: 5; }
+  .sb-wire--l { stroke: var(--sb-brown); }
+  .sb-wire--n { stroke: var(--sb-blue); }
+  .sb-wire--pe { stroke: var(--sb-green); }
+  .sb-wire--stripe { stroke: oklch(var(--lch-hivis)); stroke-dasharray: 7 7; }
+  .sb-tray { fill: var(--color-subtle); stroke: var(--color-subtle-dark); stroke-width: 1.5; }
+  .sb-lid { fill: color-mix(in oklab, var(--color-always-white) 66%, var(--color-always-black)); stroke: var(--sb-outline); stroke-width: 1.5; }
+  .sb-lid__slots { stroke: var(--sb-outline); stroke-width: 5; }
+  .sb-module { fill: var(--color-always-white); stroke: var(--sb-outline); stroke-width: 2; }
+  .sb-module--swapped { fill: color-mix(in oklab, var(--color-signal) 18%, var(--color-always-white)); }
+  .sb-slot { fill: var(--sb-steel); }
+  .sb-lever { fill: var(--color-always-black); }
+  .sb-lever--rcd { fill: var(--sb-blue); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .sb-lever--down { translate: 0 16px; }
+  .sb-test { fill: oklch(var(--lch-hivis)); stroke: var(--color-always-black); stroke-width: 2; }
+  .sb-test__text { fill: var(--color-always-black); font-size: 15px; font-weight: 700; }
+  .sb-mark { fill: var(--color-always-black); font-size: 14px; font-weight: 700; }
+  .sb-holder { stroke: var(--sb-outline); stroke-width: 1.5; }
+  .sb-holder--n { fill: var(--sb-blue); }
+  .sb-holder--pe { fill: var(--sb-green); }
+  .sb-bar { fill: color-mix(in oklab, oklch(var(--lch-hivis)) 62%, oklch(var(--lch-orange))); }
+  .sb-screw { fill: var(--sb-steel); stroke: var(--color-always-black); stroke-width: 1.5; }
+  .sb-screw__slot { stroke: var(--color-always-black); stroke-width: 2; }
+  .sb-cover { fill: color-mix(in oklab, var(--color-always-white) 66%, var(--color-always-black)); stroke: var(--sb-outline); stroke-width: 1.5; }
+  .sb-name { font-size: 14px; font-weight: 700; }
+  .sb-alarm { fill: var(--color-negative); font-size: 14px; font-weight: 700; }
+  .sb-gone { fill: none; stroke: var(--color-negative); stroke-dasharray: 6 5; stroke-width: 2.5; }
+  .sb-found { fill: none; stroke: var(--color-negative); stroke-dasharray: 5 4; stroke-width: 3.5; }
+  .sb-fixed { fill: none; stroke: var(--color-positive); stroke-width: 3.5; }
+  .sb-jaw { fill: none; stroke: var(--color-signal); stroke-width: 6; }
+  .sb-lead { stroke: var(--color-signal); stroke-width: 4; }
+  .sb-device { fill: oklch(var(--lch-hivis)); stroke: var(--color-always-black); stroke-width: 2; }
+  .sb-device__lead { stroke: var(--color-always-black); stroke-width: 6; }
+  .sb-probe { fill: none; stroke-linecap: round; stroke-width: 3.5; }
+  .sb-probe--red { stroke: var(--color-negative); }
+  .sb-probe--black { stroke: var(--color-always-black); }
+  .sb-flow { fill: none; stroke: oklch(var(--lch-hivis)); stroke-dasharray: 2 16; stroke-linecap: round; stroke-width: 4; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sb-steam path { animation: sb-steam 1.8s ease-in-out infinite; }
+    .sb-steam path:nth-child(2) { animation-delay: -0.6s; }
+    .sb-steam path:nth-child(3) { animation-delay: -1.2s; }
+    .sb-flow { animation: station-current 0.9s linear infinite; }
+    .sb-found, .sb-fixed { animation: np-found 0.6s ease-in-out 3 alternate; }
+    .sb-moved { animation: sb-appear 0.8s ease-out 0.3s backwards; }
+  }
+}
+
+.station__art.sb.sb--tripping {
+  @media (prefers-reduced-motion: no-preference) {
+    .sb-lever--rcd { animation: sb-trip 0.25s ease-in 1.2s backwards; }
+    .sb-dark { animation: sb-appear 0.3s ease-out 1.35s backwards; }
+  }
+}
+
+@keyframes sb-steam { from { opacity: 0; translate: 0 8px; } 40% { opacity: 1; } to { opacity: 0; translate: 0 -12px; } }
+@keyframes sb-appear { from { opacity: 0; } }
+@keyframes sb-trip { from { translate: 0 0; } }
+
+.station--switchboard {
+  span.station__place { display: none; }
+
+  .station__place--rcd { --x: 28.6%; --y: 57.2%; --w: 21%; --h: 15.4%; }
+  .station__place--cable { --x: 71%; --y: 30.6%; --w: 28%; --h: 12.6%; }
+  .station__place--socket { --x: 57.3%; --y: 23.1%; --w: 12.7%; --h: 11%; }
+  .station__place--busbars { --x: 3.4%; --y: 85.5%; --w: 93.2%; --h: 14%; }
+}

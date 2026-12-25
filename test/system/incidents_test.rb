@@ -30,7 +30,8 @@ class IncidentsTest < ApplicationSystemTestCase
     assert_selector "[aria-live]", text: I18n.t("incidents.outcomes.solved.title"), visible: :all
 
     click_link I18n.t("incidents.restart")
-    assert_no_selector ".incident-entry"
+    assert_text incident.t("goal")
+    assert_no_selector ".incident-debrief, .incident-past"
   end
 
   test "a learner plays on the station diagram" do

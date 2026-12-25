@@ -1,0 +1,202 @@
+<%# locals: (incident:, investigation:) -%>
+<% solved = investigation.solved? %>
+<% crashed = investigation.dangerous? %>
+<% late = investigation.out_of_time? %>
+<% finished = investigation.finished? %>
+<% read = ->(key) { investigation.read?(key) } %>
+<% plotted = solved || read.("chart") %>
+<% log = [ [ 0, 29.985 ], [ 20, 29.997 ], [ 50, 30.003 ], [ 105, 30.006 ], [ 135, 29.990 ], [ 155, 30.000 ], [ 195, 30.005 ], [ 240, 30.007 ] ] %>
+<% step = solved ? 0.38 : 0.54 %>
+<% height = ->(size) { (466 - (size - 29.975) / 0.035 * 86).round(1) } %>
+<% dots = log.map { |minutes, size| [ (70 + minutes * step).round(1), height.(size), size ] } %>
+<% turret = (0..11).map { |side| angle = side * Math::PI / 6; "#{(262 + 54 * Math.cos(angle)).round(1)},#{(100 + 54 * Math.sin(angle)).round(1)}" }.join(" ") %>
+<% taken = investigation.checks.select { read.(it.key) && !it.dangerous }.map { incident.t("checks.#{it.key}.tag") } %>
+<% alt = [ incident.t("scene.alt"),
+     (incident.t("scene.#{solved ? 'solved' : crashed ? 'crashed' : 'late'}") if finished),
+     (incident.t("scene.read", list: taken.join("; ")) if taken.any?) ].compact.join(" ") %>
+<svg class="<%= class_names("station__art lt", "lt--running": solved) %>" viewBox="0 0 440 510" role="img" aria-label="<%= alt %>">
+  <rect class="lt-machine" x="3" y="3" width="434" height="322" rx="14" />
+  <text class="lt-title" x="18" y="30"><%= incident.t("scene.part") %></text>
+  <rect class="lt-clock" x="360" y="11" width="66" height="26" rx="5" />
+  <text class="lt-clock-text" x="393" y="30" text-anchor="middle"><%= late ? "13:00" : "12:55" %></text>
+
+  <rect class="lt-zone" x="12" y="44" width="334" height="254" rx="8" />
+  <path class="lt-chips-tray" d="M20 298 34 316H324L338 298" />
+
+  <path class="lt-axis" d="M14 196H344" />
+
+  <rect class="lt-headstock" x="14" y="118" width="14" height="156" rx="3" />
+  <rect class="lt-chuck" x="28" y="128" width="62" height="136" rx="6" />
+  <path class="lt-groove" d="M44 130V262M28 196H44" />
+  <circle class="lt-hole" cx="67" cy="146" r="5" />
+  <circle class="lt-hole" cx="67" cy="246" r="5" />
+  <path class="lt-jaw" d="M90 142H108V154H120V174H90ZM90 250H108V238H120V218H90Z" />
+
+  <path class="lt-shaft" d="M90 170H170V176H286L292 182V210L286 216H170V222H90Z" />
+  <path class="lt-shine" d="M122 180H166M174 186H284" />
+  <text class="lt-onmetal" x="244" y="203" text-anchor="middle">Ø30h7</text>
+  <% if solved %>
+    <path class="lt-spin" d="M54 134V258M76 134V258M150 180V214" />
+    <path class="lt-turn" d="M108 164c24 8 24 56 0 64M108 228l11 1M108 228l5-10" />
+  <% end %>
+
+  <rect class="lt-carriage" x="290" y="46" width="54" height="66" rx="5" />
+  <polygon class="lt-turret" points="<%= turret %>" />
+  <% [ 180, 225, 270, 315, 0 ].each do |angle| %>
+    <g transform="rotate(<%= angle %> 262 100)">
+      <rect class="lt-slot" x="293" y="91" width="19" height="18" rx="2" />
+      <circle class="lt-screw" cx="302" cy="100" r="3" />
+    </g>
+  <% end %>
+  <circle class="lt-hub" cx="262" cy="100" r="16" />
+  <circle class="lt-screw" cx="262" cy="100" r="5" />
+  <rect class="lt-holder" x="218" y="128" width="30" height="40" rx="3" />
+  <circle class="lt-screw" cx="233" cy="138" r="5" />
+  <circle class="lt-screw" cx="233" cy="154" r="5" />
+  <path class="lt-insert" d="M214 175 222 161 244 161 236 175Z" />
+  <circle class="lt-screw" cx="229" cy="168" r="3.5" />
+
+  <% if read.("holder") %>
+    <path class="lt-key" d="M233 138 196 118V96" />
+    <circle class="lt-key-end" cx="233" cy="138" r="4" />
+    <%= render "incidents/chip", x: 292, y: 281, width: 82, text: incident.t("checks.holder.tag") %>
+  <% end %>
+
+  <% if read.("insert") %>
+    <path class="lt-leader" d="M220 176 210 228" />
+    <circle class="lt-lens" cx="208" cy="258" r="31" />
+    <path class="lt-insert" d="M188 272 204 240 232 240 216 272Z" />
+    <path class="lt-wear" d="M189 272H216" />
+    <path class="lt-lens-rim" d="M230 280 240 292" />
+    <%= render "incidents/chip", x: 292, y: 257, width: 108, text: incident.t("checks.insert.tag") %>
+  <% end %>
+
+  <% if read.("idle") %>
+    <path class="lt-stem" d="M290 112 286 124" />
+    <rect class="lt-magnet" x="280" y="104" width="22" height="13" rx="2" />
+    <path class="lt-plunger" d="M284 160V174" />
+    <circle class="lt-ball" cx="284" cy="174" r="3" />
+    <circle class="lt-dial" cx="284" cy="142" r="22" />
+    <path class="lt-ticks" d="M284 123V128M297.5 128.5 294 132M303 142H298M270.5 128.5 274 132M265 142H270M297.5 155.5 294 152M270.5 155.5 274 152" />
+    <path class="lt-zero" d="M284 123V130" />
+    <path class="lt-needle" d="M284 142V126" transform="rotate(38 284 142)" />
+    <circle class="lt-pin" cx="284" cy="142" r="3" />
+    <%= render "incidents/chip", x: 292, y: 233, width: 104, text: incident.t("checks.idle.tag") %>
+  <% end %>
+
+  <% if solved %>
+    <path class="lt-drift" d="M178 162V112M171 122 178 112 185 122" />
+    <text class="lt-alarm" x="22" y="68"><%= incident.t("scene.cause_first") %></text>
+    <text class="lt-alarm" x="22" y="87"><%= incident.t("scene.cause_second") %></text>
+  <% end %>
+
+  <% if crashed %>
+    <path class="lt-turn lt-turn--alarm" d="M132 148c-26 10-26 86 0 96M132 244l-12-1M132 244l-5-11" />
+    <g transform="translate(118 262) rotate(-14)">
+      <path class="lt-mic-frame" d="M2 2H14V10C14 24 40 30 46 8L60 4C58 34 2 46 2 12Z" />
+      <path class="lt-mic-bar" d="M46 6 72 -4" />
+      <rect class="lt-mic-thimble" x="68" y="-14" width="22" height="17" rx="2" transform="rotate(-6 68 -6)" />
+    </g>
+    <path class="lt-impact" d="M108 252 96 244M110 290 98 296M214 262 226 256M208 284 222 290" />
+    <%= render "incidents/chip", x: 62, y: 284, width: 72, text: incident.t("checks.live.tag") %>
+    <text class="lt-alarm" x="22" y="68"><%= incident.t("scene.torn_first") %></text>
+    <text class="lt-alarm" x="22" y="87"><%= incident.t("scene.torn_second") %></text>
+    <path class="lt-door" d="M318 44H346V298H318Z" />
+    <rect class="lt-handle" x="323" y="140" width="8" height="66" rx="4" />
+  <% end %>
+
+  <% if solved %>
+    <rect class="lt-glass" x="12" y="44" width="334" height="254" rx="8" />
+    <path class="lt-reflection" d="M36 286 66 270M70 290 112 268" />
+    <rect class="lt-handle" x="332" y="140" width="8" height="66" rx="4" />
+  <% end %>
+
+  <rect class="lt-panel" x="353" y="44" width="76" height="254" rx="8" />
+  <rect class="lt-screen" x="358" y="52" width="66" height="86" rx="4" />
+  <% if solved %>
+    <text class="lt-screen-ok" x="391" y="75" text-anchor="middle"><%= incident.t("scene.warmed") %></text>
+    <text class="lt-screen-text" x="391" y="102" text-anchor="middle"><%= incident.t("scene.offset") %></text>
+    <text class="lt-screen-text" x="391" y="125" text-anchor="middle"><%= incident.t("scene.offset_value") %></text>
+  <% else %>
+    <text class="lt-screen-text" x="391" y="77" text-anchor="middle">X</text>
+    <path class="lt-screen-line" d="M370 90H412M370 122H412" />
+    <text class="lt-screen-text" x="391" y="112" text-anchor="middle">Z</text>
+  <% end %>
+  <% [ 154, 172, 190 ].each do |y| %>
+    <% [ 362, 383, 404 ].each do |x| %><rect class="lt-button" x="<%= x %>" y="<%= y %>" width="15" height="12" rx="2" /><% end %>
+  <% end %>
+  <circle class="lt-estop-ring" cx="391" cy="232" r="21" />
+  <circle class="lt-estop" cx="391" cy="232" r="14" />
+  <circle class="<%= class_names("lt-lamp", "lt-lamp--on": solved) %>" cx="391" cy="274" r="9" />
+
+  <rect class="lt-board" x="6" y="336" width="210" height="171" rx="10" />
+  <rect class="lt-paper" x="12" y="346" width="198" height="156" rx="4" />
+  <rect class="lt-clip" x="86" y="340" width="50" height="11" rx="3" />
+  <text class="lt-heading" x="111" y="370" text-anchor="middle"><%= incident.t("scene.log") %></text>
+  <% if plotted %>
+    <path class="lt-limit" d="M66 <%= height.(30.000) %>H206M66 <%= height.(29.979) %>H206" />
+    <text class="lt-ink" x="16" y="<%= height.(30.000) + 5 %>">30,000</text>
+    <text class="lt-ink" x="16" y="<%= height.(29.979) + 5 %>">29,979</text>
+    <path class="lt-trend" pathLength="1" d="M<%= dots.first(4).map { "#{_1} #{_2}" }.join("L") %>M<%= dots.drop(4).map { "#{_1} #{_2}" }.join("L") %>" />
+    <path class="lt-break" d="M<%= dots[3][0] %> <%= dots[3][1] %>L<%= dots[4][0] %> <%= dots[4][1] %>" />
+    <% dots.each do |x, y, size| %>
+      <circle class="<%= class_names("lt-dot", "lt-dot--over": size > 30.000) %>" cx="<%= x %>" cy="<%= y %>" r="3.5" />
+    <% end %>
+    <text class="lt-ink" x="62" y="482">8:00</text>
+    <% if solved %>
+      <path class="lt-divider" d="M167 380V470" />
+      <path class="lt-settled" pathLength="1" d="M175 <%= height.(29.990) %>H204" />
+      <% { 175 => "lt-later--1", 184.5 => "lt-later--2", 194 => "lt-later--3", 204 => "lt-later--4" }.each do |x, later| %>
+        <circle class="lt-dot lt-dot--good lt-later <%= later %>" cx="<%= x %>" cy="<%= height.(29.990) %>" r="3.5" />
+      <% end %>
+      <text class="lt-good" x="206" y="482" text-anchor="end">29,990</text>
+    <% else %>
+      <text class="lt-ink" x="206" y="482" text-anchor="end">12:00</text>
+    <% end %>
+  <% else %>
+    <path class="lt-rule" d="M18 382H204M18 402H204M18 422H204M18 442H204M18 462H204M72 382V478" />
+    <path class="lt-scribble" d="M28 397q5-9 9-1t9-2t9 1M86 397q7-8 12 0t14-3t18 2M28 417q6-8 10 0t12-3M86 417q5-9 11-1t16-2t15 1M28 437q5-9 9-1t10-2t7 1M86 437q8-8 13 0t12-3t20 2M28 457q6-9 10-1t13-2M86 457q5-8 12 0t14-3t17 2" />
+    <path class="lt-pencil" d="M150 494 198 470" />
+    <path class="lt-pencil-tip" d="M150 494 160 489" />
+  <% end %>
+  <% if read.("chart") %>
+    <%= render "incidents/chip", x: 111, y: 494, width: 116, text: incident.t("checks.chart.tag") %>
+  <% end %>
+
+  <rect class="lt-plate" x="226" y="336" width="208" height="171" rx="10" />
+  <path class="lt-grain" d="M244 360h2M290 348h2M352 366h2M416 352h2M262 424h2M338 438h2M422 420h2M236 470h2M378 500h2M300 498h2M412 468h2M252 500h2" />
+  <% mics = [ (232 unless crashed), (333 if read.("mic")) ].compact %>
+  <% mics.each do |x| %>
+    <g transform="translate(<%= x %> 356)">
+      <path class="lt-mic-frame" d="M2 2H14V18C14 34 48 34 48 18V2H60V18C60 56 2 56 2 18Z" />
+      <path class="lt-mic-bar" d="M14 10H19M36 10H62" />
+      <rect class="lt-mic-sleeve" x="60" y="4" width="14" height="12" />
+      <rect class="lt-mic-thimble" x="73" y="1" width="18" height="18" rx="2" />
+      <path class="lt-mic-knurl" d="M79 3V17M83 3V17M87 3V17" />
+      <rect class="lt-mic-sleeve" x="91" y="6" width="8" height="8" rx="1" />
+      <text class="lt-maker" x="31" y="43" text-anchor="middle">25–50</text>
+    </g>
+  <% end %>
+  <rect class="lt-case" x="370" y="430" width="58" height="42" rx="4" />
+  <rect class="lt-gauge" x="380" y="439" width="38" height="24" rx="2" />
+  <text class="lt-onmetal" x="399" y="456" text-anchor="middle">30</text>
+  <% if read.("mic") %>
+    <%= render "incidents/chip", x: 330, y: 416, width: 124, text: incident.t("checks.mic.tag") %>
+  <% end %>
+  <% if late %>
+    <rect class="lt-case" x="234" y="428" width="128" height="50" rx="6" />
+    <% [ 431, 445 ].each do |y| %>
+      <path class="lt-shaft" d="M242 <%= y %>H286V<%= y + 2 %>H354V<%= y + 9 %>H286V<%= y + 11 %>H242Z" />
+    <% end %>
+    <rect class="lt-tag" x="240" y="458" width="116" height="19" rx="4" />
+    <text class="lt-tag-text" x="298" y="473" text-anchor="middle"><%= incident.t("scene.rework") %></text>
+  <% else %>
+    <path class="lt-shaft" d="M242 438H288V442H356L360 446V458L356 462H288V466H242Z" />
+    <path class="lt-shine" d="M248 444H282M292 448H352" />
+  <% end %>
+  <% if read.("cool") %>
+    <path class="lt-probe-wire" d="M322 446C330 430 348 432 356 432" />
+    <circle class="lt-probe" cx="322" cy="448" r="5" />
+    <%= render "incidents/chip", x: 298, y: 487, width: 112, text: incident.t("checks.cool.tag") %>
+  <% end %>
+</svg>
