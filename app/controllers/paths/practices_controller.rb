@@ -19,6 +19,7 @@ class Paths::PracticesController < ApplicationController
       return if performed?
     end
 
+    @incidents = Incident.for_path(@path)
     lessons = scope.to_a
     # Levels in climbing order; a level with no tasks isn't a rung.
     @groups = Lesson::DIFFICULTIES.filter_map do |difficulty|

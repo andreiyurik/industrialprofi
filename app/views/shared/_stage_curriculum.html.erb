@@ -33,6 +33,12 @@
             <% end %>
             <span class="curriculum__lesson-title"><%= lesson.title %></span>
           </a>
+          <% Incident.for_lesson(lesson.slug).each do |incident| %>
+            <%= link_to incident_path(incident), class: "curriculum__lesson curriculum__lesson--practice", rel: "nofollow" do %>
+              <%= icon_tag "lightning" %>
+              <span class="curriculum__lesson-title"><%= t("incidents.row", title: incident.title) %></span>
+            <% end %>
+          <% end %>
           <% if (extra = extras[lesson.id]) %>
             <%= render "shared/curriculum_extra", extra: extra %>
           <% end %>

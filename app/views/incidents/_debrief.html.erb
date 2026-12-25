@@ -1,44 +1,48 @@
 <div class="panel incident-debrief" data-outcome="<%= investigation.outcome %>">
-  <h2 class="incident-debrief__title" tabindex="-1" autofocus><%= t("incidents.outcomes.#{investigation.outcome}.title") %></h2>
-  <p><%= t("incidents.outcomes.#{investigation.outcome}.lead", minutes: investigation.minutes_spent) %></p>
+  <h2 class="incident-debrief__title" tabindex="-1" autofocus><%= incident.outcome_text(investigation.outcome, :title) %></h2>
+  <p><%= incident.outcome_text(investigation.outcome, :lead, minutes: investigation.minutes_spent) %></p>
   <% if investigation.guess? %>
     <p><strong><%= incident.t("guess") %></strong></p>
   <% end %>
 
   <h3><%= t("incidents.cause") %></h3>
   <p><%= incident.t("cause") %></p>
-  <h3><%= incident.t("silence_title") %></h3>
-  <p><%= incident.t("silence") %></p>
+  <% if incident.t?("silence") %>
+    <h3><%= incident.t("silence_title") %></h3>
+    <p><%= incident.t("silence") %></p>
+  <% end %>
 
-  <div class="incident-routes">
-    <div>
-      <h3><%= t("incidents.your_route", minutes: investigation.minutes_spent) %></h3>
-      <% if investigation.entries.any? %>
+  <% unless incident.watch? %>
+    <div class="incident-routes">
+      <div>
+        <h3><%= t("incidents.your_route", minutes: investigation.minutes_spent) %></h3>
+        <% if investigation.entries.any? %>
+          <ol>
+            <% investigation.entries.each do |entry| %>
+              <li>
+                <% if entry.is_a?(Incident::Check) %>
+                  <%= incident.t("checks.#{entry.key}.label") %> — <%= t("incidents.minutes", count: entry.minutes) %>
+                <% else %>
+                  <%= t("incidents.diagnosis", name: incident.t("diagnoses.#{entry.key}.label")) %><% unless investigation.correct?(entry) %> — <%= t("incidents.minutes", count: Incident::PENALTY_MINUTES) %><% end %>
+                <% end %>
+              </li>
+            <% end %>
+          </ol>
+        <% end %>
+      </div>
+      <div>
+        <h3><%= t("incidents.expert_route", minutes: incident.expert_checks.sum(&:minutes)) %></h3>
         <ol>
-          <% investigation.entries.each do |entry| %>
+          <% incident.expert_checks.each do |check| %>
             <li>
-              <% if entry.is_a?(Incident::Check) %>
-                <%= incident.t("checks.#{entry.key}.label") %> — <%= t("incidents.minutes", count: entry.minutes) %>
-              <% else %>
-                <%= t("incidents.diagnosis", name: incident.t("diagnoses.#{entry.key}.label")) %> — <%= t("incidents.minutes", count: investigation.correct?(entry) ? 0 : Incident::PENALTY_MINUTES) %>
-              <% end %>
+              <%= incident.t("checks.#{check.key}.label") %> — <%= t("incidents.minutes", count: check.minutes) %>.
+              <span class="incident__hint"><%= incident.t("expert.#{check.key}") %></span>
             </li>
           <% end %>
         </ol>
-      <% end %>
+      </div>
     </div>
-    <div>
-      <h3><%= t("incidents.expert_route", minutes: incident.expert_checks.sum(&:minutes)) %></h3>
-      <ol>
-        <% incident.expert_checks.each do |check| %>
-          <li>
-            <%= incident.t("checks.#{check.key}.label") %> — <%= t("incidents.minutes", count: check.minutes) %>.
-            <span class="incident__hint"><%= incident.t("expert.#{check.key}") %></span>
-          </li>
-        <% end %>
-      </ol>
-    </div>
-  </div>
+  <% end %>
 
   <h3><%= t("incidents.next") %></h3>
   <ol>
@@ -58,5 +62,12 @@
     </ul>
   <% end %>
 
-  <%= link_to t("incidents.restart"), incident_path(incident), class: "btn btn--reversed", rel: "nofollow" %>
+  <div class="incident-debrief__buttons">
+    <% if incident.following %>
+      <%= link_to t("incidents.following", title: incident.following.title), incident_path(incident.following),
+            class: "btn#{" btn--reversed" if investigation.solved?}", rel: "nofollow" %>
+    <% end %>
+    <%= link_to t("incidents.restart"), incident_path(incident),
+          class: "btn#{" btn--reversed" unless investigation.solved? && incident.following}", rel: "nofollow" %>
+  </div>
 </div>

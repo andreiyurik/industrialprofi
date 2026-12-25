@@ -9,7 +9,19 @@
             <span><%= incident.t("checks.#{entry.key}.label") %></span>
             <span class="badge badge--marker"><%= t("incidents.minutes", count: entry.minutes) %></span>
           </h3>
-          <p class="incident-entry__text"><%= incident.t("checks.#{entry.key}.reading") %></p>
+          <% if investigation.revealed?(entry) %>
+            <p class="incident-entry__text"><%= incident.t("checks.#{entry.key}.reading") %></p>
+            <% if (prediction = investigation.prediction_for(entry)) %>
+              <p class="incident-entry__text incident__hint">
+                <span class="badge badge--<%= prediction.right? ? "done" : "norm" %>"><%= t("incidents.prediction.#{prediction.right? ? "right" : "wrong"}") %></span>
+                <%= t("incidents.prediction.yours", name: incident.t("checks.#{entry.key}.predict.options.#{prediction.option}")) %>
+                <%= incident.t("checks.#{entry.key}.predict.notes.#{prediction.option}") %>
+              </p>
+            <% end %>
+            <% if incident.watch? %>
+              <p class="incident-entry__text incident__hint"><strong><%= t("incidents.thinks") %></strong> <%= incident.t("expert.#{entry.key}") %></p>
+            <% end %>
+          <% end %>
         <% elsif investigation.correct?(entry) %>
           <h3 class="incident-entry__title">
             <span><%= t("incidents.diagnosis", name: incident.t("diagnoses.#{entry.key}.label")) %></span>

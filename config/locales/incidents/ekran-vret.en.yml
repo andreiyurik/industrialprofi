@@ -1,0 +1,78 @@
+en:
+  incidents:
+    ekran-vret:
+      title: "The screen is lying"
+      tagline: "The screen says 1.33 m, the dipstick says 2 m. The pump is running and may not stop on its own."
+      call: "15:20. The controller program was updated yesterday. Today an operator dipped the tank: 2.0 m. The screen says 1.33 m. The pump is running, and if the screen is wrong it will not stop at 2.8 m. The tank overflows in 40 minutes."
+      guess: "The diagnosis is right, but so far it is a guess: you have not opened the scaling settings. The line “20 mA = 2.0 m” proves it."
+      cause: "The new program has the wrong LT1 scale: it takes 20 mA for 2.0 m, while the sensor is set to 0–3 m. The sensor honestly gives 14.7 mA, which is 2 m. The program spreads the same scale over 2 m and gets 1.33."
+      silence_title: "Why this is dangerous"
+      silence: "With this scale the screen barely rises above 2 m. The program will never see the 2.8 m stop setpoint, and the tank will overflow. There is no alarm: the sensor current is normal."
+      expert:
+        loop: "The current matches the dipstick: the sensor and the cable are fine."
+        channel: "The controller sees the same current. The error appears after the input, in the program."
+        scale: "The limit is 2.0 m instead of 3.0 m from the station data sheet. Found it."
+      repair:
+        - "Stop the pump or run it by hand under supervision: the automation can't be trusted yet."
+        - "Set the upper limit to 3.0 m from the station data sheet and record the change."
+        - "Test the channel at more than one point: compare the screen with the dipstick, then feed 4, 12 and 20 mA from a calibrator. You should get 0, 1.5 and 3.0 m."
+      checks:
+        loop:
+          label: "Measure the current in the LT1 loop"
+          reading: "14.7 mA."
+          predict:
+            question: "A 4–20 mA sensor, 0–3 m scale, 2 m in the tank. What will a healthy sensor give?"
+            options:
+              ma107: "10.7 mA"
+              ma133: "13.3 mA"
+              ma147: "14.7 mA"
+            notes:
+              ma107: "That is two thirds of 16 mA. Now add the 4 mA the scale starts from."
+              ma133: "That is two thirds of 20 mA. But the scale starts at 4 mA: 4 + 16 × 2/3 = 14.7."
+              ma147: "4 + 16 × 2/3 = 14.7. The sensor and the cable tell the truth."
+        channel:
+          label: "See what current the controller reads"
+          reading: "14.7 mA."
+          predict:
+            question: "The tank is at 2 m, the screen says 1.33 m. What current is reaching the program?"
+            options:
+              same: "14.7 mA, as for 2 m"
+              less: "11.1 mA, as for 1.33 m"
+            notes:
+              same: "The current is right for 2 m. So the metres go wrong in the program."
+              less: "That would mean the sensor, the line or the input reads low. But the current is right for 2 m, so the metres go wrong in the program."
+        scale:
+          label: "Open the LT1 scaling settings in the program"
+          reading: "4 mA = 0 m, 20 mA = 2.0 m."
+          predict:
+            question: "The tank is at 2 m, the screen says 1.33 m. Which upper limit gives that error?"
+            options:
+              m2: "2.0 m"
+              m3: "3.0 m"
+              m4: "4.0 m"
+            notes:
+              m2: "2 m is two thirds of the sensor's 0–3 m scale. And two thirds of 2 m is exactly 1.33."
+              m3: "A 3 m limit would give 2.0 m, as on the dipstick. The sensor sends two thirds of its scale, and 1.33 comes from a 2 m limit."
+              m4: "A 4 m limit would read high: 2.67 m. Two thirds of 2 m is exactly 1.33."
+        swap:
+          label: "Replace sensor LT1 with a new one"
+          reading: "The sensor is replaced, the screen still says 1.33 m."
+      diagnoses:
+        sensor:
+          label: "Sensor LT1 reads low"
+          why: "Not proven yet. Measure the loop current: it shows what the sensor really sends."
+          after:
+            loop: "The sensor gives 14.7 mA, which is 2 m on a 0–3 m scale. It reads correctly."
+            swap: "The sensor is already new and the screen still says 1.33 m."
+        leak:
+          label: "A bad cable distorts the current"
+          why: "Not proven yet. Measure the loop current and compare it with what 2 m should give."
+          after:
+            loop: "The loop carries 14.7 mA, exactly right for 2 m. The cable has distorted nothing."
+        module:
+          label: "The controller's analog input has failed"
+          why: "Not proven yet. Compare the current the controller reads with the current on the meter."
+          after:
+            channel: "The controller reads the same 14.7 mA as the multimeter. The input is fine."
+        scale_range:
+          label: "The scale in the program is wrong"

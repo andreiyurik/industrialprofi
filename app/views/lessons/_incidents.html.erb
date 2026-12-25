@@ -1,24 +1,9 @@
-<% incidents = Incident.for_lesson(lesson.slug) %>
-<% if incidents.any? %>
+<% if (incident = Incident.for_lesson(lesson.slug).first) %>
   <section class="lesson__section lesson__section--plain">
-    <div class="lesson-calculators">
-      <h2 class="lesson-calculators__title">
-        <%= icon_tag "wrench" %>
-        <span><%= t("incidents.lesson_section") %></span>
-      </h2>
-      <ul class="lesson-calculators__list">
-        <% incidents.each do |incident| %>
-          <li>
-            <%= link_to incident_path(incident), class: "lesson-calculator", rel: "nofollow" do %>
-              <span class="lesson-calculator__text">
-                <span class="lesson-calculator__title"><%= incident.title %></span>
-                <span class="lesson-calculator__desc"><%= incident.tagline %></span>
-              </span>
-              <%= icon_tag "arrow-right" %>
-            <% end %>
-          </li>
-        <% end %>
-      </ul>
+    <div class="panel incident-invite">
+      <h2 class="incident-invite__title"><%= t("incidents.invite") %></h2>
+      <p><strong><%= incident.title %>.</strong> <%= incident.tagline %></p>
+      <%= link_to t("incidents.accept"), incident_path(incident), class: "btn", rel: "nofollow" %>
     </div>
   </section>
 <% end %>

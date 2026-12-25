@@ -15,9 +15,19 @@
   <div class="container container--reading">
     <%= render "paths/hub_header", path: @path, progress: @progress, tab: :practice %>
 
+    <% if @incidents.any? %>
+      <section class="hub-section">
+        <div class="hub-section__head">
+          <h2 class="hub-section__title"><%= t("incidents.list_title") %></h2>
+          <p class="hub-section__meta"><%= t("incidents.list_hint") %></p>
+        </div>
+        <%= render "incidents/list", incidents: @incidents %>
+      </section>
+    <% end %>
+
     <section class="hub-section">
       <div class="hub-section__head">
-        <h2 class="hub-section__title"><%= t("paths.practice.heading") %></h2>
+        <h2 class="hub-section__title"><%= @incidents.any? ? t("paths.practice.hands") : t("paths.practice.heading") %></h2>
         <p class="hub-section__meta">
           <%= t("projects.tasks", count: @total_tasks) %>
           <%# Levels need no filter — they ARE the groups below. %>

@@ -1,0 +1,12 @@
+<%# locals: (incidents:) -%>
+<ul class="incident-list" role="list">
+  <% incidents.each do |incident| %>
+    <li>
+      <%= link_to incident_path(incident), class: "panel incident-card", rel: "nofollow" do %>
+        <span class="incident-card__title"><%= incident.title %></span>
+        <span class="badge badge--marker"><%= t("incidents.modes.#{incident.mode}") %></span>
+        <span class="incident-card__text"><%= incident.tagline %></span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

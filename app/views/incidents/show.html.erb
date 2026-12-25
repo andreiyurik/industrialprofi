@@ -1,16 +1,17 @@
-<% meta_title(@incident.title) %>
+<% meta_title("#{@incident.title} — #{t("incidents.section")}") %>
 <% meta_description(@incident.tagline) %>
 <% content_for(:robots, "noindex, follow") %>
 
 <section class="section">
   <div class="container container--reading incident" data-controller="announcer">
+    <p class="incident__kicker"><%= t("incidents.section") %> · <%= t("incidents.modes.#{@incident.mode}") %></p>
     <h1 class="incident__title"><%= @incident.title %></h1>
 
     <div class="panel incident__call">
       <p><%= @incident.t("call") %></p>
       <p class="incident__hint">
-        <%= t("incidents.rules", penalty: Incident::PENALTY_MINUTES) %>
-        <% if (passport = @lessons["uchebnaya-nasosnaya-stanciya"]) %>
+        <%= t("incidents.rules.#{@incident.mode}", penalty: Incident::PENALTY_MINUTES) %>
+        <% if (passport = @lessons[Incident::PASSPORT_SLUG]) %>
           <%= link_to t("incidents.passport"), lesson_path(passport) %>
         <% end %>
       </p>
@@ -22,7 +23,7 @@
       <% if @investigation.entries.any? %>
         <span hidden data-announcer-target="message">
           <%= t("incidents.spent", spent: @investigation.minutes_spent, deadline: @incident.deadline) %>
-          <%= t("incidents.outcomes.#{@investigation.outcome}.title") if @investigation.finished? %>
+          <%= @incident.outcome_text(@investigation.outcome, :title) if @investigation.finished? %>
         </span>
       <% end %>
 

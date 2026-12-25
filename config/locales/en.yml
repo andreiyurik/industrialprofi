@@ -1598,6 +1598,7 @@ en:
       title: "%{profession}: practice tasks"
       description: "Practice tasks for the %{profession} roadmap by level — from pen and paper to real tools, with self-checks against the standard."
       heading: "Practice tasks"
+      hands: "Hands-on"
     glossary:
       count:
         one: "%{count} abbreviation"

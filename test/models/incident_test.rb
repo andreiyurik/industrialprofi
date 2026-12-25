@@ -45,8 +45,25 @@ class IncidentTest < ActiveSupport::TestCase
     assert_empty @incident.investigate(nil).steps
   end
 
+  test "a prediction is only taken right after its own check" do
+    incident = Incident.find("ekran-vret")
+
+    assert_empty incident.investigate(%w[loop:ma147]).steps
+    assert_equal %w[loop], incident.investigate(%w[loop channel scale_range]).steps
+    assert_equal %w[loop loop:ma133 scale_range], incident.investigate(%w[loop loop:nope loop:ma133 loop:ma147 scale_range]).steps
+  end
+
+  test "a wrong prediction costs nothing" do
+    incident = Incident.find("ekran-vret")
+
+    assert_equal 5, incident.investigate(%w[loop loop:ma107]).minutes_spent
+  end
+
   test "every key the registry points at exists" do
     Incident.all.each do |incident|
+      assert_includes Incident::MODES, incident.mode
+      assert_includes Incident.all, incident.following if incident.following_slug
+      incident.checks.select(&:predictable?).each { assert_includes it.options, it.expected }
       checks = incident.checks.map(&:key)
 
       assert_includes incident.diagnoses.map(&:key), incident.answer
