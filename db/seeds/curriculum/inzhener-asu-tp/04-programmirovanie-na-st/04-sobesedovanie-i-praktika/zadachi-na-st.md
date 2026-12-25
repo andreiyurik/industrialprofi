@@ -272,13 +272,13 @@ auto_mode := (start_edge.Q OR auto_mode) AND stop_btn
     AND NOT (water_alarm.active OR estop_alarm.active OR p1.fault);
 
 p1(run_cmd := auto_mode AND need_water,
-   permit := water_ok AND estop_ok,
+   permit := water_ok AND estop_ok AND level_ok,
    feedback := pump1_on,
    ack := ack_btn);
 pump1 := p1.cmd;
 ```
 
-`need_water` это гистерезис по уровню: включить ниже 0,5 м, выключить выше 2,8 м. Приварившийся пускатель, когда команды нет, а `pump1_on` равен `TRUE`, этот блок не замечает. Добавь такую проверку сам.
+`level_ok` равен `FALSE` при обрыве датчика уровня: без него программа приняла бы обрыв за пустой бак и включила насос. `need_water` это гистерезис по уровню: включить ниже 0,5 м, выключить выше 2,8 м. Приварившийся пускатель, когда команды нет, а `pump1_on` равен `TRUE`, этот блок не замечает. Добавь такую проверку сам.
 
 ## Что сдать
 
