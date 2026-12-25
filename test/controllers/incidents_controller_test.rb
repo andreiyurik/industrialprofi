@@ -123,6 +123,7 @@ class IncidentsControllerTest < ActionDispatch::IntegrationTest
       get incident_path(any)
       assert_select "button[popovertarget=incident-help]"
       assert_select "#incident-help li", 3
+      assert_no_match(/%\{/, css_select("#incident-help").text)
     end
 
     get incident_path(incident)
