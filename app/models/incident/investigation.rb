@@ -13,11 +13,10 @@ class Incident::Investigation
 
   def steps = entries.flat_map { [ it.key, prediction_for(it)&.key ].compact }
   def prediction_for(entry) = @predictions[entry.key]
-  def pending = (entries.last if awaiting_prediction?(entries.last))
+  def pending = (entries.last if !finished? && awaiting_prediction?(entries.last))
   def revealed?(entry) = finished? || !awaiting_prediction?(entry)
   def readings_at(place)
-    replaced = entries.each_with_index.flat_map { |entry, index| entries.first(index).map(&:key) & replaces_of(entry) }
-    entries.select { it.is_a?(Incident::Check) && revealed?(it) && !replaced.include?(it.key) }.filter_map do |check|
+    checks.select { revealed?(it) && in_effect?(it) }.filter_map do |check|
       key = check.place == place ? "tag" : "tag_#{place}"
       incident.t("checks.#{check.key}.#{key}") if incident.t?("checks.#{check.key}.#{key}")
     end
@@ -31,6 +30,7 @@ class Incident::Investigation
 
   def next_expert_check = incident.expert_checks.find { !checked?(it.key) }
   def checks = entries.grep(Incident::Check)
+  def interruption = (checks.last if !finished? && checks.last&.interrupts?)
   def diagnoses = entries.grep(Incident::Diagnosis)
   def verdict = diagnoses.last
   def checked?(key) = checks.any? { it.key == key }
@@ -55,7 +55,9 @@ class Incident::Investigation
   def minutes_left = [ incident.deadline - minutes_spent, 0 ].max
 
   private
-    def replaces_of(entry) = entry.is_a?(Incident::Check) ? entry.replaces : []
+    def in_effect?(check)
+      check.interrupts? ? check == interruption : !interruption&.replaces&.include?(check.key)
+    end
 
     def take(key)
       step = incident.step(key)

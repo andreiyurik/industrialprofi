@@ -1,4 +1,3 @@
-# «Практика» tab: one profession's tasks grouped by level, same rows /projects shows across all professions.
 class Paths::PracticesController < ApplicationController
   include PathScoped
 
@@ -11,17 +10,15 @@ class Paths::PracticesController < ApplicationController
     scope = @path.lessons.practice.publicly_visible.ordered
     scope = scope.where(id: Current.user.lesson_bookmarks.select(:lesson_id)) if @saved_only
 
-    # Anonymous pages carry no personal state, so crawlers revalidate instead
-    # of re-rendering — the /projects contract. The count guards deletions.
+    @incidents = Incident.for_path(@path)
+
     if Current.user.nil?
       last_change = [ scope.maximum(:updated_at), @path.updated_at, @path.courses.maximum(:updated_at) ].compact.max
-      fresh_when etag: [ scope.count, last_change ], last_modified: last_change
+      fresh_when etag: [ scope.count, last_change, @incidents.map { [ it.slug, it.title, it.tagline ] } ], last_modified: last_change
       return if performed?
     end
 
-    @incidents = Incident.for_path(@path)
     lessons = scope.to_a
-    # Levels in climbing order; a level with no tasks isn't a rung.
     @groups = Lesson::DIFFICULTIES.filter_map do |difficulty|
       tasks = lessons.select { |lesson| lesson.difficulty == difficulty }
       [ difficulty, tasks ] if tasks.any?

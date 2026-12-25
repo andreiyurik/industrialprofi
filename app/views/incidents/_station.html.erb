@@ -1,10 +1,10 @@
 <%# locals: (incident:, investigation:) -%>
 <% scene = incident.scene %>
-<% screen = incident.t(investigation.dangerous? ? "scene.masked" : "scene.screen") %>
+<% detached = investigation.interruption.present? %>
+<% screen = incident.t(investigation.dangerous? ? "scene.masked" : detached ? "scene.interrupted" : "scene.screen") %>
 <% exposed = investigation.finished? %>
 <% water = (scene.level / 3.0 * 160).round %>
 <% opened = investigation.checked?("box") || (exposed && scene.fault == "box") %>
-<% detached = investigation.checked?("disconnect") && !exposed %>
 <svg class="station__art" viewBox="0 0 460 400" role="img" aria-label="<%= t("incidents.scene_alt", screen:) %>">
   <rect class="st-yard" x="2" y="2" width="238" height="396" rx="12" />
   <path class="st-ground" d="M12 382H228" />
@@ -41,7 +41,7 @@
   <rect class="st-body" x="140" y="326" width="48" height="48" rx="6" />
   <% if opened %><rect class="st-water" x="142" y="352" width="44" height="20" rx="4" /><% end %>
 
-  <%= render "incidents/cabinet", screen:, scene:, inner_current: scene.live %>
+  <%= render "incidents/cabinet", screen:, scene: detached ? scene.with(alarm: true, live: false) : scene, inner_current: scene.live %>
 
   <% if exposed && scene.fault == "controller" %><rect class="st-fault" x="256" y="108" width="194" height="142" rx="8" /><% end %>
   <% if exposed && scene.fault == "box" %><rect class="st-fault" x="140" y="326" width="48" height="48" rx="6" /><% end %>

@@ -9,6 +9,7 @@ en:
         screen: "1.88 m"
         rod: "1.5 m"
         masked: "1.5 m"
+        interrupted: "No signal"
       guess: "The diagnosis is right, but so far it is a guess. One measurement proves it: the sensor is disconnected and the loop still carries current."
       cause: "Water got into the junction box. Current leaks between the terminals and adds 2 mA to the sensor's 12. The controller sees 14 mA and honestly works out 1.88 m."
       silence_title: "Why there was no alarm"
@@ -51,7 +52,7 @@ en:
           label: "Disconnect the wires from the sensor, keep them apart and check the current in the cabinet"
           tag: "off"
           tag_terminals: "2.3 mA"
-          reading: "2.3 mA. The sensor is disconnected and the wire ends touch nothing."
+          reading: "2.3 mA. The sensor is disconnected and the wire ends touch nothing. After the measurement the wires go back in place."
         box:
           label: "Open the junction box by the tank"
           tag: "water"

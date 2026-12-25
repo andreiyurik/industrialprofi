@@ -59,6 +59,23 @@ class IncidentTest < ActiveSupport::TestCase
     assert_equal 5, incident.investigate(%w[loop loop:ma107]).minutes_spent
   end
 
+  test "running out of time leaves no question behind" do
+    investigation = Incident.find("ekran-vret").investigate(%w[swap loop])
+
+    assert investigation.out_of_time?
+    assert_nil investigation.pending
+  end
+
+  test "a disconnected sensor hides its own readings only until the next check" do
+    incident = Incident.find("posle-dozhdya")
+    interrupted = incident.investigate(%w[loop disconnect])
+    restored = incident.investigate(%w[loop disconnect box])
+
+    assert_equal [ incident.t("checks.disconnect.tag_terminals") ], interrupted.readings_at("terminals")
+    assert_equal [ incident.t("checks.loop.tag") ], restored.readings_at("terminals")
+    assert_nil restored.interruption
+  end
+
   test "every key the registry points at exists" do
     Incident.all.each do |incident|
       assert_includes Incident::MODES, incident.mode
