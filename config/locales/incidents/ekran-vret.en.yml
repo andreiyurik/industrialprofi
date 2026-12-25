@@ -3,7 +3,10 @@ en:
     ekran-vret:
       title: "The screen is lying"
       tagline: "The screen says 1.33 m, the dipstick says 2 m. The pump is running and may not stop on its own."
-      call: "15:20. The controller program was updated yesterday. Today an operator dipped the tank: 2.0 m. The screen says 1.33 m. The pump is running, and if the screen is wrong it will not stop at 2.8 m. The tank overflows in 40 minutes."
+      call: "The program was updated yesterday. Today the dipstick says 2.0 m and the screen 1.33 m. The pump is running, 40 minutes to overflow."
+      scene:
+        screen: "1.33 m"
+        rod: "2.0 m"
       guess: "The diagnosis is right, but so far it is a guess: you have not opened the scaling settings. The line “20 mA = 2.0 m” proves it."
       cause: "The new program has the wrong LT1 scale: it takes 20 mA for 2.0 m, while the sensor is set to 0–3 m. The sensor honestly gives 14.7 mA, which is 2 m. The program spreads the same scale over 2 m and gets 1.33."
       silence_title: "Why this is dangerous"
@@ -19,6 +22,7 @@ en:
       checks:
         loop:
           label: "Measure the current in the LT1 loop"
+          tag: "14.7 mA"
           reading: "14.7 mA."
           predict:
             question: "A 4–20 mA sensor, 0–3 m scale, 2 m in the tank. What will a healthy sensor give?"
@@ -32,6 +36,7 @@ en:
               ma147: "4 + 16 × 2/3 = 14.7. The sensor and the cable tell the truth."
         channel:
           label: "See what current the controller reads"
+          tag: "14.7 mA"
           reading: "14.7 mA."
           predict:
             question: "The tank is at 2 m, the screen says 1.33 m. What current is reaching the program?"
@@ -43,6 +48,7 @@ en:
               less: "That would mean the sensor, the line or the input reads low. But the current is right for 2 m, so the metres go wrong in the program."
         scale:
           label: "Open the LT1 scaling settings in the program"
+          tag: "0–2.0 m"
           reading: "4 mA = 0 m, 20 mA = 2.0 m."
           predict:
             question: "The tank is at 2 m, the screen says 1.33 m. Which upper limit gives that error?"
@@ -56,6 +62,7 @@ en:
               m4: "A 4 m limit would read high: 2.67 m. Two thirds of 2 m is exactly 1.33."
         swap:
           label: "Replace sensor LT1 with a new one"
+          tag: "new"
           reading: "The sensor is replaced, the screen still says 1.33 m."
       diagnoses:
         sensor:

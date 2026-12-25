@@ -3,7 +3,9 @@ en:
     uroven-propal:
       title: "The level is gone"
       tagline: "The alarm lamp is on, the pump is stopped, the screen says “no signal”. Watch a technician find the cause in three measurements."
-      call: "06:10. The Alarm lamp (HL1) is on and the pump has stopped. Instead of the tank level the screen says “LT1: no signal”. The tank holds about an hour of water."
+      call: "06:10. The alarm is on and the pump has stopped. The tank holds an hour of water."
+      scene:
+        screen: "No signal"
       cause: "The cable between the cabinet and sensor LT1 is broken. The 24 V supply reaches terminals X2:3 and X2:4 but never gets to the sensor. The loop is open, the current is 0 mA, so the program stopped the pump and raised the alarm."
       silence_title: "Why 0 mA is not an empty tank"
       silence: "An empty tank would give 4 mA. The scale does not start at zero on purpose: that way a break can't be mistaken for a low level."
@@ -18,12 +20,15 @@ en:
       checks:
         channel:
           label: "Look at the LT1 channel current in the controller"
+          tag: "0.0 mA"
           reading: "0.0 mA."
         cabinet:
           label: "Measure the voltage between terminals X2:3 and X2:4 in the cabinet"
+          tag: "24 V"
           reading: "24 V."
         sensor:
           label: "Go up to the tank and measure the voltage at the sensor terminals"
+          tag: "0 V"
           reading: "0 V."
       diagnoses:
         broken_cable:

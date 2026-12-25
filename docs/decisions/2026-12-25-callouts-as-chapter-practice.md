@@ -18,6 +18,8 @@ lessons get skipped. The trial is one section, «Полевой уровень: 
 - **Lesson:** text, self-check questions with folded answers, sources. No task.
 - **Callouts** close the section and fade the help: «Смотри» (follow a technician),
   «Вместе» (predict each reading), «Сам» (no hints). All use the training pump station.
+- **The diagram is the playing field:** the learner presses equipment on an SVG station;
+  readings appear on it, the fault only at the end. Text stays a caption. No JS of our own.
 - **Hands-on** tasks stay as practice lessons beside the callouts on «Практика».
 - No points, ranks, streaks or real-time timer. The run still lives in the URL; no tables.
 - **Continue** to other sections only if people ask for the next callout.

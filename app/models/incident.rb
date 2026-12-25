@@ -1,5 +1,5 @@
 class Incident
-  Check = Data.define(:key, :minutes, :dangerous, :options, :expected) do
+  Check = Data.define(:key, :minutes, :dangerous, :options, :expected, :place, :replaces) do
     def predictable? = options.any?
     def predictions = options.map { Prediction.new(check: self, option: it) }
   end
@@ -9,14 +9,17 @@ class Incident
   end
   Diagnosis = Data.define(:key, :lesson_slug, :proofs)
 
+  Scene = Data.define(:level, :fault, :pumping, :alarm, :rain, :live)
+
   MODES = %w[watch together solo].freeze
   PENALTY_MINUTES = 5
   PASSPORT_SLUG = "uchebnaya-nasosnaya-stanciya"
 
   attr_reader :slug, :mode, :lesson_slug, :deadline, :checks, :diagnoses, :answer, :evidence, :expert_route,
-    :further_lesson_slugs, :following_slug
+    :further_lesson_slugs, :following_slug, :icon, :scene
 
-  def initialize(slug, mode:, lesson:, deadline:, checks:, diagnoses:, answer:, evidence:, expert_route:, further_lessons:, following: nil)
+  def initialize(slug, mode:, lesson:, deadline:, checks:, diagnoses:, answer:, evidence:, expert_route:, further_lessons:, following: nil,
+    icon: "lightning", scene: nil)
     @slug = slug
     @mode = mode
     @lesson_slug = lesson
@@ -28,21 +31,30 @@ class Incident
     @expert_route = expert_route
     @further_lesson_slugs = further_lessons
     @following_slug = following
+    @icon = icon
+    @scene = scene
   end
 
-  def self.check(key, minutes, dangerous: false, options: [], expected: nil) = Check.new(key:, minutes:, dangerous:, options:, expected:)
+  def self.check(key, minutes, dangerous: false, options: [], expected: nil, place: nil, replaces: [])
+    Check.new(key:, minutes:, dangerous:, options:, expected:, place:, replaces:)
+  end
   def self.diagnosis(key, lesson: nil, proofs: []) = Diagnosis.new(key:, lesson_slug: lesson, proofs:)
-  private_class_method :check, :diagnosis
+  def self.scene(level:, fault:, pumping: false, alarm: false, rain: false, live: true)
+    Scene.new(level:, fault:, pumping:, alarm:, rain:, live:)
+  end
+  private_class_method :check, :diagnosis, :scene
 
   ALL = [
     new("uroven-propal",
+      icon: "warning",
+      scene: scene(level: 1.2, fault: "cable", alarm: true, live: false),
       mode: "watch",
       lesson: "metrologiya-poverka-pogreshnost",
       deadline: 60,
       checks: [
-        check("channel", 1),
-        check("cabinet", 3),
-        check("sensor", 10)
+        check("channel", 1, place: "controller"),
+        check("cabinet", 3, place: "terminals"),
+        check("sensor", 10, place: "sensor")
       ],
       diagnoses: [ diagnosis("broken_cable") ],
       answer: "broken_cable",
@@ -51,14 +63,16 @@ class Incident
       further_lessons: %w[signaly-4-20ma-i-diskretnye 03-petlevaya-shema-izmeritelnogo-kanala],
       following: "ekran-vret"),
     new("ekran-vret",
+      icon: "monitor",
+      scene: scene(level: 2.0, fault: "controller", pumping: true),
       mode: "together",
       lesson: "metrologiya-poverka-pogreshnost",
       deadline: 40,
       checks: [
-        check("loop", 5, options: %w[ma107 ma133 ma147], expected: "ma147"),
-        check("channel", 2, options: %w[same less], expected: "same"),
-        check("scale", 3, options: %w[m2 m3 m4], expected: "m2"),
-        check("swap", 40)
+        check("loop", 5, place: "terminals", options: %w[ma107 ma133 ma147], expected: "ma147"),
+        check("channel", 2, place: "controller", options: %w[same less], expected: "same"),
+        check("scale", 3, place: "controller", options: %w[m2 m3 m4], expected: "m2"),
+        check("swap", 40, place: "sensor")
       ],
       diagnoses: [
         diagnosis("sensor", lesson: "metrologiya-poverka-pogreshnost", proofs: %w[loop swap]),
@@ -72,18 +86,20 @@ class Incident
       further_lessons: %w[signaly-4-20ma-i-diskretnye uchebnaya-nasosnaya-stanciya],
       following: "posle-dozhdya"),
     new("posle-dozhdya",
+      icon: "drop",
+      scene: scene(level: 1.5, fault: "box", rain: true),
       mode: "solo",
       lesson: "metrologiya-poverka-pogreshnost",
       deadline: 60,
       checks: [
-        check("channel", 2),
-        check("scale", 3),
-        check("loop", 5),
-        check("display", 10),
-        check("disconnect", 5),
-        check("box", 5),
-        check("swap", 40),
-        check("mask", 2, dangerous: true)
+        check("channel", 2, place: "controller"),
+        check("scale", 3, place: "controller"),
+        check("loop", 5, place: "terminals"),
+        check("display", 10, place: "sensor"),
+        check("disconnect", 5, place: "sensor", replaces: %w[channel loop display]),
+        check("box", 5, place: "box"),
+        check("swap", 40, place: "sensor"),
+        check("mask", 2, place: "controller", dangerous: true)
       ],
       diagnoses: [
         diagnosis("sensor", lesson: "metrologiya-poverka-pogreshnost", proofs: %w[swap display]),
@@ -134,6 +150,7 @@ class Incident
   end
 
   def to_param = slug
+  def places = checks.filter_map(&:place).uniq
   def watch? = mode == "watch"
   def following = following_slug && self.class.find(following_slug)
   def title = t("title")

@@ -1,0 +1,69 @@
+<%# locals: (incident:, investigation:) -%>
+<% scene = incident.scene %>
+<% screen = incident.t(investigation.dangerous? ? "scene.masked" : "scene.screen") %>
+<% exposed = investigation.finished? %>
+<% water = (scene.level / 3.0 * 160).round %>
+<% opened = investigation.checked?("box") || (exposed && scene.fault == "box") %>
+<% detached = investigation.checked?("disconnect") && !exposed %>
+<svg class="station__art" viewBox="0 0 420 372" role="img" aria-label="<%= t("incidents.scene_alt", screen:) %>">
+  <rect class="st-yard" x="2" y="2" width="240" height="368" rx="12" />
+  <path class="st-ground" d="M12 354H232" />
+
+  <path class="st-pipe" d="M30 302V38H72V62" />
+  <% if scene.pumping %><path class="st-stream" d="M30 302V38H72V62" /><% end %>
+  <path class="st-line" d="M64 226V354M124 226V354" />
+  <rect class="st-body" x="52" y="58" width="84" height="168" rx="8" />
+  <rect class="st-water" x="54" y="<%= 224 - water %>" width="80" height="<%= water %>" rx="5" />
+  <path class="st-surface" d="M56 <%= 224 - water %>H132" />
+  <% if incident.t?("scene.rod") %>
+    <path class="st-rod" d="M80 64V222" />
+    <path class="st-rod-ticks" d="M75 118H85M75 171H85M75 66H85" />
+    <text class="st-value" x="109" y="<%= 214 - water %>" text-anchor="middle"><%= incident.t("scene.rod") %></text>
+  <% end %>
+
+  <circle class="st-body" cx="30" cy="320" r="18" />
+  <path class="st-impeller <%= "st-impeller--on" if scene.pumping %>" d="M30 307V333M17 320H43" />
+
+  <text class="st-label" x="73" y="346"><%= t("incidents.pump") %></text>
+
+  <path class="st-line" d="M136 204H146" />
+  <path class="st-cable" d="M164 222V276M188 304H300V222" />
+  <% if scene.live && !detached %>
+    <path class="st-flow" d="M164 222V276M188 304H300V222" />
+  <% elsif detached %>
+    <path class="st-flow" d="M188 304H300V222" />
+  <% end %>
+  <% if exposed && scene.fault == "cable" %>
+    <path class="st-gap" d="M222 304H240" />
+    <path class="st-fault" d="M222 304 230 294M240 304 232 314M231 286V278M222 290 216 284M240 290 246 284" />
+  <% end %>
+
+  <circle class="st-body" cx="164" cy="204" r="18" />
+  <text class="st-letters" x="164" y="209" text-anchor="middle">LT1</text>
+  <rect class="st-body" x="140" y="276" width="48" height="48" rx="6" />
+  <% if opened %><rect class="st-water" x="142" y="302" width="44" height="20" rx="4" /><% end %>
+
+  <rect class="st-cabinet" x="252" y="16" width="162" height="340" rx="10" />
+  <circle class="st-lamp <%= "st-lamp--on" if scene.alarm %>" cx="394" cy="35" r="8" />
+  <text class="st-label" x="268" y="40"><%= t("incidents.screen") %></text>
+  <rect class="st-screen" x="268" y="52" width="130" height="62" rx="6" />
+  <text class="st-screen-text <%= "st-screen-text--long" if screen.length > 8 %>" x="333" y="92" text-anchor="middle"><%= screen %></text>
+  <path class="st-line" d="M333 114V150" />
+  <rect class="st-body" x="268" y="150" width="130" height="72" rx="6" />
+  <rect class="st-body" x="268" y="268" width="130" height="58" rx="6" />
+  <path class="st-slots" d="M276 158V214M282 158V214M384 158V214M390 158V214" />
+  <% [ 284, 300, 316, 332, 348, 364, 380 ].each do |x| %><circle class="st-terminal" cx="<%= x %>" cy="284" r="4" /><% end %>
+
+  <% if exposed && scene.fault == "controller" %><rect class="st-fault" x="268" y="150" width="130" height="72" rx="6" /><% end %>
+  <% if exposed && scene.fault == "box" %><rect class="st-fault" x="140" y="276" width="48" height="48" rx="6" /><% end %>
+
+  <% { "controller" => [ 333, 185 ], "terminals" => [ 333, 312 ], "sensor" => [ 208, 248 ], "box" => [ 164, 316 ] }.each do |place, (x, y)| %>
+    <% investigation.readings_at(place).last(place == "controller" ? 2 : 1).each_with_index do |reading, index| %>
+      <text class="st-value st-value--read" x="<%= x %>" y="<%= y + index * 22 %>" text-anchor="middle"><%= reading %></text>
+    <% end %>
+  <% end %>
+
+  <% if scene.rain %>
+    <path class="st-rain" d="M20 14 14 30M52 10 46 26M100 14 94 30M140 8 134 24M176 16 170 32M214 10 208 26M178 78 172 94M218 92 212 108M192 128 186 144M226 150 220 166M222 206 216 222M16 90 10 106M16 190 10 206" />
+  <% end %>
+</svg>

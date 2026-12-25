@@ -35,7 +35,7 @@
           </a>
           <% Incident.for_lesson(lesson.slug).each do |incident| %>
             <%= link_to incident_path(incident), class: "curriculum__lesson curriculum__lesson--practice", rel: "nofollow" do %>
-              <%= icon_tag "lightning" %>
+              <%= icon_tag incident.icon %>
               <span class="curriculum__lesson-title"><%= t("incidents.row", title: incident.title) %></span>
             <% end %>
           <% end %>

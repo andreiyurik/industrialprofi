@@ -9,6 +9,16 @@ en:
     following: "Next callout: %{title}"
     watch_verdict: "What did they conclude"
     thinks: "The technician thinks:"
+    name_cause: "Name the cause"
+    screen: "Screen"
+    pump: "Pump"
+    scene_alt: "Station diagram: tank with a level sensor, cable, cabinet with a controller and a screen. The screen says: %{screen}."
+    close: "Close"
+    places:
+      controller: "Controller"
+      terminals: "Terminals"
+      sensor: "Sensor"
+      box: "Box"
     modes:
       watch: "Watch"
       together: "Together"
@@ -18,8 +28,9 @@ en:
       wrong: "Did not match"
       yours: "Your prediction: %{name}."
     rules:
-      watch: "The technician looks for the cause and you follow. Before each step, think what you would check."
-      together: "Check in any order: every check costs time. Before measuring, say what the meter will show; being wrong is fine. A wrong diagnosis costs %{penalty} minutes."
+      watch: "The technician is looking for the cause. Press the highlighted equipment and follow their reasoning."
+      together: "Press the equipment. Before measuring, say what the meter will show."
+      scene: "Press the equipment and find the cause. A wrong diagnosis costs %{penalty} minutes."
       solo: "Check in any order: every check costs time. You can give a diagnosis at any moment, a wrong one costs %{penalty} minutes."
     passport: "Station data sheet: signals and terminals"
     spent: "%{spent} of %{deadline} min gone."

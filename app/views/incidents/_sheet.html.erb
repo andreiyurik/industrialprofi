@@ -1,0 +1,8 @@
+<%# locals: (id:, title:) -%>
+<div id="<%= id %>" popover class="incident-sheet" role="dialog" aria-labelledby="<%= id %>-title">
+  <div class="incident-sheet__head">
+    <h2 class="incident-sheet__title" id="<%= id %>-title"><%= title %></h2>
+    <button type="button" class="btn btn--circle" popovertarget="<%= id %>" popovertargetaction="hide" aria-label="<%= t("incidents.close") %>"><%= icon_tag "x" %></button>
+  </div>
+  <%= yield %>
+</div>

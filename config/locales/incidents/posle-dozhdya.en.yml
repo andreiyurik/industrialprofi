@@ -3,7 +3,11 @@ en:
     posle-dozhdya:
       title: "After the rain"
       tagline: "After three days of rain the screen reads high. No hints this time: find the cause within an hour."
-      call: "09:00. It has rained for three days. The screen says 1.88 m, the dipstick says 1.5 m. A week ago they agreed, and nobody has touched the program. The LT1 cable runs to the tank through an outdoor junction box. The screen reads high, so the pump will start too late. Heavy demand begins in an hour."
+      call: "It has rained for three days. The dipstick says 1.5 m and the screen 1.88 m. Nobody touched the program. Heavy demand begins in an hour."
+      scene:
+        screen: "1.88 m"
+        rod: "1.5 m"
+        masked: "1.5 m"
       guess: "The diagnosis is right, but so far it is a guess. One measurement proves it: the sensor is disconnected and the loop still carries current."
       cause: "Water got into the junction box. Current leaks between the terminals and adds 2 mA to the sensor's 12. The controller sees 14 mA and honestly works out 1.88 m."
       silence_title: "Why there was no alarm"
@@ -28,24 +32,32 @@ en:
       checks:
         channel:
           label: "See what current the controller reads"
+          tag: "14.0 mA"
           reading: "14.0 mA."
         scale:
           label: "Open the LT1 scaling settings in the program"
+          tag: "0–3.0 m"
           reading: "4 mA = 0 m, 20 mA = 3.0 m. As in the station data sheet."
         loop:
           label: "Measure the loop current with a multimeter in the cabinet"
+          tag: "14.0 mA"
           reading: "The meter also shows 14.0 mA."
         display:
           label: "Go up to the tank and look at the sensor's display"
+          tag: "12.0 mA"
           reading: "1.50 m, output current 12.0 mA."
         disconnect:
           label: "Disconnect the wires from the sensor, keep them apart and check the current in the cabinet"
+          tag: "off"
+          tag_terminals: "2.3 mA"
           reading: "2.3 mA. The sensor is disconnected and the wire ends touch nothing."
         box:
           label: "Open the junction box by the tank"
+          tag: "water"
           reading: "Water at the bottom, the terminals have turned green."
         swap:
           label: "Replace sensor LT1 with a new one"
+          tag: "new"
           reading: "The sensor is replaced, the screen still reads high."
         mask:
           label: "Adjust the scale in the program until the screen says 1.5 m"
