@@ -2,7 +2,7 @@
   <section class="lesson__section lesson__section--plain">
     <div class="panel incident-invite">
       <h2 class="incident-invite__title"><%= t("incidents.invite") %></h2>
-      <p><strong><%= incident.title %>.</strong> <%= incident.tagline %></p>
+      <p><%= icon_tag incident.icon %> <strong><%= incident.title %>.</strong> <%= incident.tagline %></p>
       <%= link_to t("incidents.accept"), incident_path(incident), class: "btn", rel: "nofollow" %>
     </div>
   </section>

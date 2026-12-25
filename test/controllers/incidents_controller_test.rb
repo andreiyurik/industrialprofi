@@ -81,8 +81,8 @@ class IncidentsControllerTest < ActionDispatch::IntegrationTest
     incident = Incident.find("uroven-propal")
 
     get incident_path(incident)
-    assert_select "button[name='steps[]']", 1
-    assert_select "button[value=channel]"
+    assert_select "button[name='steps[]']:not([value=channel])", 0
+    assert_select "button.station__place[value=channel]"
 
     get incident_path(incident, steps: %w[channel cabinet sensor broken_cable])
     assert_select ".incident-debrief[data-outcome=watched]"
@@ -100,6 +100,20 @@ class IncidentsControllerTest < ActionDispatch::IntegrationTest
     get incident_path(incident, steps: %w[scale scale:m3])
     assert_includes page_text, incident.t("checks.scale.reading")
     assert_includes page_text, incident.t("checks.scale.predict.notes.m3")
+  end
+
+  test "a reading appears on the station only after its check, the fault only at the end" do
+    incident = Incident.find("posle-dozhdya")
+
+    get incident_path(incident, steps: %w[channel])
+    assert_select ".st-value--read", text: incident.t("checks.channel.tag"), count: 1
+    assert_select ".st-fault", 0
+
+    get incident_path(incident, steps: %w[channel display disconnect])
+    assert_equal [ incident.t("checks.disconnect.tag_terminals"), incident.t("checks.disconnect.tag") ], css_select(".st-value--read").map(&:text)
+
+    get incident_path(incident, steps: %w[channel disconnect leakage])
+    assert_select ".st-fault"
   end
 
   test "every incident plays to its cause in both languages" do

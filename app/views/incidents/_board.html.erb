@@ -1,0 +1,80 @@
+<%# locals: (incident:, investigation:, lessons:) -%>
+<% latest = investigation.entries.last %>
+<%= form_with url: incident_path(incident), method: :get, class: "incident-board", data: { turbo_frame: "incident" } do %>
+  <% investigation.steps.each do |step| %>
+    <%= hidden_field_tag "steps[]", step, id: nil %>
+  <% end %>
+
+  <div class="station">
+    <%= render "incidents/station", incident:, investigation: %>
+
+    <% incident.places.each do |place| %>
+      <% checks = investigation.checks_at(place) %>
+      <% if checks.empty? %>
+        <span class="station__place station__place--<%= place %>"><span class="station__name"><%= t("incidents.places.#{place}") %></span></span>
+      <% elsif incident.watch? %>
+        <button type="submit" name="steps[]" value="<%= checks.first.key %>" class="station__place station__place--<%= place %> station__place--next">
+          <span class="station__name"><%= t("incidents.places.#{place}") %></span>
+        </button>
+      <% else %>
+        <button type="button" popovertarget="place-<%= place %>" class="station__place station__place--<%= place %>">
+          <span class="station__name"><%= t("incidents.places.#{place}") %></span>
+        </button>
+        <%= render layout: "incidents/sheet", locals: { id: "place-#{place}", title: t("incidents.places.#{place}") } do %>
+          <% checks.each do |check| %>
+            <button type="submit" name="steps[]" value="<%= check.key %>" class="btn incident__option">
+              <span><%= incident.t("checks.#{check.key}.label") %></span>
+              <span class="badge badge--marker"><%= t("incidents.minutes", count: check.minutes) %></span>
+            </button>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="incident-board__side">
+    <% if (check = investigation.pending) %>
+      <div class="panel incident-entry" tabindex="-1" autofocus>
+        <h2 class="incident-entry__title"><%= incident.t("checks.#{check.key}.predict.question") %></h2>
+        <div class="incident__answers">
+          <% check.predictions.each do |prediction| %>
+            <button type="submit" name="steps[]" value="<%= prediction.key %>" class="btn"><%= incident.t("checks.#{check.key}.predict.options.#{prediction.option}") %></button>
+          <% end %>
+        </div>
+      </div>
+    <% elsif latest && !investigation.finished? %>
+      <div class="panel incident-entry" tabindex="-1" autofocus>
+        <%= render "incidents/entry", entry: latest, incident:, investigation:, lessons: %>
+      </div>
+    <% end %>
+
+    <% unless investigation.finished? || investigation.pending %>
+      <% if incident.watch? %>
+        <% step = investigation.next_expert_check || incident.step(incident.answer) %>
+        <button type="submit" name="steps[]" value="<%= step.key %>" class="btn btn--reversed incident__next">
+          <%= step.is_a?(Incident::Check) ? incident.t("checks.#{step.key}.label") : t("incidents.watch_verdict") %>
+          <%= icon_tag "arrow-right" %>
+        </button>
+      <% else %>
+        <button type="button" popovertarget="cause" class="btn incident__next"><%= icon_tag "target" %> <%= t("incidents.name_cause") %></button>
+        <%= render layout: "incidents/sheet", locals: { id: "cause", title: t("incidents.name_cause") } do %>
+          <% investigation.remaining_diagnoses.each do |diagnosis| %>
+            <button type="submit" name="steps[]" value="<%= diagnosis.key %>" class="btn incident__option"><%= incident.t("diagnoses.#{diagnosis.key}.label") %></button>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <% past = investigation.finished? ? investigation.entries : investigation.entries[0...-1] %>
+    <% if past.any? %>
+      <%= tag.details class: "incident-past", open: investigation.finished? do %>
+        <summary><%= t("incidents.journal") %> · <%= past.size %></summary>
+        <ol class="incident__journal" role="list">
+          <% past.each do |entry| %>
+            <li class="panel incident-entry"><%= render "incidents/entry", entry:, incident:, investigation:, lessons: %></li>
+          <% end %>
+        </ol>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

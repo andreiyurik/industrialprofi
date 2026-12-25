@@ -10,7 +10,7 @@
     <div class="panel incident__call">
       <p><%= @incident.t("call") %></p>
       <p class="incident__hint">
-        <%= t("incidents.rules.#{@incident.mode}", penalty: Incident::PENALTY_MINUTES) %>
+        <%= t("incidents.rules.#{@incident.scene && @incident.mode == "solo" ? "scene" : @incident.mode}", penalty: Incident::PENALTY_MINUTES) %>
         <% if (passport = @lessons[Incident::PASSPORT_SLUG]) %>
           <%= link_to t("incidents.passport"), lesson_path(passport) %>
         <% end %>
@@ -33,11 +33,17 @@
         <span class="badge badge--marker"><%= t("incidents.left", left: @investigation.minutes_left) %></span>
       </p>
 
-      <%= render "incidents/journal", incident: @incident, investigation: @investigation, lessons: @lessons %>
+      <progress class="incident__time" max="<%= @incident.deadline %>" value="<%= @investigation.minutes_left %>" aria-hidden="true"></progress>
+
+      <% if @incident.scene %>
+        <%= render "incidents/board", incident: @incident, investigation: @investigation, lessons: @lessons %>
+      <% else %>
+        <%= render "incidents/journal", incident: @incident, investigation: @investigation, lessons: @lessons %>
+      <% end %>
 
       <% if @investigation.finished? %>
         <%= render "incidents/debrief", incident: @incident, investigation: @investigation, lessons: @lessons %>
-      <% else %>
+      <% elsif !@incident.scene %>
         <%= render "incidents/actions", incident: @incident, investigation: @investigation %>
       <% end %>
     <% end %>

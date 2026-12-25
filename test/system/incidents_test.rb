@@ -27,4 +27,21 @@ class IncidentsTest < ApplicationSystemTestCase
     click_link I18n.t("incidents.restart")
     assert_no_selector ".incident-entry"
   end
+
+  test "a learner plays on the station diagram" do
+    incident = Incident.find("ekran-vret")
+    visit incident_path(incident)
+
+    click_button I18n.t("incidents.places.controller")
+    click_button incident.t("checks.scale.label")
+    assert_no_text incident.t("checks.scale.reading")
+
+    click_button incident.t("checks.scale.predict.options.m2")
+    assert_text incident.t("checks.scale.reading")
+
+    click_button I18n.t("incidents.name_cause")
+    click_button incident.t("diagnoses.scale_range.label")
+    assert_selector ".incident-debrief[data-outcome=solved]"
+    assert_no_selector "button.station__place"
+  end
 end

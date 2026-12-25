@@ -175,3 +175,186 @@
   font-size: 1.2rem;
   margin-block: 0;
 }
+
+.incident__time {
+  appearance: none;
+  background: var(--color-subtle);
+  block-size: 6px;
+  border: 0;
+  border-radius: 3px;
+  display: block;
+  inline-size: 100%;
+  margin-block-end: var(--block-space);
+  overflow: hidden;
+
+  &::-webkit-progress-bar { background: var(--color-subtle); }
+  &::-webkit-progress-value { background: var(--color-signal); }
+  &::-moz-progress-bar { background: var(--color-signal); }
+}
+
+.incident__answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--block-space-half);
+  margin-block-start: var(--block-space);
+}
+
+.incident-debrief__title:focus { outline: none; }
+
+.incident-past {
+  summary { cursor: pointer; }
+  .incident__journal { margin-block-start: var(--block-space-half); }
+}
+
+.incident-sheet {
+  background: var(--color-surface);
+  border: 1px solid var(--color-ring-strong);
+  border-radius: 0.75em;
+  color: var(--color-ink);
+  inline-size: min(26rem, calc(100vw - 2rem));
+  inset: 0;
+  margin: auto;
+  padding: 1.25em;
+
+  &:popover-open {
+    display: grid;
+    gap: var(--block-space-half);
+  }
+
+  &::backdrop { background: oklch(var(--lch-always-black) / 0.5); }
+}
+
+.incident-sheet__head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.incident-sheet__title {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.incident-board {
+  display: grid;
+  gap: var(--block-space);
+
+  @media (min-width: 800px) {
+    align-items: start;
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .incident__next { margin-block-start: 0; }
+}
+
+.incident-board__side {
+  display: grid;
+  gap: var(--block-space);
+
+  .incident-entry { margin: 0; outline: none; }
+}
+
+.station {
+  position: relative;
+}
+
+.station__art {
+  block-size: auto;
+  display: block;
+  inline-size: 100%;
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .st-yard { fill: var(--color-subtle-light); }
+  .st-ground, .st-line { fill: none; stroke: var(--color-subtle-dark); stroke-width: 2; }
+  .st-cabinet { fill: var(--color-subtle-light); stroke: var(--color-subtle-dark); stroke-width: 2; }
+  .st-body { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 2; }
+  .st-pipe { fill: none; stroke: var(--color-subtle); stroke-linejoin: round; stroke-width: 9; }
+  .st-water { fill: var(--color-link); opacity: 0.35; }
+  .st-surface { stroke: var(--color-link); stroke-width: 2.5; }
+  .st-rod { stroke: var(--color-signal); stroke-width: 3; }
+  .st-rod-ticks { stroke: var(--color-signal); stroke-width: 2; }
+  .st-cable { fill: none; stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 3; }
+  .st-gap { stroke: var(--color-subtle-light); stroke-width: 6; }
+  .st-fault { fill: none; stroke: var(--color-negative); stroke-linecap: round; stroke-width: 3.5; }
+  .st-impeller { stroke: var(--color-ink); stroke-linecap: round; stroke-width: 3; transform-box: fill-box; transform-origin: center; }
+  .st-lamp { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
+  .st-lamp--on { fill: var(--color-negative); }
+  .st-screen { fill: var(--color-always-black); stroke: var(--color-ink); stroke-width: 2; }
+  .st-screen-text { fill: var(--color-always-white); font-size: 26px; font-weight: 700; }
+  .st-screen-text--long { font-size: 16px; }
+  .st-slots { stroke: var(--color-subtle); stroke-width: 2; }
+  .st-terminal { fill: var(--color-subtle-dark); }
+  .st-label { fill: var(--color-subtle-dark); font-size: 14px; }
+  .st-letters { font-size: 14px; font-weight: 700; }
+  .st-value { font-size: 15px; font-weight: 700; paint-order: stroke; stroke: var(--color-bg); stroke-linejoin: round; stroke-width: 5px; }
+  .st-value--read { fill: var(--color-link); }
+  .st-flow, .st-stream { fill: none; stroke: var(--color-link); stroke-dasharray: 1 11; stroke-linecap: round; stroke-width: 6; }
+  .st-rain { fill: none; opacity: 0.6; stroke: var(--color-link); stroke-linecap: round; stroke-width: 2; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .st-flow, .st-stream { animation: station-flow 0.8s linear infinite; }
+    .st-impeller--on { animation: station-spin 1.2s linear infinite; }
+    .st-lamp--on { animation: station-blink 1s steps(2, jump-none) infinite; }
+    .st-rain { animation: station-rain 0.7s linear infinite; }
+  }
+}
+
+.station__place {
+  background: none;
+  block-size: var(--h);
+  border: 2px solid transparent;
+  border-radius: 0.6em;
+  color: var(--color-ink);
+  font: inherit;
+  inline-size: var(--w);
+  inset-block-start: var(--y);
+  inset-inline-start: var(--x);
+  padding: 0;
+  position: absolute;
+}
+
+.station__name {
+  background: var(--color-bg);
+  border-radius: 1em;
+  color: var(--color-subtle-dark);
+  font-size: 0.8rem;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  line-height: 1.4;
+  padding-inline: 0.6em;
+  position: absolute;
+  translate: -50% -50%;
+  white-space: nowrap;
+}
+
+button.station__place {
+  border-color: var(--color-link);
+  border-style: dashed;
+  cursor: pointer;
+
+  .station__name {
+    background: var(--color-action);
+    color: var(--color-action-ink);
+    font-weight: 600;
+  }
+
+  &:hover, &:focus-visible {
+    background: oklch(var(--lch-blue) / 0.18);
+    border-style: solid;
+  }
+}
+
+.station__place--controller { --x: 62%; --y: 38.5%; --w: 34.5%; --h: 23%; }
+.station__place--terminals { --x: 62%; --y: 70%; --w: 34.5%; --h: 19.5%; }
+.station__place--sensor { --x: 32.8%; --y: 44.5%; --w: 12.5%; --h: 16.5%; }
+.station__place--box { --x: 32.8%; --y: 72.5%; --w: 12.5%; --h: 16%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .station__place--next { animation: station-pulse 1.4s ease-out infinite; }
+}
+
+@keyframes station-flow { to { stroke-dashoffset: -12; } }
+@keyframes station-spin { to { rotate: 1turn; } }
+@keyframes station-blink { from { opacity: 1; } to { opacity: 0.35; } }
+@keyframes station-rain { from { opacity: 0; translate: 3px -8px; } 40% { opacity: 0.6; } to { opacity: 0; translate: -5px 14px; } }
+@keyframes station-pulse { from { box-shadow: 0 0 0 0 oklch(var(--lch-blue) / 0.6); } to { box-shadow: 0 0 0 14px oklch(var(--lch-blue) / 0); } }

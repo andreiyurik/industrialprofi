@@ -4,40 +4,7 @@
     <% investigation.entries.each do |entry| %>
       <% latest = entry == investigation.entries.last && !investigation.finished? %>
       <%= tag.li class: "panel incident-entry", tabindex: (-1 if latest), autofocus: latest do %>
-        <% if entry.is_a?(Incident::Check) %>
-          <h3 class="incident-entry__title">
-            <span><%= incident.t("checks.#{entry.key}.label") %></span>
-            <span class="badge badge--marker"><%= t("incidents.minutes", count: entry.minutes) %></span>
-          </h3>
-          <% if investigation.revealed?(entry) %>
-            <p class="incident-entry__text"><%= incident.t("checks.#{entry.key}.reading") %></p>
-            <% if (prediction = investigation.prediction_for(entry)) %>
-              <p class="incident-entry__text incident__hint">
-                <span class="badge badge--<%= prediction.right? ? "done" : "norm" %>"><%= t("incidents.prediction.#{prediction.right? ? "right" : "wrong"}") %></span>
-                <%= t("incidents.prediction.yours", name: incident.t("checks.#{entry.key}.predict.options.#{prediction.option}")) %>
-                <%= incident.t("checks.#{entry.key}.predict.notes.#{prediction.option}") %>
-              </p>
-            <% end %>
-            <% if incident.watch? %>
-              <p class="incident-entry__text incident__hint"><strong><%= t("incidents.thinks") %></strong> <%= incident.t("expert.#{entry.key}") %></p>
-            <% end %>
-          <% end %>
-        <% elsif investigation.correct?(entry) %>
-          <h3 class="incident-entry__title">
-            <span><%= t("incidents.diagnosis", name: incident.t("diagnoses.#{entry.key}.label")) %></span>
-            <span class="badge badge--done"><%= t("incidents.right") %></span>
-          </h3>
-        <% else %>
-          <% proof = entry.proofs.find { investigation.checked?(it) } %>
-          <h3 class="incident-entry__title">
-            <span><%= t("incidents.diagnosis", name: incident.t("diagnoses.#{entry.key}.label")) %></span>
-            <span class="badge badge--norm"><%= t("incidents.wrong", count: Incident::PENALTY_MINUTES) %></span>
-          </h3>
-          <p class="incident-entry__text"><%= incident.t("diagnoses.#{entry.key}.#{proof ? "after.#{proof}" : "why"}") %></p>
-          <% if (lesson = lessons[entry.lesson_slug]) %>
-            <p class="incident-entry__text"><%= link_to lesson.title, lesson_path(lesson) %></p>
-          <% end %>
-        <% end %>
+        <%= render "incidents/entry", entry:, incident:, investigation:, lessons: %>
       <% end %>
     <% end %>
   </ol>
