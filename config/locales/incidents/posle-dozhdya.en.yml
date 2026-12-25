@@ -4,6 +4,7 @@ en:
       title: "After the rain"
       tagline: "After three days of rain the screen reads high. No hints this time: find the cause within an hour."
       call: "It has rained for three days. The dipstick says 1.5 m and the screen 1.88 m. Nobody touched the program. Heavy demand begins in an hour."
+      goal: "Why does the screen show more than there is?"
       scene:
         screen: "1.88 m"
         rod: "1.5 m"

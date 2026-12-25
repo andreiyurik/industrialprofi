@@ -27,11 +27,42 @@ en:
       right: "Matched"
       wrong: "Did not match"
       yours: "Your prediction: %{name}."
-    rules:
-      watch: "The technician is looking for the cause. Press the highlighted equipment and follow their reasoning."
-      together: "Press the equipment. Before measuring, say what the meter will show."
-      scene: "Press the equipment and find the cause. A wrong diagnosis costs %{penalty} minutes."
-      solo: "Check in any order: every check costs time. You can give a diagnosis at any moment, a wrong one costs %{penalty} minutes."
+    start:
+      watch: "Press the highlighted equipment: the technician starts there."
+      together: "Press any equipment in a blue frame and choose what to check."
+      solo: "Press any equipment in a blue frame and choose what to check. There will be no hints."
+    help:
+      title: "How it works"
+      ok: "Got it"
+      note: "The minutes aren't real: only your actions use them up, so think as long as you like. You can't break anything, and you can start over at any time."
+      watch:
+        lead: "Something is broken at the station. A technician looks for the cause and you follow their reasoning."
+        steps:
+          - title: "Press the highlighted equipment."
+            text: "The technician will take a measurement there."
+          - title: "Read what they concluded."
+            text: "The reading stays on the diagram."
+          - title: "Get to the cause."
+            text: "In the next callout the search is yours."
+      play:
+        lead: "Something is broken at the station. Find the cause, as on a real callout."
+        steps:
+          - title: "Press equipment in a blue frame."
+            text: "Choose what to check: every check costs some minutes."
+          - title: "Look at the reading."
+            text: "It appears on the diagram. Sometimes we first ask what you expect the meter to show. Being wrong is fine."
+          - title: "Name the cause once you see it."
+            text: "A wrong answer costs %{penalty} minutes, then you can keep looking."
+      list:
+        lead: "Something is broken at the station. Find the cause, as on a real callout."
+        steps:
+          - title: "Choose what to check."
+            text: "Every check costs some minutes."
+          - title: "Read the result."
+            text: "It is kept in the log."
+          - title: "Give a diagnosis once you see it."
+            text: "A wrong answer costs %{penalty} minutes, then you can keep looking."
+    rules: "Check in any order: every check costs time. You can give a diagnosis at any moment, a wrong one costs %{penalty} minutes."
     passport: "Station data sheet: signals and terminals"
     spent: "%{spent} of %{deadline} min gone."
     left: "%{left} min left"

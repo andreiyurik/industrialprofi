@@ -4,6 +4,7 @@ en:
       title: "The screen is lying"
       tagline: "The screen says 1.33 m, the dipstick says 2 m. The pump is running and may not stop on its own."
       call: "The program was updated yesterday. Today the dipstick says 2.0 m and the screen 1.33 m. The pump is running, 40 minutes to overflow."
+      goal: "Why does the screen show less than there is?"
       scene:
         screen: "1.33 m"
         rod: "2.0 m"

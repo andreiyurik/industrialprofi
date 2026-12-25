@@ -116,6 +116,23 @@ class IncidentsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".st-fault"
   end
 
+  test "help explains the mechanics and the cause is asked only after a first check" do
+    incident = Incident.find("ekran-vret")
+
+    Incident.all.each do |any|
+      get incident_path(any)
+      assert_select "button[popovertarget=incident-help]"
+      assert_select "#incident-help li", 3
+    end
+
+    get incident_path(incident)
+    assert_includes page_text, incident.t("goal")
+    assert_select "button[popovertarget=cause]", 0
+
+    get incident_path(incident, steps: %w[loop loop:ma147])
+    assert_select "button[popovertarget=cause]"
+  end
+
   test "every incident plays to its cause in both languages" do
     Incident.all.product(%i[ru en]).each do |incident, locale|
       route = incident.expert_checks.flat_map { [ it.key, (incident_prediction(it) if it.predictable?) ].compact }

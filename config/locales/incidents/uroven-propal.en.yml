@@ -4,6 +4,7 @@ en:
       title: "The level is gone"
       tagline: "The alarm lamp is on, the pump is stopped, the screen says “no signal”. Watch a technician find the cause in three measurements."
       call: "06:10. The alarm is on and the pump has stopped. The tank holds an hour of water."
+      goal: "Why is the level gone?"
       scene:
         screen: "No signal"
       cause: "The cable between the cabinet and sensor LT1 is broken. The 24 V supply reaches terminals X2:3 and X2:4 but never gets to the sensor. The loop is open, the current is 0 mA, so the program stopped the pump and raised the alarm."
