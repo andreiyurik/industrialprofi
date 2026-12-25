@@ -3,8 +3,8 @@
 <%= render layout: "incidents/sheet", locals: { id: "incident-help", title: t("incidents.help.title") } do %>
   <p class="incident-help__lead"><%= t("incidents.help.#{guide}.lead") %></p>
   <ol class="incident-help__steps">
-    <% t("incidents.help.#{guide}.steps", penalty: Incident::PENALTY_MINUTES).each do |step| %>
-      <li><strong><%= step[:title] %></strong> <%= step[:text] %></li>
+    <% t("incidents.help.#{guide}.steps").each do |step| %>
+      <li><strong><%= step[:title] %></strong> <%= format(step[:text], penalty: Incident::PENALTY_MINUTES) %></li>
     <% end %>
   </ol>
   <p class="incident__hint incident-help__note"><%= t("incidents.help.note") %></p>

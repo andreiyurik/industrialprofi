@@ -33,11 +33,11 @@ en:
       checks:
         channel:
           label: "See what current the controller reads"
-          tag: "14.0 mA"
+          tag: "AI1: 14.0 mA"
           reading: "14.0 mA."
         scale:
           label: "Open the LT1 scaling settings in the program"
-          tag: "0–3.0 m"
+          tag: "scale 0–3.0 m"
           reading: "4 mA = 0 m, 20 mA = 3.0 m. As in the station data sheet."
         loop:
           label: "Measure the loop current with a multimeter in the cabinet"

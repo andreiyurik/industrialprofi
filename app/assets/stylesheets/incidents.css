@@ -51,6 +51,7 @@
 }
 
 .incident-entry__title {
+  line-height: 1.35;
   align-items: baseline;
   display: flex;
   font-size: 1rem;
@@ -282,19 +283,43 @@
   .st-lamp { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
   .st-lamp--on { fill: var(--color-negative); }
   .st-screen { fill: var(--color-always-black); stroke: var(--color-ink); stroke-width: 2; }
-  .st-screen-text { fill: var(--color-always-white); font-size: 26px; font-weight: 700; }
+  .st-screen-text { fill: var(--color-always-white); font-size: 24px; font-weight: 700; }
   .st-screen-text--long { font-size: 16px; }
-  .st-slots { stroke: var(--color-subtle); stroke-width: 2; }
-  .st-terminal { fill: var(--color-subtle-dark); }
+  .st-small { font-size: 12.5px; font-weight: 600; }
+  .st-bezel { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
+  .st-screen-caption { fill: var(--color-always-white); font-size: 12px; opacity: 0.75; }
+  .st-rail { stroke: var(--color-disabled); stroke-width: 12; }
+  .st-module { fill: var(--color-raised); stroke: var(--color-ink); stroke-width: 1.5; }
+  .st-module--cpu { fill: var(--color-selected); }
+  .st-led { fill: var(--color-subtle); stroke: var(--color-subtle-dark); }
+  .st-led--on { fill: var(--color-positive); stroke: none; }
+  .st-led--fault { fill: var(--color-negative); stroke: none; }
+  .st-port { fill: var(--color-bg); stroke: var(--color-subtle-dark); }
+  .st-port-pins { stroke: var(--color-signal); stroke-width: 1.5; }
+  .st-meter { fill: var(--color-always-black); stroke: var(--color-signal); stroke-width: 2.5; }
+  .st-value--terminals { fill: var(--color-always-white); stroke: none; }
+  .st-screw { fill: var(--color-subtle); stroke: var(--color-subtle-dark); stroke-width: 1.5; }
+  .st-screw-slot { stroke: var(--color-ink); stroke-width: 1.5; }
+  .st-clamp { fill: var(--color-raised); stroke: var(--color-ink); stroke-width: 1.5; }
+  .st-tag { fill: var(--color-always-white); stroke: var(--color-subtle-dark); }
+  .st-tag-text { fill: var(--color-always-black); font-size: 14px; font-weight: 700; }
+  .st-wire { fill: none; stroke-linejoin: round; stroke-width: 5; }
+  .st-wire--plus { stroke: var(--color-negative); }
+  .st-wire--minus { stroke: var(--color-link); }
+  .st-pole { font-size: 19px; font-weight: 700; }
+  .st-pole--plus { fill: var(--color-negative); }
+  .st-pole--minus { fill: var(--color-link); }
   .st-label { fill: var(--color-subtle-dark); font-size: 14px; }
   .st-letters { font-size: 14px; font-weight: 700; }
   .st-value { font-size: 15px; font-weight: 700; paint-order: stroke; stroke: var(--color-bg); stroke-linejoin: round; stroke-width: 5px; }
   .st-value--read { fill: var(--color-link); }
   .st-flow, .st-stream { fill: none; stroke: var(--color-link); stroke-dasharray: 1 11; stroke-linecap: round; stroke-width: 6; }
+  .st-flow { stroke: var(--color-selection); stroke-dasharray: 1 17; stroke-width: 4; }
   .st-rain { fill: none; opacity: 0.6; stroke: var(--color-link); stroke-linecap: round; stroke-width: 2; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .st-flow, .st-stream { animation: station-flow 0.8s linear infinite; }
+    .st-stream { animation: station-flow 0.8s linear infinite; }
+    .st-flow { animation: station-current 1.2s linear infinite; }
     .st-impeller--on { animation: station-spin 1.2s linear infinite; }
     .st-lamp--on { animation: station-blink 1s steps(2, jump-none) infinite; }
     .st-rain { animation: station-rain 0.7s linear infinite; }
@@ -311,6 +336,7 @@
   inline-size: var(--w);
   inset-block-start: var(--y);
   inset-inline-start: var(--x);
+  min-inline-size: 2.75rem;
   padding: 0;
   position: absolute;
 }
@@ -346,15 +372,26 @@ button.station__place {
   }
 }
 
-.station__place--controller { --x: 62%; --y: 38.5%; --w: 34.5%; --h: 23%; }
-.station__place--terminals { --x: 62%; --y: 70%; --w: 34.5%; --h: 19.5%; }
-.station__place--sensor { --x: 32.8%; --y: 44.5%; --w: 12.5%; --h: 16.5%; }
-.station__place--box { --x: 32.8%; --y: 72.5%; --w: 12.5%; --h: 16%; }
+.station__place--controller { --x: 55.6%; --y: 27%; --w: 42.2%; --h: 35.5%; }
+.station__place--terminals { --x: 55.6%; --y: 67%; --w: 42.2%; --h: 29.5%; }
+.station__place--sensor { --x: 29.8%; --y: 41.5%; --w: 12.2%; --h: 15%; }
+.station__place--box { --x: 29.6%; --y: 79.5%; --w: 12.2%; --h: 15.5%; }
+
+.station__place--terminals .station__name { inset-inline-start: 24%; }
+.station__place--sensor .station__name { inset-inline-start: 72%; }
+
+@media (max-width: 799px) {
+  .station { margin-inline: calc(var(--block-space-half) * -1); }
+
+  .station__art .st-small:not(.st-small--pump) { font-size: 14px; }
+  .station__art .st-screen-caption { font-size: 14px; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .station__place--next { animation: station-pulse 1.4s ease-out infinite; }
 }
 
+@keyframes station-current { to { stroke-dashoffset: -18; } }
 @keyframes station-flow { to { stroke-dashoffset: -12; } }
 @keyframes station-spin { to { rotate: 1turn; } }
 @keyframes station-blink { from { opacity: 1; } to { opacity: 0.35; } }
@@ -420,7 +457,7 @@ button.station__place {
     display: grid;
     font-weight: 700;
     inline-size: 2rem;
-    inset-block-start: 0;
+    inset-block-start: -0.25rem;
     inset-inline-start: 0;
     place-items: center;
     position: absolute;

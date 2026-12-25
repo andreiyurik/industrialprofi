@@ -21,7 +21,7 @@ en:
       checks:
         channel:
           label: "Look at the LT1 channel current in the controller"
-          tag: "0.0 mA"
+          tag: "AI1: 0.0 mA"
           reading: "0.0 mA."
         cabinet:
           label: "Measure the voltage between terminals X2:3 and X2:4 in the cabinet"

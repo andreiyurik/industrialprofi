@@ -14,7 +14,6 @@
     <div class="panel incident__call">
       <p><%= @incident.t("call") %></p>
       <p class="incident__hint">
-        <%= t("incidents.rules", penalty: Incident::PENALTY_MINUTES) unless @incident.scene %>
         <% if (passport = @lessons[Incident::PASSPORT_SLUG]) %>
           <%= link_to t("incidents.passport"), lesson_path(passport) %>
         <% end %>

@@ -37,7 +37,7 @@ en:
               ma147: "4 + 16 × 2/3 = 14.7. The sensor and the cable tell the truth."
         channel:
           label: "See what current the controller reads"
-          tag: "14.7 mA"
+          tag: "AI1: 14.7 mA"
           reading: "14.7 mA."
           predict:
             question: "The tank is at 2 m, the screen says 1.33 m. What current is reaching the program?"
@@ -49,7 +49,7 @@ en:
               less: "That would mean the sensor, the line or the input reads low. But the current is right for 2 m, so the metres go wrong in the program."
         scale:
           label: "Open the LT1 scaling settings in the program"
-          tag: "0–2.0 m"
+          tag: "scale 0–2.0 m"
           reading: "4 mA = 0 m, 20 mA = 2.0 m."
           predict:
             question: "The tank is at 2 m, the screen says 1.33 m. Which upper limit gives that error?"

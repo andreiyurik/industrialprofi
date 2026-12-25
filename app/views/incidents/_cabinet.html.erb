@@ -1,0 +1,63 @@
+<%# locals: (screen:, scene:, inner_current:) -%>
+<svg width="460" height="400" viewBox="0 0 460 400">
+  <rect class="st-cabinet" x="248" y="6" width="210" height="388" rx="8" />
+  <text class="st-label" x="260" y="28"><%= t("incidents.cabinet") %></text>
+  <text class="st-small" x="428" y="28" text-anchor="end">HL1</text>
+  <circle class="st-lamp <%= "st-lamp--on" if scene.alarm %>" cx="441" cy="23" r="8" />
+
+  <rect class="st-bezel" x="260" y="38" width="186" height="60" rx="6" />
+  <rect class="st-screen" x="266" y="44" width="174" height="48" rx="3" />
+  <text class="st-screen-caption" x="274" y="60"><%= t("incidents.hmi") %></text>
+  <text class="st-screen-text <%= "st-screen-text--long" if screen.length > 8 %>" x="353" y="84" text-anchor="middle"><%= screen %></text>
+
+  <path class="st-rail" d="M254 164H452" />
+  <rect class="st-module" x="262" y="122" width="34" height="82" rx="3" />
+  <text class="st-small" x="279" y="138" text-anchor="middle"><%= t("incidents.psu") %></text>
+  <circle class="st-led st-led--on" cx="279" cy="149" r="3" />
+  <text class="st-small" x="279" y="172" text-anchor="middle">24</text>
+
+  <rect class="st-module st-module--cpu" x="298" y="122" width="48" height="82" rx="3" />
+  <text class="st-small" x="322" y="138" text-anchor="middle"><%= t("incidents.cpu") %></text>
+  <circle class="st-led st-led--on" cx="313" cy="149" r="3" />
+  <circle class="st-led <%= "st-led--fault" if scene.alarm %>" cx="331" cy="149" r="3" />
+  <rect class="st-port" x="311" y="162" width="22" height="16" rx="2" />
+  <path class="st-port-pins" d="M316 162V167M320 162V167M324 162V167M328 162V167" />
+
+  <rect class="st-module" x="348" y="122" width="34" height="82" rx="3" />
+  <text class="st-small" x="365" y="138" text-anchor="middle">DI</text>
+  <% 6.times do |index| %>
+    <circle class="st-led" cx="<%= 359 + index % 2 * 12 %>" cy="<%= 149 + index / 2 * 10 %>" r="3" />
+  <% end %>
+
+  <rect class="st-module" x="384" y="122" width="62" height="82" rx="3" />
+  <text class="st-small" x="415" y="138" text-anchor="middle">AI</text>
+  <% [ [ "0", 400, false ], [ "1", 424, true ] ].each do |channel, x, wired| %>
+    <circle class="st-led <%= scene.live ? "st-led--on" : "st-led--fault" if wired %>" cx="<%= x %>" cy="149" r="3" />
+    <text class="st-small" x="<%= x %>" y="172" text-anchor="middle"><%= channel %></text>
+  <% end %>
+  <% [ 271, 287, 307, 322, 337, 357, 373, 400, 424 ].each do |x| %>
+    <circle class="st-screw" cx="<%= x %>" cy="193" r="5" />
+    <path class="st-screw-slot" d="M<%= x - 3 %> 196L<%= x + 3 %> 190" />
+  <% end %>
+
+  <path class="st-wire st-wire--plus" d="M279 204V258H386V288M386 328V350H248" />
+  <path class="st-wire st-wire--minus" d="M424 204V288M424 328V356H248" />
+
+  <path class="st-rail" d="M282 308H452" />
+  <text class="st-label" x="260" y="313">X2</text>
+  <% { 1 => 310, 2 => 348, 3 => 386, 4 => 424 }.each do |number, x| %>
+    <rect class="st-clamp" x="<%= x - 18 %>" y="278" width="36" height="60" rx="3" />
+    <circle class="st-screw" cx="<%= x %>" cy="289" r="6" />
+    <path class="st-screw-slot" d="M<%= x - 4 %> 293L<%= x + 4 %> 285" />
+    <rect class="st-tag" x="<%= x - 13 %>" y="299" width="26" height="18" rx="2" />
+    <text class="st-tag-text" x="<%= x %>" y="313" text-anchor="middle"><%= number %></text>
+    <circle class="st-screw" cx="<%= x %>" cy="327" r="6" />
+    <path class="st-screw-slot" d="M<%= x - 4 %> 331L<%= x + 4 %> 323" />
+  <% end %>
+  <text class="st-pole st-pole--plus" x="397" y="350">+</text>
+  <text class="st-pole st-pole--minus" x="435" y="350">−</text>
+
+  <% if inner_current %>
+    <path class="st-flow" d="M279 204V258H386V278M424 278V204" />
+  <% end %>
+</svg>
