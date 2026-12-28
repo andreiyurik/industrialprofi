@@ -4,7 +4,7 @@
   .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
   text { fill: var(--color-ink); font-family: var(--font-technical); }
   .rji-name { font-size: 18px; font-weight: 700; }
-  .rji-dim { fill: var(--color-subtle-dark); font-size: 16px; }
+  .rji-dim { fill: var(--color-subtle-dark); font-size: 16px; paint-order: stroke; stroke: var(--color-subtle-light); stroke-width: 6; }
   .rji-signal-text { fill: var(--color-positive); font-size: 17px; font-weight: 700; }
   .rji-current-text { fill: var(--color-link); font-size: 17px; font-weight: 700; }
 
