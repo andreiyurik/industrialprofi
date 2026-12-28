@@ -36,7 +36,7 @@
   .rgb-c-disc, .rgb-c-out { animation: rgb-ccw 21.6s linear infinite; }
   .rgb-w-in { animation: rgb-cw 2.4s linear infinite; }
   .rgb-w-out { animation: rgb-ccw 36s linear infinite; }
-  .rgb-frame { animation: rgb-frame 1.2s linear infinite; }
+  .rgb-frame { animation: rgb-frame 1.2s linear var(--delay, 0s) infinite; }
 }
 
 @keyframes rgb-cw { to { rotate: 360deg; } }
