@@ -1,0 +1,78 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_sim_to_real" %>
+<% worlds = %w[slope ice heavy push delay bumps] %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-sim-to-real", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 560" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <text class="rsr-strong" x="12" y="22"><%= t("sim", scope: scope) %></text>
+      <% worlds.each_with_index do |world, index| %>
+        <% x = 12 + (index % 3) * 156 %>
+        <% y = 34 + (index / 3) * 130 %>
+        <g transform="translate(<%= x %> <%= y %>)">
+          <rect class="rsr-screen" width="144" height="120" rx="8" />
+          <rect class="rsr-anim rsr-lit" width="144" height="120" rx="8" style="--delay: <%= index * 0.7 %>s" />
+          <% case world %>
+          <% when "slope" %>
+            <path class="rsr-floor" d="M14 96L130 74" />
+          <% when "ice" %>
+            <path class="rsr-ice" d="M14 88H130V96H14Z" />
+            <path class="rsr-thin" d="M30 92h14M92 92h22M106 82l14-6" />
+          <% when "bumps" %>
+            <path class="rsr-floor" d="M14 92H42L50 82H62L70 92H88L94 86H108L114 92H130" />
+          <% else %>
+            <path class="rsr-floor" d="M14 92H130" />
+          <% end %>
+          <g transform="translate(<%= world == "slope" ? "0 -8" : "0 -4" %>)">
+            <g class="rsr-anim rsr-wobble" style="--delay: <%= index * 0.7 %>s">
+              <% if world == "heavy" %><rect class="rsr-load" x="44" y="30" width="22" height="30" rx="4" /><% end %>
+              <path class="rsr-bot" d="M66 30H82L80 58H68Z M68 58L60 74L64 90H74L68 89V76L76 62Z M78 58L86 74L82 90H94L88 86L90 72L82 58Z" />
+              <rect class="rsr-bot" x="65" y="8" width="19" height="18" rx="7" />
+              <path class="rsr-visor" d="M76 13h9v7h-9z" />
+              <path class="rsr-arm" d="M72 34L64 52M78 34L88 50" />
+            </g>
+          </g>
+          <% case world %>
+          <% when "push" %>
+            <path class="rsr-force" d="M22 46H52M42 38L52 46L42 54" />
+          <% when "delay" %>
+            <circle class="rsr-clock" cx="28" cy="32" r="13" />
+            <path class="rsr-thin" d="M28 24V32L34 35" />
+          <% end %>
+          <text x="72" y="112" text-anchor="middle"><%= t("worlds.#{world}", scope: scope) %></text>
+        </g>
+      <% end %>
+
+      <path class="art-wire" d="M240 284V302" />
+      <path class="art-dots rsr-up" d="M240 284V302" />
+      <rect class="rsr-policy" x="112" y="304" width="256" height="62" rx="12" />
+      <rect class="rsr-anim rsr-policylit" x="112" y="304" width="256" height="62" rx="12" />
+      <g transform="translate(128 316)">
+        <path class="rsr-net" d="M6 8L30 4M6 8L30 22M6 30L30 22M6 30L30 40M30 4L54 20M30 22L54 20M30 40L54 20" />
+        <% [ [ 6, 8 ], [ 6, 30 ], [ 30, 4 ], [ 30, 22 ], [ 30, 40 ], [ 54, 20 ] ].each do |cx, cy| %><circle class="rsr-node" cx="<%= cx %>" cy="<%= cy %>" r="4.5" /><% end %>
+      </g>
+      <text class="rsr-strong" x="194" y="332"><%= t("policy", scope: scope) %></text>
+      <text class="rsr-dim" x="194" y="354"><%= t("same", scope: scope) %></text>
+
+      <path class="art-wire" d="M240 366V390M232 382L240 392L248 382" />
+      <path class="art-dots rsr-anim rsr-down" d="M240 366V390" />
+
+      <text class="rsr-strong" x="12" y="398"><%= t("real", scope: scope) %></text>
+      <path class="rsr-floor" d="M90 540H390" />
+      <path class="art-wire" d="M150 540V410H300M150 436L176 410" />
+      <path class="rsr-thin" d="M294 410L277 452" />
+      <g class="rsr-anim rsr-real">
+        <path class="rsr-rbot" d="M248 450H278L274 496H252Z" />
+        <rect class="rsr-rbot" x="248" y="424" width="30" height="26" rx="10" />
+        <path class="rsr-visor" d="M266 430h13v9h-13z" />
+        <path class="rsr-rbot" d="M253 496L246 520L250 536H242V540H264L258 534L256 521L264 498Z M264 496L276 518L272 536H266V540H292L284 533L286 516L274 496Z" />
+        <path class="rsr-rarm" d="M254 458L240 486M272 458L288 484" />
+      </g>
+      <text class="rsr-dim" x="142" y="460" text-anchor="end"><%= t("tether", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[train deploy].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "rsr-say", "rsr-say--#{phase}", "rsr-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

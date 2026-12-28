@@ -1,0 +1,71 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_fault_tree" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-fault-tree", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 600" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="rft-floor" d="M130 118H410" />
+      <% limbs = [ "M270 108L322 110L372 110", "M270 102L316 78L346 110", "M214 96L232 114L262 114" ] %>
+      <% limbs.each do |limb| %>
+        <path class="rft-limbedge" d="<%= limb %>" />
+        <path class="rft-limb" d="<%= limb %>" />
+      <% end %>
+      <path class="rft-body" d="M372 102h8l6 14h-18ZM344 106h10l8 10h-20Z" />
+      <rect class="rft-body" x="202" y="88" width="56" height="28" rx="10" />
+      <rect class="rft-body" x="254" y="92" width="26" height="24" rx="8" />
+      <rect class="rft-body" x="162" y="80" width="34" height="34" rx="13" />
+      <path class="rft-visor" d="M170 84h18v8h-18z" />
+      <% [ [ 270, 104 ], [ 316, 78 ], [ 214, 97 ], [ 232, 114 ] ].each do |x, y| %><circle class="rft-joint" cx="<%= x %>" cy="<%= y %>" r="6" /><% end %>
+      <path class="rft-impact" d="M150 104l-14-4M154 86l-12-12M172 72l-4-14" />
+      <text class="rft-strong" x="240" y="24" text-anchor="middle"><%= t("fell", scope: scope) %></text>
+      <text class="rft-dim" x="240" y="46" text-anchor="middle"><%= t("ask", scope: scope) %></text>
+
+      <path class="rft-trunk" d="M270 126V140H24V512M24 212H44M24 362H44M24 512H44" />
+
+      <% %w[battery motor sensor].each_with_index do |kind, index| %>
+        <g transform="translate(44 <%= 152 + index * 150 %>)">
+          <rect class="rft-card" width="424" height="138" rx="10" />
+          <rect class="rft-anim rft-lit" width="424" height="138" rx="10" style="--delay: <%= index * 3 %>s" />
+          <% case kind %>
+          <% when "battery" %>
+            <rect class="rft-part" x="22" y="46" width="66" height="46" rx="6" />
+            <path class="rft-part" d="M34 38h12v8H34ZM64 38h12v8H64Z" />
+            <path class="rft-mark" d="M32 62h14M39 55v14M66 62h12" />
+          <% when "motor" %>
+            <rect class="rft-part" x="20" y="42" width="48" height="52" rx="6" />
+            <circle class="rft-part" cx="74" cy="68" r="17" />
+            <path class="rft-gear" d="M74 46v8M74 82v8M52 68h8M88 68h8M59 53l5 5M84 78l5 5M89 53l-5 5M64 78l-5 5" />
+            <circle class="rft-hub" cx="74" cy="68" r="5" />
+          <% when "sensor" %>
+            <rect class="rft-part" x="28" y="42" width="56" height="52" rx="4" />
+            <rect class="rft-chip" x="42" y="54" width="28" height="28" rx="2" />
+            <path class="rft-pins" d="M34 42v-8M50 42v-8M66 42v-8M78 42v-8M34 94v8M50 94v8M66 94v8M78 94v8" />
+          <% end %>
+          <text class="rft-strong" x="56" y="124" text-anchor="middle"><%= t("#{kind}.name", scope: scope) %></text>
+
+          <path class="rft-axis" d="M128 14V102H408" />
+          <% case kind %>
+          <% when "battery" %>
+            <path class="rft-limit" d="M128 72H408" />
+            <path class="rft-anim rft-trace" pathLength="100" d="M132 34H190L204 40L216 34H250L264 88L276 92L282 92" style="--delay: <%= index * 3 %>s" />
+            <path class="rft-cross" d="M290 84l14 14M304 84l-14 14" />
+            <text class="rft-dim" x="404" y="66" text-anchor="end"><%= t("battery.limit", scope: scope) %></text>
+          <% when "motor" %>
+            <path class="rft-cmd" d="M132 76C160 76 160 28 190 28S220 76 250 76S280 28 310 28S340 76 370 76L402 44" />
+            <path class="rft-anim rft-trace" pathLength="100" d="M132 78C162 78 162 30 192 30S222 76 250 74C270 74 274 62 296 62H402" style="--delay: <%= index * 3 %>s" />
+            <text class="rft-dim" x="404" y="96" text-anchor="end"><%= t("motor.legend", scope: scope) %></text>
+          <% when "sensor" %>
+            <path class="rft-cmd" d="M132 66H402" />
+            <path class="rft-anim rft-trace" pathLength="100" d="M132 66H220L224 24L230 90L236 66H286L290 28L294 66H402" style="--delay: <%= index * 3 %>s" />
+            <text class="rft-dim" x="404" y="96" text-anchor="end"><%= t("sensor.legend", scope: scope) %></text>
+          <% end %>
+          <text x="128" y="124"><%= t("#{kind}.sign", scope: scope) %></text>
+        </g>
+      <% end %>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[battery motor sensor].each do |kind| %>
+      <%= tag.span t("#{kind}.say", scope: scope), class: [ "rft-say", "rft-say--#{kind}", "rft-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

@@ -1,0 +1,57 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_battery_sag" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-battery-sag", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 556" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="rbs-wire rbs-wire--plus" d="M150 74H236V60H330" />
+      <path class="rbs-wire rbs-wire--minus" d="M150 100H250V84H330" />
+      <path class="rbs-wire rbs-wire--plus" d="M192 74V176H214" />
+      <path class="rbs-wire rbs-wire--minus" d="M172 100V196H214" />
+      <circle class="rbs-node" cx="192" cy="74" r="4" /><circle class="rbs-node" cx="172" cy="100" r="4" />
+      <path class="rbs-current rbs-idle" d="M150 74H236V60H330" />
+      <g class="rbs-surge rbs-anim"><path class="rbs-current rbs-current--big" d="M150 74H236V60H330" /></g>
+      <rect class="rbs-cell" x="22" y="44" width="120" height="84" rx="12" />
+      <rect class="rbs-pouch" x="30" y="52" width="32" height="68" rx="6" />
+      <rect class="rbs-pouch" x="67" y="52" width="32" height="68" rx="6" />
+      <rect class="rbs-pouch" x="104" y="52" width="32" height="68" rx="6" />
+      <path class="rbs-tab" d="M46 44v-8M83 44v-8M120 44v-8" />
+      <rect class="rbs-plug" x="142" y="66" width="14" height="44" rx="3" />
+      <path class="art-ink" d="M60 128Q60 146 84 146H100" /><rect class="rbs-balance" x="100" y="139" width="18" height="14" rx="2" />
+      <rect class="rbs-esc" x="330" y="40" width="30" height="62" rx="4" />
+      <circle class="rbs-motor" cx="372" cy="72" r="26" /><circle class="rbs-hub" cx="372" cy="72" r="9" />
+      <g class="rbs-step rbs-anim"><path class="rob-edge" style="stroke-width:17" d="M372 72L408 118" /><path class="rob-limb" style="stroke-width:14" d="M372 72L408 118" /><path class="rob-edge" style="stroke-width:15" d="M408 118L392 170" /><path class="rob-limb" style="stroke-width:12" d="M408 118L392 170" /><path class="rob-part" d="M378 168h16l28 10q4 10 -4 10h-40z" /><circle class="rob-joint" cx="408" cy="118" r="7" /><circle class="rob-joint" cx="392" cy="170" r="5" /></g><circle class="rob-joint" cx="372" cy="72" r="6" />
+      <rect class="rbs-pcb" x="214" y="152" width="126" height="62" rx="6" />
+      <rect class="rbs-chip" x="258" y="164" width="38" height="38" rx="3" />
+      <path class="art-quiet" d="M258 172h-8M258 184h-8M258 196h-8M296 172h8M296 184h8M296 196h8" />
+      <circle class="rbs-led" cx="322" cy="166" r="8" />
+      <circle class="rbs-led rbs-led--off rbs-anim" cx="322" cy="166" r="8" />
+      <path class="rbs-cross rbs-anim" d="M262 168l30 30M292 168l-30 30" />
+      <text class="rbs-name" x="82" y="24" text-anchor="middle"><%= t("battery", scope: scope) %></text>
+      <text class="rbs-name" x="372" y="24" text-anchor="middle"><%= t("motor", scope: scope) %></text>
+      <text class="rbs-name" x="277" y="238" text-anchor="middle"><%= t("controller", scope: scope) %></text>
+      <text class="rbs-name" x="24" y="280"><%= t("voltage", scope: scope) %></text>
+      <path class="art-ink" d="M44 292V420H452" />
+      <path class="rbs-threshold" d="M44 384H452" />
+      <text class="rbs-bad-text" x="452" y="406" text-anchor="end"><%= t("threshold", scope: scope) %></text>
+      <text class="rbs-dim" x="52" y="308"><%= t("normal", scope: scope) %></text>
+      <path class="rbs-ghost" d="M44 320L166.4 322L182.7 396L195 408L207.2 398L231.7 360L280.6 330L452 324" />
+      <clipPath id="robo-battery-sag-clip"><rect class="rbs-reveal rbs-anim" x="44" y="286" width="408" height="134" /></clipPath>
+      <g clip-path="url(#robo-battery-sag-clip)"><path class="rbs-trace" d="M44 320L166.4 322L182.7 396L195 408L207.2 398L231.7 360L280.6 330L452 324" /></g>
+      <text class="rbs-dim" x="452" y="444" text-anchor="end"><%= t("time", scope: scope) %></text>
+      <text class="rbs-bad-text" x="162.3" y="408" text-anchor="end"><%= t("sag", scope: scope) %></text>
+      <text class="rbs-name" x="24" y="482"><%= t("current", scope: scope) %></text>
+      <path class="art-ink" d="M44 494V548H452" />
+      <path class="rbs-ghost" d="M44 538L166.4 538L178.6 500L207.2 502L231.7 526L280.6 534L452 536" />
+      <clipPath id="robo-battery-sag-clip2"><rect class="rbs-reveal rbs-anim" x="44" y="488" width="408" height="62" /></clipPath>
+      <g clip-path="url(#robo-battery-sag-clip2)"><path class="rbs-amps" d="M44 538L166.4 538L178.6 500L207.2 502L231.7 526L280.6 534L452 536" /></g>
+      <text class="rbs-blue-text" x="239.8" y="508"><%= t("surge", scope: scope) %></text>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <%= tag.span t("phases.calm", scope: scope), class: "rbs-say rbs-say--calm rbs-anim" %>
+    <%= tag.span t("phases.step", scope: scope), class: "rbs-say rbs-say--step rbs-anim" %>
+    <%= tag.span t("phases.reset", scope: scope), class: "rbs-say rbs-say--reset rbs-anim" %>
+    <%= tag.span t("phases.back", scope: scope), class: "rbs-say rbs-say--back rbs-anim" %>
+  </p>
+<% end %>

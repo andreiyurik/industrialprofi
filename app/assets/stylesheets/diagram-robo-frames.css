@@ -1,0 +1,59 @@
+.diagram.diagram-robo-frames {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 38rem; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .rfr-name { font-size: 19px; font-weight: 700; }
+  .rfr-axis { font-size: 19px; font-style: italic; }
+  .rfr-num { font-size: 20px; font-weight: 700; paint-order: stroke; stroke: var(--color-bg); stroke-width: 5; }
+  .rfr-big { font-size: 22px; font-weight: 700; }
+
+  .rob-edge, .rob-limb { fill: none; stroke-linecap: round; }
+  .rob-edge { stroke: var(--color-ink); }
+  .rob-limb { stroke: var(--color-subtle-light); }
+  .rob-part { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rob-joint { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rob-visor { fill: var(--color-link); }
+
+  .rfr-table { fill: var(--color-bg); stroke: var(--color-subtle); stroke-width: 2; }
+  .rfr-jaws { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 6; }
+  .rfr-camera { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 2; }
+  .rfr-lens { fill: var(--color-ink); }
+  .rfr-cup { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 2.5; }
+  .rfr-handle { fill: none; stroke: var(--color-ink); stroke-width: 6; }
+  .rfr-coffee { fill: var(--color-subtle); stroke: var(--color-ink); }
+  .rfr-point { fill: var(--color-ink); }
+
+  .rfr-base { --frame: var(--color-link); }
+  .rfr-cam { --frame: var(--color-negative); }
+  .rfr-grip { --frame: var(--color-positive); }
+  .rfr-cam-t { --frame: var(--color-negative); }
+  .rfr-grip-t { --frame: var(--color-positive); }
+  text.rfr-base, text.rfr-cam-t, text.rfr-grip-t { fill: var(--frame); }
+  .rfr-frame .rfr-axis, .rfr-measure text, .rfr-readout text { fill: var(--frame); }
+  .rfr-axes { fill: none; stroke: var(--frame); stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; }
+  .rfr-along { fill: none; stroke: var(--frame); stroke-dasharray: 8 6; stroke-width: 3; }
+  .rfr-origin { fill: var(--frame); }
+
+  .rfr-m1, .rfr-m2 { visibility: hidden; }
+  .rfr-anim { animation: var(--lap) linear infinite; }
+  .rfr-m0 { animation-name: rfr-w0; }
+  .rfr-m1 { animation-name: rfr-w1; }
+  .rfr-m2 { animation-name: rfr-w2; }
+}
+
+@keyframes rfr-w0 {
+  0%, 33.29% { visibility: visible; }
+  33.3%, 100% { visibility: hidden; }
+}
+
+@keyframes rfr-w1 {
+  0%, 33.29% { visibility: hidden; }
+  33.3%, 66.59% { visibility: visible; }
+  66.6%, 100% { visibility: hidden; }
+}
+
+@keyframes rfr-w2 {
+  0%, 66.59% { visibility: hidden; }
+  66.6%, 100% { visibility: visible; }
+}

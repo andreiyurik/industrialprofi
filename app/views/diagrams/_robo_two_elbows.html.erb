@@ -1,0 +1,23 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_two_elbows" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-two-elbows", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 70 480 244" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-quiet" d="M16 304H464" />
+      <g transform="translate(120 236)"><g class="rte-gup-shoulder"><rect class="robo-ghost" x="-12.0" y="-12.0" width="164" height="24" rx="12.0" /><g transform="translate(140 0)"><g class="rte-gup-elbow"><rect class="robo-ghost" x="-9.0" y="-9.0" width="106" height="18" rx="9.0" /><rect class="art-ink art-body" x="94" y="-13" width="11" height="26" rx="3" /><path class="robo-jaw" d="M105 -9H114L127 -6M105 9H114L127 6" /></g></g></g></g>
+      <g transform="translate(120 236)"><g class="rte-gdown-shoulder"><rect class="robo-ghost" x="-12.0" y="-12.0" width="164" height="24" rx="12.0" /><g transform="translate(140 0)"><g class="rte-gdown-elbow"><rect class="robo-ghost" x="-9.0" y="-9.0" width="106" height="18" rx="9.0" /><rect class="art-ink art-body" x="94" y="-13" width="11" height="26" rx="3" /><path class="robo-jaw" d="M105 -9H114L127 -6M105 9H114L127 6" /></g></g></g></g>
+      <path class="art-ink art-body" d="M94 294L105 236Q120 222 135 236L146 294Z" /><rect class="art-ink art-body" x="80" y="294" width="80" height="10" rx="2" /><circle class="robo-pin" cx="88" cy="299" r="2" /><circle class="robo-pin" cx="152" cy="299" r="2" />
+      <g transform="translate(120 236)"><g class="rte-shoulder"><rect class="art-ink art-body" x="-12.0" y="-12.0" width="164" height="24" rx="12.0" /><g transform="translate(140 0)"><g class="rte-elbow"><rect class="art-ink art-body" x="-9.0" y="-9.0" width="106" height="18" rx="9.0" /><rect class="art-ink art-body" x="94" y="-13" width="11" height="26" rx="3" /><path class="robo-jaw" d="M105 -9H114L127 -6M105 9H114L127 6" /><circle class="art-ink art-body" cx="0" cy="0" r="7" /><circle class="robo-pin" cx="0" cy="0" r="2.4" /></g></g><circle class="art-ink art-body" cx="0" cy="0" r="10" /><circle class="robo-pin" cx="0" cy="0" r="3.5" /></g></g>
+      <circle class="rte-target" cx="307.9" cy="167.6" r="11" />
+      <circle class="rte-core" cx="307.9" cy="167.6" r="4" />
+      <text x="330" y="198"><%= t("point", scope: scope) %></text>
+      <text class="rte-dim" x="198" y="96" text-anchor="middle"><%= t("up", scope: scope) %></text>
+      <text class="rte-dim" x="278" y="269"><%= t("down", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[ up through down back ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "rte-say", "rte-say--#{phase}", "rte-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

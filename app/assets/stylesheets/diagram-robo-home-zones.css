@@ -1,0 +1,85 @@
+.diagram.diagram-robo-home-zones {
+  --lap: 14s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .rhz-label { font-weight: 700; paint-order: stroke; stroke: var(--color-bg); stroke-linejoin: round; stroke-width: 4; }
+
+  .rhz-work { fill: color-mix(in oklab, var(--color-positive) 16%, var(--color-bg)); }
+  .rhz-slow { fill: color-mix(in oklab, var(--color-signal) 30%, var(--color-bg)); }
+  .rhz-no { fill: color-mix(in oklab, var(--color-negative) 14%, var(--color-bg)); }
+  .rhz-key { stroke: var(--color-subtle-dark); stroke-width: 1; }
+  .rhz-hatch { fill: none; stroke: var(--color-negative); stroke-opacity: 0.55; stroke-width: 2; }
+  .rhz-wall { fill: none; stroke: var(--color-ink); stroke-linecap: square; stroke-width: 6; }
+  .rhz-swing { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 4 4; stroke-width: 1.5; }
+  .rhz-thing { fill: var(--color-raised); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rhz-detail { fill: none; stroke: var(--color-subtle-dark); stroke-linecap: round; stroke-width: 1.5; }
+  .rhz-person { fill: var(--color-subtle); stroke: var(--color-ink); stroke-linecap: round; stroke-width: 2; }
+  .rhz-route { fill: none; stroke: var(--color-link); stroke-dasharray: 2 8; stroke-linecap: round; stroke-width: 3; }
+  .rhz-body { fill: var(--color-raised); stroke: var(--color-ink); stroke-width: 2; }
+  .rhz-limb { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 6; }
+  .rhz-foot { fill: none; stroke: var(--color-subtle-dark); stroke-linecap: round; stroke-width: 9; }
+  .rhz-hand { fill: var(--color-link); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rhz-visor { fill: var(--color-link); }
+
+  .rhz-robot { transform: translate(200px, 216px); }
+  .rhz-turn { transform: rotate(-90deg); }
+  .rhz-anim { animation: var(--lap) linear var(--delay, 0s) infinite; }
+  .rhz-robot { animation-name: rhz-move; }
+  .rhz-turn { animation-name: rhz-turn; }
+  .rhz-say { visibility: hidden; }
+  .rhz-say--hall { visibility: visible; }
+  .rhz-say--kitchen { animation-name: rhz-say-kitchen; }
+  .rhz-say--hall { animation-name: rhz-say-hall; }
+  .rhz-say--person { animation-name: rhz-say-person; }
+  .rhz-say--back { animation-name: rhz-say-back; }
+}
+
+@keyframes rhz-move {
+  0% { transform: translate(84px, 82px); }
+  8% { transform: translate(84px, 82px); }
+  18% { transform: translate(116px, 140px); }
+  34% { transform: translate(116px, 216px); }
+  56% { transform: translate(300px, 216px); }
+  70% { transform: translate(300px, 128px); }
+  80% { transform: translate(322px, 102px); }
+  91% { transform: translate(322px, 102px); opacity: 1; }
+  93% { transform: translate(322px, 102px); opacity: 0; }
+  95% { transform: translate(84px, 82px); opacity: 0; }
+  98%, 100% { transform: translate(84px, 82px); opacity: 1; }
+}
+@keyframes rhz-turn {
+  0% { transform: rotate(-28deg); }
+  17% { transform: rotate(-28deg); }
+  19% { transform: rotate(0deg); }
+  33% { transform: rotate(0deg); }
+  36% { transform: rotate(-90deg); }
+  55% { transform: rotate(-90deg); }
+  58% { transform: rotate(-180deg); }
+  69% { transform: rotate(-180deg); }
+  72% { transform: rotate(-140deg); }
+  93% { transform: rotate(-140deg); }
+  95% { transform: rotate(-28deg); }
+  100% { transform: rotate(-28deg); }
+}
+@keyframes rhz-say-kitchen {
+  0%, 17.99% { visibility: visible; }
+  18%, 94.99% { visibility: hidden; }
+  95%, 100% { visibility: visible; }
+}
+@keyframes rhz-say-hall {
+  0%, 17.99% { visibility: hidden; }
+  18%, 57.99% { visibility: visible; }
+  58%, 100% { visibility: hidden; }
+}
+@keyframes rhz-say-person {
+  0%, 69.99% { visibility: hidden; }
+  70%, 94.99% { visibility: visible; }
+  95%, 100% { visibility: hidden; }
+}
+@keyframes rhz-say-back {
+  0%, 57.99% { visibility: hidden; }
+  58%, 69.99% { visibility: visible; }
+  70%, 100% { visibility: hidden; }
+}

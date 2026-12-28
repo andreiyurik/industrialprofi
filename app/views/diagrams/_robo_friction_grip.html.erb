@@ -1,0 +1,54 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_friction_grip" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-friction-grip", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 322" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-quiet" d="M16 290H464" />
+      <g class="rfg-mug rfg-anim">
+        <path class="rfg-handle" d="M235 190q34 0 34 20t-34 20" />
+        <path class="art-ink art-body" d="M165 120H235V232Q235 240 227 240H173Q165 240 165 232Z" />
+        <ellipse class="art-ink rfg-rim" cx="200" cy="120" rx="35" ry="7" />
+        <g class="rfg-forces rfg-anim">
+          <path class="rfg-weight" d="M200 180V236" />
+          <path class="rfg-weight-head" d="M192 232L200 248 208 232Z" />
+          <% [ 179, 221 ].each do |x| %>
+            <g transform="translate(<%= x %> 190)">
+              <path class="rfg-friction rfg-anim" d="M0 0V-100" />
+              <path class="rfg-friction-head rfg-anim" d="M-7 4L0 -8 7 4Z" />
+            </g>
+          <% end %>
+        </g>
+      </g>
+      <path class="art-ink art-body" d="M186 14H214V50H186Z" />
+      <rect class="art-ink art-body" x="132" y="50" width="136" height="24" rx="6" />
+      <circle class="robo-pin" cx="146" cy="62" r="3" /><circle class="robo-pin" cx="254" cy="62" r="3" />
+      <path class="art-ink art-body" d="M149 74H161V148H165V184H149Z" />
+      <path class="art-ink art-body" d="M251 74H239V148H235V184H251Z" />
+      <path class="rfg-pad" d="M165 150V182M235 150V182" />
+      <% [ [ 149, 1 ], [ 251, -1 ] ].each do |x, side| %>
+        <g transform="translate(<%= x %> 166) scale(<%= side %> 1)">
+          <path class="rfg-squeeze rfg-anim" d="M-10 0H-110" />
+          <path class="rfg-squeeze-head" d="M-16 -9L-1 0 -16 9Z" />
+        </g>
+      <% end %>
+      <text class="rfg-t-squeeze" x="24" y="132"><%= t("squeeze", scope: scope) %></text>
+      <text class="rfg-t-squeeze rfg-strong rfg-anim" x="24" y="200"><%= t("five", scope: scope) %></text>
+      <text class="rfg-t-squeeze rfg-weak rfg-anim" x="24" y="200"><%= t("two", scope: scope) %></text>
+      <text x="398" y="30" text-anchor="middle"><%= t("friction_1", scope: scope) %></text>
+      <text x="398" y="50" text-anchor="middle"><%= t("friction_2", scope: scope) %></text>
+      <rect class="art-ink rfg-well" x="378" y="68" width="40" height="200" rx="4" />
+      <rect class="rfg-level rfg-anim" x="382" y="68" width="32" height="200" />
+      <path class="rfg-need" d="M364 148H432" />
+      <text x="438" y="144"><%= t("weight", scope: scope) %></text>
+      <text x="438" y="164"><%= t("three", scope: scope) %></text>
+      <text class="rfg-strong rfg-anim rfg-t-friction" x="398" y="286" text-anchor="middle"><%= t("five", scope: scope) %></text>
+      <text class="rfg-weak rfg-anim rfg-t-bad" x="398" y="286" text-anchor="middle"><%= t("two", scope: scope) %></text>
+      <text class="rfg-dim" x="24" y="314"><%= t("given", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[ hold weak fallen ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "rfg-say", "rfg-say--#{phase}", "rfg-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    robo_pinhole:
+      alt: "A pinhole camera: a ray from the top of a mug passes through the hole onto the sensor and gives an inverted image. Moving the mug twice as far halves the image"
+      hole: "pinhole"
+      sensor: "sensor"
+      near: "Z = 0.5 m"
+      far: "Z = 1 m"
+      px_near: "on sensor: 600 · 0.1 / 0.5 = 120 px"
+      px_far: "on sensor: 600 · 0.1 / 1 = 60 px"
+      phases:
+        near: "A ray from a point passes through the hole to the sensor, so the picture is inverted. f = 600 px, mug height 0.1 m"
+        away: "Farther mug: the rays meet at a smaller angle"
+        far: "Twice as far means half the size on the sensor"

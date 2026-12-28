@@ -1,0 +1,15 @@
+en:
+  diagrams:
+    robo_wall_robot:
+      alt: "A plastering robot from the side: a vertical mast braced between floor and ceiling, a carriage with a nozzle and a screed blade travels up it, a pump feeds mortar through a hose. On the right is an uneven brick wall. A green laser line sets the plane of the future surface: the blade edge follows it exactly, so the mortar layer varies in thickness while the surface is flat."
+      mast: "mast"
+      pump: "pump"
+      laser: "laser: the plane"
+      wall: "brick"
+      rule1: "blade trims"
+      rule2: "along the laser"
+      thin: "thin"
+      thick: "thick"
+      phases:
+        spread: "The nozzle applies mortar, the blade removes anything past the laser line"
+        done: "The surface is flat, while the layer thickness varies"

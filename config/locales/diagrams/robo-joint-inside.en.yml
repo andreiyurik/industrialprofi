@@ -1,0 +1,19 @@
+en:
+  diagrams:
+    robo_joint_inside:
+      alt: "A robot joint taken apart. The driver board feeds current to the stator windings over three wires. The rotor with magnets spins on a bearing around the stator and drives the sun gear of a planetary gearbox. The carrier turns five times slower and moves the link. An encoder disc on the motor shaft reports the angle back to the driver"
+      motor: "motor"
+      gearbox: "gearbox 5 : 1"
+      stator: "stator"
+      rotor: "rotor"
+      bearing: "bearing"
+      driver: "driver"
+      encoder: "encoder"
+      link: "link"
+      angle: "angle"
+      current: "current"
+      phases:
+        current: "The driver feeds current into the three winding phases in turn"
+        motor: "The stator field pulls the magnets: the rotor spins fast but weakly"
+        gear: "Gearbox: five rotor turns make one link turn, torque grows almost fivefold"
+        angle: "The encoder reports where the shaft really is; the driver corrects the current"

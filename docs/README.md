@@ -68,6 +68,7 @@ Settled — don't re-propose without the listed trigger.
 - [2026-12-24 Incidents pilot](decisions/2026-12-24-incidents-pilot.md) — superseded 2026-12-25. One troubleshooting scenario as a trial.
 - [2026-12-25 Callouts as chapter practice](decisions/2026-12-25-callouts-as-chapter-practice.md) — theory lessons lose their tasks everywhere; practice is separate lessons plus callouts.
 - [2026-12-25 Callouts in every trade](decisions/2026-12-25-callouts-in-every-trade.md) — one callout per profession by one set of principles; storage and repeats wait for real players.
+- [2026-12-28 Two robotics maps](decisions/2026-12-28-two-robotics-maps.md) — humanoids and open source first; industrial robots are a separate later profession.
 
 ## Operations
 

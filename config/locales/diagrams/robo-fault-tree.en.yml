@@ -1,0 +1,21 @@
+en:
+  diagrams:
+    robo_fault_tree:
+      alt: "A fallen humanoid and three branches of checks against the log. Battery: the voltage drops below the threshold and the record stops. Actuator: the measured angle falls behind the command and freezes. Tilt sensor: readings jump although the command did not change."
+      fell: "The robot fell"
+      ask: "What changed in the log just before?"
+      battery:
+        name: "battery"
+        sign: "voltage sagged"
+        limit: "threshold"
+        say: "Battery: voltage dips, then the log ends"
+      motor:
+        name: "actuator"
+        sign: "angle lags the command"
+        legend: "dashed: command"
+        say: "Actuator: the command moves on, the joint stopped"
+      sensor:
+        name: "sensor"
+        sign: "tilt jumps"
+        legend: "dashed: expected"
+        say: "Sensor: jumps the body could not have made"

@@ -1,0 +1,13 @@
+en:
+  diagrams:
+    robo_gait:
+      alt: "A humanoid walking, side view; the floor moves backwards under it. The foot on the floor travels with it and does not slip. The centre of mass is first behind the stance foot, then ahead of it. Below are the support tracks of the right and left legs: most of the step the robot stands on one leg, and for two short parts on both."
+      com: "centre of mass"
+      right: "right"
+      left: "left"
+      cycle: "one cycle: two steps"
+      double_mark: "double support"
+      phases:
+        both: "Double support: a short weight transfer"
+        right: "On the right leg: the centre of mass passes over the foot and moves ahead"
+        left: "On the left leg: the right leg swings forward to catch the fall"

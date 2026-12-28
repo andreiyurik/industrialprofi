@@ -1,0 +1,81 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_ros_graph" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-ros-graph", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 420" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <% [ "M140 92H330", "M392 178V262", "M330 326H150" ].each do |route| %>
+        <path class="rrg-pipe" d="<%= route %>" />
+        <path class="art-dots" d="<%= route %>" />
+      <% end %>
+      <path class="rrg-head" d="M326 83L340 92 326 101ZM383 258L392 272 401 258ZM156 317L142 326 156 335Z" />
+
+      <rect class="rrg-halo rrg-halo--camera rrg-anim" x="12" y="42" width="128" height="100" rx="14" />
+      <rect class="art-ink art-body" x="20" y="60" width="112" height="70" rx="10" />
+      <rect class="art-ink art-body" x="34" y="48" width="34" height="12" rx="3" />
+      <circle class="art-ink art-body" cx="86" cy="95" r="29" />
+      <circle class="rrg-glass" cx="86" cy="95" r="17" />
+      <circle class="rrg-glint" cx="80" cy="89" r="5" />
+      <circle class="rrg-led" cx="36" cy="76" r="4" />
+      <text x="76" y="166" text-anchor="middle"><%= t("camera", scope: scope) %></text>
+
+      <rect class="rrg-halo rrg-halo--detector rrg-anim" x="330" y="34" width="132" height="120" rx="14" />
+      <rect class="art-ink art-body" x="340" y="44" width="112" height="84" rx="8" />
+      <path class="art-ink art-body" d="M380 128L372 144H420L412 128" />
+      <path class="art-ink rrg-screen" d="M348 52H444V120H348Z" />
+      <path class="art-ink art-body" d="M382 72H408V104Q408 108 404 108H386Q382 108 382 104Z" />
+      <path class="art-ink" d="M408 78q13 0 13 11t-13 11" />
+      <path class="rrg-box" d="M372 64H428V114H372Z" />
+      <text x="472" y="166" text-anchor="end"><%= t("detector", scope: scope) %></text>
+
+      <rect class="rrg-halo rrg-halo--planner rrg-anim" x="330" y="272" width="132" height="110" rx="14" />
+      <rect class="art-ink art-body" x="340" y="282" width="112" height="90" rx="8" />
+      <path class="art-ink rrg-screen" d="M348 290H444V364H348Z" />
+      <path class="rrg-obstacle" d="M386 318h22v26h-22Z" />
+      <path class="rrg-way" d="M360 352C362 296 418 292 432 340" />
+      <circle class="robo-pin" cx="360" cy="352" r="5" />
+      <path class="rrg-goal" d="M426 334l12 12M438 334l-12 12" />
+      <text x="472" y="404" text-anchor="end"><%= t("planner", scope: scope) %></text>
+
+      <rect class="rrg-halo rrg-halo--drive rrg-anim" x="12" y="268" width="128" height="114" rx="14" />
+      <path class="art-quiet" d="M20 372H134" />
+      <path class="art-ink art-body" d="M32 362L40 338Q50 330 60 338L68 362Z" />
+      <rect class="art-ink art-body" x="26" y="362" width="48" height="10" rx="2" />
+      <g transform="translate(50 336)">
+        <g class="rrg-shoulder rrg-anim">
+          <rect class="art-ink art-body" x="-7.5" y="-7.5" width="67" height="15" rx="7.5" />
+          <g transform="translate(52 0)"><g class="rrg-elbow rrg-anim">
+            <rect class="art-ink art-body" x="-6.0" y="-6.0" width="52" height="12" rx="6.0" />
+            <path class="robo-jaw" d="M44 -5H52L60 -3M44 5H52L60 3" />
+            <circle class="art-ink art-body" cx="0" cy="0" r="5" /><circle class="robo-pin" cx="0" cy="0" r="1.8" />
+          </g></g>
+          <circle class="art-ink art-body" cx="0" cy="0" r="6" /><circle class="robo-pin" cx="0" cy="0" r="2.1" />
+        </g>
+      </g>
+      <text x="76" y="404" text-anchor="middle"><%= t("drives", scope: scope) %></text>
+
+      <text class="rrg-topic" x="236" y="62" text-anchor="middle">/image</text>
+      <text class="rrg-topic" x="340" y="196" text-anchor="end">/object_pose</text>
+      <text class="rrg-topic" x="240" y="296" text-anchor="middle">/joint_commands</text>
+
+      <g class="rrg-msg rrg-msg--image rrg-anim">
+        <rect class="rrg-packet" x="-22" y="-17" width="44" height="34" rx="4" />
+        <path class="art-ink" d="M-6 -6H6V9H-6ZM6 -2q7 0 7 4t-7 4" />
+      </g>
+      <g class="rrg-msg rrg-msg--pose rrg-anim">
+        <rect class="rrg-packet" x="-48" y="-15" width="96" height="30" rx="4" />
+        <text x="0" y="6" text-anchor="middle">x y z</text>
+      </g>
+      <g class="rrg-msg rrg-msg--joints rrg-anim">
+        <rect class="rrg-packet" x="-48" y="-15" width="96" height="30" rx="4" />
+        <text x="0" y="6" text-anchor="middle">q1 q2 q3</text>
+      </g>
+      <text class="rrg-dim" x="200" y="234" text-anchor="middle"><%= t("node", scope: scope) %></text>
+      <text class="rrg-dim" x="200" y="256" text-anchor="middle"><%= t("topic", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[ image pose joints ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "rrg-say", "rrg-say--#{phase}", "rrg-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

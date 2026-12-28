@@ -1,0 +1,88 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_home_zones" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-home-zones", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 460" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <rect class="rhz-work" x="14" y="14" width="452" height="162" />
+      <rect class="rhz-slow" x="14" y="176" width="452" height="80" />
+      <circle class="rhz-slow" cx="390" cy="96" r="70" />
+      <% [ [ 14, 256, 202, 130 ], [ 216, 256, 130, 130 ], [ 346, 256, 120, 130 ] ].each do |x, y, w, h| %>
+        <svg x="<%= x %>" y="<%= y %>" width="<%= w %>" height="<%= h %>" viewBox="0 0 <%= w %> <%= h %>">
+          <rect class="rhz-no" width="<%= w %>" height="<%= h %>" />
+          <% (-h).step(w, 16) do |offset| %><path class="rhz-hatch" d="M<%= offset %> <%= h %>l<%= h %> -<%= h %>" /><% end %>
+        </svg>
+      <% end %>
+
+      <path class="rhz-wall" d="M14 14H466V386H14Z" />
+      <path class="rhz-wall" d="M196 14V176M14 176H86M146 176H196H276M336 176H466M14 256H76M136 256H250M310 256H376M436 256H466M216 256V386M346 256V386" />
+      <path class="rhz-swing" d="M86 116Q138 124 146 176M76 316Q128 308 136 256M250 316Q302 308 310 256M376 316Q428 308 436 256" />
+
+      <path class="rhz-thing" d="M20 20H190V48H20Z" />
+      <% [ [ 36, 30 ], [ 56, 30 ], [ 36, 40 ], [ 56, 40 ] ].each do |x, y| %><circle class="rhz-detail" cx="<%= x %>" cy="<%= y %>" r="4" /><% end %>
+      <rect class="rhz-detail" x="92" y="25" width="30" height="18" rx="6" />
+      <path class="rhz-detail" d="M107 20V30" />
+      <rect class="rhz-thing" x="150" y="20" width="40" height="40" rx="3" />
+      <path class="rhz-detail" d="M150 40H190M180 26V34" />
+      <rect class="rhz-thing" x="28" y="108" width="52" height="34" rx="4" />
+      <rect class="rhz-thing" x="38" y="92" width="18" height="14" rx="4" />
+      <rect class="rhz-thing" x="52" y="144" width="18" height="14" rx="4" />
+
+      <rect class="rhz-thing" x="420" y="40" width="40" height="112" rx="8" />
+      <path class="rhz-detail" d="M446 46V146M422 58H446M422 134H446" />
+      <ellipse class="rhz-person" cx="426" cy="96" rx="11" ry="22" />
+      <circle class="rhz-person" cx="420" cy="96" r="11" />
+      <path class="rhz-person" d="M416 84L398 86M416 108L398 106" />
+      <rect class="rhz-thing" x="342" y="70" width="36" height="52" rx="5" />
+      <rect class="rhz-thing" x="202" y="44" width="12" height="80" />
+
+      <rect class="rhz-thing" x="34" y="300" width="92" height="80" rx="6" />
+      <rect class="rhz-detail" x="40" y="352" width="36" height="22" rx="5" />
+      <rect class="rhz-detail" x="84" y="352" width="36" height="22" rx="5" />
+      <path class="rhz-detail" d="M34 342H126" />
+      <rect class="rhz-thing" x="132" y="356" width="24" height="24" />
+
+      <rect class="rhz-thing" x="222" y="336" width="72" height="44" rx="14" />
+      <rect class="rhz-detail" x="230" y="343" width="56" height="30" rx="12" />
+      <circle class="rhz-detail" cx="238" cy="358" r="3" />
+      <rect class="rhz-thing" x="316" y="330" width="24" height="12" rx="3" />
+      <ellipse class="rhz-thing" cx="328" cy="357" rx="11" ry="14" />
+
+      <% 0.step(5) do |step| %><path class="rhz-thing" d="M366 <%= 298 + step * 14 %>H446V<%= 312 + step * 14 %>H366Z" /><% end %>
+      <path class="rhz-detail" d="M406 368V312M398 322L406 310L414 322" />
+
+      <path class="rhz-route" d="M84 82L116 140V216H300V128L322 102" />
+
+      <g class="rhz-anim rhz-robot">
+        <g class="rhz-anim rhz-turn">
+          <path class="rhz-limb" d="M-16 -4L-20 16M16 -4L20 16" />
+          <path class="rhz-foot" d="M-9 4V15M9 4V15" />
+          <ellipse class="rhz-body" rx="22" ry="12" />
+          <circle class="rhz-body" cy="1" r="10" />
+          <path class="rhz-visor" d="M-7 6Q0 14 7 6Z" />
+          <circle class="rhz-hand" cx="-20" cy="18" r="4.5" />
+          <circle class="rhz-hand" cx="20" cy="18" r="4.5" />
+        </g>
+      </g>
+
+      <text class="rhz-label" x="100" y="70"><%= t("kitchen", scope: scope) %></text>
+      <text class="rhz-label" x="232" y="40"><%= t("living", scope: scope) %></text>
+      <text class="rhz-label" x="374" y="246"><%= t("hall", scope: scope) %></text>
+      <text class="rhz-label rhz-plate" x="132" y="290"><%= t("bedroom", scope: scope) %></text>
+      <text class="rhz-label rhz-plate" x="228" y="326"><%= t("bathroom", scope: scope) %></text>
+      <text class="rhz-label rhz-plate" x="376" y="288"><%= t("stairs", scope: scope) %></text>
+
+      <rect class="rhz-work rhz-key" x="14" y="402" width="28" height="20" />
+      <text x="50" y="418"><%= t("work", scope: scope) %></text>
+      <rect class="rhz-slow rhz-key" x="14" y="432" width="28" height="20" />
+      <text x="50" y="448"><%= t("slow", scope: scope) %></text>
+      <rect class="rhz-no rhz-key" x="246" y="402" width="28" height="20" />
+      <path class="rhz-hatch" d="M248 422l20 -20M258 422l16 -16M246 414l12 -12" />
+      <text x="282" y="418"><%= t("forbidden", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[kitchen hall person back].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "rhz-say", "rhz-say--#{phase}", "rhz-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

@@ -1,0 +1,26 @@
+en:
+  diagrams:
+    robo_gearboxes:
+      alt: "Three gearboxes in motion. Planetary: the sun gear drives three planets inside a fixed ring, the carrier turns five times slower the same way. Cycloidal: an eccentric rolls a lobed disc around ten pins, the output is nine times slower and reversed. Strain wave: an elliptical generator sends a wave round a 30-tooth flexible gear inside a 32-tooth rigid one, output fifteen times slower and reversed"
+      planetary:
+        name: "Planetary"
+        ratio: "5 : 1"
+        input: "in: sun gear"
+        output: "out: carrier"
+        trait: "easy to backdrive,"
+        more: "but has backlash"
+      cycloid:
+        name: "Cycloidal"
+        ratio: "9 : 1"
+        input: "in: eccentric"
+        output: "out: pins"
+        trait: "takes shocks:"
+        more: "many lobes engaged"
+      wave:
+        name: "Strain wave"
+        ratio: "15 : 1"
+        input: "in: ellipse"
+        output: "out: flexspline"
+        trait: "almost no backlash,"
+        more: "but the ring tires"
+      note: "Same fast input everywhere. Outputs are 5, 9 and 15 times slower"

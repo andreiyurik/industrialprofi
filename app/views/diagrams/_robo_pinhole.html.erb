@@ -1,0 +1,37 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_pinhole" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-pinhole", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 284" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-far" d="M8 116H472" />
+      <path class="art-ink art-body" d="M140 52H24Q14 52 14 62V170Q14 180 24 180H140V122H134V172H22V60H134V110H140Z" />
+      <path class="art-ink art-body" d="M58 52V40H96V52" />
+      <rect class="rph-sensor" x="30" y="70" width="8" height="92" rx="2" />
+      <g transform="translate(420 116)"><path class="rph-ghost-handle" d="M26 -28q28 0 28 26t-28 26" /><rect class="rph-ghost" x="-26" y="-50" width="52" height="100" rx="6" /></g>
+      <path class="rph-ghost" d="M140 116L420 66M140 116L420 166" />
+      <g transform="translate(46 116)"><g class="rph-img rph-anim"><path class="rph-image-handle" d="M26 -28q28 0 28 26t-28 26" /><rect class="rph-image" x="-26" y="-50" width="52" height="100" rx="6" /></g></g>
+      <g transform="translate(280 116)"><g class="rph-mug rph-anim"><path class="rph-object-handle" d="M26 -28q28 0 28 26t-28 26" /><rect class="rph-object" x="-26" y="-50" width="52" height="100" rx="6" /><circle class="rph-point" cx="0" cy="-50" r="6" /></g></g>
+      <g transform="translate(140 116)">
+        <path class="rph-ray rph-ray--ou rph-anim" d="M0 0H100" />
+        <path class="rph-ray rph-ray--od rph-anim" d="M0 0H100" />
+        <path class="rph-ray rph-ray--iu rph-anim" d="M0 0H100" />
+        <path class="rph-ray rph-ray--id rph-anim" d="M0 0H100" />
+      </g>
+      <circle class="rph-hole" cx="140" cy="116" r="4" />
+      <text x="140" y="30" text-anchor="middle"><%= t("hole", scope: scope) %></text>
+      <path class="art-quiet" d="M140 38V104" />
+      <text class="rph-dim" x="14" y="28"><%= t("sensor", scope: scope) %></text>
+      <path class="art-quiet" d="M34 36V68" />
+      <path class="art-quiet" d="M140 214H420M140 207V221M280 207V221M420 207V221" />
+      <text x="280" y="240" text-anchor="middle"><%= t("near", scope: scope) %></text>
+      <text x="420" y="240" text-anchor="middle"><%= t("far", scope: scope) %></text>
+      <text class="rph-near rph-anim rph-big" x="14" y="272"><%= t("px_near", scope: scope) %></text>
+      <text class="rph-far rph-anim rph-big" x="14" y="272"><%= t("px_far", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[ near away far ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "rph-say", "rph-say--#{phase}", "rph-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

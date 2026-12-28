@@ -1,0 +1,16 @@
+en:
+  diagrams:
+    robo_friction_grip:
+      alt: "A two-finger gripper holds a mug. Squeeze presses the fingers, friction holds against the weight. When the squeeze drops, friction is not enough and the mug slips"
+      squeeze: "squeeze"
+      five: "5 N"
+      two: "2 N"
+      three: "3 N"
+      friction_1: "friction"
+      friction_2: "holds up to"
+      weight: "weight"
+      given: "mug 0.3 kg, friction coefficient μ = 0.5"
+      phases:
+        hold: "Two fingers at 5 N: friction can hold 2 × 0.5 × 5 = 5 N, enough for a 3 N weight"
+        weak: "Squeeze drops to 2 N: friction holds at most 2 N, the weight is 3 N"
+        fallen: "The mug slipped: squeeze harder or use pads with a higher μ"

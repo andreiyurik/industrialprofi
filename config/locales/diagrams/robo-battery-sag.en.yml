@@ -1,0 +1,19 @@
+en:
+  diagrams:
+    robo_battery_sag:
+      alt: "A battery feeds both the leg motor and the controller board. During a step the motor draws a large current, the battery voltage sags below the threshold and the controller reboots. Once the surge passes the voltage recovers"
+      battery: "battery"
+      motor: "leg motor"
+      controller: "controller"
+      voltage: "battery voltage"
+      threshold: "reset level"
+      normal: "normal"
+      sag: "sag"
+      time: "time →"
+      current: "current"
+      surge: "surge of a step"
+      phases:
+        calm: "Standing: little current, enough voltage for everyone"
+        step: "A step: the motor suddenly draws a large current"
+        reset: "Voltage sagged below the threshold — the controller rebooted"
+        back: "Current fell and voltage returned, but the program has started over"

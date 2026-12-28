@@ -1,0 +1,12 @@
+en:
+  diagrams:
+    robo_ptp_lin:
+      alt: "A two-link arm moves from A to B in two ways: in joint space the gripper draws an arc, in linear mode it follows a straight segment"
+      joints: "by joints"
+      straight: "straight line"
+      phases:
+        start: "Task: move the gripper from A to B"
+        joints: "By joints: each motor turns from its start angle to its end angle and the gripper draws an arc"
+        back: "Back to A"
+        straight: "Straight line: the angles are recalculated at every intermediate point"
+        both: "Same start and end, different path: check obstacles along the whole way"

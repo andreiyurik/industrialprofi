@@ -1,0 +1,19 @@
+en:
+  diagrams:
+    robo_sim_to_real:
+      alt: "Six variants of the simulator with the same humanoid: a sloped floor, slippery ice, a heavy backpack, a push, delayed commands, a bumpy floor. All of them train one policy, a program that picks motor commands from sensor readings. Then the same policy drives a real robot on a safety gantry."
+      sim: "In simulation: many different worlds"
+      worlds:
+        slope: "slope"
+        ice: "slippery"
+        heavy: "heavier"
+        push: "push"
+        delay: "delay"
+        bumps: "bumpy"
+      policy: "one policy"
+      same: "sensors → motors"
+      real: "On hardware"
+      tether: "safety line"
+      phases:
+        train: "Training: the world changes, the policy learns to cope with all of them"
+        deploy: "To the policy a real robot is just one more world"

@@ -1,0 +1,104 @@
+.diagram.diagram-robo-balance {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 34rem; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .rbl-dim { fill: var(--color-subtle-dark); font-size: 17px; }
+  .rbl-num { font-size: 17px; font-weight: 700; }
+  .rbl-value { font-size: 26px; font-weight: 700; }
+  .rbl-v0 { fill: var(--color-positive); }
+  .rbl-v2, .rbl-v3 { fill: var(--color-negative); }
+
+  .rob-edge, .rob-limb { fill: none; stroke-linecap: round; }
+  .rob-edge { stroke: var(--color-ink); }
+  .rob-limb { stroke: var(--color-subtle-light); }
+  .rob-part { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rob-joint { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rob-visor { fill: var(--color-link); }
+
+  .rbl-back, .rbl-far-foot { opacity: 0.4; }
+  .rbl-far-foot { fill: var(--color-subtle-light); stroke: var(--color-ink); }
+  .rbl-pack { fill: var(--color-subtle); stroke: var(--color-ink); }
+  .rbl-com { fill: var(--color-bg); stroke: var(--color-negative); stroke-width: 3; }
+  .rbl-com-cross { stroke: var(--color-negative); stroke-width: 2; }
+  .rbl-line { stroke: var(--color-negative); stroke-dasharray: 7 5; stroke-width: 2.5; }
+  .rbl-bob { fill: var(--color-negative); }
+  .rbl-base { stroke: var(--color-link); stroke-linecap: round; stroke-width: 6; }
+  .rbl-ok { fill: var(--color-positive); opacity: 0.55; }
+  .rbl-warn { fill: oklch(var(--lch-hivis)); }
+  .rbl-bad { fill: var(--color-negative); opacity: 0.65; }
+
+  .rbl-lean { rotate: 6.76deg; transform-origin: 170px 330px; }
+  .rbl-plumb { translate: 23px 0; }
+  .rbl-mark { translate: 88.8px 0; }
+  .rbl-v0, .rbl-v2, .rbl-v3, .rbl-say:not(.rbl-say--limit) { visibility: hidden; }
+
+  .rbl-anim { animation: var(--lap) linear infinite; }
+  .rbl-lean { animation-name: rbl-lean; }
+  .rbl-plumb { animation-name: rbl-plumb; }
+  .rbl-mark { animation-name: rbl-mark; }
+  .rbl-v0, .rbl-say--stand { animation-name: rbl-w0; }
+  .rbl-v1, .rbl-say--limit { animation-name: rbl-w1; }
+  .rbl-v2, .rbl-say--edge { animation-name: rbl-w2; }
+  .rbl-v3, .rbl-say--fall { animation-name: rbl-w3; }
+}
+
+@keyframes rbl-lean {
+  0% { rotate: 1.75deg; }
+  20% { rotate: 1.75deg; }
+  32% { rotate: 6.76deg; }
+  50% { rotate: 6.76deg; }
+  58% { rotate: 11.54deg; }
+  68% { rotate: 11.54deg; }
+  82% { rotate: 15.00deg; }
+  94% { rotate: 15.00deg; }
+  100% { rotate: 1.75deg; }
+}
+
+@keyframes rbl-plumb {
+  0% { translate: 6px 0; }
+  20% { translate: 6px 0; }
+  32% { translate: 23px 0; }
+  50% { translate: 23px 0; }
+  58% { translate: 39.1px 0; }
+  68% { translate: 39.1px 0; }
+  82% { translate: 50.6px 0; }
+  94% { translate: 50.6px 0; }
+  100% { translate: 6px 0; }
+}
+
+@keyframes rbl-mark {
+  0% { translate: 0px 0; }
+  20% { translate: 0px 0; }
+  32% { translate: 88.8px 0; }
+  50% { translate: 88.8px 0; }
+  58% { translate: 172.8px 0; }
+  68% { translate: 172.8px 0; }
+  82% { translate: 232.8px 0; }
+  94% { translate: 232.8px 0; }
+  100% { translate: 0px 0; }
+}
+
+@keyframes rbl-w0 {
+  0%, 27.99% { visibility: visible; }
+  28%, 96.99% { visibility: hidden; }
+  97%, 100% { visibility: visible; }
+}
+
+@keyframes rbl-w1 {
+  0%, 27.99% { visibility: hidden; }
+  28%, 54.99% { visibility: visible; }
+  55%, 100% { visibility: hidden; }
+}
+
+@keyframes rbl-w2 {
+  0%, 54.99% { visibility: hidden; }
+  55%, 73.99% { visibility: visible; }
+  74%, 100% { visibility: hidden; }
+}
+
+@keyframes rbl-w3 {
+  0%, 73.99% { visibility: hidden; }
+  74%, 96.99% { visibility: visible; }
+  97%, 100% { visibility: hidden; }
+}

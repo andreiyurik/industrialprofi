@@ -1,0 +1,14 @@
+en:
+  diagrams:
+    robo_ros_graph:
+      alt: "Four nodes of a robot program: camera, object detector, planner and drives. The image, the object position and joint commands travel between them over topics"
+      camera: "camera"
+      detector: "object detector"
+      planner: "planner"
+      drives: "drives"
+      node: "node: a program,"
+      topic: "topic: a channel"
+      phases:
+        image: "The camera node publishes a frame to a topic without knowing who reads it"
+        pose: "The detector reads the frame and publishes where the object is"
+        joints: "The planner builds a path and sends joint angles to the drives"

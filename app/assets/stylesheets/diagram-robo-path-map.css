@@ -1,0 +1,59 @@
+.diagram.diagram-robo-path-map {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .rpm-name { font-size: 17px; font-weight: 700; }
+  .rpm-about { fill: var(--color-subtle-dark); font-size: 16px; }
+  .rpm-no { fill: var(--color-subtle-dark); font-size: 14px; font-weight: 700; }
+
+  .rob-edge, .rob-limb { fill: none; stroke-linecap: round; }
+  .rob-edge { stroke: var(--color-ink); }
+  .rob-limb { stroke: var(--color-subtle-light); }
+  .rob-part { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rob-joint { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rob-visor { fill: var(--color-link); }
+
+  .rpm-back { opacity: 0.45; }
+  .rpm-under { stroke: var(--color-link); stroke-linecap: round; stroke-width: 6; }
+  .rpm-road { fill: none; stroke: var(--color-link); stroke-dasharray: 0.1 9; stroke-linecap: round; stroke-width: 4; }
+  .rpm-card { fill: var(--color-bg); stroke: var(--color-subtle-dark); }
+  .rpm-now { fill: none; stroke: var(--color-link); stroke-width: 4; }
+  .rpm-i { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 1.5; }
+  .rpm-s { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+  .rpm-axis { stroke: var(--color-link); }
+  .rpm-fill { fill: var(--color-link); }
+  .rpm-wrench { stroke: var(--color-ink); stroke-linecap: round; stroke-width: 6; }
+  .rpm-wrench-head { fill: var(--color-ink); }
+
+  .rpm-now:not(.rpm-now--10), .rpm-under:not(.rpm-p5) { visibility: hidden; }
+  .rpm-anim { animation: var(--lap) linear infinite; }
+  .rpm-now { animation-name: rpm-now; }
+  .rpm-under { animation-name: rpm-under; }
+
+  .rpm-now--1 { --delay: -12s; }
+  .rpm-now--2 { --delay: -10.8s; }
+  .rpm-now--3 { --delay: -9.6s; }
+  .rpm-now--4 { --delay: -8.4s; }
+  .rpm-now--5 { --delay: -7.2s; }
+  .rpm-now--6 { --delay: -6s; }
+  .rpm-now--7 { --delay: -4.8s; }
+  .rpm-now--8 { --delay: -3.6s; }
+  .rpm-now--9 { --delay: -2.4s; }
+  .rpm-now--10 { --delay: -1.2s; }
+  .rpm-p1 { --delay: -12s; }
+  .rpm-p2 { --delay: -9.6s; }
+  .rpm-p3 { --delay: -7.2s; }
+  .rpm-p4 { --delay: -4.8s; }
+  .rpm-p5 { --delay: -2.4s; }
+}
+
+@keyframes rpm-now {
+  0%, 9.99% { visibility: visible; }
+  10%, 100% { visibility: hidden; }
+}
+
+@keyframes rpm-under {
+  0%, 19.99% { visibility: visible; }
+  20%, 100% { visibility: hidden; }
+}

@@ -1,0 +1,101 @@
+.diagram.diagram-robo-battery-sag {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 34rem; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .rbs-name { font-size: 18px; font-weight: 700; }
+  .rbs-dim { fill: var(--color-subtle-dark); font-size: 16px; }
+  .rbs-bad-text { fill: var(--color-negative); font-size: 17px; font-weight: 700; }
+  .rbs-blue-text { fill: var(--color-link); font-size: 17px; font-weight: 700; }
+
+  .rob-edge, .rob-limb { fill: none; stroke-linecap: round; }
+  .rob-edge { stroke: var(--color-ink); }
+  .rob-limb { stroke: var(--color-subtle-light); }
+  .rob-part { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rob-joint { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rob-visor { fill: var(--color-link); }
+
+  .rbs-wire { fill: none; stroke-width: 5; }
+  .rbs-wire--plus { stroke: var(--color-negative); }
+  .rbs-wire--minus { stroke: var(--color-ink); }
+  .rbs-node { fill: var(--color-ink); }
+  .rbs-current { animation: rbs-march 0.7s linear infinite; fill: none; stroke: var(--color-link); stroke-dasharray: 0.1 28; stroke-linecap: round; stroke-width: 7; }
+  .rbs-current--big { stroke-dasharray: 0.1 14; stroke-width: 13; }
+  .rbs-cell { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 2; }
+  .rbs-pouch { fill: var(--color-subtle-light); stroke: var(--color-ink); }
+  .rbs-tab { stroke: var(--color-ink); stroke-width: 8; }
+  .rbs-plug { fill: oklch(var(--lch-hivis)); stroke: var(--color-ink); }
+  .rbs-balance, .rbs-chip { fill: var(--color-ink); }
+  .rbs-esc, .rbs-motor { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 2; }
+  .rbs-hub { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 2; }
+  .rbs-pcb { fill: var(--color-subtle-light); stroke: var(--color-positive); stroke-width: 3; }
+  .rbs-led { fill: var(--color-positive); stroke: var(--color-ink); }
+  .rbs-led--off { fill: var(--color-negative); }
+  .rbs-cross { stroke: var(--color-negative); stroke-linecap: round; stroke-width: 6; }
+  .rbs-threshold { stroke: var(--color-negative); stroke-dasharray: 8 6; stroke-width: 2; }
+  .rbs-trace { fill: none; stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 4; }
+  .rbs-amps { fill: none; stroke: var(--color-link); stroke-linejoin: round; stroke-width: 4; }
+  .rbs-ghost { fill: none; stroke: var(--color-subtle); stroke-width: 2; }
+
+  .rbs-step { rotate: -14deg; transform-origin: 372px 72px; }
+  .rbs-reveal { transform-origin: 44px 0; }
+  .rbs-say:not(.rbs-say--reset) { visibility: hidden; }
+
+  .rbs-anim { animation: var(--lap) linear infinite; }
+  .rbs-step { animation-name: rbs-step; }
+  .rbs-reveal { animation-name: rbs-reveal; }
+  .rbs-surge { animation-name: rbs-surge; }
+  .rbs-led--off, .rbs-cross { animation-name: rbs-off; }
+  .rbs-say--calm { animation-name: rbs-calm; }
+  .rbs-say--step { animation-name: rbs-stepsay; }
+  .rbs-say--reset { animation-name: rbs-resetsay; }
+  .rbs-say--back { animation-name: rbs-backsay; }
+}
+
+@keyframes rbs-march { to { stroke-dashoffset: -28.2; } }
+
+@keyframes rbs-reveal {
+  0% { scale: 0 1; }
+  80%, 98% { scale: 1 1; }
+  100% { scale: 0 1; }
+}
+
+@keyframes rbs-step {
+  0%, 24% { rotate: 14deg; }
+  32%, 46.4% { rotate: -14deg; }
+  96%, 100% { rotate: 14deg; }
+}
+
+@keyframes rbs-surge {
+  0%, 23.99% { visibility: hidden; }
+  24%, 36.79% { visibility: visible; }
+  36.8%, 100% { visibility: hidden; }
+}
+
+@keyframes rbs-off {
+  0%, 27.19% { visibility: hidden; }
+  27.2%, 46.39% { visibility: visible; }
+  46.4%, 100% { visibility: hidden; }
+}
+
+@keyframes rbs-calm {
+  0%, 23.99% { visibility: visible; }
+  24%, 100% { visibility: hidden; }
+}
+
+@keyframes rbs-stepsay {
+  0%, 23.99% { visibility: hidden; }
+  24%, 28.79% { visibility: visible; }
+  28.8%, 100% { visibility: hidden; }
+}
+
+@keyframes rbs-resetsay {
+  0%, 28.79% { visibility: hidden; }
+  28.8%, 46.39% { visibility: visible; }
+  46.4%, 100% { visibility: hidden; }
+}
+
+@keyframes rbs-backsay {
+  0%, 46.39% { visibility: hidden; }
+  46.4%, 100% { visibility: visible; }
+}

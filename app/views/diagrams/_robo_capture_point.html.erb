@@ -1,0 +1,76 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_capture_point" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-capture-point", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 520" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="rcp-floor" d="M16 440H464" />
+      <g transform="translate(-50 0)">
+      <path class="rcp-support" d="M140 444H221" />
+
+      <g class="rcp-anim rcp-tip">
+        <path class="rcp-far" d="M146 424H180L212 432Q218 440 210 440H146Z" />
+        <g class="rcp-anim rcp-sway">
+          <path class="rcp-far" d="M172 330L164 420H178L190 332Z M166 220L172 326H192L190 220Z" />
+          <path class="rcp-body" d="M150 108Q156 92 182 92Q206 94 206 116L196 206H160Z" />
+          <path class="rcp-far" d="M150 118H136Q130 120 130 128V182Q130 190 138 190H156Z" />
+          <path class="rcp-body" d="M158 204H200L196 240Q180 250 162 240Z" />
+          <path class="rcp-body" d="M167 232Q180 220 193 232L188 326Q180 336 172 326Z" />
+          <path class="rcp-body" d="M170 328Q180 320 190 328L177 420H163Z" />
+          <circle class="rcp-joint" cx="180" cy="328" r="8" />
+          <circle class="rcp-joint" cx="179" cy="232" r="9" />
+          <path class="rcp-body" d="M172 80H188V94H172Z" />
+          <rect class="rcp-body" x="156" y="34" width="50" height="48" rx="19" />
+          <path class="rcp-visor" d="M188 46H206Q210 56 204 64H188Q182 55 188 46Z" />
+          <path class="rcp-body" d="M170 114H188L190 170H176Z M176 168H190L204 224H192Z" />
+          <circle class="rcp-joint" cx="179" cy="117" r="10" />
+          <circle class="rcp-joint" cx="183" cy="169" r="6" />
+          <circle class="rcp-body" cx="200" cy="230" r="9" />
+          <circle class="rcp-com" cx="178" cy="212" r="9" />
+          <path class="rcp-plumb" d="M178 222V408" />
+          <path class="art-quiet" d="M190 212H208" />
+          <text class="rcp-dim" x="214" y="218"><%= t("com", scope: scope) %></text>
+        </g>
+        <path class="rcp-body" d="M144 418H178L214 428Q224 440 214 440H141Z" />
+        <circle class="rcp-joint" cx="170" cy="422" r="8" />
+      </g>
+
+      <g class="rcp-anim rcp-push">
+        <path class="rcp-arrow" d="M58 142H118M104 128L120 142L104 156" />
+        <text class="rcp-anim rcp-force rcp-force--small" x="72" y="120"><%= t("small_push", scope: scope) %></text>
+        <text class="rcp-anim rcp-force rcp-force--big" x="72" y="120"><%= t("big_push", scope: scope) %></text>
+      </g>
+
+      <g class="rcp-anim rcp-ghost">
+        <path class="rcp-ghostfoot" d="M256 418H290L318 428Q326 440 318 440H254Z" />
+      </g>
+
+      <g class="rcp-anim rcp-point rcp-point--small">
+        <path class="rcp-diamond" d="M199 428L211 440L199 452L187 440Z" />
+      </g>
+      <g class="rcp-anim rcp-point--big">
+        <path class="rcp-diamond rcp-diamond--big" d="M282 428L294 440L282 452L270 440Z" />
+      </g>
+
+      <text class="rcp-dim" x="180" y="478" text-anchor="middle"><%= t("foot", scope: scope) %></text>
+      <path class="art-quiet" d="M140 450V458H221V450" />
+      <text x="246" y="503" class="rcp-anim rcp-label rcp-label--small" text-anchor="middle"><%= t("inside", scope: scope) %></text>
+      <text x="340" y="478" class="rcp-anim rcp-label rcp-label--big" text-anchor="middle"><%= t("beyond", scope: scope) %></text>
+
+      </g>
+
+      <text class="rcp-strong" x="268" y="44"><%= t("formula", scope: scope) %></text>
+      <text class="rcp-dim" x="268" y="70"><%= t("x", scope: scope) %></text>
+      <text class="rcp-dim" x="268" y="92"><%= t("v", scope: scope) %></text>
+      <text class="rcp-dim" x="268" y="114"><%= t("omega", scope: scope) %></text>
+      <text x="268" y="152" class="rcp-anim rcp-calc rcp-calc--small"><%= t("calc_small", scope: scope) %></text>
+      <text x="268" y="176" class="rcp-anim rcp-calc rcp-calc--small rcp-strong"><%= t("calc_small_result", scope: scope) %></text>
+      <text x="268" y="152" class="rcp-anim rcp-calc rcp-calc--big"><%= t("calc_big", scope: scope) %></text>
+      <text x="268" y="176" class="rcp-anim rcp-calc rcp-calc--big rcp-alarm"><%= t("calc_big_result", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[rest small big].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "rcp-say", "rcp-say--#{phase}", "rcp-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

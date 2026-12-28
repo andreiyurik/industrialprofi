@@ -1,0 +1,25 @@
+en:
+  diagrams:
+    robo_three_ways:
+      alt: "Three ways to teach a robot to put a mug on a coaster: a step-by-step program, a human demonstrating the motion, and reinforcement learning where a successful attempt is rewarded"
+      titles:
+        program: "1. Program"
+        demo: "2. Demonstration"
+        reward: "3. Reinforcement"
+      code:
+        l1: "grab the mug"
+        l2: "lift"
+        l3: "carry"
+        l4: "put down"
+      record: "recorded motion"
+      tries:
+        head: "attempt and reward"
+        t1: "missed"
+        s1: "0"
+        t2: "dropped"
+        s2: "0"
+        t3: "on target"
+        s3: "+1"
+      phases:
+        move: "Same task, but the human gives different things: steps, a hand-guided motion or just a score"
+        done: "Reinforcement needs many attempts, usually in a simulator"

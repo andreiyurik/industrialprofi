@@ -1,0 +1,12 @@
+en:
+  diagrams:
+    robo_two_elbows:
+      alt: "A two-link arm on a table reaches the same point in two ways: elbow up and elbow down"
+      point: "one point"
+      up: "elbow up"
+      down: "elbow down"
+      phases:
+        up: "Elbow up: shoulder raised 56°, elbow bent 80° downwards"
+        through: "To reach the second solution the arm straightens and overshoots the point"
+        down: "Elbow down: shoulder 16° below level, elbow bent 80° upwards. Same gripper position"
+        back: "One point, two sets of angles. The program has to choose"

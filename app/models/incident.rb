@@ -306,7 +306,33 @@ class Incident
       answer: "shutter",
       evidence: %w[safe],
       expert_route: %w[window settings safe],
-      further_lessons: %w[06-fv-zatvor-i-rolling-shutter 02-fv-pravilo-180-i-nd])
+      further_lessons: %w[06-fv-zatvor-i-rolling-shutter 02-fv-pravilo-180-i-nd]),
+    new("robot-padaet",
+      scene: scene(drawing: "humanoid"),
+      icon: "cpu",
+      mode: "together",
+      lesson: "robo-zhurnal-i-diagnostika",
+      deadline: 45,
+      checks: [
+        check("rest", 2, place: "battery"),
+        check("log", 5, place: "laptop", options: %w[flat small deep], expected: "deep"),
+        check("morning", 10, place: "spare", options: %w[falls walks], expected: "walks"),
+        check("rollback", 20, place: "laptop"),
+        check("imu", 10, place: "imu"),
+        check("knee", 15, place: "knee"),
+        check("cutoff", 2, place: "laptop", dangerous: true)
+      ],
+      diagnoses: [
+        diagnosis("program", lesson: "robo-gumanoid-stoit-praktika", proofs: %w[morning rollback]),
+        diagnosis("charge", proofs: %w[rest]),
+        diagnosis("imu_fault", lesson: "robo-datchiki-enkoder-imu-sila", proofs: %w[imu morning]),
+        diagnosis("knee_drive", lesson: "robo-privod-iznutri", proofs: %w[knee morning]),
+        diagnosis("sag")
+      ],
+      answer: "sag",
+      evidence: %w[log morning],
+      expert_route: %w[rest log morning],
+      further_lessons: %w[robo-litievaya-batareya robo-nayti-neispravnost-praktika])
   ].freeze
 
   def self.all = ALL
