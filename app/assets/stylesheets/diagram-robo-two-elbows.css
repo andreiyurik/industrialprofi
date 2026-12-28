@@ -1,0 +1,80 @@
+.diagram.diagram-robo-two-elbows {
+  --lap: 10s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 17px; }
+  .rte-dim { fill: var(--color-subtle-dark); }
+  .robo-pin { fill: var(--color-ink); }
+  .robo-jaw { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-linejoin: round; stroke-width: 4; }
+
+  .robo-ghost { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 5 5; stroke-width: 1.25; opacity: 0.75; }
+  [class*="rte-g"] .robo-jaw { opacity: 0.35; stroke-width: 2; }
+  .rte-gup-shoulder { rotate: -56.18deg; }
+  .rte-gup-elbow { rotate: 79.71deg; }
+  .rte-gdown-shoulder { rotate: 16.18deg; }
+  .rte-gdown-elbow { rotate: -79.71deg; }
+  .rte-shoulder { rotate: -56.18deg; }
+  .rte-elbow { rotate: 79.71deg; }
+  .rte-target { fill: none; stroke: var(--color-link); stroke-width: 2.5; }
+  .rte-core { fill: var(--color-link); }
+  .rte-say:not(.rte-say--up) { visibility: hidden; }
+
+  .rte-anim, .rte-shoulder, .rte-elbow { animation: var(--lap) ease-in-out infinite; }
+  .rte-anim { animation-timing-function: linear; }
+  .rte-shoulder { animation-name: rte-shoulder; }
+  .rte-elbow { animation-name: rte-elbow; }
+  .rte-say--up { animation-name: rte-say-up; }
+  .rte-say--through { animation-name: rte-say-through; }
+  .rte-say--down { animation-name: rte-say-down; }
+  .rte-say--back { animation-name: rte-say-back; }
+}
+
+@keyframes rte-shoulder {
+  0.00% { rotate: -56.18deg; }
+  28.00% { rotate: -56.18deg; }
+  46.00% { rotate: 16.18deg; }
+  76.00% { rotate: 16.18deg; }
+  94.00% { rotate: -56.18deg; }
+  100.00% { rotate: -56.18deg; }
+}
+@keyframes rte-elbow {
+  0.00% { rotate: 79.71deg; }
+  28.00% { rotate: 79.71deg; }
+  46.00% { rotate: -79.71deg; }
+  76.00% { rotate: -79.71deg; }
+  94.00% { rotate: 79.71deg; }
+  100.00% { rotate: 79.71deg; }
+}
+@keyframes rte-say-up {
+  0.00% { visibility: visible; }
+  27.99% { visibility: visible; }
+  28.00% { visibility: hidden; }
+  93.99% { visibility: hidden; }
+  94.00% { visibility: visible; }
+  100.00% { visibility: visible; }
+}
+@keyframes rte-say-through {
+  0.00% { visibility: hidden; }
+  27.99% { visibility: hidden; }
+  28.00% { visibility: visible; }
+  45.99% { visibility: visible; }
+  46.00% { visibility: hidden; }
+  100.00% { visibility: hidden; }
+}
+@keyframes rte-say-down {
+  0.00% { visibility: hidden; }
+  45.99% { visibility: hidden; }
+  46.00% { visibility: visible; }
+  75.99% { visibility: visible; }
+  76.00% { visibility: hidden; }
+  100.00% { visibility: hidden; }
+}
+@keyframes rte-say-back {
+  0.00% { visibility: hidden; }
+  75.99% { visibility: hidden; }
+  76.00% { visibility: visible; }
+  93.99% { visibility: visible; }
+  94.00% { visibility: hidden; }
+  100.00% { visibility: hidden; }
+}

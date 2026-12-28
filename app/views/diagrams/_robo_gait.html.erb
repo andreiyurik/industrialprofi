@@ -1,0 +1,69 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_gait" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-gait", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 420" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="rgt-floor" d="M20 300H460" />
+      <svg x="20" y="300" width="440" height="18" viewBox="0 0 440 18">
+        <g class="rgt-anim rgt-ground">
+          <% 0.step(560, 40) do |x| %><path class="rgt-tick" d="M<%= x + 10 %> 4l-8 10" /><% end %>
+        </g>
+      </svg>
+
+      <g class="rgt-anim rgt-bob"><g class="rgt-anim rgt-arm-far">
+        <path class="rgt-far" d="M-7 -4H7L6 38H-6Z M-5 38H5L14 70H6Z" />
+        <circle class="rgt-far" cx="10" cy="72" r="6" />
+      </g></g>
+
+      <% %w[far near].each do |side| %>
+        <g class="rgt-anim rgt-<%= side %>-thigh"><path class="rgt-<%= side %>" d="M-13 -2Q0 -14 13 -2L9 68Q0 74 -9 68Z" /></g>
+        <g class="rgt-anim rgt-<%= side %>-shin">
+          <path class="rgt-<%= side %>" d="M-9 0Q0 -6 9 0L6 68H-6Z" />
+          <circle class="rgt-joint" r="6" />
+        </g>
+        <g class="rgt-anim rgt-<%= side %>-foot">
+          <path class="rgt-<%= side %>" d="M-14 -5H9L28 2Q33 10 26 10H-16Z" />
+          <circle class="rgt-joint" r="4.5" />
+          <path class="rgt-anim rgt-sole rgt-sole--<%= side %>" d="M-14 10H28" />
+        </g>
+      <% end %>
+
+      <g class="rgt-anim rgt-bob">
+        <path class="rgt-near" d="M220 90Q222 80 236 80H252Q264 82 262 98L256 140H226Z" />
+        <path class="rgt-far" d="M220 94H212Q208 96 208 102V132Q208 138 214 138H224Z" />
+        <path class="rgt-near" d="M224 140H258L254 168Q240 174 228 168Z" />
+        <circle class="rgt-joint" cx="240" cy="160" r="7" />
+        <path class="rgt-near" d="M236 72H248V80H236Z" />
+        <rect class="rgt-near" x="222" y="34" width="40" height="38" rx="15" />
+        <path class="rgt-visor" d="M246 44H262Q264 52 260 58H246Q241 51 246 44Z" />
+        <g class="rgt-anim rgt-arm-near">
+          <path class="rgt-near" d="M-8 -4H8L6 38H-6Z M-6 38H6L15 70H6Z" />
+          <circle class="rgt-near" cx="11" cy="73" r="6.5" />
+          <circle class="rgt-joint" r="6" />
+          <circle class="rgt-joint" cy="38" r="4" />
+        </g>
+        <path class="rgt-plumb" d="M240 148V<%= 300 %>" />
+        <circle class="rgt-com" cx="240" cy="148" r="8" />
+      </g>
+      <text x="326" y="152"><%= t("com", scope: scope) %></text>
+      <path class="art-quiet" d="M252 148H320" />
+
+      <text x="8" y="354"><%= t("right", scope: scope) %></text>
+      <text x="8" y="384"><%= t("left", scope: scope) %></text>
+      <rect class="rgt-double" x="110" y="336" width="32" height="56" />
+      <rect class="rgt-double" x="270" y="336" width="32" height="56" />
+      <rect class="rgt-bar--near" x="110" y="340" width="192" height="18" rx="3" />
+      <rect class="rgt-bar--far" x="270" y="370" width="160" height="18" rx="3" />
+      <rect class="rgt-bar--far" x="110" y="370" width="32" height="18" rx="3" />
+      <g transform="translate(110 0)"><path class="rgt-anim rgt-cursor" d="M0 332V396" /></g>
+      <text class="rgt-dim" x="8" y="414"><%= t("cycle", scope: scope) %></text>
+      <text class="rgt-dim" x="472" y="414" text-anchor="end"><%= t("double_mark", scope: scope) %></text>
+      <rect class="rgt-double" x="322" y="402" width="14" height="14" />
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[both right left].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "rgt-say", "rgt-say--#{phase}", "rgt-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

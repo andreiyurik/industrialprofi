@@ -1,0 +1,73 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_balance" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-balance", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 500" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="art-far" d="M24 348H456" />
+      <rect class="rbl-far-foot" x="138" y="328" width="58" height="16" rx="6" />
+      <g class="rbl-lean rbl-anim"><g class="rbl-back">
+      <path class="rob-edge" style="stroke-width:14" d="M158 326L166 262" /><path class="rob-limb" style="stroke-width:11" d="M158 326L166 262" />
+      <path class="rob-edge" style="stroke-width:17" d="M166 262L156 196" /><path class="rob-limb" style="stroke-width:14" d="M166 262L156 196" />
+      </g></g>
+      <path class="rob-part" d="M147 346V336Q147 328 156 326L184 326Q196 334 209 339Q211 346 205 346Z" />
+      <g class="rbl-lean rbl-anim">
+      <path class="rob-edge" style="stroke-width:18" d="M170 330L176 262" /><path class="rob-limb" style="stroke-width:15" d="M170 330L176 262" />
+      <path class="rob-edge" style="stroke-width:22" d="M176 262L167 196" /><path class="rob-limb" style="stroke-width:19" d="M176 262L167 196" />
+      <rect class="rob-part" x="148" y="96" width="42" height="92" rx="16" />
+      <rect class="rbl-pack" x="138" y="108" width="12" height="56" rx="4" />
+      <rect class="rob-part" x="151" y="180" width="34" height="24" rx="9" />
+      <g transform="rotate(0 172 68)"><rect class="rob-part" x="152" y="48" width="40" height="36" rx="15" /><rect class="rob-visor" x="167" y="59" width="23" height="12" rx="6" /></g>
+      <path class="rob-edge" style="stroke-width:15" d="M169 110L164 164" /><path class="rob-limb" style="stroke-width:12" d="M169 110L164 164" />
+      <path class="rob-edge" style="stroke-width:13" d="M164 164L178 208" /><path class="rob-limb" style="stroke-width:10" d="M164 164L178 208" />
+      <circle class="rob-joint" cx="169" cy="110" r="8" />
+      <circle class="rob-joint" cx="164" cy="164" r="5" />
+      <circle class="rob-joint" cx="167" cy="196" r="8" />
+      <circle class="rob-joint" cx="176" cy="262" r="7" />
+      <circle class="rob-joint" cx="170" cy="330" r="7" />
+      <circle class="rbl-com" cx="170" cy="134.5" r="11" />
+      <path class="rbl-com-cross" d="M170 123.5V145.5M159 134.5H181" />
+      </g>
+      <g class="rbl-plumb rbl-anim">
+      <path class="rbl-line" d="M170 146.5V362" />
+      <path class="rbl-bob" d="M163 352h14l-7 14z" />
+      </g>
+      <path class="rbl-base" d="M147 351H209" />
+      <text class="rbl-dim" x="138" y="365" text-anchor="end"><%= t("base", scope: scope) %></text>
+      <text class="rbl-dim" x="300" y="112"><%= t("com", scope: scope) %></text>
+      <path class="art-quiet rbl-leader" d="M294 107L216 128" />
+      <text class="rbl-dim" x="300" y="214"><%= t("ankle", scope: scope) %></text>
+      <text class="rbl-dim" x="300" y="236"><%= t("torque", scope: scope) %></text>
+      <text class="rbl-value rbl-v0 rbl-anim" x="300" y="272"><%= t("values.n10", scope: scope) %></text>
+      <text class="rbl-value rbl-v1 rbl-anim" x="300" y="272"><%= t("values.n40", scope: scope) %></text>
+      <text class="rbl-value rbl-v2 rbl-anim" x="300" y="272"><%= t("values.n68", scope: scope) %></text>
+      <text class="rbl-value rbl-v3 rbl-anim" x="300" y="272"><%= t("values.n88", scope: scope) %></text>
+      <text class="rbl-dim" x="300" y="298"><%= t("limit", scope: scope) %></text>
+      <text class="rbl-dim" x="24" y="394"><%= t("ruler", scope: scope) %></text>
+      <rect class="rbl-ok" x="30" y="424" width="240" height="16" />
+      <rect class="rbl-warn" x="270" y="424" width="84" height="16" />
+      <rect class="rbl-bad" x="354" y="424" width="108" height="16" />
+      <path class="art-ink" d="M30 420V446" />
+      <path class="art-ink" d="M150 420V446" />
+      <path class="art-ink" d="M270 420V446" />
+      <path class="art-ink" d="M354 420V446" />
+      <text class="rbl-num" x="26" y="466"><%= t("heel", scope: scope) %></text>
+      <text class="rbl-num" x="150" y="466" text-anchor="middle"><%= t("zero", scope: scope) %></text>
+      <text class="rbl-num" x="270" y="466" text-anchor="middle"><%= t("ten", scope: scope) %></text>
+      <text class="rbl-num" x="354" y="466" text-anchor="middle"><%= t("toe", scope: scope) %></text>
+      <text class="rbl-dim" x="150" y="490" text-anchor="middle"><%= t("zones.ok", scope: scope) %></text>
+      <text class="rbl-dim" x="301.2" y="490" text-anchor="middle"><%= t("zones.warn", scope: scope) %></text>
+      <text class="rbl-dim" x="462" y="490" text-anchor="end"><%= t("zones.bad", scope: scope) %></text>
+      <g class="rbl-mark rbl-anim">
+      <path class="rbl-bob" d="M172.2 406h18l-9 17z" />
+      <path class="art-ink" d="M181.2 424v16" />
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram__phases">
+    <%= tag.span t("phases.stand", scope: scope), class: "rbl-say rbl-say--stand rbl-anim" %>
+    <%= tag.span t("phases.limit", scope: scope), class: "rbl-say rbl-say--limit rbl-anim" %>
+    <%= tag.span t("phases.edge", scope: scope), class: "rbl-say rbl-say--edge rbl-anim" %>
+    <%= tag.span t("phases.fall", scope: scope), class: "rbl-say rbl-say--fall rbl-anim" %>
+  </p>
+<% end %>

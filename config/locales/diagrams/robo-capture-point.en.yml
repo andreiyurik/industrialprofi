@@ -1,0 +1,22 @@
+en:
+  diagrams:
+    robo_capture_point:
+      alt: "A humanoid from the side; the foot reaches from −10 to +17 cm from the ankle, the robot weighs 40.8 kg, its centre of mass is 0.85 m high. A small push of 10 N·s moves the capture point about 10 cm forward: it is inside the foot, the robot sways and stays up. A big push moves the capture point beyond the toe: the robot tips over the toe and needs a step to where the point is."
+      small_push: "10 N·s"
+      big_push: "hard push"
+      foot: "foot: −10…+17 cm"
+      inside: "≈10 cm: inside the foot"
+      beyond: "needs a step"
+      formula: "point = x + v/ω"
+      x: "x — centre of mass"
+      v: "v — its velocity"
+      omega: "ω = √(g/h) ≈ 3.4 s⁻¹"
+      calc_small: "2.6 cm + 7.2 cm"
+      calc_small_result: "≈ 10 cm from ankle"
+      calc_big: "v is large:"
+      calc_big_result: "point past the toe"
+      com: "centre of mass"
+      phases:
+        rest: "Standing: no velocity, the capture point is under the centre of mass"
+        small: "Small push: capture point inside the foot, the robot stays up"
+        big: "Big push: the point is past the toe; without a step the robot falls"

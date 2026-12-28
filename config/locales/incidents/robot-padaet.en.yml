@@ -1,0 +1,121 @@
+en:
+  incidents:
+    robot-padaet:
+      title: "The robot falls after a battery swap"
+      tagline: "It stands straight but topples on the first fast steps. At lunch the battery was swapped and new walking code was loaded."
+      call: "In the morning our humanoid was walking around the workshop. At lunch we swapped the battery and loaded new walking code. It stands fine, but on the first fast steps it goes down. The demo is in an hour."
+      goal: "Why does the robot fall on fast steps?"
+      permit: "Test walking only on the safety harness, with nobody in the fall zone. A swollen or hot battery is not charged or put back into the robot: it is removed following the maker's instructions."
+      guess: "The diagnosis is right, but so far it is a guess. The voltage in the log during a step and a trial with the morning battery prove it."
+      cause: "The internal resistance of the second battery had grown: about 0.5 Ω against 0.1 Ω for the morning one. Under load the voltage is U = E − I·R, where E = 50.4 V. While the robot stands and draws 3 A, the second battery gives 48.9 V and all is well. On a fast step the current rises to 25 A: 50.4 − 25 × 0.5 = 37.9 V. That is below the 42 V threshold, the drives cut torque and the knee buckles. On the same step the morning battery gives 50.4 − 25 × 0.1 = 47.9 V. The second battery crosses the threshold at only 16.8 A. The numbers are for training."
+      silence_title: "Why it is easy to miss"
+      silence: "At rest the current is small and the voltage barely depends on internal resistance: the charger and the multimeter show a full charge. Resistance grows with battery age, cycle count and cold. And new code loaded the same day looks like the obvious culprit."
+      expert:
+        rest: "Both are charged. Resting voltage says nothing about what happens under load."
+        log: "25 A, and in that same fraction of a second 37.9 V against a 42 V threshold. Torque is cut because of voltage."
+        morning: "Same code, only the battery changed, and it walks. Found it."
+      repair:
+        - "Label the second battery and take it out of walking duty. Check its internal resistance by the maker's procedure and compare with the datasheet."
+        - "Fit a good battery and on the harness repeat the same fast steps, watching the minimum voltage in the log."
+        - "Keep the new code: it is not to blame."
+        - "At every swap, record the battery number and the minimum voltage under load: ageing will show up early."
+      outcomes:
+        dangerous:
+          title: "Callout over: the battery swelled"
+          lead: "With the threshold gone the drives kept pulling current until the battery's own protection cut the output. All drives lost power at once, the robot hung on the harness and the second battery is hot and swollen. The threshold keeps the battery and drives inside their allowed voltage; never remove it."
+        out_of_time:
+          title: "Time is up: the demo was moved"
+          lead: "You spent %{minutes} min. Let's see where the time went."
+      places:
+        battery: "Battery"
+        spare: "Spare"
+        laptop: "Laptop"
+        imu: "Tilt sensor"
+        knee: "Knee"
+      checks:
+        rest:
+          label: "Measure both batteries at rest"
+          tag: "50.4 V"
+          reading: "Multimeter: the one in the robot reads 50.4 V, the one on the table also 50.4 V. Both came off the charger."
+        log:
+          label: "Open the log: voltage and current during a step"
+          tag: "37.9 V, 25 A"
+          reading: "Standing: 3 A and 48.9 V. First fast step: 25 A and 37.9 V, and at that instant the drives cut knee torque. The settings show a 42 V cut threshold."
+          predict:
+            question: "Both batteries read 50.4 V at rest. On a fast step the current rises from 3 to 25 A. What will the log show for voltage?"
+            options:
+              flat: "Barely changes"
+              small: "Sags by 2–3 V"
+              deep: "Sags by more than 8 V"
+            notes:
+              flat: "That would need zero internal resistance, and a real battery has some: voltage drops under current."
+              small: "That is how a healthy one behaves: 25 A × 0.1 Ω = 2.5 V. Here the dip is five times deeper."
+              deep: "25 A × 0.5 Ω = 12.5 V. The voltage goes below the threshold."
+        morning:
+          label: "Put the morning battery back, keep the new code"
+          tag: "walks"
+          reading: "New code, morning battery off the charger: 20 fast steps on the harness without a fall. 25 A, voltage no lower than 47.9 V."
+          predict:
+            question: "You put the morning battery into the robot and keep the new code. What happens on fast steps?"
+            options:
+              falls: "Falls the same way"
+              walks: "Walks"
+            notes:
+              falls: "That would be so if the fall came from the code. But with the morning battery the robot walks."
+              walks: "Only the battery changed, and the fall is gone."
+        rollback:
+          label: "Restore the old code, keep the battery"
+          tag: "still falls"
+          reading: "Old code, second battery: on the first fast steps the knee buckled and the robot hung on the harness."
+        imu:
+          label: "Tilt the torso on the harness and check the sensor"
+          tag: "0° and 10°"
+          reading: "Torso upright: 0°. Tilted 10° forward and back: +10° and −10°, no jumps."
+        knee:
+          label: "Run the knee with no load on the harness"
+          tag: "full travel"
+          reading: "The knee covers its full travel, the encoder matches the command, no play or odd noise. About 1 A."
+        cutoff:
+          label: "Disable the low-voltage protection so it finishes"
+          tag: "battery swelled"
+          reading: "Threshold removed. A few steps later the battery output cut off, the robot hung on the harness, the battery is hot and swollen."
+      diagnoses:
+        program:
+          label: "A bug in the new walking code"
+          why: "Not proven yet. Undo one of the two changes and see what differs."
+          after:
+            morning: "With the morning battery the new code walks without falling."
+            rollback: "With the old code and the second battery the robot falls the same way."
+        charge:
+          label: "The second battery was not charged"
+          why: "Not proven yet. Measure both batteries."
+          after:
+            rest: "Both read 50.4 V at rest: the second is fully charged."
+        imu_fault:
+          label: "The torso tilt sensor is lying"
+          why: "Not proven yet. Tilt the torso by a known angle and compare."
+          after:
+            imu: "At 0° and at 10° both ways the sensor reads correctly."
+            morning: "With the morning battery the same sensor does not stop the robot walking."
+        knee_drive:
+          label: "The knee drive is faulty"
+          why: "Not proven yet. Check the knee with no load and see whether the fall repeats under other conditions."
+          after:
+            knee: "With no load the knee covers its full travel and follows commands."
+            morning: "With the morning battery the same knee holds up on fast steps."
+        sag:
+          label: "The second battery cannot hold a current surge"
+      scene:
+        alt: "A workshop. A humanoid robot stands on a safety harness with a removable battery in its back. Beside it a table with a laptop, and on a shelf a second battery and a multimeter."
+        walking: "With the morning battery the robot walks on the harness."
+        fallen: "The knee buckled and the robot hung on the harness."
+        solved: "The morning battery is in the robot and it walks. A chart beside it: on a fast step the second battery sags to 37.9 volts against a threshold of 42, the morning one to 47.9."
+        dangerous: "The robot sags on the harness, the battery in its back is swollen and smoking."
+        left: "Evening. The robot hangs on the harness, the demo did not happen."
+        read: "Measured: %{list}."
+        log: "log"
+        rest: "50.4 V"
+        step: "fast step"
+        limit: "threshold 42 V"
+        one: "a.m."
+        two: "2nd"

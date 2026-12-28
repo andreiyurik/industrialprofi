@@ -1,0 +1,132 @@
+.diagram.diagram-robo-ros-graph {
+  --lap: 10s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .rrg-dim { fill: var(--color-subtle-dark); }
+  text.rrg-topic { fill: var(--color-link); font-weight: 700; }
+  .robo-pin { fill: var(--color-ink); }
+  .robo-jaw { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 3; }
+  .rrg-pipe { fill: none; opacity: 0.35; stroke: var(--color-link); stroke-linecap: round; stroke-width: 10; }
+  .rrg-head { fill: var(--color-link); }
+  .rrg-glass { fill: var(--color-link); opacity: 0.55; }
+  .rrg-glint { fill: var(--color-always-white); opacity: 0.7; }
+  .rrg-led { fill: var(--color-positive); }
+  .rrg-screen { fill: var(--color-bg); }
+  .rrg-box { fill: none; stroke: var(--color-positive); stroke-dasharray: 8 4; stroke-width: 2.5; }
+  .rrg-obstacle { fill: var(--color-subtle-dark); }
+  .rrg-way { fill: none; stroke: var(--color-link); stroke-linecap: round; stroke-width: 3; }
+  .rrg-goal { fill: none; stroke: var(--color-positive); stroke-linecap: round; stroke-width: 3; }
+  .rrg-halo { fill: var(--color-link); opacity: 0; }
+  .rrg-packet { fill: var(--color-bg); stroke: var(--color-link); stroke-width: 2.5; }
+  .rrg-msg--image { translate: 236px 92px; }
+  .rrg-msg--pose { translate: 392px 214px; }
+  .rrg-msg--joints { translate: 240px 326px; }
+  .rrg-shoulder { rotate: -58deg; }
+  .rrg-elbow { rotate: 70deg; }
+  .rrg-say:not(.rrg-say--pose) { visibility: hidden; }
+
+  .rrg-anim { animation: var(--lap) linear infinite; }
+  .rrg-msg--image { animation-name: rrg-msg-image; }
+  .rrg-msg--pose { animation-name: rrg-msg-pose; }
+  .rrg-msg--joints { animation-name: rrg-msg-joints; }
+  .rrg-halo--camera { animation-name: rrg-halo-camera; }
+  .rrg-halo--detector { animation-name: rrg-halo-detector; }
+  .rrg-halo--planner { animation-name: rrg-halo-planner; }
+  .rrg-halo--drive { animation-name: rrg-halo-drive; }
+  .rrg-shoulder { animation-name: rrg-shoulder; }
+  .rrg-elbow { animation-name: rrg-elbow; }
+  .rrg-say--image { animation-name: rrg-say-image; }
+  .rrg-say--pose { animation-name: rrg-say-pose; }
+  .rrg-say--joints { animation-name: rrg-say-joints; }
+}
+
+@keyframes rrg-msg-image {
+  0.00% { translate: 162px 92px; opacity: 0; }
+  3.90% { translate: 162px 92px; opacity: 0; }
+  4.00% { translate: 162px 92px; opacity: 1; }
+  26.00% { translate: 312px 92px; opacity: 1; }
+  26.10% { translate: 312px 92px; opacity: 0; }
+  100.00% { translate: 312px 92px; opacity: 0; }
+}
+@keyframes rrg-msg-pose {
+  0.00% { translate: 392px 187px; opacity: 0; }
+  33.90% { translate: 392px 187px; opacity: 0; }
+  34.00% { translate: 392px 187px; opacity: 1; }
+  56.00% { translate: 392px 244px; opacity: 1; }
+  56.10% { translate: 392px 244px; opacity: 0; }
+  100.00% { translate: 392px 244px; opacity: 0; }
+}
+@keyframes rrg-msg-joints {
+  0.00% { translate: 312px 326px; opacity: 0; }
+  63.90% { translate: 312px 326px; opacity: 0; }
+  64.00% { translate: 312px 326px; opacity: 1; }
+  84.00% { translate: 176px 326px; opacity: 1; }
+  84.10% { translate: 176px 326px; opacity: 0; }
+  100.00% { translate: 176px 326px; opacity: 0; }
+}
+@keyframes rrg-halo-camera {
+  0.00% { opacity: 0; }
+  0.50% { opacity: 0; }
+  2.50% { opacity: 0.22; }
+  8.00% { opacity: 0.22; }
+  10.00% { opacity: 0; }
+  100.00% { opacity: 0; }
+}
+@keyframes rrg-halo-detector {
+  0.00% { opacity: 0; }
+  26.00% { opacity: 0; }
+  28.00% { opacity: 0.22; }
+  36.00% { opacity: 0.22; }
+  38.00% { opacity: 0; }
+  100.00% { opacity: 0; }
+}
+@keyframes rrg-halo-planner {
+  0.00% { opacity: 0; }
+  56.00% { opacity: 0; }
+  58.00% { opacity: 0.22; }
+  66.00% { opacity: 0.22; }
+  68.00% { opacity: 0; }
+  100.00% { opacity: 0; }
+}
+@keyframes rrg-halo-drive {
+  0.00% { opacity: 0; }
+  84.00% { opacity: 0; }
+  86.00% { opacity: 0.22; }
+  96.00% { opacity: 0.22; }
+  98.00% { opacity: 0; }
+  100.00% { opacity: 0; }
+}
+@keyframes rrg-shoulder {
+  0.00% { rotate: -90deg; }
+  85.00% { rotate: -90deg; }
+  94.00% { rotate: -40deg; }
+  100.00% { rotate: -90deg; }
+}
+@keyframes rrg-elbow {
+  0.00% { rotate: 80deg; }
+  85.00% { rotate: 80deg; }
+  94.00% { rotate: 55deg; }
+  100.00% { rotate: 80deg; }
+}
+@keyframes rrg-say-image {
+  0.00% { visibility: visible; }
+  29.99% { visibility: visible; }
+  30.00% { visibility: hidden; }
+  100.00% { visibility: hidden; }
+}
+@keyframes rrg-say-pose {
+  0.00% { visibility: hidden; }
+  29.99% { visibility: hidden; }
+  30.00% { visibility: visible; }
+  59.99% { visibility: visible; }
+  60.00% { visibility: hidden; }
+  100.00% { visibility: hidden; }
+}
+@keyframes rrg-say-joints {
+  0.00% { visibility: hidden; }
+  59.99% { visibility: hidden; }
+  60.00% { visibility: visible; }
+  100.00% { visibility: visible; }
+}

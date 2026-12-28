@@ -1,0 +1,298 @@
+.diagram.diagram-robo-pinhole {
+  --lap: 10s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .rph-dim { fill: var(--color-subtle-dark); }
+  .rph-big { font-size: 17px; font-weight: 700; }
+  .rph-sensor { fill: var(--color-ink); }
+  .rph-object, .rph-image { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 2; }
+  .rph-image { fill: var(--color-link); fill-opacity: 0.35; }
+  .rph-object-handle, .rph-image-handle { fill: none; stroke: var(--color-ink); stroke-width: 8; }
+  .rph-ghost, .rph-ghost-handle { fill: none; stroke: var(--color-subtle-dark); stroke-dasharray: 5 5; stroke-width: 1.25; }
+  .rph-ray { fill: none; stroke: var(--color-signal); stroke-width: 2; }
+  .rph-point, .rph-hole { fill: var(--color-signal); }
+  .rph-mug { translate: 0.0px 0; }
+  .rph-img { scale: -0.7143; }
+  .rph-ray--ou { rotate: -19.65deg; scale: 1.4866 1; }
+  .rph-ray--od { rotate: 19.65deg; scale: 1.4866 1; }
+  .rph-ray--iu { rotate: 160.35deg; scale: 1.0619 1; }
+  .rph-ray--id { rotate: -160.35deg; scale: 1.0619 1; }
+  .rph-far { visibility: hidden; }
+  .rph-say:not(.rph-say--near) { visibility: hidden; }
+
+  .rph-anim { animation: var(--lap) linear infinite; }
+  .rph-mug { animation-name: rph-mug; }
+  .rph-img { animation-name: rph-img; }
+  .rph-ray--ou { animation-name: rph-ou; }
+  .rph-ray--od { animation-name: rph-od; }
+  .rph-ray--iu { animation-name: rph-iu; }
+  .rph-ray--id { animation-name: rph-id; }
+  .rph-near { animation-name: rph-near; }
+  .rph-far { animation-name: rph-far; }
+  .rph-say--near { animation-name: rph-say-near; }
+  .rph-say--away { animation-name: rph-say-away; }
+  .rph-say--far { animation-name: rph-say-far; }
+}
+
+@keyframes rph-mug {
+  0.00% { translate: 0.0px 0; }
+  15.00% { translate: 0.0px 0; }
+  17.00% { translate: 1.5px 0; }
+  19.00% { translate: 6.1px 0; }
+  21.00% { translate: 13.4px 0; }
+  23.00% { translate: 23.2px 0; }
+  25.00% { translate: 35.0px 0; }
+  27.00% { translate: 48.4px 0; }
+  29.00% { translate: 62.7px 0; }
+  31.00% { translate: 77.3px 0; }
+  33.00% { translate: 91.6px 0; }
+  35.00% { translate: 105.0px 0; }
+  37.00% { translate: 116.8px 0; }
+  39.00% { translate: 126.6px 0; }
+  41.00% { translate: 133.9px 0; }
+  43.00% { translate: 138.5px 0; }
+  45.00% { translate: 140.0px 0; }
+  65.00% { translate: 140.0px 0; }
+  66.67% { translate: 138.5px 0; }
+  68.33% { translate: 133.9px 0; }
+  70.00% { translate: 126.6px 0; }
+  71.67% { translate: 116.8px 0; }
+  73.33% { translate: 105.0px 0; }
+  75.00% { translate: 91.6px 0; }
+  76.67% { translate: 77.3px 0; }
+  78.33% { translate: 62.7px 0; }
+  80.00% { translate: 48.4px 0; }
+  81.67% { translate: 35.0px 0; }
+  83.33% { translate: 23.2px 0; }
+  85.00% { translate: 13.4px 0; }
+  86.67% { translate: 6.1px 0; }
+  88.33% { translate: 1.5px 0; }
+  90.00% { translate: 0.0px 0; }
+  100.00% { translate: 0.0px 0; }
+}
+@keyframes rph-img {
+  0.00% { scale: -0.7143; }
+  15.00% { scale: -0.7143; }
+  17.00% { scale: -0.7066; }
+  19.00% { scale: -0.6847; }
+  21.00% { scale: -0.6520; }
+  23.00% { scale: -0.6129; }
+  25.00% { scale: -0.5714; }
+  27.00% { scale: -0.5309; }
+  29.00% { scale: -0.4934; }
+  31.00% { scale: -0.4602; }
+  33.00% { scale: -0.4317; }
+  35.00% { scale: -0.4082; }
+  37.00% { scale: -0.3893; }
+  39.00% { scale: -0.3750; }
+  41.00% { scale: -0.3650; }
+  43.00% { scale: -0.3591; }
+  45.00% { scale: -0.3571; }
+  65.00% { scale: -0.3571; }
+  66.67% { scale: -0.3591; }
+  68.33% { scale: -0.3650; }
+  70.00% { scale: -0.3750; }
+  71.67% { scale: -0.3893; }
+  73.33% { scale: -0.4082; }
+  75.00% { scale: -0.4317; }
+  76.67% { scale: -0.4602; }
+  78.33% { scale: -0.4934; }
+  80.00% { scale: -0.5309; }
+  81.67% { scale: -0.5714; }
+  83.33% { scale: -0.6129; }
+  85.00% { scale: -0.6520; }
+  86.67% { scale: -0.6847; }
+  88.33% { scale: -0.7066; }
+  90.00% { scale: -0.7143; }
+  100.00% { scale: -0.7143; }
+}
+@keyframes rph-ou {
+  0.00% { rotate: -19.65deg; scale: 1.4866 1; }
+  15.00% { rotate: -19.65deg; scale: 1.4866 1; }
+  17.00% { rotate: -19.46deg; scale: 1.5010 1; }
+  19.00% { rotate: -18.90deg; scale: 1.5437 1; }
+  21.00% { rotate: -18.06deg; scale: 1.6131 1; }
+  23.00% { rotate: -17.04deg; scale: 1.7065 1; }
+  25.00% { rotate: -15.95deg; scale: 1.8200 1; }
+  27.00% { rotate: -14.87deg; scale: 1.9489 1; }
+  29.00% { rotate: -13.86deg; scale: 2.0876 1; }
+  31.00% { rotate: -12.96deg; scale: 2.2299 1; }
+  33.00% { rotate: -12.18deg; scale: 2.3697 1; }
+  35.00% { rotate: -11.53deg; scale: 2.5005 1; }
+  37.00% { rotate: -11.02deg; scale: 2.6166 1; }
+  39.00% { rotate: -10.62deg; scale: 2.7128 1; }
+  41.00% { rotate: -10.34deg; scale: 2.7847 1; }
+  43.00% { rotate: -10.18deg; scale: 2.8292 1; }
+  45.00% { rotate: -10.12deg; scale: 2.8443 1; }
+  65.00% { rotate: -10.12deg; scale: 2.8443 1; }
+  66.67% { rotate: -10.18deg; scale: 2.8292 1; }
+  68.33% { rotate: -10.34deg; scale: 2.7847 1; }
+  70.00% { rotate: -10.62deg; scale: 2.7128 1; }
+  71.67% { rotate: -11.02deg; scale: 2.6166 1; }
+  73.33% { rotate: -11.53deg; scale: 2.5005 1; }
+  75.00% { rotate: -12.18deg; scale: 2.3697 1; }
+  76.67% { rotate: -12.96deg; scale: 2.2299 1; }
+  78.33% { rotate: -13.86deg; scale: 2.0876 1; }
+  80.00% { rotate: -14.87deg; scale: 1.9489 1; }
+  81.67% { rotate: -15.95deg; scale: 1.8200 1; }
+  83.33% { rotate: -17.04deg; scale: 1.7065 1; }
+  85.00% { rotate: -18.06deg; scale: 1.6131 1; }
+  86.67% { rotate: -18.90deg; scale: 1.5437 1; }
+  88.33% { rotate: -19.46deg; scale: 1.5010 1; }
+  90.00% { rotate: -19.65deg; scale: 1.4866 1; }
+  100.00% { rotate: -19.65deg; scale: 1.4866 1; }
+}
+@keyframes rph-od {
+  0.00% { rotate: 19.65deg; scale: 1.4866 1; }
+  15.00% { rotate: 19.65deg; scale: 1.4866 1; }
+  17.00% { rotate: 19.46deg; scale: 1.5010 1; }
+  19.00% { rotate: 18.90deg; scale: 1.5437 1; }
+  21.00% { rotate: 18.06deg; scale: 1.6131 1; }
+  23.00% { rotate: 17.04deg; scale: 1.7065 1; }
+  25.00% { rotate: 15.95deg; scale: 1.8200 1; }
+  27.00% { rotate: 14.87deg; scale: 1.9489 1; }
+  29.00% { rotate: 13.86deg; scale: 2.0876 1; }
+  31.00% { rotate: 12.96deg; scale: 2.2299 1; }
+  33.00% { rotate: 12.18deg; scale: 2.3697 1; }
+  35.00% { rotate: 11.53deg; scale: 2.5005 1; }
+  37.00% { rotate: 11.02deg; scale: 2.6166 1; }
+  39.00% { rotate: 10.62deg; scale: 2.7128 1; }
+  41.00% { rotate: 10.34deg; scale: 2.7847 1; }
+  43.00% { rotate: 10.18deg; scale: 2.8292 1; }
+  45.00% { rotate: 10.12deg; scale: 2.8443 1; }
+  65.00% { rotate: 10.12deg; scale: 2.8443 1; }
+  66.67% { rotate: 10.18deg; scale: 2.8292 1; }
+  68.33% { rotate: 10.34deg; scale: 2.7847 1; }
+  70.00% { rotate: 10.62deg; scale: 2.7128 1; }
+  71.67% { rotate: 11.02deg; scale: 2.6166 1; }
+  73.33% { rotate: 11.53deg; scale: 2.5005 1; }
+  75.00% { rotate: 12.18deg; scale: 2.3697 1; }
+  76.67% { rotate: 12.96deg; scale: 2.2299 1; }
+  78.33% { rotate: 13.86deg; scale: 2.0876 1; }
+  80.00% { rotate: 14.87deg; scale: 1.9489 1; }
+  81.67% { rotate: 15.95deg; scale: 1.8200 1; }
+  83.33% { rotate: 17.04deg; scale: 1.7065 1; }
+  85.00% { rotate: 18.06deg; scale: 1.6131 1; }
+  86.67% { rotate: 18.90deg; scale: 1.5437 1; }
+  88.33% { rotate: 19.46deg; scale: 1.5010 1; }
+  90.00% { rotate: 19.65deg; scale: 1.4866 1; }
+  100.00% { rotate: 19.65deg; scale: 1.4866 1; }
+}
+@keyframes rph-iu {
+  0.00% { rotate: 160.35deg; scale: 1.0619 1; }
+  15.00% { rotate: 160.35deg; scale: 1.0619 1; }
+  17.00% { rotate: 160.54deg; scale: 1.0606 1; }
+  19.00% { rotate: 161.10deg; scale: 1.0570 1; }
+  21.00% { rotate: 161.94deg; scale: 1.0518 1; }
+  23.00% { rotate: 162.96deg; scale: 1.0459 1; }
+  25.00% { rotate: 164.05deg; scale: 1.0400 1; }
+  27.00% { rotate: 165.13deg; scale: 1.0346 1; }
+  29.00% { rotate: 166.14deg; scale: 1.0300 1; }
+  31.00% { rotate: 167.04deg; scale: 1.0261 1; }
+  33.00% { rotate: 167.82deg; scale: 1.0230 1; }
+  35.00% { rotate: 168.47deg; scale: 1.0206 1; }
+  37.00% { rotate: 168.98deg; scale: 1.0188 1; }
+  39.00% { rotate: 169.38deg; scale: 1.0174 1; }
+  41.00% { rotate: 169.66deg; scale: 1.0165 1; }
+  43.00% { rotate: 169.82deg; scale: 1.0160 1; }
+  45.00% { rotate: 169.88deg; scale: 1.0158 1; }
+  65.00% { rotate: 169.88deg; scale: 1.0158 1; }
+  66.67% { rotate: 169.82deg; scale: 1.0160 1; }
+  68.33% { rotate: 169.66deg; scale: 1.0165 1; }
+  70.00% { rotate: 169.38deg; scale: 1.0174 1; }
+  71.67% { rotate: 168.98deg; scale: 1.0188 1; }
+  73.33% { rotate: 168.47deg; scale: 1.0206 1; }
+  75.00% { rotate: 167.82deg; scale: 1.0230 1; }
+  76.67% { rotate: 167.04deg; scale: 1.0261 1; }
+  78.33% { rotate: 166.14deg; scale: 1.0300 1; }
+  80.00% { rotate: 165.13deg; scale: 1.0346 1; }
+  81.67% { rotate: 164.05deg; scale: 1.0400 1; }
+  83.33% { rotate: 162.96deg; scale: 1.0459 1; }
+  85.00% { rotate: 161.94deg; scale: 1.0518 1; }
+  86.67% { rotate: 161.10deg; scale: 1.0570 1; }
+  88.33% { rotate: 160.54deg; scale: 1.0606 1; }
+  90.00% { rotate: 160.35deg; scale: 1.0619 1; }
+  100.00% { rotate: 160.35deg; scale: 1.0619 1; }
+}
+@keyframes rph-id {
+  0.00% { rotate: -160.35deg; scale: 1.0619 1; }
+  15.00% { rotate: -160.35deg; scale: 1.0619 1; }
+  17.00% { rotate: -160.54deg; scale: 1.0606 1; }
+  19.00% { rotate: -161.10deg; scale: 1.0570 1; }
+  21.00% { rotate: -161.94deg; scale: 1.0518 1; }
+  23.00% { rotate: -162.96deg; scale: 1.0459 1; }
+  25.00% { rotate: -164.05deg; scale: 1.0400 1; }
+  27.00% { rotate: -165.13deg; scale: 1.0346 1; }
+  29.00% { rotate: -166.14deg; scale: 1.0300 1; }
+  31.00% { rotate: -167.04deg; scale: 1.0261 1; }
+  33.00% { rotate: -167.82deg; scale: 1.0230 1; }
+  35.00% { rotate: -168.47deg; scale: 1.0206 1; }
+  37.00% { rotate: -168.98deg; scale: 1.0188 1; }
+  39.00% { rotate: -169.38deg; scale: 1.0174 1; }
+  41.00% { rotate: -169.66deg; scale: 1.0165 1; }
+  43.00% { rotate: -169.82deg; scale: 1.0160 1; }
+  45.00% { rotate: -169.88deg; scale: 1.0158 1; }
+  65.00% { rotate: -169.88deg; scale: 1.0158 1; }
+  66.67% { rotate: -169.82deg; scale: 1.0160 1; }
+  68.33% { rotate: -169.66deg; scale: 1.0165 1; }
+  70.00% { rotate: -169.38deg; scale: 1.0174 1; }
+  71.67% { rotate: -168.98deg; scale: 1.0188 1; }
+  73.33% { rotate: -168.47deg; scale: 1.0206 1; }
+  75.00% { rotate: -167.82deg; scale: 1.0230 1; }
+  76.67% { rotate: -167.04deg; scale: 1.0261 1; }
+  78.33% { rotate: -166.14deg; scale: 1.0300 1; }
+  80.00% { rotate: -165.13deg; scale: 1.0346 1; }
+  81.67% { rotate: -164.05deg; scale: 1.0400 1; }
+  83.33% { rotate: -162.96deg; scale: 1.0459 1; }
+  85.00% { rotate: -161.94deg; scale: 1.0518 1; }
+  86.67% { rotate: -161.10deg; scale: 1.0570 1; }
+  88.33% { rotate: -160.54deg; scale: 1.0606 1; }
+  90.00% { rotate: -160.35deg; scale: 1.0619 1; }
+  100.00% { rotate: -160.35deg; scale: 1.0619 1; }
+}
+@keyframes rph-near {
+  0.00% { visibility: visible; }
+  29.99% { visibility: visible; }
+  30.00% { visibility: hidden; }
+  77.99% { visibility: hidden; }
+  78.00% { visibility: visible; }
+  100.00% { visibility: visible; }
+}
+@keyframes rph-far {
+  0.00% { visibility: hidden; }
+  29.99% { visibility: hidden; }
+  30.00% { visibility: visible; }
+  77.99% { visibility: visible; }
+  78.00% { visibility: hidden; }
+  100.00% { visibility: hidden; }
+}
+@keyframes rph-say-near {
+  0.00% { visibility: visible; }
+  14.99% { visibility: visible; }
+  15.00% { visibility: hidden; }
+  89.99% { visibility: hidden; }
+  90.00% { visibility: visible; }
+  100.00% { visibility: visible; }
+}
+@keyframes rph-say-away {
+  0.00% { visibility: hidden; }
+  14.99% { visibility: hidden; }
+  15.00% { visibility: visible; }
+  44.99% { visibility: visible; }
+  45.00% { visibility: hidden; }
+  64.99% { visibility: hidden; }
+  65.00% { visibility: visible; }
+  89.99% { visibility: visible; }
+  90.00% { visibility: hidden; }
+  100.00% { visibility: hidden; }
+}
+@keyframes rph-say-far {
+  0.00% { visibility: hidden; }
+  44.99% { visibility: hidden; }
+  45.00% { visibility: visible; }
+  64.99% { visibility: visible; }
+  65.00% { visibility: hidden; }
+  100.00% { visibility: hidden; }
+}

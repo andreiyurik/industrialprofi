@@ -1,0 +1,179 @@
+<%# locals: (incident:, investigation:) -%>
+<% solved = investigation.solved? %>
+<% burnt = investigation.dangerous? %>
+<% left = investigation.out_of_time? %>
+<% finished = investigation.finished? %>
+<% read = ->(key) { investigation.read?(key) } %>
+<% last_take = investigation.checks.reverse.find { %w[morning rollback].include?(it.key) && read.(it.key) }&.key %>
+<% walking = solved || (!finished && last_take == "morning") %>
+<% fallen = burnt || left || (!finished && last_take == "rollback") %>
+<% mounted = walking ? "one" : "two" %>
+<% shelved = walking ? "two" : "one" %>
+<% state = solved ? "solved" : burnt ? "dangerous" : left ? "left" : walking ? "walking" : fallen ? "fallen" : nil %>
+<% tags = investigation.checks.select { investigation.revealed?(it) }.map { "#{incident.t("checks.#{it.key}.label")}: #{incident.t("checks.#{it.key}.tag")}" } %>
+<% alt = [ incident.t("scene.alt"), (incident.t("scene.#{state}") if state), (incident.t("scene.read", list: tags.join("; ")) if tags.any?) ].compact.join(" ") %>
+<svg class="<%= class_names("station__art rb", "rb--walking": walking, "rb--fallen": fallen, "rb--late": left) %>" viewBox="0 0 440 510" role="img" aria-label="<%= alt %>">
+  <rect class="rb-wall" x="2" y="2" width="436" height="506" rx="14" />
+  <path class="rb-floor" d="M2 468H438V494a14 14 0 0 1-14 14H16a14 14 0 0 1-14-14Z" />
+  <path class="rb-hazard" d="M22 476H258" />
+
+  <% unless solved %>
+    <rect class="rb-board" x="300" y="46" width="126" height="112" rx="6" />
+    <path class="rb-tools" d="M320 68v64M312 68h16M348 70a9 9 0 1 0 12 0M354 80v54M382 68l8 14v52M400 70h16v20h-16zM408 90v44" />
+  <% end %>
+
+  <path class="rb-gantry" d="M30 468V30H272V468" />
+  <path class="rb-gantry-brace" d="M30 66 66 30M272 66 236 30" />
+  <rect class="rb-trolley" x="124" y="34" width="34" height="14" rx="3" />
+
+  <% drop = fallen ? 30 : 0 %>
+  <% if fallen %>
+    <path class="rb-rope" d="M141 48 148 <%= 152 + drop %>" />
+  <% else %>
+    <path class="rb-rope" d="M141 48C118 82 120 118 148 152" />
+  <% end %>
+
+  <ellipse class="rb-shadow" cx="196" cy="468" rx="74" ry="7" />
+
+  <g class="rb-leg rb-leg--far">
+    <% if fallen %>
+      <path class="rb-limb" d="M186 318 232 372 186 450" />
+      <rect class="rb-foot" x="170" y="450" width="62" height="16" rx="6" />
+    <% else %>
+      <path class="rb-limb" d="M186 290 172 370 162 450" />
+      <rect class="rb-foot" x="144" y="450" width="62" height="16" rx="6" />
+    <% end %>
+  </g>
+
+  <g class="rb-leg rb-leg--near">
+    <% if fallen %>
+      <path class="rb-limb" d="M192 320 244 384 206 450" />
+      <circle class="rb-joint" cx="244" cy="384" r="17" />
+      <circle class="rb-hub" cx="244" cy="384" r="6" />
+      <rect class="rb-foot" x="188" y="450" width="66" height="16" rx="6" />
+    <% else %>
+      <path class="rb-limb" d="M192 290 204 374 196 450" />
+      <circle class="rb-joint" cx="204" cy="374" r="17" />
+      <circle class="rb-hub" cx="204" cy="374" r="6" />
+      <rect class="rb-foot" x="180" y="450" width="66" height="16" rx="6" />
+    <% end %>
+    <circle class="rb-joint" cx="192" cy="<%= 290 + drop %>" r="13" />
+    <circle class="rb-hub" cx="192" cy="<%= 290 + drop %>" r="4" />
+  </g>
+
+  <g class="rb-upper" transform="translate(0 <%= drop %>)">
+    <rect class="rb-pelvis" x="166" y="258" width="54" height="34" rx="10" />
+    <rect class="rb-imu" x="174" y="266" width="28" height="18" rx="3" />
+    <circle class="rb-imu-dot" cx="182" cy="275" r="3" />
+    <path class="rb-imu-axes" d="M189 279v-9M189 279h9" />
+
+    <rect class="rb-neck" x="182" y="138" width="20" height="18" rx="4" />
+    <rect class="rb-torso" x="154" y="150" width="72" height="112" rx="22" />
+    <path class="rb-seam" d="M162 238H218" />
+    <path class="rb-strap" d="M160 154 216 214M220 160 170 232" />
+    <circle class="rb-ring" cx="150" cy="152" r="6" />
+
+    <g class="rb-head">
+      <rect class="rb-skull" x="166" y="88" width="62" height="52" rx="22" />
+      <path class="rb-visor" d="M198 98h20a12 12 0 0 1 12 12v6a10 10 0 0 1-10 10h-22Z" />
+      <circle class="rb-ear" cx="182" cy="114" r="8" />
+      <% unless burnt || left %><path class="rb-eye" d="M210 112h12" /><% end %>
+    </g>
+
+    <g class="rb-pack">
+      <path class="rb-handle" d="M122 170v-8h22v8" />
+      <rect class="rb-battery <%= "rb-battery--swollen" if burnt %>" x="<%= burnt ? 104 : 114 %>" y="170" width="<%= burnt ? 54 : 44 %>" height="88" rx="<%= burnt ? 20 : 8 %>" />
+      <rect class="rb-label" x="118" y="196" width="36" height="20" rx="3" />
+      <text class="rb-label-text" x="136" y="210" text-anchor="middle"><%= incident.t("scene.#{mounted}") %></text>
+      <path class="rb-latch" d="M126 250h20" />
+      <circle class="rb-led" cx="136" cy="182" r="3.5" />
+    </g>
+
+    <g class="rb-arm">
+      <path class="rb-upperarm" d="M198 170 <%= fallen ? "204 232 200 288" : "206 224 236 250" %>" />
+      <circle class="rb-joint" cx="198" cy="170" r="13" />
+      <circle class="rb-joint rb-joint--small" cx="<%= fallen ? 204 : 206 %>" cy="<%= fallen ? 232 : 224 %>" r="9" />
+      <circle class="rb-hand" cx="<%= fallen ? 200 : 242 %>" cy="<%= fallen ? 290 : 254 %>" r="9" />
+    </g>
+  </g>
+
+  <% if burnt %>
+    <g class="rb-smoke">
+      <circle class="rb-puff rb-puff--1" cx="118" cy="186" r="11" />
+      <circle class="rb-puff rb-puff--2" cx="104" cy="164" r="15" />
+      <circle class="rb-puff rb-puff--3" cx="122" cy="140" r="18" />
+    </g>
+  <% end %>
+
+  <g class="rb-desk">
+    <path class="rb-table-leg" d="M292 342V468M428 342V468" />
+    <rect class="rb-tabletop" x="282" y="332" width="156" height="12" rx="3" />
+    <rect class="rb-tabletop" x="286" y="438" width="148" height="9" rx="3" />
+
+    <rect class="rb-lid" x="296" y="230" width="128" height="92" rx="8" />
+    <rect class="rb-screen" x="303" y="237" width="114" height="78" rx="3" />
+    <path class="rb-base" d="M288 332 298 320H422L432 332Z" />
+    <% if read.("log") || solved %>
+      <path class="rb-grid" d="M308 302H412M308 276H412" />
+      <path class="rb-threshold" d="M308 289H412" />
+      <path class="rb-trace rb-trace--volt" d="M308 251H346L356 298H374L386 262 412 256" />
+      <path class="rb-trace rb-trace--amp" d="M308 309H344L354 268H376L386 304H412" />
+      <text class="rb-screen-text" x="410" y="249" text-anchor="end"><%= incident.t("checks.log.tag") %></text>
+    <% else %>
+      <text class="rb-screen-title" x="310" y="254"><%= incident.t("scene.log") %></text>
+      <path class="rb-lines" d="M310 268h96M310 280h78M310 292h90M310 304h60" />
+    <% end %>
+
+    <g class="rb-spare">
+      <path class="rb-handle" d="M318 376v-9h28v9" />
+      <rect class="rb-battery" x="308" y="375" width="48" height="63" rx="7" />
+      <rect class="rb-label" x="314" y="394" width="36" height="20" rx="3" />
+      <text class="rb-label-text" x="332" y="408" text-anchor="middle"><%= incident.t("scene.#{shelved}") %></text>
+      <path class="rb-latch" d="M322 428h20" />
+    </g>
+    <rect class="rb-meter" x="378" y="370" width="46" height="68" rx="7" />
+    <rect class="rb-meter-screen" x="383" y="376" width="36" height="22" rx="3" />
+    <circle class="rb-meter-dial" cx="401" cy="415" r="9" />
+    <path class="rb-meter-mark" d="M401 415l5-6" />
+    <path class="rb-probe rb-probe--red" d="M392 436C384 458 358 448 350 436" />
+    <path class="rb-probe" d="M410 436C420 462 366 466 340 438" />
+  </g>
+
+  <% if read.("rest") %>
+    <%= render "incidents/chip", x: 80, y: 150, width: 66, text: incident.t("checks.rest.tag") %>
+    <%= render "incidents/chip", x: 401, y: 362, width: 66, text: incident.t("checks.rest.tag") %>
+  <% end %>
+  <% if read.("imu") %>
+    <%= render "incidents/chip", x: 108, y: 292 + drop, width: 74, text: incident.t("checks.imu.tag") %>
+  <% end %>
+  <% if read.("knee") %>
+    <path class="rb-sweep" d="M236 350q18 24 2 50" transform="translate(<%= fallen ? "40 10" : "0 0" %>)" />
+    <%= render "incidents/chip", x: 108, y: 374, width: 100, text: incident.t("checks.knee.tag") %>
+  <% end %>
+  <% unless finished %>
+    <% if read.("morning") %>
+      <%= render "incidents/chip", x: 334, y: 456, width: 64, text: incident.t("checks.morning.tag") %>
+    <% end %>
+    <% if read.("rollback") %>
+      <%= render "incidents/chip", x: 360, y: 210, width: 118, text: incident.t("checks.rollback.tag") %>
+    <% end %>
+  <% end %>
+  <% if burnt %>
+    <%= render "incidents/chip", x: 108, y: 308, width: 140, text: incident.t("checks.cutoff.tag") %>
+  <% end %>
+
+  <% if solved %>
+    <g class="rb-card">
+      <rect class="rb-card-bg" x="282" y="40" width="150" height="164" rx="9" />
+      <text class="rb-card-text" x="357" y="72" text-anchor="middle"><%= incident.t("scene.step") %></text>
+      <rect class="rb-bar rb-bar--good" x="302" y="100" width="36" height="78" />
+      <rect class="rb-bar rb-bar--bad" x="376" y="124" width="36" height="54" />
+      <path class="rb-limit" d="M292 112H424" />
+      <text class="rb-card-text rb-card-text--limit" x="357" y="92" text-anchor="middle"><%= incident.t("scene.limit") %></text>
+      <text class="rb-value" x="320" y="138" text-anchor="middle">47,9</text>
+      <text class="rb-value" x="394" y="150" text-anchor="middle">37,9</text>
+      <text class="rb-card-text" x="320" y="196" text-anchor="middle"><%= incident.t("scene.one") %></text>
+      <text class="rb-card-text" x="394" y="196" text-anchor="middle"><%= incident.t("scene.two") %></text>
+    </g>
+  <% end %>
+</svg>

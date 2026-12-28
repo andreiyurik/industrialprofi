@@ -1,0 +1,77 @@
+.diagram.diagram-robo-gearboxes {
+  .diagram__art { margin-inline: auto; max-inline-size: 34rem; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .rgb-name { font-size: 20px; font-weight: 700; }
+  .rgb-ratio { font-size: 28px; font-weight: 700; }
+  .rgb-in-text { fill: var(--color-link); font-size: 17px; font-weight: 700; }
+  .rgb-out-text { fill: var(--color-negative); font-size: 17px; font-weight: 700; }
+  .rgb-dim { fill: var(--color-subtle-dark); font-size: 16px; }
+
+  .rgb-fixed { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rgb-hollow { fill: var(--color-bg); stroke: var(--color-ink); }
+  .rgb-gear, .rgb-flex { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 1.5; }
+  .rgb-in { fill: var(--color-link); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rgb-wbearing { fill: var(--color-bg); stroke: var(--color-ink); }
+  .rgb-mark { stroke: var(--color-ink-reversed); stroke-linecap: round; stroke-width: 3.5; }
+  .rgb-w-in .rgb-mark { stroke: var(--color-link); }
+  .rgb-carrier { opacity: 0.55; stroke: var(--color-negative); stroke-linecap: round; stroke-width: 6; }
+  .rgb-outpin { fill: var(--color-negative); stroke: var(--color-ink); }
+  .rgb-outmark { fill: var(--color-negative); stroke: var(--color-bg); stroke-width: 1.5; }
+  .rgb-pin, .rgb-axle { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rgb-hub { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
+
+  .rgb-p-in, .rgb-p-out { transform-origin: 112px 110px; }
+  .rgb-c-in, .rgb-c-out { transform-origin: 112px 330px; }
+  .rgb-c-disc { transform-origin: 112px 330px; }
+  .rgb-w-in, .rgb-w-out { transform-origin: 112px 550px; }
+  .rgb-c-orbit { translate: 6px 0; }
+  .rgb-frame:not(.rgb-frame--first) { visibility: hidden; }
+
+  .rgb-anim { animation: 12s linear infinite; }
+  .rgb-p-in { animation: rgb-cw 2.4s linear infinite; }
+  .rgb-p-out { animation: rgb-cw 12s linear infinite; }
+  .rgb-p-planet { animation: rgb-ccw 4.5s linear infinite; }
+  .rgb-c-in { animation: rgb-cw 2.4s linear infinite; }
+  .rgb-c-orbit { animation: rgb-orbit 2.4s linear infinite; }
+  .rgb-c-disc, .rgb-c-out { animation: rgb-ccw 21.6s linear infinite; }
+  .rgb-w-in { animation: rgb-cw 2.4s linear infinite; }
+  .rgb-w-out { animation: rgb-ccw 36s linear infinite; }
+  .rgb-frame { animation: rgb-frame 1.2s linear infinite; }
+}
+
+@keyframes rgb-cw { to { rotate: 360deg; } }
+
+@keyframes rgb-ccw { to { rotate: -360deg; } }
+
+@keyframes rgb-orbit {
+  0% { translate: 6px 0px; }
+  4.2% { translate: 5.8px 1.6px; }
+  8.3% { translate: 5.2px 3px; }
+  12.5% { translate: 4.2px 4.2px; }
+  16.7% { translate: 3px 5.2px; }
+  20.8% { translate: 1.6px 5.8px; }
+  25% { translate: 0px 6px; }
+  29.2% { translate: -1.6px 5.8px; }
+  33.3% { translate: -3px 5.2px; }
+  37.5% { translate: -4.2px 4.2px; }
+  41.7% { translate: -5.2px 3px; }
+  45.8% { translate: -5.8px 1.6px; }
+  50% { translate: -6px 0px; }
+  54.2% { translate: -5.8px -1.6px; }
+  58.3% { translate: -5.2px -3px; }
+  62.5% { translate: -4.2px -4.2px; }
+  66.7% { translate: -3px -5.2px; }
+  70.8% { translate: -1.6px -5.8px; }
+  75% { translate: -0px -6px; }
+  79.2% { translate: 1.6px -5.8px; }
+  83.3% { translate: 3px -5.2px; }
+  87.5% { translate: 4.2px -4.2px; }
+  91.7% { translate: 5.2px -3px; }
+  95.8% { translate: 5.8px -1.6px; }
+  100% { translate: 6px -0px; }
+}
+
+@keyframes rgb-frame {
+  0%, 5.546% { visibility: visible; }
+  5.6%, 100% { visibility: hidden; }
+}

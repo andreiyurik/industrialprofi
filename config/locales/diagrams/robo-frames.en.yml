@@ -1,0 +1,24 @@
+en:
+  diagrams:
+    robo_frames:
+      alt: "Top view of a table: the arm base, a camera and the gripper, each with its own axes. The same cup is written in three frames in turn: from the base x 50, y 30 cm; from the camera x 28, y 24 cm; from the gripper x 14, y 16 cm"
+      base: "base"
+      camera: "camera"
+      gripper: "gripper"
+      cup: "cup"
+      same: "The cup stays put. Its numbers:"
+      n:
+        bx: "50 cm"
+        by: "30 cm"
+        cx: "28 cm"
+        cy: "24 cm"
+        gx: "14 cm"
+        gy: "16 cm"
+      readout:
+        base: "x = 50, y = 30"
+        cam: "x = 28, y = 24"
+        grip: "x = 14, y = 16"
+      phases:
+        base: "From the base: these numbers drive the arm"
+        cam: "From the camera: this is how vision sees the cup"
+        grip: "From the gripper: this is what is left to reach the cup"

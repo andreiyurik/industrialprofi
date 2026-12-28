@@ -1,0 +1,6 @@
+title: "Мозг: ROS 2, зрение, карта"
+slug: "robototehnika-mozg"
+description: "Соберёшь программу робота из узлов ROS 2, найдёшь предмет камерой и поймёшь, как робот строит карту."
+position: 6
+status: draft
+icon: cpu-light

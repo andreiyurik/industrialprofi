@@ -1,0 +1,138 @@
+.diagram.diagram-robo-friction-grip {
+  --lap: 10s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 40rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .rfg-dim { fill: var(--color-subtle-dark); }
+  text.rfg-t-squeeze { fill: var(--color-signal); font-weight: 700; }
+  text.rfg-t-friction { fill: var(--color-link); font-size: 18px; font-weight: 700; }
+  text.rfg-t-bad { fill: var(--color-negative); font-size: 18px; font-weight: 700; }
+  .robo-pin { fill: var(--color-ink); }
+  .rfg-handle { fill: none; stroke: var(--color-ink); stroke-width: 7; }
+  .rfg-rim { fill: var(--color-bg); }
+  .rfg-pad { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 6; }
+  .rfg-weight { fill: none; stroke: var(--color-ink); stroke-width: 5; }
+  .rfg-weight-head { fill: var(--color-ink); }
+  .rfg-friction { fill: none; scale: 1 0.22; stroke: var(--color-link); stroke-width: 5; }
+  .rfg-friction-head { fill: var(--color-link); translate: 0 -22px; }
+  .rfg-squeeze { fill: none; stroke: var(--color-signal); scale: 0.28 1; stroke-width: 6; transform-origin: -10px 0; }
+  .rfg-squeeze-head { fill: var(--color-signal); }
+  .rfg-well { fill: var(--color-bg); }
+  .rfg-level { fill: var(--color-link); opacity: 0.85; scale: 1 0.4; transform-box: fill-box; transform-origin: bottom; }
+  .rfg-need { fill: none; stroke: var(--color-ink); stroke-width: 3; }
+  .rfg-mug { translate: 0 22px; }
+  .rfg-strong { visibility: hidden; }
+  .rfg-say:not(.rfg-say--weak) { visibility: hidden; }
+
+  .rfg-anim { animation: var(--lap) linear infinite; }
+  .rfg-mug { animation-name: rfg-mug; }
+  .rfg-forces { animation-name: rfg-forces; }
+  .rfg-friction { animation-name: rfg-friction; }
+  .rfg-friction-head { animation-name: rfg-friction-head; }
+  .rfg-squeeze { animation-name: rfg-squeeze; }
+  .rfg-level { animation-name: rfg-level; }
+  .rfg-strong { animation-name: rfg-strong; }
+  .rfg-weak { animation-name: rfg-weak; }
+  .rfg-say--hold { animation-name: rfg-say-hold; }
+  .rfg-say--weak { animation-name: rfg-say-weak; }
+  .rfg-say--fallen { animation-name: rfg-say-fallen; }
+}
+
+@keyframes rfg-squeeze {
+  0.00% { scale: 0.70 1; }
+  35.00% { scale: 0.70 1; }
+  50.00% { scale: 0.28 1; }
+  90.00% { scale: 0.28 1; }
+  94.00% { scale: 0.70 1; }
+  100.00% { scale: 0.70 1; }
+}
+@keyframes rfg-level {
+  0.00% { scale: 1 1.00; }
+  35.00% { scale: 1 1.00; }
+  50.00% { scale: 1 0.40; }
+  90.00% { scale: 1 0.40; }
+  94.00% { scale: 1 1.00; }
+  100.00% { scale: 1 1.00; }
+}
+@keyframes rfg-mug {
+  0.00% { translate: 0 0; opacity: 1; }
+  45.00% { translate: 0 0; opacity: 1; }
+  47.38% { translate: 0 0.8px; opacity: 1; }
+  49.75% { translate: 0 3.1px; opacity: 1; }
+  52.12% { translate: 0 7.0px; opacity: 1; }
+  54.50% { translate: 0 12.5px; opacity: 1; }
+  56.88% { translate: 0 19.5px; opacity: 1; }
+  59.25% { translate: 0 28.1px; opacity: 1; }
+  61.62% { translate: 0 38.3px; opacity: 1; }
+  64.00% { translate: 0 50.0px; opacity: 1; }
+  90.00% { translate: 0 50px; opacity: 1; }
+  93.00% { translate: 0 50px; opacity: 0; }
+  93.10% { translate: 0 0; opacity: 0; }
+  98.00% { translate: 0 0; opacity: 1; }
+  100.00% { translate: 0 0; opacity: 1; }
+}
+@keyframes rfg-forces {
+  0.00% { visibility: visible; }
+  63.99% { visibility: visible; }
+  64.00% { visibility: hidden; }
+  97.99% { visibility: hidden; }
+  98.00% { visibility: visible; }
+  100.00% { visibility: visible; }
+}
+@keyframes rfg-friction {
+  0.00% { scale: 1 0.33; }
+  45.00% { scale: 1 0.33; }
+  47.00% { scale: 1 0.22; }
+  93.00% { scale: 1 0.22; }
+  94.00% { scale: 1 0.33; }
+  100.00% { scale: 1 0.33; }
+}
+@keyframes rfg-friction-head {
+  0.00% { translate: 0 -33px; }
+  45.00% { translate: 0 -33px; }
+  47.00% { translate: 0 -22px; }
+  93.00% { translate: 0 -22px; }
+  94.00% { translate: 0 -33px; }
+  100.00% { translate: 0 -33px; }
+}
+@keyframes rfg-strong {
+  0.00% { visibility: visible; }
+  42.99% { visibility: visible; }
+  43.00% { visibility: hidden; }
+  91.99% { visibility: hidden; }
+  92.00% { visibility: visible; }
+  100.00% { visibility: visible; }
+}
+@keyframes rfg-weak {
+  0.00% { visibility: hidden; }
+  42.99% { visibility: hidden; }
+  43.00% { visibility: visible; }
+  91.99% { visibility: visible; }
+  92.00% { visibility: hidden; }
+  100.00% { visibility: hidden; }
+}
+@keyframes rfg-say-hold {
+  0.00% { visibility: visible; }
+  36.99% { visibility: visible; }
+  37.00% { visibility: hidden; }
+  91.99% { visibility: hidden; }
+  92.00% { visibility: visible; }
+  100.00% { visibility: visible; }
+}
+@keyframes rfg-say-weak {
+  0.00% { visibility: hidden; }
+  36.99% { visibility: hidden; }
+  37.00% { visibility: visible; }
+  63.99% { visibility: visible; }
+  64.00% { visibility: hidden; }
+  100.00% { visibility: hidden; }
+}
+@keyframes rfg-say-fallen {
+  0.00% { visibility: hidden; }
+  63.99% { visibility: hidden; }
+  64.00% { visibility: visible; }
+  91.99% { visibility: visible; }
+  92.00% { visibility: hidden; }
+  100.00% { visibility: hidden; }
+}

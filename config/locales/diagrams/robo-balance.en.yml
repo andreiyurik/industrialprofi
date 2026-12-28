@@ -1,0 +1,28 @@
+en:
+  diagrams:
+    robo_balance:
+      alt: "A humanoid seen from the side slowly leans forward about the ankle. The plumb line from its centre of mass moves from mid-foot towards the toe. On the ruler under the foot: heel 10 cm back, starting point 2.6 cm, ankle torque limit 10 cm, toe 17 cm. Past 10 cm the motors run out of torque although the support is still there"
+      com: "centre of mass"
+      base: "support"
+      ankle: "two ankles"
+      torque: "torque needed"
+      limit: "motors give 40"
+      values:
+        n10: "10 N·m"
+        n40: "40 N·m"
+        n68: "68 N·m"
+        n88: "88 N·m"
+      ruler: "plumb line from ankle, cm"
+      heel: "−10"
+      zero: "0"
+      ten: "10"
+      toe: "17"
+      zones:
+        ok: "holds"
+        warn: "too weak"
+        bad: "past toe"
+      phases:
+        stand: "Plumb line 2.6 cm from the ankle: only 10 N·m of 40 needed"
+        limit: "10 cm: 40 N·m needed — all the two motors can give"
+        edge: "17 cm, the toe: support ends here, strength ended earlier"
+        fall: "Plumb line past the toe: standing still is over, a step is needed"

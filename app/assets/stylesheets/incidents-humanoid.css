@@ -1,0 +1,123 @@
+.station__art.rb {
+  --rb-shell: color-mix(in oklab, var(--color-always-white) 86%, var(--color-always-black));
+  --rb-shade: color-mix(in oklab, var(--color-always-white) 62%, var(--color-always-black));
+  --rb-dark: color-mix(in oklab, var(--color-always-black) 80%, var(--color-always-white));
+  --rb-metal: color-mix(in oklab, var(--color-always-black) 52%, var(--color-always-white));
+
+  .rb-wall { fill: var(--color-subtle-light); }
+  .rb-floor { fill: color-mix(in oklab, var(--color-subtle) 65%, var(--color-subtle-light)); }
+  .rb-hazard { stroke: oklch(var(--lch-hivis)); stroke-dasharray: 14 8; stroke-width: 6; }
+  .rb-board { fill: color-mix(in oklab, oklch(var(--lch-orange)) 24%, var(--color-subtle-light)); stroke: var(--color-disabled); stroke-width: 2; }
+  .rb-tools { fill: none; stroke: var(--rb-metal); stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .rb-gantry, .rb-gantry-brace { fill: none; stroke: color-mix(in oklab, oklch(var(--lch-orange)) 80%, var(--color-always-black)); stroke-linejoin: round; stroke-width: 10; }
+  .rb-gantry-brace { stroke-width: 5; }
+  .rb-trolley { fill: var(--rb-dark); }
+  .rb-rope { fill: none; stroke: oklch(var(--lch-blue)); stroke-linecap: round; stroke-width: 4; }
+  .rb-shadow { fill: var(--color-always-black); opacity: 0.18; }
+
+  .rb-limb { fill: none; stroke: var(--rb-shell); stroke-linecap: round; stroke-linejoin: round; stroke-width: 22; }
+  .rb-leg--near .rb-limb { filter: drop-shadow(0 0 1.5px var(--color-always-black)); }
+  .rb-leg--far .rb-limb { stroke: var(--rb-shade); filter: drop-shadow(0 0 1px var(--color-always-black)); }
+  .rb-foot { fill: var(--rb-dark); stroke: var(--rb-metal); stroke-width: 1.5; }
+  .rb-joint { fill: var(--rb-dark); stroke: var(--rb-metal); stroke-width: 3; }
+  .rb-hub { fill: var(--rb-shade); }
+  .rb-pelvis, .rb-torso, .rb-skull { fill: var(--rb-shell); stroke: var(--rb-dark); stroke-width: 2.5; }
+  .rb-pelvis { fill: var(--rb-shade); }
+  .rb-neck { fill: var(--rb-dark); }
+  .rb-seam { fill: none; stroke: var(--rb-metal); stroke-width: 2; }
+  .rb-strap { fill: none; stroke: oklch(var(--lch-blue)); stroke-linecap: round; stroke-width: 6; }
+  .rb-ring { fill: none; stroke: var(--rb-dark); stroke-width: 4; }
+  .rb-visor { fill: var(--color-always-black); }
+  .rb-ear { fill: var(--rb-shade); stroke: var(--rb-dark); stroke-width: 2; }
+  .rb-eye { stroke: oklch(var(--lch-green)); stroke-linecap: round; stroke-width: 4; }
+  .rb-imu { fill: color-mix(in oklab, oklch(var(--lch-green)) 55%, var(--color-always-black)); stroke: var(--rb-dark); stroke-width: 1.5; }
+  .rb-imu-dot { fill: var(--color-always-white); }
+  .rb-imu-axes { fill: none; stroke: var(--color-always-white); stroke-width: 1.5; }
+  .rb-upperarm { fill: none; stroke: var(--rb-shell); stroke-linecap: round; stroke-linejoin: round; stroke-width: 15; filter: drop-shadow(0 0 1.5px var(--color-always-black)); }
+  .rb-hand { fill: var(--rb-dark); stroke: var(--rb-metal); stroke-width: 2; }
+
+  .rb-battery { fill: color-mix(in oklab, oklch(var(--lch-orange)) 78%, var(--color-always-black)); stroke: var(--rb-dark); stroke-width: 2.5; }
+  .rb-battery--swollen { fill: color-mix(in oklab, oklch(var(--lch-red)) 55%, var(--color-always-black)); stroke: var(--color-negative); }
+  .rb-handle { fill: none; stroke: var(--rb-dark); stroke-linejoin: round; stroke-width: 5; }
+  .rb-label { fill: var(--color-always-white); }
+  .rb-label-text { fill: var(--color-always-black); font-size: 14px; font-weight: 700; }
+  .rb-latch { stroke: var(--rb-dark); stroke-linecap: round; stroke-width: 4; }
+  .rb-led { fill: oklch(var(--lch-green)); }
+
+  .rb-tabletop { fill: color-mix(in oklab, oklch(var(--lch-orange)) 55%, var(--color-always-black)); }
+  .rb-table-leg { fill: none; stroke: var(--rb-metal); stroke-width: 7; }
+  .rb-lid, .rb-base { fill: var(--rb-metal); stroke: var(--rb-dark); stroke-width: 2; }
+  .rb-screen { fill: var(--color-always-black); }
+  .rb-screen-title { fill: var(--color-always-white); font-size: 14px; font-weight: 700; }
+  .rb-screen-text { fill: var(--color-always-white); font-size: 14px; font-weight: 700; }
+  .rb-lines { stroke: var(--color-always-white); stroke-linecap: round; stroke-width: 3; opacity: 0.35; }
+  .rb-grid { stroke: var(--color-always-white); stroke-width: 1; opacity: 0.18; }
+  .rb-threshold { stroke: var(--color-negative); stroke-dasharray: 4 3; stroke-width: 1.5; }
+  .rb-trace { fill: none; stroke-linejoin: round; stroke-width: 2.5; }
+  .rb-trace--volt { stroke: oklch(var(--lch-hivis)); }
+  .rb-trace--amp { stroke: color-mix(in oklab, oklch(var(--lch-blue)) 55%, var(--color-always-white)); }
+  .rb-meter { fill: oklch(var(--lch-hivis)); stroke: var(--rb-dark); stroke-width: 2; }
+  .rb-meter-screen { fill: color-mix(in oklab, oklch(var(--lch-green)) 25%, var(--color-always-white)); stroke: var(--rb-dark); }
+  .rb-meter-dial { fill: var(--rb-dark); }
+  .rb-meter-mark { stroke: var(--color-always-white); stroke-width: 2; }
+  .rb-probe { fill: none; stroke: var(--color-always-black); stroke-linecap: round; stroke-width: 2.5; }
+  .rb-probe--red { stroke: var(--color-negative); }
+  .rb-sweep { fill: none; stroke: var(--color-positive); stroke-linecap: round; stroke-width: 4; }
+  .rb-puff { fill: var(--rb-metal); opacity: 0.45; }
+
+  .rb-card-bg { fill: var(--color-bg); stroke: var(--color-disabled); stroke-width: 1.5; }
+  .rb-card-text { fill: var(--color-ink); font-size: 14px; font-weight: 700; }
+  .rb-card-text--limit { fill: var(--color-negative); }
+  .rb-bar--good { fill: var(--color-positive); }
+  .rb-bar--bad { fill: var(--color-negative); }
+  .rb-limit { stroke: var(--color-ink); stroke-dasharray: 6 4; stroke-width: 2; }
+  .rb-value { fill: var(--color-bg); font-size: 15px; font-weight: 700; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rb-led { animation: station-blink 1.6s ease-in-out infinite alternate; }
+    .rb-puff { animation: rb-smoke 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .rb-puff--2 { animation-delay: -0.8s; }
+    .rb-puff--3 { animation-delay: -1.6s; }
+    .rb-card { animation: rb-appear 0.6s ease-out 0.8s backwards; }
+  }
+}
+
+.station__art.rb--late .rb-wall { fill: color-mix(in oklab, var(--color-subtle-light) 80%, var(--color-always-black)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .station__art.rb--walking {
+    .rb-leg--near { animation: rb-stride 1.2s ease-in-out infinite alternate; transform-origin: 192px 290px; }
+    .rb-leg--far { animation: rb-stride 1.2s ease-in-out -1.2s infinite alternate; transform-origin: 186px 290px; }
+    .rb-upper { animation: rb-bob 0.6s ease-in-out infinite alternate; translate: 0 0; }
+  }
+
+  .station__art.rb--fallen {
+    .rb-upper, .rb-leg, .rb-rope { animation: rb-appear 0.5s ease-out backwards; }
+  }
+}
+
+@keyframes rb-stride { from { rotate: -6deg; } to { rotate: 6deg; } }
+@keyframes rb-bob { to { translate: 0 -3px; } }
+@keyframes rb-smoke { from { opacity: 0.6; scale: 0.6; } to { opacity: 0; scale: 1.4; translate: -8px -26px; } }
+@keyframes rb-appear { from { opacity: 0; } }
+
+.station--humanoid {
+  span.station__place { display: none; }
+
+  .station__place--battery { --x: 23.5%; --y: 32%; --w: 14%; --h: 20%; }
+  .station__place--imu { --x: 37.5%; --y: 49.5%; --w: 14%; --h: 10.5%; }
+  .station__place--knee { --x: 40%; --y: 68%; --w: 13.5%; --h: 11%; }
+  .station__place--laptop { --x: 65.5%; --y: 44.5%; --w: 33%; --h: 21%; }
+  .station__place--spare { --x: 66%; --y: 71.5%; --w: 18%; --h: 15%; }
+
+  .station__place--battery .station__name { inset-block-start: 100%; inset-inline-start: 25%; }
+  .station__place--laptop .station__name { inset-block-start: 100%; }
+  .station__place--imu .station__name { inset-block-start: 100%; inset-inline-start: 0; translate: -80% -50%; }
+  .station__place--spare .station__name { inset-block-start: 100%; }
+
+  &:has(.rb--fallen) {
+    .station__place--battery { --y: 38%; }
+    .station__place--imu { --y: 55.5%; }
+    .station__place--knee { --x: 49%; --y: 70%; }
+  }
+}

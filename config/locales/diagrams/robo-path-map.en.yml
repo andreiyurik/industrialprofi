@@ -1,0 +1,27 @@
+en:
+  diagrams:
+    robo_path_map:
+      alt: "A path of ten chapters. On top, five humanoid poses: lying, sitting, kneeling, rising, standing. Below, ten cards in a zigzag: why now, first robot, the body, motion, the arm, the brain, learning, humanoid, home and site, own project"
+      chapters:
+        c1: "Why now"
+        c2: "First robot"
+        c3: "The body"
+        c4: "Motion"
+        c5: "The arm"
+        c6: "The brain"
+        c7: "Learning"
+        c8: "Humanoid"
+        c9: "Home and site"
+        c10: "Own project"
+      about:
+        c1: "videos vs facts"
+        c2: "simulator"
+        c3: "drive, battery"
+        c4: "angles and PID"
+        c5: "SO-101, gripper"
+        c6: "ROS 2 and vision"
+        c7: "demos, rewards"
+        c8: "stands and walks"
+        c9: "value and norms"
+        c10: "repair, build"
+      note: "Ten chapters: from a robot lying down to your project standing up"

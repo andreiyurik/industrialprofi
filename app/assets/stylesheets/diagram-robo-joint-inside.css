@@ -1,0 +1,115 @@
+.diagram.diagram-robo-joint-inside {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+  text { fill: var(--color-ink); font-family: var(--font-technical); }
+  .rji-name { font-size: 18px; font-weight: 700; }
+  .rji-dim { fill: var(--color-subtle-dark); font-size: 16px; }
+  .rji-signal-text { fill: var(--color-positive); font-size: 17px; font-weight: 700; }
+  .rji-current-text { fill: var(--color-link); font-size: 17px; font-weight: 700; }
+
+  .rji-can { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 2; }
+  .rji-gap { fill: var(--color-bg); stroke: var(--color-ink); }
+  .rji-mag { fill: var(--color-negative); opacity: 0.8; }
+  .rji-mag--s { fill: var(--color-link); }
+  .rji-mark { fill: var(--color-ink); }
+  .rji-iron { fill: var(--color-subtle); stroke: var(--color-ink); }
+  .rji-coil { fill: oklch(var(--lch-amber)); stroke: var(--color-ink); }
+  .rji-race, .rji-race-in { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rji-ball { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rji-axle, .rji-pin { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rji-key { stroke: var(--color-negative); stroke-linecap: round; stroke-width: 3; }
+  .rji-shaft { stroke: var(--color-subtle-dark); stroke-linecap: round; stroke-width: 12; }
+  .rji-ring { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rji-gear { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rji-sun { fill: oklch(var(--lch-amber)); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rji-carrier { stroke: var(--color-ink); stroke-linecap: round; stroke-width: 7; }
+  .rji-arm { fill: var(--color-subtle-light); stroke: var(--color-ink); stroke-width: 2; }
+  .rji-arm-hole { fill: var(--color-bg); stroke: var(--color-ink); }
+  .rji-board { fill: var(--color-subtle-light); stroke: var(--color-positive); stroke-width: 2.5; }
+  .rji-chip, .rji-reader { fill: var(--color-ink); }
+  .rji-fet { fill: var(--color-subtle-dark); }
+  .rji-pad { fill: oklch(var(--lch-amber)); }
+  .rji-led { fill: var(--color-positive); }
+  .rji-wire { fill: none; stroke: var(--color-subtle-dark); stroke-width: 4; }
+  .rji-flow, .rji-signal-flow { fill: none; stroke-dasharray: 0.1 14; stroke-linecap: round; stroke-width: 6; }
+  .rji-current { animation: rji-march 0.7s linear infinite; stroke: var(--color-link); }
+  .rji-signal { fill: none; stroke: var(--color-positive); stroke-width: 2; }
+  .rji-signal-flow { animation: rji-march 0.7s linear infinite; stroke: var(--color-positive); }
+  .rji-arrowhead { fill: var(--color-positive); }
+  .rji-axis-dash { stroke: var(--color-subtle-dark); stroke-dasharray: 5 5; stroke-width: 1.5; }
+  .rji-disc { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rji-slit { fill: var(--color-ink); }
+  .rji-hl { fill: none; stroke: var(--color-link); stroke-dasharray: 8 6; stroke-width: 3; visibility: hidden; }
+
+  .rji-rotor, .rji-balls { transform-origin: 122px 132px; }
+  .rji-rotor-g, .rji-link { transform-origin: 358px 132px; }
+  .rji-rotor-e { transform-origin: 208px 302px; }
+  .rji-say:not(.rji-say--gear) { visibility: hidden; }
+
+  .rji-anim { animation: var(--lap) ease-in-out infinite; }
+  .rji-rotor, .rji-rotor-g, .rji-rotor-e { animation-name: rji-motor; }
+  .rji-balls { animation-name: rji-balls; }
+  .rji-link { animation-name: rji-link; }
+  .rji-planet { animation-name: rji-planet; }
+  .rji-h0, .rji-say--current { animation: rji-w0 var(--lap) linear infinite; }
+  .rji-h1, .rji-say--motor { animation: rji-w1 var(--lap) linear infinite; }
+  .rji-h2, .rji-say--gear { animation: rji-w2 var(--lap) linear infinite; }
+  .rji-h3, .rji-say--angle { animation: rji-w3 var(--lap) linear infinite; }
+}
+
+@keyframes rji-march { to { stroke-dashoffset: -14.1; } }
+
+@keyframes rji-motor {
+  0% { rotate: 0deg; }
+  25% { rotate: 60deg; }
+  50% { rotate: 0deg; }
+  75% { rotate: -60deg; }
+  100% { rotate: 0deg; }
+}
+
+@keyframes rji-balls {
+  0% { rotate: 0deg; }
+  25% { rotate: 24deg; }
+  50% { rotate: 0deg; }
+  75% { rotate: -24deg; }
+  100% { rotate: 0deg; }
+}
+
+@keyframes rji-link {
+  0% { rotate: 0deg; }
+  25% { rotate: 12deg; }
+  50% { rotate: 0deg; }
+  75% { rotate: -12deg; }
+  100% { rotate: 0deg; }
+}
+
+@keyframes rji-planet {
+  0% { rotate: -0deg; }
+  25% { rotate: -32deg; }
+  50% { rotate: -0deg; }
+  75% { rotate: 32deg; }
+  100% { rotate: -0deg; }
+}
+
+@keyframes rji-w0 {
+  0%, 24.99% { visibility: visible; }
+  25%, 100% { visibility: hidden; }
+}
+
+@keyframes rji-w1 {
+  0%, 24.99% { visibility: hidden; }
+  25%, 49.99% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+@keyframes rji-w2 {
+  0%, 49.99% { visibility: hidden; }
+  50%, 74.99% { visibility: visible; }
+  75%, 100% { visibility: hidden; }
+}
+
+@keyframes rji-w3 {
+  0%, 74.99% { visibility: hidden; }
+  75%, 100% { visibility: visible; }
+}

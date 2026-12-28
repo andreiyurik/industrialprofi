@@ -1,0 +1,48 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_three_ways" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-three-ways", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 562" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <g>
+        <text class="rtw-title" x="8" y="24"><%= t("titles.program", scope: scope) %></text>
+        <path class="art-quiet" d="M230 170H472" />
+        <rect class="rtw-goal" x="411" y="167" width="38" height="5" rx="2" />
+        <rect class="art-ink art-body" x="8" y="38" width="196" height="132" rx="8" />
+        <rect class="rtw-row rtw-row0 rtw-anim" x="16" y="48" width="180" height="26" rx="4" /><text x="24" y="66"><%= t("code.l1", scope: scope) %></text><rect class="rtw-row rtw-row1 rtw-anim" x="16" y="77" width="180" height="26" rx="4" /><text x="24" y="95"><%= t("code.l2", scope: scope) %></text><rect class="rtw-row rtw-row2 rtw-anim" x="16" y="106" width="180" height="26" rx="4" /><text x="24" y="124"><%= t("code.l3", scope: scope) %></text><rect class="rtw-row rtw-row3 rtw-anim" x="16" y="135" width="180" height="26" rx="4" /><text x="24" y="153"><%= t("code.l4", scope: scope) %></text>
+        <path class="art-ink art-body" d="M265 162L273 110Q285 99 297 110L305 162Z" /><rect class="art-ink art-body" x="255" y="162" width="60" height="8" rx="2" /><g transform="translate(285 110)"><g class="rtw-s1 rtw-anim"><rect class="art-ink art-body" x="-8.0" y="-8.0" width="101" height="16" rx="8.0" /><g transform="translate(85 0)"><g class="rtw-e1 rtw-anim"><rect class="art-ink art-body" x="-6.5" y="-6.5" width="93" height="13" rx="6.5" /><g transform="translate(80 0)"><g class="rtw-w1 rtw-anim"><rect class="art-ink art-body" x="-13" y="6" width="26" height="8" rx="2" /><path class="robo-jaw" d="M-10 14L-15 20V30M10 14L15 20V30" /><circle class="art-ink art-body" cx="0" cy="0" r="5" /><circle class="robo-pin" cx="0" cy="0" r="1.8" /></g></g><circle class="art-ink art-body" cx="0" cy="0" r="6" /><circle class="robo-pin" cx="0" cy="0" r="2.1" /></g></g><circle class="art-ink art-body" cx="0" cy="0" r="7" /><circle class="robo-pin" cx="0" cy="0" r="2.4" /></g></g>
+        <g class="rtw-m1 rtw-anim"><path class="robo-handle" d="M12.0 -23q13 0 13 8t-13 8" /><rect class="art-ink art-body" x="-12" y="-30" width="24" height="30" rx="3" /><ellipse class="art-ink art-body" cx="0" cy="-30" rx="12" ry="3" /></g>
+      </g>
+      <g transform="translate(0 190)">
+        <path class="art-far" d="M8 -6H472" />
+        <text class="rtw-title" x="8" y="24"><%= t("titles.demo", scope: scope) %></text>
+        <path class="art-quiet" d="M230 170H472" />
+        <rect class="rtw-goal" x="411" y="167" width="38" height="5" rx="2" />
+        <rect class="art-ink art-body" x="8" y="38" width="196" height="132" rx="8" />
+        <text class="rtw-dim" x="18" y="62"><%= t("record", scope: scope) %></text>
+        <path class="rtw-axis" d="M22 72V158H194" />
+        <path class="rtw-trace rtw-anim" pathLength="100" d="M30.0 152.0 L30.6 151.2 L32.6 148.7 L35.7 144.6 L40.0 139.0 L45.5 132.2 L52.0 124.5 L59.3 116.3 L67.5 108.2 L76.3 100.9 L85.6 95.1 L95.2 91.3 L105.0 90.0 L114.8 91.3 L124.4 95.1 L133.7 100.9 L142.5 108.2 L150.7 116.3 L158.0 124.5 L164.5 132.2 L170.0 139.0 L174.3 144.6 L177.4 148.7 L179.4 151.2 L180.0 152.0" />
+        <path class="art-ink art-body" d="M265 162L273 110Q285 99 297 110L305 162Z" /><rect class="art-ink art-body" x="255" y="162" width="60" height="8" rx="2" /><g transform="translate(285 110)"><g class="rtw-s2 rtw-anim"><rect class="art-ink art-body" x="-8.0" y="-8.0" width="101" height="16" rx="8.0" /><g transform="translate(85 0)"><g class="rtw-e2 rtw-anim"><rect class="art-ink art-body" x="-6.5" y="-6.5" width="93" height="13" rx="6.5" /><g transform="translate(80 0)"><g class="rtw-w2 rtw-anim"><rect class="art-ink art-body" x="-13" y="6" width="26" height="8" rx="2" /><path class="robo-jaw" d="M-10 14L-15 20V30M10 14L15 20V30" /><circle class="art-ink art-body" cx="0" cy="0" r="5" /><circle class="robo-pin" cx="0" cy="0" r="1.8" /></g></g><circle class="art-ink art-body" cx="0" cy="0" r="6" /><circle class="robo-pin" cx="0" cy="0" r="2.1" /></g></g><circle class="art-ink art-body" cx="0" cy="0" r="7" /><circle class="robo-pin" cx="0" cy="0" r="2.4" /></g></g>
+        <g class="rtw-m2 rtw-anim"><path class="robo-handle" d="M12.0 -23q13 0 13 8t-13 8" /><rect class="art-ink art-body" x="-12" y="-30" width="24" height="30" rx="3" /><ellipse class="art-ink art-body" cx="0" cy="-30" rx="12" ry="3" /></g>
+        <g class="rtw-hand rtw-anim"><path class="rtw-sleeve" d="M30 -18L44 -30" /><path class="rtw-skin" d="M6 2C6 -8 16 -18 28 -24L40 -12C34 -2 30 4 20 8L2 12Q-4 10 2 7L14 3 4 3Q0 0 6 -1Z" /></g>
+      </g>
+      <g transform="translate(0 380)">
+        <path class="art-far" d="M8 -6H472" />
+        <text class="rtw-title" x="8" y="24"><%= t("titles.reward", scope: scope) %></text>
+        <path class="art-quiet" d="M230 170H472" />
+        <rect class="rtw-goal" x="411" y="167" width="38" height="5" rx="2" />
+        <rect class="art-ink art-body" x="8" y="38" width="196" height="132" rx="8" />
+        <text class="rtw-dim" x="18" y="62"><%= t("tries.head", scope: scope) %></text>
+        <g class="rtw-try0 rtw-anim"><text x="18" y="92"><%= t("tries.t1", scope: scope) %></text><text class="rtw-score0" x="194" y="92" text-anchor="end"><%= t("tries.s1", scope: scope) %></text></g><g class="rtw-try1 rtw-anim"><text x="18" y="122"><%= t("tries.t2", scope: scope) %></text><text class="rtw-score1" x="194" y="122" text-anchor="end"><%= t("tries.s2", scope: scope) %></text></g><g class="rtw-try2 rtw-anim"><text x="18" y="152"><%= t("tries.t3", scope: scope) %></text><text class="rtw-score2" x="194" y="152" text-anchor="end"><%= t("tries.s3", scope: scope) %></text></g>
+        <g class="rtw-ghost1 rtw-anim"><g transform="translate(388 170) rotate(0)"><path class="robo-handle" d="M12.0 -23q13 0 13 8t-13 8" /><rect class="rtw-ghost" x="-12" y="-30" width="24" height="30" rx="3" /><ellipse class="rtw-ghost" cx="0" cy="-30" rx="12" ry="3" /></g></g>
+        <g class="rtw-ghost2 rtw-anim"><g transform="translate(478 158) rotate(-90)"><path class="robo-handle" d="M12.0 -23q13 0 13 8t-13 8" /><rect class="rtw-ghost" x="-12" y="-30" width="24" height="30" rx="3" /><ellipse class="rtw-ghost" cx="0" cy="-30" rx="12" ry="3" /></g></g>
+        <path class="art-ink art-body" d="M265 162L273 110Q285 99 297 110L305 162Z" /><rect class="art-ink art-body" x="255" y="162" width="60" height="8" rx="2" /><g transform="translate(285 110)"><g class="rtw-s3 rtw-anim"><rect class="art-ink art-body" x="-8.0" y="-8.0" width="101" height="16" rx="8.0" /><g transform="translate(85 0)"><g class="rtw-e3 rtw-anim"><rect class="art-ink art-body" x="-6.5" y="-6.5" width="93" height="13" rx="6.5" /><g transform="translate(80 0)"><g class="rtw-w3 rtw-anim"><rect class="art-ink art-body" x="-13" y="6" width="26" height="8" rx="2" /><path class="robo-jaw" d="M-10 14L-15 20V30M10 14L15 20V30" /><circle class="art-ink art-body" cx="0" cy="0" r="5" /><circle class="robo-pin" cx="0" cy="0" r="1.8" /></g></g><circle class="art-ink art-body" cx="0" cy="0" r="6" /><circle class="robo-pin" cx="0" cy="0" r="2.1" /></g></g><circle class="art-ink art-body" cx="0" cy="0" r="7" /><circle class="robo-pin" cx="0" cy="0" r="2.4" /></g></g>
+        <g class="rtw-m3 rtw-anim"><path class="robo-handle" d="M12.0 -23q13 0 13 8t-13 8" /><rect class="art-ink art-body" x="-12" y="-30" width="24" height="30" rx="3" /><ellipse class="art-ink art-body" cx="0" cy="-30" rx="12" ry="3" /></g>
+      </g>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[ move done ].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "rtw-say", "rtw-say--#{phase}", "rtw-anim" ] %>
+    <% end %>
+  </p>
+<% end %>

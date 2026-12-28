@@ -1,0 +1,18 @@
+en:
+  diagrams:
+    robo_home_zones:
+      alt: "An apartment plan seen from above. The kitchen and living room are work zones, the hall and a circle around the person on the sofa are slow zones, the bedroom, bathroom and stairs are hatched: the robot does not enter. The humanoid walks from the stove through the hall into the living room, slows near the person and stops."
+      kitchen: "kitchen"
+      living: "living room"
+      hall: "hall"
+      bedroom: "bedroom"
+      bathroom: "bathroom"
+      stairs: "stairs"
+      work: "works"
+      slow: "walks slowly"
+      forbidden: "keeps out"
+      phases:
+        kitchen: "In the kitchen the robot works"
+        hall: "Slow in the hall and doorways: easy to bump someone there"
+        back: "Living room: a work zone"
+        person: "Near a person it slows down and keeps its distance"

@@ -1,0 +1,86 @@
+.diagram.diagram-robo-capture-point {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .rcp-dim { fill: var(--color-subtle-dark); }
+  .rcp-strong { font-weight: 700; }
+  text.rcp-alarm, text.rcp-label--big { fill: var(--color-negative); font-weight: 700; }
+  text.rcp-label--small { fill: var(--color-link); font-weight: 700; }
+
+  .rcp-floor { stroke: var(--color-ink); stroke-width: 2; }
+  .rcp-support { stroke: var(--color-positive); stroke-linecap: round; stroke-width: 7; }
+  .rcp-body { fill: var(--color-raised); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 1.75; }
+  .rcp-far { fill: var(--color-subtle); stroke: var(--color-subtle-dark); stroke-linejoin: round; stroke-width: 1.5; }
+  .rcp-joint { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rcp-visor { fill: var(--color-link); }
+  .rcp-com { fill: var(--color-signal); stroke: var(--color-bg); stroke-width: 2; }
+  .rcp-plumb { stroke: var(--color-signal); stroke-dasharray: 5 5; stroke-width: 2; }
+  .rcp-arrow { fill: none; stroke: var(--color-signal); stroke-linecap: round; stroke-linejoin: round; stroke-width: 6; }
+  .rcp-diamond { fill: var(--color-link); stroke: var(--color-bg); stroke-width: 2; }
+  .rcp-diamond--big { fill: var(--color-negative); }
+  .rcp-ghostfoot { fill: none; stroke: var(--color-negative); stroke-dasharray: 5 4; stroke-width: 2; }
+
+  .rcp-tip { transform-origin: 221px 440px; }
+  .rcp-sway { transform-origin: 170px 422px; }
+
+  .rcp-anim { animation: var(--lap) ease-in-out var(--delay, 0s) infinite; }
+  .rcp-tip { animation-name: rcp-tip; }
+  .rcp-sway { animation-name: rcp-sway; }
+  .rcp-push { visibility: hidden; animation-name: rcp-push; animation-timing-function: linear; }
+  .rcp-ghost { animation-name: rcp-on-big; }
+  .rcp-point--small { animation-name: rcp-point-small; }
+  .rcp-point--big { animation-name: rcp-on-big; }
+  .rcp-force--small { visibility: hidden; animation-name: rcp-on-small; }
+  .rcp-force--big { visibility: hidden; animation-name: rcp-on-big; }
+  .rcp-label--small, .rcp-calc--small { animation-name: rcp-on-small; }
+  .rcp-label--big { animation-name: rcp-on-big; }
+  .rcp-calc--big { visibility: hidden; animation-name: rcp-on-big; }
+  .rcp-say { visibility: hidden; }
+  .rcp-say--small { visibility: visible; }
+  .rcp-say--rest { animation-name: rcp-on-rest; }
+  .rcp-say--small { animation-name: rcp-on-small; }
+  .rcp-say--big { animation-name: rcp-on-big; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rcp-label--small, .rcp-label--big { visibility: visible; }
+  }
+}
+
+@keyframes rcp-on-rest { 0%, 11.99% { visibility: visible; } 12%, 100% { visibility: hidden; } }
+@keyframes rcp-on-small { 0%, 11.99% { visibility: hidden; } 12%, 46.99% { visibility: visible; } 47%, 100% { visibility: hidden; } }
+@keyframes rcp-on-big { 0%, 52.99% { visibility: hidden; } 53%, 94.99% { visibility: visible; } 95%, 100% { visibility: hidden; } }
+
+@keyframes rcp-push {
+  0%, 11.99% { visibility: hidden; translate: -14px 0; }
+  12% { visibility: visible; translate: -14px 0; }
+  17%, 20% { visibility: visible; translate: 0 0; }
+  23%, 52.99% { visibility: hidden; translate: 0 0; }
+  53% { visibility: visible; translate: -14px 0; }
+  58%, 62% { visibility: visible; translate: 0 0; }
+  65%, 100% { visibility: hidden; translate: -14px 0; }
+}
+
+@keyframes rcp-point-small {
+  0%, 11.99% { visibility: visible; transform: translateX(-21px); }
+  16% { visibility: visible; transform: translateX(-21px); }
+  20%, 30% { visibility: visible; transform: translateX(0); }
+  44%, 52% { visibility: visible; transform: translateX(-21px); }
+  53%, 94.99% { visibility: hidden; transform: translateX(-21px); }
+  95%, 100% { visibility: visible; transform: translateX(-21px); }
+}
+
+@keyframes rcp-sway {
+  0%, 16% { transform: rotate(0deg); }
+  27% { transform: rotate(3.5deg); }
+  44%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes rcp-tip {
+  0%, 57% { transform: rotate(0deg); }
+  66% { transform: rotate(5deg); }
+  74% { transform: rotate(11deg); }
+  82%, 92% { transform: rotate(15deg); }
+  96%, 100% { transform: rotate(0deg); }
+}

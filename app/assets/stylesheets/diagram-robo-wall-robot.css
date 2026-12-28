@@ -1,0 +1,59 @@
+.diagram.diagram-robo-wall-robot {
+  --lap: 12s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .rwr-dim { fill: var(--color-subtle-dark); }
+  text.rwr-green { fill: var(--color-positive); font-weight: 700; }
+  .rwr-note { font-weight: 700; paint-order: stroke; stroke: var(--color-subtle-light); stroke-width: 4; }
+
+  .rwr-slab { stroke: var(--color-ink); stroke-width: 3; }
+  .rwr-brick { fill: color-mix(in oklab, var(--color-negative) 30%, var(--color-bg)); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 1.5; }
+  .rwr-joint { fill: none; stroke: var(--color-subtle-dark); stroke-width: 1.5; }
+  .rwr-mortar, .rwr-lump, .rwr-wet { fill: var(--color-disabled); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 1.5; }
+  .rwr-laser { stroke: var(--color-positive); stroke-dasharray: 8 6; stroke-width: 2.5; }
+  .rwr-beam { fill: var(--color-positive); }
+  .rwr-part, .rwr-tank { fill: var(--color-raised); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 1.5; }
+  .rwr-carriagebody { fill: var(--color-raised); stroke: var(--color-signal); stroke-width: 2.5; }
+  .rwr-wheel { fill: var(--color-bg); stroke: var(--color-ink); stroke-width: 2; }
+  .rwr-thread { stroke: var(--color-subtle-dark); stroke-width: 2; }
+  .rwr-hose { fill: none; stroke: var(--color-subtle-dark); stroke-linecap: round; stroke-width: 8; }
+  .rwr-arm { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 7; }
+  .rwr-nozzle { fill: var(--color-subtle); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rwr-spray { fill: none; stroke: var(--color-ink); stroke-dasharray: 3 5; stroke-linecap: round; stroke-width: 3; }
+  .rwr-blade { fill: var(--color-link); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rwr-measure { stroke: var(--color-ink); stroke-width: 2; }
+  .rwr-blade-label { fill: var(--color-link); font-weight: 700; }
+
+  .rwr-carriage { transform: translateY(-190px); }
+  .rwr-mortar { clip-path: inset(31.25% 0 0 0); }
+  .rwr-done { visibility: visible; }
+
+  .rwr-anim { animation: var(--lap) linear var(--delay, 0s) infinite; }
+  .rwr-carriage { animation-name: rwr-carriage; }
+  .rwr-mortar { animation-name: rwr-mortar; }
+  .rwr-done { animation-name: rwr-done; }
+  .rwr-spray, .rwr-lump { animation-name: rwr-spray; }
+  .rwr-say { visibility: hidden; }
+  .rwr-say--spread { visibility: visible; animation-name: rwr-say-spread; }
+  .rwr-say--done { animation-name: rwr-done; }
+}
+
+@keyframes rwr-carriage {
+  0%, 4% { transform: translateY(0); }
+  70%, 90% { transform: translateY(-290px); }
+  97%, 100% { transform: translateY(0); }
+}
+
+@keyframes rwr-mortar {
+  0%, 4% { clip-path: inset(90.6% 0 0 0); opacity: 1; }
+  70%, 93% { clip-path: inset(0 0 0 0); opacity: 1; }
+  96% { clip-path: inset(0 0 0 0); opacity: 0; }
+  97% { clip-path: inset(90.6% 0 0 0); opacity: 0; }
+  100% { clip-path: inset(90.6% 0 0 0); opacity: 1; }
+}
+
+@keyframes rwr-spray { 0%, 3.99% { visibility: hidden; } 4%, 69.99% { visibility: visible; } 70%, 100% { visibility: hidden; } }
+@keyframes rwr-done { 0%, 69.99% { visibility: hidden; } 70%, 92.99% { visibility: visible; } 93%, 100% { visibility: hidden; } }
+@keyframes rwr-say-spread { 0%, 69.99% { visibility: visible; } 70%, 92.99% { visibility: hidden; } 93%, 100% { visibility: visible; } }

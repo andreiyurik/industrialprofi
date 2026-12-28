@@ -1,0 +1,59 @@
+.diagram.diagram-robo-sim-to-real {
+  --lap: 10s;
+
+  .diagram__art { margin-inline: auto; max-inline-size: 36rem; }
+
+  text { fill: var(--color-ink); font-family: var(--font-technical); font-size: 16px; }
+  .rsr-dim { fill: var(--color-subtle-dark); }
+  .rsr-strong { font-weight: 700; }
+
+  .rsr-screen { fill: var(--color-bg); stroke: var(--color-subtle); stroke-width: 1.5; }
+  .rsr-lit { fill: none; opacity: 0; stroke: var(--color-link); stroke-width: 3.5; }
+  .rsr-floor { fill: none; stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 2.5; }
+  .rsr-ice { fill: var(--color-selected); stroke: var(--color-link); stroke-width: 1.5; }
+  .rsr-bot, .rsr-rbot { fill: var(--color-raised); stroke: var(--color-ink); stroke-linejoin: round; stroke-width: 1.5; }
+  .rsr-arm, .rsr-rarm { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-width: 4; }
+  .rsr-rarm { stroke-width: 6; }
+  .rsr-visor { fill: var(--color-link); }
+  .rsr-load { fill: var(--color-signal); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rsr-force { fill: none; stroke: var(--color-signal); stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+  .rsr-clock { fill: none; stroke: var(--color-signal); stroke-width: 2.5; }
+  .rsr-thin { fill: none; stroke: var(--color-subtle-dark); stroke-linecap: round; stroke-width: 2; }
+  .rsr-policy { fill: var(--color-raised); stroke: var(--color-ink); stroke-width: 1.5; }
+  .rsr-policylit { fill: none; opacity: 0; stroke: var(--color-link); stroke-width: 4; }
+  .rsr-net { fill: none; stroke: var(--color-subtle-dark); stroke-width: 1.5; }
+  .rsr-node { fill: var(--color-link); }
+
+  .rsr-wobble { transform-origin: 76px 90px; }
+  .rsr-real { transform-origin: 266px 540px; }
+
+  .rsr-anim { animation: var(--lap) linear var(--delay, 0s) infinite; }
+  .rsr-lit { animation-name: rsr-lit; animation-timing-function: ease-in-out; }
+  .rsr-wobble { animation-name: rsr-wobble; }
+  .rsr-policylit { animation-name: rsr-train; }
+  .rsr-down { opacity: 0; animation: scene-march 0.7s linear infinite, rsr-deploy var(--lap) linear var(--delay, 0s) infinite; }
+  .rsr-real { animation-name: rsr-real; animation-timing-function: ease-in-out; }
+  .rsr-say { visibility: hidden; }
+  .rsr-say--deploy { visibility: visible; }
+  .rsr-say--train { animation-name: rsr-say-train; }
+  .rsr-say--deploy { animation-name: rsr-say-deploy; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rsr-lit { opacity: 0.6; }
+    .rsr-down { opacity: 1; }
+  }
+}
+
+@keyframes rsr-lit { 0% { opacity: 0; } 3%, 12% { opacity: 1; } 18%, 100% { opacity: 0; } }
+@keyframes rsr-wobble { 0% { rotate: 0deg; } 4% { rotate: -9deg; } 8% { rotate: 7deg; } 12% { rotate: -3deg; } 16%, 100% { rotate: 0deg; } }
+@keyframes rsr-train { 0%, 5% { opacity: 0; } 15%, 52% { opacity: 0.7; } 60%, 100% { opacity: 0; } }
+@keyframes rsr-deploy { 0%, 58% { opacity: 0; } 60%, 98% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes rsr-real {
+  0%, 64% { transform: rotate(0deg); }
+  68% { transform: rotate(-4deg); }
+  73% { transform: rotate(3deg); }
+  78% { transform: rotate(-1.5deg); }
+  83%, 100% { transform: rotate(0deg); }
+}
+@keyframes rsr-say-train { 0%, 57.99% { visibility: visible; } 58%, 100% { visibility: hidden; } }
+@keyframes rsr-say-deploy { 0%, 57.99% { visibility: hidden; } 58%, 100% { visibility: visible; } }

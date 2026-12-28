@@ -59,6 +59,24 @@ class Diagram
     foto-equal-exposure
     foto-rolling-shutter
     foto-shutter-angle
+    robo-path-map
+    robo-balance
+    robo-joint-inside
+    robo-gearboxes
+    robo-battery-sag
+    robo-frames
+    robo-two-elbows
+    robo-ptp-lin
+    robo-friction-grip
+    robo-ros-graph
+    robo-pinhole
+    robo-three-ways
+    robo-sim-to-real
+    robo-capture-point
+    robo-gait
+    robo-home-zones
+    robo-wall-robot
+    robo-fault-tree
     sant-axonometry
     sant-drain-slopes
     sant-expansion-loop
@@ -135,6 +153,24 @@ class Diagram
     el-trace-width
     el-transistor-switch
     rs485-modbus
+    robo-path-map
+    robo-balance
+    robo-joint-inside
+    robo-gearboxes
+    robo-battery-sag
+    robo-frames
+    robo-two-elbows
+    robo-ptp-lin
+    robo-friction-grip
+    robo-ros-graph
+    robo-pinhole
+    robo-three-ways
+    robo-sim-to-real
+    robo-capture-point
+    robo-gait
+    robo-home-zones
+    robo-wall-robot
+    robo-fault-tree
     sant-air-valve
     sant-axonometry
     sant-ball-valve

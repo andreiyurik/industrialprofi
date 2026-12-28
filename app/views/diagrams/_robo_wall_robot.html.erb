@@ -1,0 +1,65 @@
+<%# locals: (caption: nil) -%>
+<% scope = "diagrams.robo_wall_robot" %>
+<%= render layout: "diagrams/figure", locals: { slug: "robo-wall-robot", caption: caption } do %>
+  <div class="diagram__stage">
+    <svg class="diagram__art" viewBox="0 0 480 500" role="img" aria-label="<%= t("alt", scope: scope) %>">
+      <path class="rwr-slab" d="M8 20H472M8 450H472" />
+      <path class="rwr-brick" d="M360 20H440V450H360L346 420L362 372L348 330L366 286L350 238L340 196L358 150L348 104L364 62Z" />
+      <% 44.step(430, 30).each_with_index do |y, row| %>
+        <path class="rwr-joint" d="M368 <%= y %>H440M<%= row.even? ? 404 : 388 %> <%= y %>v30" />
+      <% end %>
+
+      <path class="rwr-anim rwr-mortar" d="M322 100L349 100L348 104L358 150L340 196L350 238L366 286L348 330L362 372L346 420L346 420H322Z" />
+
+      <path class="rwr-laser" d="M322 30V436" />
+      <rect class="rwr-part" x="300" y="434" width="44" height="16" rx="3" />
+      <circle class="rwr-beam" cx="322" cy="436" r="4" />
+
+      <path class="rwr-part" d="M132 432H262V444H132Z" />
+      <circle class="rwr-wheel" cx="148" cy="440" r="10" />
+      <circle class="rwr-wheel" cx="246" cy="440" r="10" />
+      <path class="rwr-part" d="M196 36H206V432H196ZM226 36H236V432H226Z" />
+      <% 52.step(424, 16) do |y| %><path class="rwr-thread" d="M211 <%= y %>l10 -6" /><% end %>
+      <path class="rwr-part" d="M186 28H246V38H186ZM206 20H226V28H206Z" />
+
+      <path class="rwr-tank" d="M26 360H104L92 432H38Z" />
+      <path class="rwr-wet" d="M32 374H98L96 386H34Z" />
+      <rect class="rwr-part" x="50" y="432" width="30" height="18" />
+      <path class="rwr-hose" d="M92 420C130 436 150 418 198 418" />
+
+      <g class="rwr-anim rwr-carriage">
+        <path class="rwr-hose rwr-hose--short" d="M216 372C216 344 250 332 270 340" />
+        <rect class="rwr-carriagebody" x="186" y="368" width="62" height="42" rx="6" />
+        <circle class="rwr-wheel" cx="201" cy="368" r="5" />
+        <circle class="rwr-wheel" cx="231" cy="368" r="5" />
+        <path class="rwr-arm" d="M248 388H312M248 376L278 344" />
+        <path class="rwr-nozzle" d="M268 332H292L304 338V346L292 350H268Z" />
+        <path class="rwr-anim rwr-spray" d="M308 340l12 -6M308 343h16M308 346l12 7" />
+        <path class="rwr-anim rwr-lump" d="M340 352Q316 344 312 362Q306 376 316 386L322 390H346Q352 370 340 352Z" />
+        <path class="rwr-blade" d="M298 378L322 390V398L296 390Z" />
+        <rect class="rwr-part" x="286" y="378" width="14" height="16" rx="2" />
+      </g>
+
+      <text x="12" y="52"><%= t("mast", scope: scope) %></text>
+      <path class="art-quiet" d="M60 46H192" />
+      <text x="12" y="344"><%= t("pump", scope: scope) %></text>
+      <text class="rwr-green" x="312" y="478" text-anchor="end"><%= t("laser", scope: scope) %></text>
+      <text class="rwr-dim" x="404" y="478" text-anchor="middle"><%= t("wall", scope: scope) %></text>
+
+      <g class="rwr-anim rwr-done">
+        <path class="rwr-measure" d="M322 196H340M322 191V201M340 191V201M322 286H366M322 281V291M366 281V291" />
+        <text class="rwr-note" x="312" y="232" text-anchor="end"><%= t("thin", scope: scope) %></text>
+        <path class="art-quiet" d="M314 224L330 200" />
+        <text class="rwr-note" x="312" y="270" text-anchor="end"><%= t("thick", scope: scope) %></text>
+        <path class="art-quiet" d="M314 270L336 284" />
+      </g>
+      <text x="12" y="150" class="rwr-blade-label"><%= t("rule1", scope: scope) %></text>
+      <text x="12" y="172" class="rwr-blade-label"><%= t("rule2", scope: scope) %></text>
+    </svg>
+  </div>
+  <p class="diagram__phases">
+    <% %w[spread done].each do |phase| %>
+      <%= tag.span t("phases.#{phase}", scope: scope), class: [ "rwr-say", "rwr-say--#{phase}", "rwr-anim" ] %>
+    <% end %>
+  </p>
+<% end %>
