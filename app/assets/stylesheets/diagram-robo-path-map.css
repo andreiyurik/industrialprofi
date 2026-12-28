@@ -5,7 +5,7 @@
   text { fill: var(--color-ink); font-family: var(--font-technical); }
   .rpm-name { font-size: 17px; font-weight: 700; }
   .rpm-about { fill: var(--color-subtle-dark); font-size: 16px; }
-  .rpm-no { fill: var(--color-subtle-dark); font-size: 14px; font-weight: 700; }
+  .rpm-no { fill: var(--color-subtle-dark); font-size: 18px; font-weight: 700; }
 
   .rob-edge, .rob-limb { fill: none; stroke-linecap: round; }
   .rob-edge { stroke: var(--color-ink); }
