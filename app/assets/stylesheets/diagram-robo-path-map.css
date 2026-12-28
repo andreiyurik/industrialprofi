@@ -27,7 +27,7 @@
   .rpm-wrench-head { fill: var(--color-ink); }
 
   .rpm-now:not(.rpm-now--10), .rpm-under:not(.rpm-p5) { visibility: hidden; }
-  .rpm-anim { animation: var(--lap) linear infinite; }
+  .rpm-anim { animation: var(--lap) linear var(--delay, 0s) infinite; }
   .rpm-now { animation-name: rpm-now; }
   .rpm-under { animation-name: rpm-under; }
 
