@@ -1,0 +1,274 @@
+<%# locals: (courses: [], mode: :full, uid: "scene") -%>
+<% chapters = courses.reject(&:coming_soon?).index_by(&:slug) %>
+<% scope = "paths.scenes.inzhener_robototehnik" %>
+<% poster = mode == :poster %>
+<figure class="scene scene--art scene--<%= mode %> scene-robo">
+  <svg class="scene__art" viewBox="0 0 480 264" <%= tag.attributes(poster ? { aria: { hidden: true } } : { role: "img", aria: { label: t("alt", scope: scope) } }) %>>
+    <defs>
+      <% [ "", "-far" ].each do |tone| %>
+        <linearGradient id="<%= uid %>-shell<%= tone %>">
+          <stop class="rr-stop<%= tone %> rr-stop--back" offset="0" />
+          <stop class="rr-stop<%= tone %> rr-stop--mid" offset="0.55" />
+          <stop class="rr-stop<%= tone %> rr-stop--front" offset="1" />
+        </linearGradient>
+      <% end %>
+      <% %w[lamp safe danger actuator packet].each do |name| %>
+        <radialGradient id="<%= uid %>-<%= name %>">
+          <stop class="rr-halo rr-halo--<%= name %> rr-halo--core" offset="0" />
+          <stop class="rr-halo rr-halo--<%= name %> rr-halo--edge" offset="1" />
+        </radialGradient>
+      <% end %>
+      <clipPath id="<%= uid %>-graph"><rect class="rr-reveal" x="376" y="134" width="88" height="44" /></clipPath>
+    </defs>
+
+    <ellipse cx="222" cy="128" rx="190" ry="150" fill="url(#<%= uid %>-lamp)" />
+    <path class="rr-floor" d="M0 230H480V264H0Z" />
+    <path class="art-far" d="M0 230H480" />
+    <g class="art-far">
+      <path d="M8 58H42V136H8ZM15 68v30M11 68h8M28 70a5 5 0 1 0 8 0M32 79v34M18 108h18v14H18Z" />
+      <path d="M94 234V8M102 234V8M356 234V8M364 234V8M88 8H370M88 2H370M102 34 126 8M356 34 332 8M86 234h24M348 234h24" />
+    </g>
+    <rect class="rr-metal" x="141" y="1" width="18" height="8" rx="2" />
+
+    <g class="rr-bench">
+      <path class="rr-leg-bench" d="M364 192V236M470 192V236M364 220H470" />
+      <rect class="rr-top" x="354" y="189" width="126" height="7" rx="2" />
+      <path class="art-quiet" d="M452 189V180h16v9M456 180v-5h8v5" />
+      <path class="art-far" d="M478 100 462 86H448" />
+      <path class="rr-metal" d="M436 92q2-12 14-10l6 8Z" />
+      <path class="rr-cone" d="M436 92 456 90 476 189H386Z" />
+    </g>
+
+    <ellipse class="rr-shadow" cx="0" cy="240" rx="42" ry="6" />
+
+    <g data-part="six">
+      <rect class="rr-case" x="372" y="112" width="96" height="71" rx="6" />
+      <rect class="rr-screen" x="376" y="116" width="88" height="63" rx="3" />
+      <path class="rr-case" d="M364 189 373 183H467L476 189Z" />
+      <text class="rr-screen-text" x="381" y="132"><%= t("tilt", scope: scope) %></text>
+      <path class="rr-grid" d="M379 152H461M379 166H461" />
+      <circle class="rr-alarm" cx="454" cy="127" r="4" />
+      <g clip-path="url(#<%= uid %>-graph)"><path class="rr-trace rr-trace-fade" d="M377 166 382.3 164.5 389.4 166.5 392.8 165.9 393.9 160.9 395.3 152.8 396.5 148.1 398.1 144.4 400 142.4 401.5 145.1 403.4 143.1 404.2 144.3 404.8 147.3 406.7 158.8 408.4 170.4 408.9 172.5 409.4 173.4 410.3 171.9 412.3 163.3 413.3 161.3 414.2 162.2 416.2 167.7 417 168.9 418.1 168.4 420.9 164.4 425.6 166 431.1 164 432.4 165.3 435.2 171 436.4 172.1 437.7 170.9 440.5 165 441.7 163.6 446.7 166.7 451.7 165.9 458 167.5 463 166" /></g>
+      <path class="rr-cursor rr-trace-fade" d="M377 138V176" />
+    </g>
+
+    <g class="rr-pusher">
+      <path class="rr-stand" d="M52 236V84M32 236H74M52 204 36 236M52 204 68 236" />
+      <g class="rr-push">
+        <path class="rr-rod" d="M66 82H124" />
+        <rect class="rr-pad" x="122" y="65" width="14" height="34" rx="6" />
+        <path class="rr-stitch" d="M127 70v24" />
+      </g>
+      <rect class="rr-case" x="48" y="73" width="70" height="18" rx="5" />
+      <path class="rr-seam" d="M60 73v18M108 73v18" />
+      <circle class="rr-metal" cx="52" cy="82" r="4" />
+      <path class="art-quiet" d="M66 91C66 112 52 108 52 128" />
+    </g>
+
+    <g data-part="five">
+      <rect class="rr-support" x="199" y="241" width="39" height="3.5" rx="1.75" />
+      <g class="rr-near-pad"><rect class="rr-support rr-swing-pad" x="187" y="241" width="38" height="3.5" rx="1.75" /></g>
+      <g class="rr-cp">
+        <ellipse class="rr-cp-glow rr-safe" cx="0" cy="242" rx="40" ry="11" fill="url(#<%= uid %>-safe)" />
+        <ellipse class="rr-cp-glow rr-danger" cx="0" cy="242" rx="46" ry="13" fill="url(#<%= uid %>-danger)" />
+        <g class="rr-target rr-safe"><ellipse cx="0" cy="242" rx="17" ry="5" /><path d="M-23 242h11M12 242h11M0 234v4M0 246v4" /></g>
+        <g class="rr-target rr-target--danger rr-danger"><ellipse cx="0" cy="242" rx="17" ry="5" /><path d="M-23 242h11M12 242h11M0 234v4M0 246v4" /></g>
+        <% unless poster %>
+          <text class="art-tag rr-cp-tag" x="0" y="260" text-anchor="middle"><%= t("capture", scope: scope) %></text>
+        <% end %>
+      </g>
+      <ellipse class="rr-land" cx="262" cy="242" rx="20" ry="6" />
+      <g class="rr-dust">
+        <path d="M244 240q-7 0-10-4M284 240q8 0 11-5M248 238q-3-3-7-3M281 237q4-3 8-2" />
+      </g>
+    </g>
+
+    <path class="rr-arc" pathLength="1" d="M198.3 234.1 200.2 228.2 203.1 223.3 206.9 219.2 211.4 216 216.4 213.7 221.9 212.4 227.5 212 233.2 212.6 238.8 214.1 244.2 216.3 249.2 219.3 253.6 222.8 257.3 226.8 260.1 231 261.9 235.4" />
+
+    <g class="rr-tether">
+      <path class="rr-strap" d="M150 8C128 64 160 90 186 60" />
+    </g>
+
+    <% %w[far near].each do |side| %>
+      <% tone = side == "far" ? "-far" : "" %>
+      <% shell = "url(##{uid}-shell#{tone})" %>
+      <% arm = capture do %>
+        <g <% if side == "near" %>data-part="four"<% end %>>
+          <g class="rr-move">
+            <g class="rr-lean">
+              <g <% if side == "far" %>transform="translate(7 -4)"<% end %>>
+                <g class="rr-shoulder<%= tone %>">
+                  <path class="rr-bone" d="M206 66V98" />
+                  <path class="rr-shell" fill="<%= shell %>" d="M199 72Q196 84 201 93L211 93Q216 83 213 72Z" />
+                  <circle class="rr-hub" cx="206" cy="66" r="10.5" />
+                  <path class="rr-accent" d="M198 62a9 9 0 0 1 16 0" />
+                  <circle class="rr-ring" cx="206" cy="66" r="5" />
+                  <circle class="rr-core" cx="206" cy="66" r="2" />
+                  <g class="rr-elbow<%= tone %>">
+                    <path class="rr-bone" d="M206 98V126" />
+                    <path class="rr-shell" fill="<%= shell %>" d="M200 102Q198 112 203 123L209 123Q214 113 212 102Z" />
+                    <circle class="rr-hub" cx="206" cy="98" r="6.5" />
+                    <circle class="rr-core" cx="206" cy="98" r="1.8" />
+                    <g class="rr-wrist<%= tone %>">
+                      <path class="rr-finger" d="M209 131q7 1 6 9M203 135q-3 6 1 10M207 136q4 4 2 10" />
+                      <path class="rr-shell" fill="<%= shell %>" d="M201 127h10l1 7q-2 4-6 4t-6-3Z" />
+                      <path class="rr-bone rr-bone--thin" d="M202 125h8" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      <% end %>
+      <% leg = capture do %>
+        <g <% if side == "near" %>data-part="three"<% end %>>
+          <g class="rr-move">
+            <g <% if side == "far" %>transform="translate(5 -5)"<% end %>>
+              <g class="rr-thigh<%= tone %>">
+                <path class="rr-bone" d="M206 118V176" />
+                <path class="rr-shell" fill="<%= shell %>" d="M194 124C190 140 194 156 199 167L212 167C218 154 222 138 217 122Q206 114 194 124Z" />
+                <path class="rr-seam" d="M199 130C197 142 200 154 203 162" />
+                <path class="rr-accent" d="M213 134Q215 145 211 156" />
+                <g class="rr-shin<%= tone %>">
+                  <path class="rr-piston" d="M197 180 201 226" />
+                  <path class="rr-bone" d="M206 176V234" />
+                  <path class="rr-shell" fill="<%= shell %>" d="M198 184C193 196 196 212 202 225L211 225C214 210 218 196 214 183Q206 178 198 184Z" />
+                  <path class="rr-seam" d="M210 190Q211 204 207 218" />
+                  <g class="rr-foot<%= tone %>">
+                    <path class="rr-shell" fill="<%= shell %>" d="M197 242Q196 231 206 229L213 231Q218 238 229 241V243H197Z" />
+                    <path class="rr-sole" d="M196 241H228Q236 241 234 246H196Q193 244 196 241Z" />
+                    <path class="rr-seam" d="M221 238v3" />
+                    <circle class="rr-hub" cx="206" cy="234" r="6.5" />
+                    <circle class="rr-core" cx="206" cy="234" r="2" />
+                  </g>
+                  <% if side == "near" %>
+                    <path class="rr-cable-run" d="M206 176C199 190 201 214 206 234" />
+                    <path class="rr-signal rr-signal--4" pathLength="1" d="M206 176C199 190 201 214 206 234" />
+                    <circle class="rr-flash rr-flash--ankle" cx="206" cy="234" r="14" fill="url(#<%= uid %>-actuator)" />
+                  <% end %>
+                  <circle class="rr-hub" cx="206" cy="176" r="11" />
+                  <circle class="rr-ring" cx="206" cy="176" r="6.5" />
+                  <path class="rr-bolts" d="M206 167.5h.01M213.4 180.2h.01M198.6 180.2h.01" />
+                  <circle class="rr-core" cx="206" cy="176" r="2.8" />
+                  <% if side == "near" %>
+                    <circle class="rr-flash rr-flash--knee" cx="206" cy="176" r="22" fill="url(#<%= uid %>-actuator)" />
+                  <% end %>
+                </g>
+                <% if side == "near" %>
+                  <path class="rr-cable-run" d="M206 118C196 134 197 160 206 176" />
+                  <path class="rr-signal rr-signal--3" pathLength="1" d="M206 118C196 134 197 160 206 176" />
+                <% end %>
+                <circle class="rr-hub" cx="206" cy="118" r="12.5" />
+                <circle class="rr-ring" cx="206" cy="118" r="8" />
+                <path class="rr-bolts" d="M206 108h.01M215 113h.01M215 123h.01M206 128h.01M197 123h.01M197 113h.01" />
+                <circle class="rr-core" cx="206" cy="118" r="3" />
+                <% if side == "near" %>
+                  <circle class="rr-flash rr-flash--hip" cx="206" cy="118" r="22" fill="url(#<%= uid %>-actuator)" />
+                <% end %>
+              </g>
+            </g>
+          </g>
+        </g>
+      <% end %>
+      <% if side == "far" %>
+        <%= arm %>
+        <%= leg %>
+        <g class="rr-move">
+          <g class="rr-lean">
+            <g class="rr-head">
+              <path class="rr-bone" d="M207 46V60" />
+              <path class="rr-piston" d="M201 47 199 59M213 47 215 59" />
+              <path class="rr-shell" fill="<%= shell.sub("-far", "") %>" d="M193 33Q194 16 212 16Q229 16 231 31L230 39Q228 49 218 49H203Q193 47 193 37Z" />
+              <path class="rr-visor" d="M215 22Q231 23 231 33L230 39Q224 45 215 43Q209 33 215 22Z" />
+              <circle class="rr-eye-glow" cx="224" cy="31" r="10" fill="url(#<%= uid %>-actuator)" />
+              <circle class="rr-eye" cx="224" cy="30" r="3.6" />
+              <circle class="rr-eye rr-eye--small" cx="223" cy="39" r="1.8" />
+              <circle class="rr-hub" cx="204" cy="32" r="7" />
+              <circle class="rr-ring" cx="204" cy="32" r="3" />
+              <path class="rr-accent" d="M197 23q8-6 17-4" />
+              <path class="rr-antenna" d="M198 20 194 9" />
+              <circle class="rr-led rr-led--antenna" cx="194" cy="9" r="2" />
+            </g>
+
+            <g data-part="two">
+              <rect class="rr-case" x="169" y="62" width="24" height="44" rx="7" />
+              <path class="rr-fins" d="M173 70h13M173 75h13M173 80h13M173 85h13" />
+              <rect class="rr-battery" x="171" y="90" width="20" height="13" rx="3" />
+              <path class="rr-stitch" d="M176 96.5h10" />
+              <circle class="rr-led" cx="175" cy="66" r="1.7" />
+              <circle class="rr-led rr-led--two" cx="181" cy="66" r="1.7" />
+              <path class="art-quiet" d="M181 62C181 50 196 50 204 52" />
+              <circle class="rr-flash rr-flash--cpu" cx="180" cy="80" r="24" fill="url(#<%= uid %>-actuator)" />
+            </g>
+
+            <path class="rr-waist" d="M196 101H218V112H196Z" />
+            <path class="rr-seam" d="M196 105H218M196 108.5H218" />
+            <path class="rr-shell" fill="<%= shell.sub("-far", "") %>" d="M190 63Q193 55 202 56L217 57Q231 61 231 75L227 93Q224 103 216 104H196Q189 101 189 91L188 72Q188 66 190 63Z" />
+            <path class="rr-seam" d="M194 66Q192 82 196 98M196 99Q210 96 224 97" />
+            <path class="rr-accent" d="M218 62Q226 66 226 73" />
+            <path class="rr-shell" fill="<%= shell.sub("-far", "") %>" d="M193 109H220Q225 109 224 115L220 126Q219 130 214 130H200Q195 130 193 126L189 115Q188 109 193 109Z" />
+            <circle class="rr-ring rr-ring--tether" cx="187" cy="60" r="3.5" />
+
+            <g data-part="one">
+              <rect class="rr-imu" x="214" y="75" width="15" height="17" rx="2.5" />
+              <rect class="rr-chip-body" x="218" y="79" width="7" height="7" rx="1" />
+              <path class="rr-chip-legs" d="M216 80.5h2M216 84.5h2M225 80.5h2M225 84.5h2M217 89h9" />
+              <circle class="rr-flash rr-flash--imu" cx="221.5" cy="83.5" r="20" fill="url(#<%= uid %>-actuator)" />
+            </g>
+
+            <path class="rr-cable-run" d="M214 85C204 92 199 80 191 80M186 92C190 110 196 118 206 118" />
+            <path class="rr-signal rr-signal--1" pathLength="1" d="M214 85C204 92 199 80 191 80" />
+            <path class="rr-signal rr-signal--2" pathLength="1" d="M186 92C190 110 196 118 206 118" />
+          </g>
+        </g>
+      <% else %>
+        <%= leg %>
+        <%= arm %>
+      <% end %>
+    <% end %>
+
+    <g class="rr-packet">
+      <circle r="13" fill="url(#<%= uid %>-packet)" />
+      <circle class="rr-packet-core" r="4" />
+    </g>
+
+    <g class="rr-plumb">
+      <path class="rr-drop" d="M0 0V100" />
+      <circle class="rr-com-ring" r="6" />
+      <path class="rr-com-fill" d="M0 0V-6A6 6 0 0 1 6 0ZM0 0V6A6 6 0 0 1-6 0Z" />
+    </g>
+
+    <g class="rr-hit">
+      <path d="M170 60v-10M160 66l-8-8M160 98l-8 8M170 104v10M182 62l5-8" />
+    </g>
+
+    <g class="art-marks" aria-hidden="true">
+      <% [ [ 254, 62 ], [ 152, 116 ], [ 241.5, 175 ], [ 247.4, 131.1 ], [ 277, 254 ], [ 468, 106 ] ].each_with_index do |(x, y), index| %>
+        <g class="rr-mark-<%= index + 1 %>">
+          <circle cx="<%= x %>" cy="<%= y %>" r="10.5" />
+          <text x="<%= x %>" y="<%= y + 5 %>" text-anchor="middle"><%= index + 1 %></text>
+        </g>
+      <% end %>
+    </g>
+  </svg>
+
+  <% unless poster %>
+    <p class="scene__phases">
+      <span class="art-phase rr-phase rr-phase--still"><%= t("phase_still", scope: scope) %></span>
+      <span class="art-phase rr-phase rr-phase--step"><%= t("phase_step", scope: scope) %></span>
+      <span class="art-phase rr-phase rr-phase--held"><%= t("phase_held", scope: scope) %></span>
+    </p>
+  <% end %>
+
+  <% if mode == :full %>
+    <ol class="scene__legend">
+      <%= scene_chip :sensor, :one, scope: scope, course: chapters["robototehnika-telo"] %>
+      <%= scene_chip :computer, :two, scope: scope, course: chapters["robototehnika-mozg"] %>
+      <%= scene_chip :drive, :three, scope: scope, course: chapters["robototehnika-dvizhenie"] %>
+      <%= scene_chip :hand, :four, scope: scope, course: chapters["robototehnika-ruka"] %>
+      <%= scene_chip :balance, :five, scope: scope, course: chapters["robototehnika-gumanoid"] %>
+      <%= scene_chip :log, :six, scope: scope, course: chapters["robototehnika-remont-i-proekt"] %>
+    </ol>
+  <% end %>
+</figure>
