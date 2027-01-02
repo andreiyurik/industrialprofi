@@ -262,6 +262,7 @@ or **[help build it](CONTRIBUTING.md)** — code or content, both move it forwar
 
 <br>
 
+Created by <a href="https://andreiyurik.github.io/">Andrei Yurik</a>.<br>
 Built for the people who keep the lights on, the pipes welded, and the machines running.
 
 </div>
