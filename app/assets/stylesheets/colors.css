@@ -35,6 +35,18 @@
   --lch-hivis: 88% 0.17 95;
   --lch-glow: 100% 0 0;
   --lch-telegram: 69% 0.135 237;
+  --lch-sky-zenith: 58% 0.12 248;
+  --lch-sky-haze: 84% 0.06 230;
+  --lch-sky-ember: 62% 0.17 40;
+  --lch-sky-cobalt: 46% 0.13 262;
+  --lch-sky-night: 17% 0.05 268;
+  --lch-sun: 80% 0.16 70;
+  --lch-sun-core: 95% 0.09 95;
+  --lch-sky-rose: 70% 0.12 15;
+  --lch-land: 54% 0.075 95;
+  --lch-land-deep: 30% 0.04 100;
+  --lch-land-far: 27% 0.04 260;
+  --lch-figure: 15% 0.02 260;
   --lch-always-black: 0% 0 0;
   --lch-always-white: 100% 0 0;
 

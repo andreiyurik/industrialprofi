@@ -1,0 +1,172 @@
+<% scene = "calculators.golden-hour.scene" %>
+<figure class="calc-figure golden" data-state="empty" data-tone="golden" data-playing="false"
+        data-messages="<%= t(scene).to_json %>">
+  <div class="golden__views">
+    <svg class="golden__scene" viewBox="0 0 480 270" role="img" aria-label="<%= t("#{scene}.alt") %>">
+      <defs>
+        <linearGradient id="golden-day" x1="0" y1="0" x2="0" y2="1">
+          <stop class="golden__stop-zenith" offset="0" />
+          <stop class="golden__stop-haze" offset="1" />
+        </linearGradient>
+        <linearGradient id="golden-warm" x1="0" y1="0" x2="0" y2="1">
+          <stop class="golden__stop-clear" offset="0.25" />
+          <stop class="golden__stop-rose" offset="0.6" />
+          <stop class="golden__stop-amber" offset="0.82" />
+          <stop class="golden__stop-ember" offset="1" />
+        </linearGradient>
+        <linearGradient id="golden-dusk" x1="0" y1="0" x2="0" y2="1">
+          <stop class="golden__stop-deep" offset="0" />
+          <stop class="golden__stop-cobalt" offset="1" />
+        </linearGradient>
+        <linearGradient id="golden-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop class="golden__stop-meadow" offset="0" />
+          <stop class="golden__stop-soil" offset="1" />
+        </linearGradient>
+        <linearGradient id="golden-shade" x1="0" y1="0" x2="1" y2="0">
+          <stop class="golden__stop-shade-tip" offset="0" />
+          <stop class="golden__stop-shade-root" offset="1" />
+        </linearGradient>
+        <radialGradient id="golden-halo">
+          <stop class="golden__stop-halo" offset="0" />
+          <stop class="golden__stop-clear" offset="1" />
+        </radialGradient>
+      </defs>
+
+      <rect width="480" height="180" fill="url(#golden-day)" />
+      <rect class="golden__warm" width="480" height="180" fill="url(#golden-warm)" />
+      <rect class="golden__dusk" width="480" height="180" fill="url(#golden-dusk)" />
+      <rect class="golden__night" width="480" height="180" />
+
+      <g class="golden__stars">
+        <% [ [ 34, 30 ], [ 82, 62 ], [ 128, 22 ], [ 176, 48 ], [ 226, 18 ], [ 270, 66 ], [ 318, 30 ], [ 372, 52 ], [ 58, 104 ], [ 204, 96 ] ].each_with_index do |(x, y), i| %>
+          <circle cx="<%= x %>" cy="<%= y %>" r="1.4" style="--delay: <%= i % 4 %>" />
+        <% end %>
+      </g>
+
+      <line class="golden__limit" x1="236" y1="132" x2="428" y2="132" />
+      <path class="golden__path" data-part="path" d="M262 68L404 244" />
+
+      <g data-part="sun">
+        <circle class="golden__halo" r="54" fill="url(#golden-halo)" />
+        <circle class="golden__sun" r="11" />
+      </g>
+
+      <g class="golden__clouds">
+        <path d="M40 58q8-12 22-6 9-14 26-4 16-2 18 10z" />
+        <path d="M346 40q-8-12-22-6-9-14-26-4-16-2-18 10z" />
+      </g>
+
+      <path class="golden__far" d="M0 180v-10q40-9 84-2 30-10 72-2l28 4h22v-16h14v6h12v-12h16v20h30q36-8 76 2 26-4 52 0 36-6 74 0v10z" />
+      <path class="golden__windows" d="M210 158h4v5h-4zM224 164h4v5h-4zM237 153h4v5h-4zM237 163h4v5h-4z" />
+      <path d="M0 180h480v90H0z" fill="url(#golden-ground)" />
+      <path class="golden__meadow" d="M0 196q120-9 250 0t230-3v8q-100 9-230 3t-250 3z" />
+      <rect class="golden__glaze" y="180" width="480" height="90" />
+      <rect class="golden__shroud" y="180" width="480" height="90" />
+
+      <g data-part="sun">
+        <circle class="golden__ghost" data-part="ghost" r="10" />
+      </g>
+
+      <g class="golden__shadow">
+        <g transform="translate(176 232)">
+          <path data-part="shadow" fill="url(#golden-shade)" d="M7-4L10 3L-82 15C-86 9-103 10-103 17S-86 25-82 21L-9 2Z" />
+        </g>
+        <g transform="translate(50 250)">
+          <path data-part="shadow" fill="url(#golden-shade)" d="M4-3L9 2L-92 19L-99 12ZM-15-3L-10 2L-95 16L-100 10Z" />
+        </g>
+        <% [ [ 68, 251 ], [ 85, 253 ], [ 99, 251 ] ].each do |x, y| %>
+          <g transform="translate(<%= x %> <%= y %>)">
+            <path class="golden__leg-shadow" data-part="shadow" d="M0 0L-96 10" />
+          </g>
+        <% end %>
+      </g>
+
+      <g transform="translate(176 232)">
+        <path class="golden__limb golden__limb--thin" d="M-6-52L-12-40L-11-27M6-52L17-42L7-34" />
+        <path class="golden__body" d="M-5-57Q-9-55-9-47L-7-35L-12-15H-5L-4 0H0L1-15L3 0H7L7-15H11L7-35L8-47Q8-56 3-57Z" />
+        <path class="golden__body" d="M-2.5-62h5v7h-5z" />
+        <circle class="golden__body" cx="0" cy="-65" r="6.5" />
+        <path class="golden__body" d="M-7-64q-1-11 8-11t7 11l2 10-6-3v-9q-6 1-11 2z" />
+        <path class="golden__rim" d="M2-75q8 4 6 11l2 8M10-51L17-42L10-36M8-27l3 12H8L7 0" />
+      </g>
+
+      <g transform="translate(50 250) scale(1.12)">
+        <path class="golden__tripod" d="M28-34L16 1M28-34L31 3M28-34L44 1M28-46v14" />
+        <path class="golden__limb" d="M-3-30L-10-15L-12 0M-3-30L5-15L4 0" />
+        <path class="golden__limb golden__limb--torso" d="M-3-31L5-47" />
+        <circle class="golden__body" cx="11" cy="-56" r="6.5" />
+        <path class="golden__camera" d="M19-60h3l2-3h5l2 3h3v2h7v-1h3v9h-3v-1h-7v2h-3v3h-8v-3h-4z" />
+        <path class="golden__limb golden__limb--thin" d="M5-45L13-38L21-49M6-46L22-43L35-50" />
+        <path class="golden__rim" d="M13-62q6 3 4 10" />
+      </g>
+
+      <g class="golden__ruler" transform="translate(-4 0)">
+        <rect class="golden__ruler-back" x="428" y="34" width="52" height="208" rx="6" />
+        <rect class="golden__band golden__band--golden" x="434" y="132" width="8" height="80" />
+        <rect class="golden__band golden__band--blue" x="434" y="212" width="8" height="16" />
+        <path class="golden__axis" d="M438 42V234M434 132h8M434 180h8M434 212h8M434 228h8" />
+        <g class="golden__labels">
+          <text x="447" y="137">+6°</text>
+          <text x="447" y="186">0°</text>
+          <text x="447" y="216">−4°</text>
+          <text x="447" y="237">−6°</text>
+        </g>
+        <path class="golden__pointer" data-part="pointer" d="M436 0l-12-7v14z" />
+      </g>
+    </svg>
+
+    <svg class="golden__compass" viewBox="0 0 200 200" role="img" aria-label="<%= t("#{scene}.compass_alt") %>">
+      <circle class="golden__dial" cx="100" cy="100" r="70" />
+      <% 24.times do |i| %>
+        <line class="golden__tick" x1="100" y1="30" x2="100" y2="<%= (i % 6).zero? ? 40 : 35 %>" transform="rotate(<%= i * 15 %> 100 100)" />
+      <% end %>
+      <g class="golden__cardinals">
+        <text x="100" y="18"><%= t("#{scene}.north") %></text>
+        <text x="186" y="106"><%= t("#{scene}.east") %></text>
+        <text x="100" y="194"><%= t("#{scene}.south") %></text>
+        <text x="14" y="106"><%= t("#{scene}.west") %></text>
+      </g>
+      <line class="golden__ray golden__ray--rise" data-part="rise" x1="100" y1="100" x2="100" y2="30" />
+      <line class="golden__ray golden__ray--set" data-part="set" x1="100" y1="100" x2="100" y2="30" />
+      <g class="golden__needle" data-part="needle">
+        <line class="golden__cast" x1="100" y1="100" x2="100" y2="148" />
+        <line class="golden__look" x1="100" y1="100" x2="100" y2="40" />
+        <circle class="golden__dot" cx="100" cy="30" r="9" />
+      </g>
+      <circle class="golden__you" cx="100" cy="100" r="6" />
+    </svg>
+  </div>
+
+  <div class="golden__controls">
+    <button type="button" class="btn btn--small golden__play" data-action="calculators--golden-hour#toggle">
+      <span class="golden__icon-play"><%= icon_tag "play" %></span>
+      <span class="golden__icon-pause"><%= icon_tag "pause" %></span>
+      <span class="for-screen-reader"><%= t("#{scene}.play") %></span>
+    </button>
+    <input type="range" class="golden__time" min="0" max="1000" value="0" autocomplete="off" data-scrub
+           aria-label="<%= t("#{scene}.time") %>"
+           data-action="input->calculators--golden-hour#scrub change->calculators--golden-hour#scrub">
+    <fieldset class="golden__sides">
+      <legend class="for-screen-reader"><%= t("#{scene}.side") %></legend>
+      <% %w[morning evening].each do |side| %>
+        <label class="golden__side">
+          <%= radio_button_tag "golden-side", side, side == "evening", data: { action: "change->calculators--golden-hour#turn" } %>
+          <span><%= t("#{scene}.#{side}") %></span>
+        </label>
+      <% end %>
+    </fieldset>
+  </div>
+
+  <figcaption class="golden__readout">
+    <span class="golden__now">
+      <strong class="golden__clock" data-live="clock">—</strong>
+      <span class="golden__phase" data-live="phase">—</span>
+    </span>
+    <dl class="golden__facts">
+      <div><dt><%= t("#{scene}.altitude") %></dt><dd data-live="altitude">—</dd></div>
+      <div><dt><%= t("#{scene}.azimuth") %></dt><dd data-live="azimuth">—</dd></div>
+      <div><dt><%= t("#{scene}.shadow") %></dt><dd data-live="shadow">—</dd></div>
+    </dl>
+    <span class="golden__legend"><%= t("#{scene}.legend") %></span>
+  </figcaption>
+</figure>

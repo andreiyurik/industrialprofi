@@ -85,6 +85,13 @@ class Calculator
     measurement-error subnet twisted-pair-line hyperfocal golden-hour modbus-rtu
   ].freeze
 
+  CITIES = [
+    [ "moscow", 55.75, 37.62, 3 ], [ "petersburg", 59.94, 30.31, 3 ], [ "murmansk", 68.97, 33.08, 3 ],
+    [ "kazan", 55.8, 49.11, 3 ], [ "sochi", 43.6, 39.73, 3 ], [ "yekaterinburg", 56.84, 60.61, 5 ],
+    [ "novosibirsk", 55.03, 82.92, 7 ], [ "irkutsk", 52.29, 104.28, 8 ], [ "vladivostok", 43.12, 131.89, 10 ],
+    [ "minsk", 53.9, 27.57, 3 ], [ "almaty", 43.24, 76.89, 5 ], [ "tashkent", 41.3, 69.24, 5 ]
+  ].freeze
+
   # ПУЭ-7 гл. 1.3, трёхжильный кабель: табл. 1.3.6/1.3.7 (в воздухе), 1.3.4/1.3.5 (в одной трубе) — ток, А, по сечению, мм².
   CABLE_NORMS = {
     sections: {

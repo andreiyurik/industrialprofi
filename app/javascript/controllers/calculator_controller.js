@@ -338,51 +338,6 @@ export default class extends Controller {
     return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0")
   }
 
-  // Рельеф не учитывается — отсюда оговорка в форме.
-  goldenHour(v) {
-    const CUM = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
-    const RAD = Math.PI / 180
-    const out = { sunrise: "—", sunset: "—", azrise: "—", azset: "—", golden: "—", blue: "—", hmax: "—" }
-    const lat = v.lat
-    if (lat == null || Math.abs(lat) > 90) return out
-    const lon = v.lon ?? 0
-    const tz = v.tz ?? 0
-    const month = Math.max(1, Math.min(12, parseInt(v.month, 10) || 6))
-    const day = Math.max(1, Math.min(31, Math.round(v.day ?? 21)))
-    const b = RAD * (360 / 365) * (CUM[month - 1] + day - 81)
-    const decl = 23.44 * Math.sin(b)
-    const eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)
-    const tc = (4 * (lon - 15 * tz) + eot) / 60 // часы: местное время = солнечное − tc
-    out.hmax = this.num(90 - Math.abs(lat - decl), 1)
-
-    // Часовой угол события на высоте h, в часах; null — событие не наступает.
-    const hourAngle = (h) => {
-      const c =
-        (Math.sin(RAD * h) - Math.sin(RAD * lat) * Math.sin(RAD * decl)) /
-        (Math.cos(RAD * lat) * Math.cos(RAD * decl))
-      return Math.abs(c) > 1 ? null : Math.acos(c) / RAD / 15
-    }
-    const evening = (ha) => this.hhmm(12 + ha - tc)
-
-    const h0 = hourAngle(-0.833)
-    if (h0 != null) {
-      out.sunrise = this.hhmm(12 - h0 - tc)
-      out.sunset = evening(h0)
-      const cosA = Math.sin(RAD * decl) / Math.cos(RAD * lat)
-      if (Math.abs(cosA) <= 1) {
-        const a = Math.acos(cosA) / RAD
-        out.azrise = this.num(a, 0)
-        out.azset = this.num(360 - a, 0)
-      }
-    }
-    const hUp = hourAngle(6)
-    const hLow = hourAngle(-4)
-    const hBlue = hourAngle(-6)
-    if (hUp != null && hLow != null) out.golden = evening(hUp) + " — " + evening(hLow)
-    if (hLow != null && hBlue != null) out.blue = evening(hLow) + " — " + evening(hBlue)
-    return out
-  }
-
   // Обратная задача: какой интервал даёт ролик желаемой длины при той же длительности съёмки.
   timelapse(v) {
     const { interval, duration, fps, size, wantclip } = v

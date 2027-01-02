@@ -128,11 +128,45 @@ class CalculatorsTest < ApplicationSystemTestCase
   test "golden hour computes on load and offers to fetch the reader's place" do
     visit calculator_path("golden-hour")
 
-    # Defaults are Moscow and today, so every slot must hold a real time.
     assert_selector ".calc-answer [data-output='golden']", text: /\d{2}:\d{2} — \d{2}:\d{2}/
+    assert_selector "[data-output='goldenMorning']", text: /\d{2}:\d{2} — \d{2}:\d{2}/
     assert_selector "[data-output='sunset']", text: /\d{2}:\d{2}/
+    assert_selector ".golden[data-state='ready'] [data-live='clock']", text: /\d{2}:\d{2}/
     assert_selector ".calc-locate .btn", text: I18n.t("calculators.golden-hour.locate")
     assert_equal Date.current.day.to_s, find("[data-field='day']").value
+  end
+
+  test "golden hour times for Moscow at the June solstice match the ephemeris" do
+    visit calculator_path("golden-hour")
+
+    find("[data-field='month']").find("option[value='6']").select_option
+    find("[data-field='day']").set("21")
+
+    assert_selector "[data-output='sunrise']", exact_text: "03:44"
+    assert_selector "[data-output='sunset']", exact_text: "21:18"
+  end
+
+  test "a city fills the coordinates and a low winter sun keeps the golden hour all day" do
+    visit calculator_path("golden-hour")
+
+    find("[data-city]").select(I18n.t("calculators.golden-hour.cities.murmansk"))
+    find("[data-field='month']").find("option[value='1']").select_option
+    find("[data-field='day']").set("20")
+
+    assert_equal "68.97", find("[data-field='lat']").value
+    assert_selector "[data-output='golden']", text: /\A\d{2}:\d{2} — \d{2}:\d{2}\z/
+    assert_selector "[data-output='goldenMorning']", exact_text: find("[data-output='golden']").text
+  end
+
+  test "scrubbing the golden hour scene walks the evening from hard light to dark" do
+    visit calculator_path("golden-hour")
+
+    scrub = find("[data-scrub]")
+    scrub.execute_script("this.value = 0; this.dispatchEvent(new Event('input', { bubbles: true }))")
+    assert_selector ".golden[data-tone='day'][data-playing='false']"
+
+    scrub.execute_script("this.value = 1000; this.dispatchEvent(new Event('input', { bubbles: true }))")
+    assert_selector ".golden[data-tone='night']"
   end
 
   test "the verdict states the outcome in words and follows the numbers" do

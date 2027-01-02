@@ -63,6 +63,8 @@
 .icon--lock { --svg: url("icons/lock.svg"); }
 .icon--magnifying-glass { --svg: url("icons/magnifying-glass.svg"); }
 .icon--map-trifold { --svg: url("icons/map-trifold.svg"); }
+.icon--pause { --svg: url("icons/pause.svg"); }
+.icon--play { --svg: url("icons/play.svg"); }
 .icon--minus { --svg: url("icons/minus.svg"); }
 .icon--minus-circle { --svg: url("icons/minus-circle.svg"); }
 .icon--monitor { --svg: url("icons/monitor.svg"); }
