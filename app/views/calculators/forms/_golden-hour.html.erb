@@ -1,8 +1,9 @@
+<%= render "calculators/diagrams/golden-hour" %>
+
 <div class="calc__grid">
   <div class="calc__inputs">
     <h2 class="calc__heading"><%= t("calculators.inputs_heading") %></h2>
 
-    <%# Дефолт — Москва и сегодняшний день, лучше произвольной даты. %>
     <p class="calc-locate">
       <button type="button" class="btn btn--small" data-action="<%= calculator.controller %>#locate">
         <%= icon_tag "map-trifold" %>
@@ -10,6 +11,16 @@
       </button>
       <span class="calc-locate__error"><%= t("calculators.golden-hour.locate_failed") %></span>
     </p>
+
+    <label class="calc-field">
+      <span class="calc-field__label"><%= t("calculators.golden-hour.city") %></span>
+      <select class="input calc-field__select" data-city data-action="change-><%= calculator.controller %>#city">
+        <option value=""><%= t("calculators.golden-hour.city_custom") %></option>
+        <% Calculator::CITIES.each do |key, lat, lon, tz| %>
+          <%= tag.option t("calculators.golden-hour.cities.#{key}"), value: key, data: { lat: lat, lon: lon, tz: tz } %>
+        <% end %>
+      </select>
+    </label>
 
     <div class="calc__row">
       <%= render "calculators/field", field: "lat", label: t("calculators.fields.latitude"), unit: "°", value: 55.75 %>
@@ -27,9 +38,13 @@
     <h2 class="calc__heading"><%= t("calculators.results_heading") %></h2>
     <%= render "calculators/answer", output: "golden", label: t("calculators.golden-hour.result_golden"),
           info: t("calculators.golden-hour.info.golden") %>
-    <%= render "calculators/result", output: "blue", label: t("calculators.golden-hour.result_blue") %>
-    <%= render "calculators/result", output: "sunrise", label: t("calculators.golden-hour.result_sunrise") %>
-    <%= render "calculators/result", output: "sunset", label: t("calculators.golden-hour.result_sunset") %>
+    <% [
+      [ "goldenMorning", "result_golden_morning" ], [ "length", "result_length" ],
+      [ "blueMorning", "result_blue_morning" ], [ "blue", "result_blue" ],
+      [ "sunrise", "result_sunrise" ], [ "sunset", "result_sunset" ]
+    ].each do |output, key| %>
+      <%= render "calculators/result", output: output, label: t("calculators.golden-hour.#{key}") %>
+    <% end %>
     <%= render "calculators/result", output: "azset", label: t("calculators.golden-hour.result_azset"), unit: "°",
           info: t("calculators.golden-hour.info.azset") %>
     <%= render "calculators/result", output: "azrise", label: t("calculators.golden-hour.result_azrise"), unit: "°" %>
